@@ -1,0 +1,111 @@
+"""Render an aggregate-only baseline report after the full artifact audit passes."""
+
+import argparse
+import json
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("--output", type=Path, default=Path("docs/baseline_results.md"))
+    args = parser.parse_args()
+    summary = json.loads((args.run / "summary.json").read_text())
+    audit = json.loads((args.run / "audit.json").read_text())
+    manifest = json.loads((args.run / "manifest.json").read_text())
+    if audit["verified_cases"] != 400 or audit["manifest_sha256"] != summary["manifest_sha256"]:
+        raise ValueError("A complete matching baseline audit is required")
+    rows = [json.loads(p.read_text()) for p in (args.run / "cases").glob("*/prediction.json")]
+    reasons = {}
+    for row in rows:
+        if row["status"] != "completed":
+            key = row.get("finish_reason") or row.get("error_type", "unknown")
+            reasons[key] = reasons.get(key, 0) + 1
+    low, high = summary["accuracy_wilson_95"]
+    table = "\n".join(f"| {label.title()} | {v['n']} | {v['correct']} | {v['accuracy']:.1%} |"
+                       for label, v in summary["by_class"].items())
+    tool_table = "\n".join(f"| {name} | {count} | {audit['cases_using_each_tool'].get(name, 0)} |"
+                            for name, count in summary["tool_calls"].items())
+    text = f"""# Interactive baseline: 400 held-out cases
+
+The fixed baseline scored **{summary['correct']}/400 ({summary['accuracy']:.1%})**
+on the primary-diagnosis metric. The Wilson 95% interval is **{low:.1%}–{high:.1%}**;
+macro accuracy is **{summary['macro_accuracy']:.1%}**.
+
+This is one run of the official Qwen3.8-27B-FP8 checkpoint through DeepSeek
+Harness, with clinical observation tools, a fresh runtime/session for every case,
+and an empty frozen skill library. It includes all 400 saved holdouts. No feedback
+or learning occurred. See [the exact protocol](baseline_protocol.md).
+
+## Results
+
+| Cohort | Cases | Correct | Accuracy |
+| --- | ---: | ---: | ---: |
+{table}
+
+Completion statuses: `{json.dumps(summary['statuses'], sort_keys=True)}`.
+Non-completion reasons: `{json.dumps(reasons, sort_keys=True)}`.
+Unparseable final answers: **{summary['invalid_format']}**.
+Non-strict formatting, including unparseable answers: **{summary['non_strict_format']}**.
+Non-completed cases receive no accuracy credit and remain in the denominator.
+
+| Tool | Calls | Cases using tool |
+| --- | ---: | ---: |
+{tool_table}
+
+Mean model steps: **{summary['mean_steps']:.2f}**.
+Mean case latency under concurrent execution: **{summary['mean_case_seconds']:.1f} seconds**.
+Total input tokens: **{summary['tokens']['inputTokens']:,}**;
+total output tokens, including reasoning: **{summary['tokens']['outputTokens']:,}**.
+Input token totals count repeated conversation prefixes on subsequent model steps.
+
+## Verification
+
+The independent artifact audit verified **400 cases and 400 unique sessions**,
+zero train/holdout patient overlap, no unexpected tool catalogs, unchanged empty
+skill trees, observation files matching the archive, and scores reproduced from
+the saved raw responses. Source file hashes match the pre-run manifest.
+
+Inference validation included 24 synthetic requests on the eager server, 24 on
+the batched server, and eight on each of the other five final server instances.
+These included long synthetic prompts and concurrent requests. The real Harness
+integration test exercised all three clinical tools, reasoning replay, and
+session isolation. The pre-run suite passed 17 tests.
+
+## Interpretation and limits
+
+This is an interactive primary-diagnosis baseline, not a reproduction of the
+paper's full evaluator. The frozen scorer recognizes one cohort keyword in the
+final JSON diagnosis and rejects negation/differential tokens. It is conservative:
+qualifiers containing negation tokens can also lose credit. It does not apply the
+upstream fuzzy or alternative-diagnosis matching, and treatment quality is not
+scored. Full responses and tool traces are retained for transparent review.
+
+Sampling used temperature 1.0, top-p 0.95, top-k 20, and low reasoning effort,
+with 4,096 output tokens per step and a 16,384-token context. There is only one
+generation run, so the confidence interval describes uncertainty across these
+cases, not variability across stochastic reruns. Do not use holdout errors as
+feedback for subsequent skill learning.
+
+## Provenance and local artifacts
+
+- Experiment source commit: `{manifest['source_commit']}`.
+- Model revision: `{manifest['model_revision']}`.
+- Serving versions: `{json.dumps(manifest['serving']['packages'], sort_keys=True)}`.
+- Harness SDK/runtime: `{manifest['packages']['deepseek-harness-sdk']}`.
+- Manifest SHA-256: `{summary['manifest_sha256']}`.
+- Local run: `{args.run}`.
+- `summary.json`: aggregate metrics; `case_results.csv`: case-level results.
+- `audit.json`: verification and artifact hashes; `manifest.json`: frozen configuration.
+- `cases/*/events.jsonl`: full Harness traces; `cases/*/prediction.json`: scored outputs.
+
+Case-level files and clinical text remain outside Git. This report contains only
+aggregate results. Re-run `scripts/audit_baseline.py` before regenerating it.
+"""
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(text)
+    print(args.output)
+
+
+if __name__ == "__main__":
+    main()

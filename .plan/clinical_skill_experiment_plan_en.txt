@@ -1,0 +1,22 @@
+Clinical Agent Improvement Loop
+
+Core Idea
+Study whether a clinical agent improves by updating its skill library after receiving feedback, without changing model parameters. Compare how different feedback signals shape skill evolution and performance on unseen cases.
+
+Setup
+- Hardware: one RTX A6000 (48 GB).
+- Student candidate: official Qwen3.8-27B-FP8, subject to compatibility checks on the A6000. No unofficial quantized models.
+  https://huggingface.co/Qwen/Qwen3.8-27B-FP8
+- Agent framework: DeepSeek Harness. Use its file-based skills to let the agent update its skill library after feedback. Start a new session for every case, carrying over only the skill library, not previous conversations.
+  https://github.com/deepseek-ai/deepseek-harness
+- Dataset: MIMIC-CDM contains 2,400 cases. For the initial experiment, select 100 training cases and 400 held-out cases, with no patient overlap.
+  https://github.com/paulhager/MIMIC-Clinical-Decision-Making-Dataset
+
+Improvement Loop
+The agent completes a case, receives feedback, reflects, and updates its skill library. Save skill versions and execution traces separately; the agent cannot access previous cases, hidden answers, or historical traces.
+
+Feedback Conditions
+Start with correct/incorrect feedback only. Later compare this with similar solved cases, relevant clinical guidelines, and targeted feedback from a stronger LLM. Each condition uses the same student and training cases but maintains a separate skill library. These are different forms of supervision, not all scalar rewards.
+
+Evaluation
+Evaluate early, intermediate, and final skill versions on the same 400 held-out cases, with no feedback or skill updates during testing. Holdout results must not guide training. Show both the performance curve as training cases accumulate and concrete examples of how skills change. The goal is to understand which feedback helps the agent improve, how that improvement develops, and whether it transfers to unseen cases.

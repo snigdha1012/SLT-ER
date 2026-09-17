@@ -1,0 +1,99 @@
+# Clinical Skill Loop
+
+Study whether a clinical agent improves on unseen cases by revising a file-based
+skill library after feedback, without changing model parameters.
+
+This repository is at the **research and foundation** stage. It contains working
+dataset auditing, patient-disjoint sampling, skill snapshots, and a local HTTP
+inference smoke client. Clinical case execution, feedback generation, Harness
+integration, and evaluation are designed but not implemented.
+
+Start with [research findings](docs/research.md), the
+[architecture and experiment contract](docs/architecture.md), and
+[next implementation steps](docs/next_steps.md). The original proposal remains in
+[.plan/clinical_skill_experiment_plan_en.txt](.plan/clinical_skill_experiment_plan_en.txt).
+The current hardware budget is six A6000 GPUs, superseding the proposal's one GPU.
+
+## Setup and checks
+
+The foundation uses Python 3.11+ and the standard library. Install GPU serving
+dependencies separately so they cannot disturb the experiment environment.
+
+```bash
+uv venv .venv
+uv pip install --python .venv/bin/python -e .
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/clinical-loop --help
+```
+
+## Inspect the supplied dataset
+
+```bash
+export CDM_ARCHIVE=/data/jx4237data/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip
+.venv/bin/clinical-loop audit-data "$CDM_ARCHIVE"
+```
+
+The initial local audit is saved in `artifacts/data-audit.json`. The initial split
+is already saved in `data/splits/pilot-seed42.json`. Both directories are ignored
+by Git. To reproduce the split into a new file:
+
+```bash
+.venv/bin/clinical-loop split "$CDM_ARCHIVE" \
+  --train 100 --holdout 400 --seed 42 --output data/splits/reproduced-seed42.json
+```
+
+The sampler picks one random admission per patient and samples patients uniformly.
+It does not stratify by diagnosis. The manifest records labels, patient IDs,
+admission IDs, seed, and archive checksum; it is controller-only input and must
+never be exposed to the model. Existing manifests cannot be overwritten.
+
+## Inference preparation
+
+```bash
+GPU_IDS=0 bash scripts/serve_vllm.sh --dry-run
+```
+
+The script pins the official Qwen checkpoint revision and prints a conservative
+candidate command. It does not install vLLM. After preparing and validating a
+separate serving environment, set `VLLM_BIN` to its executable and omit
+`--dry-run`. Then test the running server:
+
+```bash
+.venv/bin/clinical-loop smoke-inference
+```
+
+This sends only a fixed synthetic prompt. A text response alone does not verify
+tool calling, reasoning replay, or suitability for a clinical experiment.
+
+## Skill snapshots
+
+```bash
+mkdir -p runs/example/working-skills
+.venv/bin/clinical-loop snapshot-skills \
+  runs/example/working-skills runs/example/snapshots/step-000
+```
+
+Stop the agent before snapshotting. Snapshots contain copied skill files and a
+checksum manifest written last. The helper rejects symlinks and overwrites; it
+does not validate Harness frontmatter, sandbox the agent, or make files immutable
+at the operating-system level. Keep the snapshot store inaccessible to the agent.
+
+## Repository layout
+
+```text
+.plan/                       Original experiment proposal
+docs/                        Findings, design decisions, implementation sequence
+src/clinical_skill_loop/
+  data.py                    ZIP inspection, integrity checks, patient index
+  splits.py                  Reproducible patient-disjoint sampling
+  inference.py               Synthetic local-server smoke test
+  skills.py                  Independent skill-state snapshots
+  cli.py                     Command-line entry points
+scripts/serve_vllm.sh         Candidate GPU serving command
+tests/                       Small synthetic invariant tests
+```
+
+Local-only directories: `.research/` holds inspected upstream checkouts;
+`data/`, `artifacts/`, and `runs/` hold manifests, audit output, and experiment
+state. Clinical records, learned skills, model weights, and execution traces do
+not belong in the source repository.

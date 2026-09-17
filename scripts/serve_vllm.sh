@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Candidate launch configuration. Validate on the selected A6000 before experiments.
+set -euo pipefail
+
+: "${GPU_IDS:?Set GPU_IDS explicitly, for example GPU_IDS=0 or GPU_IDS=0,1}"
+if [[ ! "$GPU_IDS" =~ ^[0-9]+(,[0-9]+)*$ ]]; then
+  echo "GPU_IDS must be a comma-separated list of physical GPU indices." >&2
+  exit 2
+fi
+IFS=',' read -r -a selected_gpus <<< "$GPU_IDS"
+declare -A seen_gpus=()
+for gpu in "${selected_gpus[@]}"; do
+  if [[ -n "${seen_gpus[$gpu]:-}" ]]; then
+    echo "GPU_IDS contains a duplicate index." >&2
+    exit 2
+  fi
+  seen_gpus[$gpu]=1
+done
+tp=${#selected_gpus[@]}
+case "$tp" in
+  1|2|4) ;;
+  *) echo "Use TP1, TP2, or TP4 for this candidate; the project budget is six GPUs total." >&2; exit 2 ;;
+esac
+
+command_args=(
+  "${VLLM_BIN:-vllm}" serve Qwen/Qwen3.8-27B-FP8
+  --revision 017b9c7af6b5689d5dd426a76e0bc077eb5ca20a
+  --host 127.0.0.1 --port "${PORT:-8000}"
+  --tensor-parallel-size "$tp"
+  --max-model-len 16384 --max-num-seqs 1
+  --gpu-memory-utilization 0.85
+  --dtype bfloat16 --kv-cache-dtype auto
+  --reasoning-parser qwen3
+  --enable-auto-tool-choice --tool-call-parser qwen3_xml
+  --language-model-only --enforce-eager
+)
+if [[ "${1:-}" == "--dry-run" && "$#" == 1 ]]; then
+  printf 'CUDA_VISIBLE_DEVICES=%q ' "$GPU_IDS"
+  printf '%q ' "${command_args[@]}"
+  printf '\n'
+elif [[ "$#" != 0 ]]; then
+  echo "Usage: GPU_IDS=0 bash scripts/serve_vllm.sh [--dry-run]" >&2
+  exit 2
+else
+  export CUDA_VISIBLE_DEVICES="$GPU_IDS"
+  exec "${command_args[@]}"
+fi

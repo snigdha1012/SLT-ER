@@ -2,7 +2,9 @@
 
 import argparse
 import csv
+import hashlib
 import json
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -31,7 +33,12 @@ def main():
     repo = ObservationRepository(archive)
     source = Path(__file__).resolve().parents[1] / "src/clinical_skill_loop"
     for name, expected in manifest["source_sha256"].items():
-        assert sha256_file(source / name) == expected, f"Source changed: {name}"
+        # Historical runs remain auditable after unrelated runner development.
+        committed = subprocess.check_output([
+            "git", "show", f"{manifest['source_commit']}:src/clinical_skill_loop/{name}"])
+        assert hashlib.sha256(committed).hexdigest() == expected, f"Recorded source differs: {name}"
+        if name in {"evaluation.py", "clinical.py", "data.py", "splits.py"}:
+            assert sha256_file(source / name) == expected, f"Audit implementation changed: {name}"
     sessions, results, hashes = set(), [], {}
     tools_by_case = Counter()
     for position, case in enumerate(manifest["cases"]):

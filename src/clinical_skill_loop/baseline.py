@@ -43,6 +43,8 @@ def main() -> None:
     parser.add_argument("--endpoints", nargs="+", default=["http://127.0.0.1:8000/v1"])
     parser.add_argument("--workers-per-endpoint", type=int, default=1)
     parser.add_argument("--serving-manifest", type=Path, help="Required for the final holdout run")
+    parser.add_argument("--model", default=HarnessSettings.model)
+    parser.add_argument("--model-revision", help="Required when selecting another model")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     split = json.loads(args.split.read_text())
@@ -61,7 +63,9 @@ def main() -> None:
         parser.error("Use one to six distinct endpoints")
     if not 1 <= args.workers_per_endpoint <= 4:
         parser.error("Use one to four workers per endpoint")
-    settings = HarnessSettings()
+    if args.model != HarnessSettings.model and not args.model_revision:
+        parser.error("Pin --model-revision when selecting another model")
+    settings = HarnessSettings(model=args.model)
     source = Path(__file__).parent
     source_hashes = {str(p.relative_to(source)): sha256_file(p) for p in sorted(source.rglob("*"))
                      if p.is_file() and "__pycache__" not in p.parts}
@@ -69,7 +73,7 @@ def main() -> None:
                 "split_sha256": sha256_file(args.split), "archive_sha256": split["archive_sha256"],
                 "settings": asdict(settings), "endpoints": args.endpoints,
                 "workers_per_endpoint": args.workers_per_endpoint,
-                "model_revision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+                "model_revision": args.model_revision or "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
                 "source_sha256": source_hashes,
                 "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                 "packages": {p: importlib.metadata.version(p)

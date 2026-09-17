@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000/v1")
+    parser.add_argument("--model", default="Qwen/Qwen3.8-27B-FP8")
     parser.add_argument("--requests", type=int, default=24)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--output", type=Path, required=True)
@@ -19,7 +20,7 @@ def main():
     def request(i):
         a, b = i + 13, i + 7
         padding = "reference " * [0, 512, 4096, 8192][i % 4]
-        payload = {"model": "Qwen/Qwen3.8-27B-FP8", "temperature": 0, "seed": 42 + i,
+        payload = {"model": args.model, "temperature": 0, "seed": 42 + i,
                    "max_tokens": 32, "chat_template_kwargs": {"enable_thinking": False},
                    "messages": [{"role": "user", "content": padding +
                                  f"\nWhat is {a}+{b}? Reply with only the integer."}]}

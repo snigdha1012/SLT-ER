@@ -37,7 +37,7 @@ The fixed baseline scored **{summary['correct']}/400 ({summary['accuracy']:.1%})
 on the primary-diagnosis metric. The Wilson 95% interval is **{low:.1%}–{high:.1%}**;
 macro accuracy is **{summary['macro_accuracy']:.1%}**.
 
-This is one run of the official Qwen3.8-27B-FP8 checkpoint through DeepSeek
+This is one run of `{manifest['settings']['model']}` through DeepSeek
 Harness, with clinical observation tools, a fresh runtime/session for every case,
 and an empty frozen skill library. It includes all 400 saved holdouts. No feedback
 or learning occurred. See [the exact protocol](baseline_protocol.md).
@@ -79,11 +79,9 @@ zero train/holdout patient overlap, no unexpected tool catalogs, unchanged empty
 skill trees, observation files matching the archive, and scores reproduced from
 the saved raw responses. Source file hashes match the pre-run manifest.
 
-Inference validation included 24 synthetic requests on the eager server, 24 on
-the batched server, and eight on each of the other five final server instances.
-These included long synthetic prompts and concurrent requests. The real Harness
-integration test exercised all three clinical tools, reasoning replay, and
-session isolation. The pre-run suite passed 17 tests.
+Serving checks and their local evidence are recorded in the serving manifest
+and experiment protocol. The Harness integration test exercises all three
+clinical tools, reasoning replay, and session isolation with synthetic data.
 
 ## Interpretation and limits
 

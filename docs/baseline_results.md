@@ -11,6 +11,11 @@ or learning occurred. See [the exact protocol](baseline_protocol.md).
 
 ## Results
 
+Hardware: **6 × RTX A6000 (48 GB each)**, with **one complete model per GPU
+(TP=1)**, **six independent replicas**, and **4 workers per replica / 24 total**.
+The model is not sharded across GPUs. Reported full-run wall time is for this
+six-GPU setup; case latency is measured under concurrent load.
+
 | Cohort | Cases | Correct | Accuracy |
 | --- | ---: | ---: | ---: |
 | Appendicitis | 178 | 174 | 97.8% |

@@ -38,7 +38,10 @@ def main():
         model = manifest['settings']['model']
         speedup = reference_time['wall_seconds'] / timing['wall_seconds']
         failures = 400 - summary['statuses'].get('completed', 0)
-        rows.append(f"| {model} | {summary['correct']}/400 | {summary['accuracy']:.1%} | "
+        servers = manifest['serving']['servers']
+        tp = {int(s['argv'][s['argv'].index('--tensor-parallel-size')+1]) for s in servers}
+        assert tp == {1} and len(servers) == 6
+        rows.append(f"| {model} | 6 × A6000 | 1 (TP=1) | 6 | 4 / 24 | {summary['correct']}/400 | {summary['accuracy']:.1%} | "
                     f"{timing['wall_seconds']/60:.2f} | {speedup:.2f}× | "
                     f"{summary['mean_case_seconds']:.1f} | {failures} | {summary['tokens']['outputTokens']:,} |")
         cohorts.append(f"| {model} | " + ' | '.join(
@@ -50,8 +53,8 @@ using six A6000 GPUs, 24 concurrent workers, fresh sessions, identical clinical
 tools and prompts, and empty frozen skills. All runs passed the independent
 artifact audit. Non-completions remain incorrect in the 400-case denominator.
 
-| Model | Correct | Accuracy | Wall minutes | Speedup vs 27B | Mean case seconds | Non-completions | Output tokens |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Model | Total GPUs per run | GPUs per replica | Independent replicas | Workers per replica / total | Correct | Accuracy | Wall minutes | Speedup vs 27B | Mean case seconds | Non-completions | Output tokens |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 ''' + '\n'.join(rows) + '''
 
 | Model | Appendicitis | Cholecystitis | Diverticulitis | Pancreatitis |
@@ -62,6 +65,10 @@ Wall time includes data validation, all model/tool sessions, and automatic
 scoring. It excludes downloading, server startup/compilation, and subsequent
 auditing. Mean case latency overlaps across workers. The timer uses OS process
 start and summary-file write timestamps, with about one second uncertainty.
+Each replica holds the entire model on one GPU; the six GPUs process separate
+cases. No model is sharded across multiple GPUs. These full-run wall times are
+six-GPU throughput measurements, not single-GPU runtimes. Mean case latency is
+also measured under four-worker contention, not as an isolated single request.
 
 The reference uses official FP8 weights with an Ampere Marlin fallback; the new
 models use official BF16 weights. Different tokenizers, thinking behavior, and

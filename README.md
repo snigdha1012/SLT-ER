@@ -9,6 +9,26 @@ vLLM serving, DeepSeek Harness integration, clinical observation tools, and a
 See the [frozen baseline protocol](docs/baseline_protocol.md) for setup, exact
 tool/metric behavior, validation, and the baseline command.
 
+The completed baseline scored **336/400 (84.0%)** in **29 minutes 34 seconds**
+using six GPUs and 24 workers. All 400 independent sessions passed the artifact
+audit; one output-token-limit failure remains in the scoring denominator.
+See the [baseline results](docs/baseline_results.md) for per-cohort scores,
+timing provenance, tool usage, and the limits of the primary-diagnosis metric.
+
+After a full run, independently verify the artifacts and generate its report:
+
+```bash
+.venv-harness/bin/python scripts/audit_baseline.py runs/baseline-400 "$CDM_ARCHIVE"
+.venv/bin/python scripts/report_baseline.py runs/baseline-400
+```
+
+The report includes measured wall-clock duration. While a new baseline process
+is still running, record its Linux PID with
+`scripts/record_run_timing.py RUN_DIRECTORY --pid BASELINE_PID` using Python.
+This observer saves the OS process start time and the final summary write time
+without changing the experiment. Start it once per new run; it requires a live
+process and an unused timing file.
+
 Start with [research findings](docs/research.md), the
 [architecture and experiment contract](docs/architecture.md), and
 [next implementation steps](docs/next_steps.md). The original proposal remains in

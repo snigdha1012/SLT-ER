@@ -72,6 +72,15 @@ class HarnessIntegrationTests(unittest.TestCase):
                 self.assertNotIn("CASE_A", json.dumps(requests[4:]))
                 assistant = next(m for m in requests[1]["messages"] if m["role"] == "assistant")
                 self.assertIn("Check the recorded observation.", assistant["reasoning_content"])
+                c = run_case(synthetic_case("CASE_C"), root / "c", endpoint,
+                             HarnessSettings(model="synthetic", reasoning_effort=None))
+                self.assertEqual(c["status"], "completed", c)
+                self.assertNotIn(c["session_id"], {a["session_id"], b["session_id"]})
+                self.assertEqual(len(requests), 12)
+                for payload in requests[8:]:
+                    self.assertNotIn("reasoning_effort", payload)
+                    self.assertEqual({t["function"]["name"] for t in payload["tools"]}, expected)
+                    self.assertNotIn("CASE_A", json.dumps(payload))
         finally:
             server.shutdown()
             thread.join()

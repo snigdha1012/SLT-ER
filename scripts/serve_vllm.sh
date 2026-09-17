@@ -36,10 +36,12 @@ command_args=(
   --max-model-len "${MAX_MODEL_LEN:-16384}" --max-num-seqs "${MAX_NUM_SEQS:-1}"
   --gpu-memory-utilization 0.85
   --dtype bfloat16 --kv-cache-dtype auto
-  --reasoning-parser "${REASONING_PARSER:-qwen3}"
   --enable-auto-tool-choice --tool-call-parser "${TOOL_PARSER:-qwen3_xml}"
   --language-model-only
 )
+if [[ "${REASONING_PARSER:-qwen3}" != none ]]; then
+  command_args+=(--reasoning-parser "${REASONING_PARSER:-qwen3}")
+fi
 if [[ -n "${CHAT_TEMPLATE_KWARGS:-}" ]]; then
   command_args+=(--default-chat-template-kwargs "$CHAT_TEMPLATE_KWARGS")
 fi

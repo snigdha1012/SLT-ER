@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--model-manifest", type=Path, required=True)
     parser.add_argument("--validation", nargs="+", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--no-thinking", action="store_true")
     args = parser.parse_args()
     model_manifest = json.loads(args.model_manifest.read_text())
     servers = []
@@ -45,7 +46,8 @@ def main():
                                            '--format=csv,noheader'], text=True).splitlines()[0],
         'model_manifest': model_manifest,
         'generation_defaults': {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20,
-                                'enable_thinking': True, 'reasoning_effort': 'low'},
+                                'enable_thinking': not args.no_thinking,
+                                'reasoning_effort': None if args.no_thinking else 'low'},
         'validation': {str(p): sha256_file(p) for p in args.validation},
         'serving_lock_sha256': sha256_file(Path('requirements/serving.lock.txt')),
         'harness_lock_sha256': sha256_file(Path('requirements/harness.lock.txt')),

@@ -100,7 +100,8 @@ qualifiers containing negation tokens can also lose credit. It does not apply th
 upstream fuzzy or alternative-diagnosis matching, and treatment quality is not
 scored. Full responses and tool traces are retained for transparent review.
 
-Sampling used temperature 1.0, top-p 0.95, top-k 20, and low reasoning effort,
+Sampling used temperature 1.0, top-p 0.95, top-k 20, and reasoning effort
+`{manifest['settings']['reasoning_effort'] or 'none (non-thinking model)'}`,
 with 4,096 output tokens per step and a 16,384-token context. There is only one
 generation run, so the confidence interval describes uncertainty across these
 cases, not variability across stochastic reruns. Do not use holdout errors as

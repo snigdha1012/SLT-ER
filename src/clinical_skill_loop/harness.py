@@ -31,7 +31,7 @@ ALLOWED_TOOLS = {"mcp__clinical__physical_examination", "mcp__clinical__laborato
 @dataclass(frozen=True)
 class HarnessSettings:
     model: str = "Qwen/Qwen3.8-27B-FP8"
-    reasoning_effort: str = "low"
+    reasoning_effort: str | None = "low"
     max_tokens: int = 4096
     context_window: int = 16384
     max_steps: int = 20
@@ -53,12 +53,13 @@ def baseline_patch(root: Path, endpoint: str, settings: HarnessSettings) -> list
             "providers": {"local-qwen": {
                 "api": "openai-completions", "apiKeyEnv": "LOCAL_LLM_API_KEY", "baseURL": endpoint,
                 "retryPolicy": {"mode": "normal", "maxRetries": 0},
-                "compat": {"thinkingFormat": "openai", "supportsReasoningEffort": True,
+                "compat": {"thinkingFormat": "openai", "supportsReasoningEffort": settings.reasoning_effort is not None,
                            "supportsDeveloperRole": False, "maxTokensField": "max_tokens",
                            "requiresReasoningContentOnAssistantMessages": True},
                 "models": [{"id": settings.model, "contextWindow": settings.context_window,
                             "maxTokens": settings.max_tokens,
-                            "reasoningEfforts": {settings.reasoning_effort: settings.reasoning_effort}}],
+                            **({"reasoningEfforts": {settings.reasoning_effort: settings.reasoning_effort}}
+                               if settings.reasoning_effort is not None else {})}],
             }}}},
         {"id": "clinical-mcp", "name": "@deepseek-ai/dsh-mcp-client", "config": {
             "serverName": "clinical", "transport": "stdio", "command": sys.executable,

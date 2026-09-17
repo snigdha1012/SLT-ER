@@ -45,6 +45,7 @@ def main() -> None:
     parser.add_argument("--serving-manifest", type=Path, help="Required for the final holdout run")
     parser.add_argument("--model", default=HarnessSettings.model)
     parser.add_argument("--model-revision", help="Required when selecting another model")
+    parser.add_argument("--reasoning-effort", choices=["low", "none"], default="low")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     split = json.loads(args.split.read_text())
@@ -65,7 +66,8 @@ def main() -> None:
         parser.error("Use one to four workers per endpoint")
     if args.model != HarnessSettings.model and not args.model_revision:
         parser.error("Pin --model-revision when selecting another model")
-    settings = HarnessSettings(model=args.model)
+    settings = HarnessSettings(model=args.model,
+                               reasoning_effort=None if args.reasoning_effort == "none" else args.reasoning_effort)
     source = Path(__file__).parent
     source_hashes = {str(p.relative_to(source)): sha256_file(p) for p in sorted(source.rglob("*"))
                      if p.is_file() and "__pycache__" not in p.parts}

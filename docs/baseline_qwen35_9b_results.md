@@ -30,7 +30,9 @@ Non-strict formatting, including unparseable answers: **48**.
 Unknown tool attempts rejected by Harness: `{"mcp__clinical__skill": 1}`.
 Non-completed cases receive no accuracy credit and remain in the denominator.
 
-| Tool | Calls | Cases using tool |
+Tool counts include attempted calls, including any rejected unknown names.
+
+| Tool | Attempts | Cases with an attempt |
 | --- | ---: | ---: |
 | mcp__clinical__laboratory_tests | 602 | 377 |
 | mcp__clinical__imaging | 789 | 375 |

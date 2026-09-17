@@ -60,7 +60,9 @@ Non-strict formatting, including unparseable answers: **{summary['non_strict_for
 Unknown tool attempts rejected by Harness: `{json.dumps(audit.get('rejected_unknown_tool_calls', {}), sort_keys=True)}`.
 Non-completed cases receive no accuracy credit and remain in the denominator.
 
-| Tool | Calls | Cases using tool |
+Tool counts include attempted calls, including any rejected unknown names.
+
+| Tool | Attempts | Cases with an attempt |
 | --- | ---: | ---: |
 {tool_table}
 

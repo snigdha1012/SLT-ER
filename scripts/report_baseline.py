@@ -57,6 +57,7 @@ Completion statuses: `{json.dumps(summary['statuses'], sort_keys=True)}`.
 Non-completion reasons: `{json.dumps(reasons, sort_keys=True)}`.
 Unparseable final answers: **{summary['invalid_format']}**.
 Non-strict formatting, including unparseable answers: **{summary['non_strict_format']}**.
+Unknown tool attempts rejected by Harness: `{json.dumps(audit.get('rejected_unknown_tool_calls', {}), sort_keys=True)}`.
 Non-completed cases receive no accuracy credit and remain in the denominator.
 
 | Tool | Calls | Cases using tool |

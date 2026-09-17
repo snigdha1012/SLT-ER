@@ -1,10 +1,17 @@
 # Clinical Agent Improvement Loop
 
-**Can a clinical agent improve by updating its skills, without changing its model weights?**
+We study whether a clinical agent improves by repeating this loop, without
+changing its model weights:
 
-This project studies learning through a persistent library of instruction files.
-After each training case, the agent receives feedback and revises its skills.
-A fresh session handles the next case; only the skill library carries forward.
+**Solve a case → receive feedback → reflect and update skills → use the updated
+skills on the next case → repeat.**
+
+Skills are Markdown files the agent can load for guidance—for example, how to
+choose laboratory tests or interpret imaging findings. Each case starts a fresh
+session; only the updated skills carry over, not previous conversations.
+
+We compare different kinds of feedback to see which help this loop produce
+useful skills and better diagnoses on unseen cases.
 
 **Status:** The interactive baseline is implemented and evaluated. The feedback
 and skill-update loop is planned, not yet implemented.
@@ -17,8 +24,6 @@ and skill-update loop is planned, not yet implemented.
 - **Clinical task:** Read the patient history, request examination findings,
   laboratory tests, and imaging through tools, then return a diagnosis and
   proposed treatment. Hidden answers stay with the evaluator.
-- **Planned learning loop:** Solve a case → receive feedback → revise skills →
-  save a snapshot → start the next case in a fresh session.
 - **Feedback comparison:** Begin with correct/incorrect feedback; later compare
   solved examples, clinical guidelines, and stronger-model feedback. Each
   condition gets a separate skill library.

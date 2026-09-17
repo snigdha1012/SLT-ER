@@ -16,3 +16,7 @@ models/
 *.safetensors
 build/
 dist/
+.coverage
+htmlcov/
+*.log
+.DS_Store

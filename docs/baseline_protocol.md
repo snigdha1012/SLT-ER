@@ -98,7 +98,8 @@ uv pip install --python .venv-serving/bin/python \
 For each selected GPU, start a separate server with its own port:
 
 ```bash
-CUDA_HOME=/usr/local/cuda-12.8 GPU_IDS=0 PORT=8000 \
+CUDA_HOME="${CUDA_HOME:?Set CUDA_HOME to your compatible CUDA toolkit}" \
+  GPU_IDS=0 PORT=8000 \
   EAGER_MODE=0 MAX_NUM_SEQS=4 \
   VLLM_BIN="$PWD/.venv-serving/bin/vllm" \
   MODEL_PATH="$PWD/models/Qwen3.8-27B-FP8" \

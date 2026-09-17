@@ -1,10 +1,13 @@
 """Summarize two audited stochastic replicates per model on fixed patients."""
 
+if not __debug__:
+    raise RuntimeError("Run without -O or PYTHONOPTIMIZE; validation requires assertions.")
+
 import argparse
 import json
 from pathlib import Path
 
-from compare_baselines import read_run
+from clinical_skill_loop.run_artifacts import read_run
 
 
 def engine_seed(manifest):

@@ -1,9 +1,10 @@
 """Render an aggregate-only baseline report after the full artifact audit passes."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
+
+from clinical_skill_loop.run_artifacts import read_run
 
 
 def main():
@@ -11,15 +12,8 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--output", type=Path, default=Path("docs/baseline_results.md"))
     args = parser.parse_args()
-    summary = json.loads((args.run / "summary.json").read_text())
+    manifest, summary, timing = read_run(args.run)
     audit = json.loads((args.run / "audit.json").read_text())
-    manifest = json.loads((args.run / "manifest.json").read_text())
-    timing = json.loads((args.run / "timing.json").read_text())
-    if timing["status"] != "completed" or timing["summary_sha256"] != hashlib.sha256(
-            (args.run / "summary.json").read_bytes()).hexdigest():
-        raise ValueError("Completed timing record must match the summary")
-    if audit["verified_cases"] != 400 or audit["manifest_sha256"] != summary["manifest_sha256"]:
-        raise ValueError("A complete matching baseline audit is required")
     rows = [json.loads(p.read_text()) for p in (args.run / "cases").glob("*/prediction.json")]
     reasons = {}
     for row in rows:

@@ -1,5 +1,8 @@
 """Record the live local vLLM replicas and pinned model files before a run."""
 
+if not __debug__:
+    raise RuntimeError("Run without -O or PYTHONOPTIMIZE; validation requires assertions.")
+
 import argparse
 import importlib.metadata
 import json

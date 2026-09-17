@@ -13,8 +13,8 @@ as in the first runs. Server-global random state changes; concurrent scheduling
 can still affect outputs. Neither seed label guarantees bitwise replay of an
 online run. See [vLLM reproducibility documentation](https://docs.vllm.ai/en/latest/usage/reproducibility/).
 
-The new controller reconstructs each model's recorded server arguments and only
-adds the engine seed. It warms every replica before timing, records the serving
+For the completed seed-1 experiments, the controller reconstructed each model's
+recorded server arguments and only added the engine seed. It warms every replica before timing, records the serving
 environment and timer, runs all 400 cases once, and independently audits each
 run. It never replaces original results or silently retries a failed case.
 
@@ -50,3 +50,11 @@ Regenerate the comparison from the eight audited runs:
 The report checks model revisions, deployment arguments excluding engine seed,
 clinical instructions, scoring/source hashes, patient order, GPU layout, timing
 hashes, and session uniqueness before writing the comparison.
+
+## Moving the checkout
+
+The controller now replaces historical interpreter and weight paths with the
+current checkout's locations, supports explicit path overrides, and verifies
+model-file hashes before a real run. Use `--dry-run` first. The completed seed-1
+runs predate this portability change and retain their original manifests. See
+[operations](operations.md) for all path options and cross-host comparison limits.

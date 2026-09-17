@@ -1,21 +1,14 @@
 """Compare audited runs on the same fixed holdout and frozen diagnosis metric."""
 
+if not __debug__:
+    raise RuntimeError("Run without -O or PYTHONOPTIMIZE; validation requires assertions.")
+
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
 
-def read_run(root):
-    def read(name):
-        return json.loads((root / name).read_text())
-    manifest, summary, audit, timing = map(read, ['manifest.json', 'summary.json', 'audit.json', 'timing.json'])
-    assert summary['cases'] == audit['verified_cases'] == audit['unique_sessions'] == 400
-    assert audit['manifest_sha256'] == summary['manifest_sha256'] == hashlib.sha256(
-        (root / 'manifest.json').read_bytes()).hexdigest()
-    assert timing['status'] == 'completed'
-    assert timing['summary_sha256'] == hashlib.sha256((root / 'summary.json').read_bytes()).hexdigest()
-    return manifest, summary, timing
+from clinical_skill_loop.run_artifacts import read_run
 
 
 def main():

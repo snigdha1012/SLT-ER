@@ -1,39 +1,43 @@
 # Clinical Skill Loop
 
-Study whether a clinical agent improves on unseen cases by revising a file-based
-skill library after feedback, without changing model parameters.
+Study whether a clinical agent improves by revising a file-based skill library
+after training feedback, without changing model parameters.
 
-The repository now includes dataset auditing, patient-disjoint sampling, local
-vLLM serving, DeepSeek Harness integration, clinical observation tools, and a
-400-case baseline runner. Skill learning remains a subsequent milestone.
-See the [frozen baseline protocol](docs/baseline_protocol.md) for setup, exact
-tool/metric behavior, validation, and the baseline command.
+**Current milestone: audited interactive baselines. Skill learning is not yet
+implemented.** The project has a working data-to-evaluation pipeline and four
+model conditions, each evaluated twice on the same 400 held-out patients.
 
-The completed baseline scored **336/400 (84.0%)** in **29 minutes 34 seconds**
-using six GPUs and 24 workers. All 400 independent sessions passed the artifact
-audit; one output-token-limit failure remains in the scoring denominator.
-See the [baseline results](docs/baseline_results.md) for per-cohort scores,
-timing provenance, tool usage, and the limits of the primary-diagnosis metric.
+## Start here
 
-Two smaller-model baselines are also complete: Qwen3.5-9B scored **75.50%** in
-**18m 16s**, and Gemma 4 12B IT scored **74.25%** in **29m 23s**. Each run used
-**six A6000 GPUs, six independent TP=1 replicas, and 24 workers**. The
-[comparison report](docs/small_model_comparison.md) labels hardware per model
-and includes accuracy, speed, and completion failures. Individual reports:
-[Qwen9B](docs/baseline_qwen35_9b_results.md) and
-[Gemma12B](docs/baseline_gemma4_12b_results.md).
+- [Contributing](CONTRIBUTING.md): installation, synthetic tests, review workflow,
+  and what can be shared.
+- [Architecture](docs/architecture.md): module boundaries and the planned skill
+  update transaction.
+- [Operations](docs/operations.md): environments, command map, and run artifacts.
+- [Two-seed results](docs/seed_comparison.md): accuracy, timing, GPU allocation,
+  thinking settings, and limitations.
+- [Collaboration review](docs/collaboration_review.md): verified strengths and
+  remaining limitations.
+- [Next steps](docs/next_steps.md): synthetic skill editing and training-only pilot.
 
-The additional **Qwen3-30B-A3B-Instruct-2507-FP8 MoE** run scored **79.50%**
-in **2m 05s**, with 400 normal completions. It used the same six-GPU / TP=1 /
-24-worker layout. This model is non-thinking only; its speed advantage combines
-architecture, quantization, and shorter output. See the
-[four-model comparison](docs/model_comparison.md),
-[MoE results](docs/baseline_qwen3_moe_results.md), and
-[MoE protocol](docs/moe_protocol.md).
+## What works
 
-All four models have now completed a second 400-case run with engine seed 1
-(the original runs used engine seed 0). The same saved patients, prompts,
-model versions, scoring, and six-GPU deployment were retained.
+- Archive integrity checks and deterministic patient-disjoint sampling: 100
+  training cases and 400 held-out cases, with one admission per patient.
+- Observation-only clinical tools for examination, laboratory tests, and imaging.
+  Hidden diagnosis labels remain in the controller.
+- Fresh DeepSeek Harness sessions with a restricted tool catalog, local inference,
+  fixed budgets, and an empty frozen skill library.
+- Four-class primary-diagnosis scoring, per-class metrics, completion failures,
+  token counts, elapsed timing, and independent trace/provenance auditing.
+- Skill-tree snapshots with checksums, plus sequential replay of existing model
+  deployments using another engine seed.
+
+Reflection, skill editing/validation/promotion, persistent learning across cases,
+and checkpoint learning curves remain future work. Treatment quality and the
+original paper's full evaluator are not implemented.
+
+## Latest results
 
 | Model | Seed 0 | Seed 1 | Mean accuracy | GPUs per run / per replica |
 | --- | ---: | ---: | ---: | --- |
@@ -42,126 +46,62 @@ model versions, scoring, and six-GPU deployment were retained.
 | Gemma 4 12B IT | 74.25% | 74.75% | 74.50% | 6 A6000 / 1 |
 | Qwen3-30B-A3B-Instruct-2507-FP8 | 79.50% | 81.50% | 80.50% | 6 A6000 / 1 |
 
-See the [two-seed comparison](docs/seed_comparison.md) for both runtimes,
-completion failures, precision/thinking settings, and limitations. Every run
-passed its independent audit, and all 3,200 sessions are distinct. Engine seeds
-change server-global random state; online scheduling can also affect results.
-Two repetitions on the same patients do not constitute 800 independent cases.
-The [repeat protocol](docs/seed_repeat_protocol.md) describes the frozen setup.
-Individual seed-1 reports: [27B](docs/baseline_27b_seed1_results.md),
-[9B](docs/baseline_qwen35_9b_seed1_results.md),
-[Gemma12B](docs/baseline_gemma4_12b_seed1_results.md), and
-[MoE](docs/baseline_qwen3_moe_seed1_results.md).
+Each run used six independent TP=1 replicas, four workers per replica, and 24
+workers total. All eight runs passed their audits; the 3,200 sessions are distinct.
+Engine seeds were 0 and 1, while the patient split remained seed 42. Online
+scheduling still affects reproducibility. Repeating the same patients does not
+create 800 independent test cases. See [full comparison](docs/seed_comparison.md)
+for measured wall times and the thinking-mode difference of the MoE model.
 
-After comparison, all project vLLM servers were stopped to release GPU memory.
-The temporary MoE endpoint on GPU 0 / port 8000 is no longer running.
-Model weights and experiment artifacts remain on disk.
+Project vLLM servers were stopped after evaluation to release GPU memory.
+Weights, results, and traces remain in local ignored directories.
 
-After a full run, independently verify the artifacts and generate its report:
+## CPU quickstart
+
+Run from the repository root; Python 3.11+ is required:
 
 ```bash
-.venv-harness/bin/python scripts/audit_baseline.py runs/baseline-400 "$CDM_ARCHIVE"
-.venv/bin/python scripts/report_baseline.py runs/baseline-400
-```
-
-The report includes measured wall-clock duration. While a new baseline process
-is still running, record its Linux PID with
-`scripts/record_run_timing.py RUN_DIRECTORY --pid BASELINE_PID` using Python.
-This observer saves the OS process start time and the final summary write time
-without changing the experiment. Start it once per new run; it requires a live
-process and an unused timing file.
-
-Start with [research findings](docs/research.md), the
-[architecture and experiment contract](docs/architecture.md), and
-[next implementation steps](docs/next_steps.md). The original proposal remains in
-[.plan/clinical_skill_experiment_plan_en.txt](.plan/clinical_skill_experiment_plan_en.txt).
-The current hardware budget is six A6000 GPUs, superseding the proposal's one GPU.
-
-## Setup and checks
-
-The foundation uses Python 3.11+ and the standard library. Install GPU serving
-dependencies separately so they cannot disturb the experiment environment.
-
-```bash
-uv venv .venv
-uv pip install --python .venv/bin/python -e .
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/clinical-loop --help
-```
-
-## Inspect the supplied dataset
-
-```bash
-export CDM_ARCHIVE=/data/jx4237data/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip
-.venv/bin/clinical-loop audit-data "$CDM_ARCHIVE"
-```
-
-The initial local audit is saved in `artifacts/data-audit.json`. The initial split
-is already saved in `data/splits/pilot-seed42.json`. Both directories are ignored
-by Git. To reproduce the split into a new file:
-
-```bash
-.venv/bin/clinical-loop split "$CDM_ARCHIVE" \
-  --train 100 --holdout 400 --seed 42 --output data/splits/reproduced-seed42.json
-```
-
-The sampler picks one random admission per patient and samples patients uniformly.
-It does not stratify by diagnosis. The manifest records labels, patient IDs,
-admission IDs, seed, and archive checksum; it is controller-only input and must
-never be exposed to the model. Existing manifests cannot be overwritten.
-
-## Inference preparation
-
-```bash
 GPU_IDS=0 bash scripts/serve_vllm.sh --dry-run
 ```
 
-The script pins the official Qwen checkpoint revision and prints a conservative
-candidate command. It does not install vLLM. After preparing and validating a
-separate serving environment, set `VLLM_BIN` to its executable and omit
-`--dry-run`. Then test the running server:
+This needs no GPUs or clinical data. The core has no runtime dependencies.
+The optional real Harness/MCP integration test is skipped until the baseline
+extra is installed; see [contributing](CONTRIBUTING.md). Model serving uses a
+separate environment and must be validated before an experiment.
 
-```bash
-.venv/bin/clinical-loop smoke-inference
-```
+## Repository map
 
-This sends only a fixed synthetic prompt. A text response alone does not verify
-tool calling, reasoning replay, or suitability for a clinical experiment.
+| Location | Responsibility |
+| --- | --- |
+| `src/clinical_skill_loop/data.py`, `splits.py` | Archive checks and patient-disjoint sampling |
+| `clinical.py`, `clinical_mcp.py` | Observation reader and case-specific clinical tools |
+| `harness.py`, `baseline.py` | Restricted sessions, concurrent execution, run provenance |
+| `evaluation.py` | Frozen primary-diagnosis metric |
+| `skills.py` | Skill-state snapshots; no learning loop yet |
+| `inference.py`, `cli.py` | Synthetic endpoint check and foundation CLI |
+| `run_artifacts.py` | Shared validated artifact reader for reports |
+| `scripts/` | Serving, replay, timing, auditing, and reporting commands |
+| `tests/` | Synthetic invariant tests and optional Harness integration |
+| `requirements/` | Recorded Harness and GPU environment snapshots |
+| `docs/` | Protocols, design, research, aggregate results, collaboration review |
+| `.plan/` | Original English experiment proposal |
 
-## Skill snapshots
+`data/`, `runs/`, `artifacts/`, `models/`, and `.venv*` are local-only and ignored.
+A fresh clone contains no clinical data, weights, run traces, or saved split.
+See [operations](docs/operations.md) for recreating the split from an authorized ZIP.
 
-```bash
-mkdir -p runs/example/working-skills
-.venv/bin/clinical-loop snapshot-skills \
-  runs/example/working-skills runs/example/snapshots/step-000
-```
+## Protocols and evidence
 
-Stop the agent before snapshotting. Snapshots contain copied skill files and a
-checksum manifest written last. The helper rejects symlinks and overwrites; it
-does not validate Harness frontmatter, sandbox the agent, or make files immutable
-at the operating-system level. Keep the snapshot store inaccessible to the agent.
+The [original proposal](.plan/clinical_skill_experiment_plan_en.txt) describes the
+research objective; [research notes](docs/research.md) record the initial survey.
+The current six-GPU budget supersedes the proposal's one-GPU starting assumption.
 
-## Repository layout
-
-```text
-.plan/                       Original experiment proposal
-docs/                        Findings, design decisions, implementation sequence
-src/clinical_skill_loop/
-  data.py                    ZIP inspection, integrity checks, patient index
-  splits.py                  Reproducible patient-disjoint sampling
-  inference.py               Synthetic local-server smoke test
-  clinical.py                Observation-only case reader and clinical tools
-  clinical_mcp.py            Three-tool, case-specific MCP server
-  harness.py                 Fresh restricted Harness sessions
-  baseline.py                Concurrent baseline execution and provenance
-  evaluation.py              Explicit primary-diagnosis scoring
-  skills.py                  Independent skill-state snapshots
-  cli.py                     Command-line entry points
-scripts/serve_vllm.sh         Candidate GPU serving command
-tests/                       Small synthetic invariant tests
-```
-
-Local-only directories: `.research/` holds inspected upstream checkouts;
-`data/`, `artifacts/`, and `runs/` hold manifests, audit output, and experiment
-state. Clinical records, learned skills, model weights, and execution traces do
-not belong in the source repository.
+The experiment contracts are [baseline](docs/baseline_protocol.md),
+[small models](docs/small_model_protocol.md), [MoE](docs/moe_protocol.md), and
+[seed repeat](docs/seed_repeat_protocol.md). Historical results are preserved in
+[first-run comparison](docs/model_comparison.md) and individual reports linked
+from [the documentation index](docs/README.md).

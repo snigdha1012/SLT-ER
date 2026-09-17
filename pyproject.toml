@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "clinical-skill-loop"
 version = "0.1.0"
 description = "Reproducible foundations for clinical agent skill-learning experiments"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 

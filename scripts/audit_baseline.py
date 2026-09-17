@@ -1,5 +1,8 @@
 """Verify all saved baseline cases against source data, sessions, and raw traces."""
 
+if not __debug__:
+    raise RuntimeError("Run without -O or PYTHONOPTIMIZE; validation requires assertions.")
+
 import argparse
 import csv
 import hashlib

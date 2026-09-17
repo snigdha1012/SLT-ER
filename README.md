@@ -31,8 +31,31 @@ architecture, quantization, and shorter output. See the
 [MoE results](docs/baseline_qwen3_moe_results.md), and
 [MoE protocol](docs/moe_protocol.md).
 
+All four models have now completed a second 400-case run with engine seed 1
+(the original runs used engine seed 0). The same saved patients, prompts,
+model versions, scoring, and six-GPU deployment were retained.
+
+| Model | Seed 0 | Seed 1 | Mean accuracy | GPUs per run / per replica |
+| --- | ---: | ---: | ---: | --- |
+| Qwen3.8-27B-FP8 | 84.00% | 85.00% | 84.50% | 6 A6000 / 1 |
+| Qwen3.5-9B | 75.50% | 77.00% | 76.25% | 6 A6000 / 1 |
+| Gemma 4 12B IT | 74.25% | 74.75% | 74.50% | 6 A6000 / 1 |
+| Qwen3-30B-A3B-Instruct-2507-FP8 | 79.50% | 81.50% | 80.50% | 6 A6000 / 1 |
+
+See the [two-seed comparison](docs/seed_comparison.md) for both runtimes,
+completion failures, precision/thinking settings, and limitations. Every run
+passed its independent audit, and all 3,200 sessions are distinct. Engine seeds
+change server-global random state; online scheduling can also affect results.
+Two repetitions on the same patients do not constitute 800 independent cases.
+The [repeat protocol](docs/seed_repeat_protocol.md) describes the frozen setup.
+Individual seed-1 reports: [27B](docs/baseline_27b_seed1_results.md),
+[9B](docs/baseline_qwen35_9b_seed1_results.md),
+[Gemma12B](docs/baseline_gemma4_12b_seed1_results.md), and
+[MoE](docs/baseline_qwen3_moe_seed1_results.md).
+
 After comparison, the retained local endpoint is the MoE model on GPU 0 / port 8000.
-This single retained server is distinct from the six-replica benchmark setup.
+It uses engine seed 1. This single retained server is distinct from the
+six-replica benchmark setup.
 Check it with
 `.venv/bin/clinical-loop smoke-inference --model Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`.
 

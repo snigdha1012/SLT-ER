@@ -22,3 +22,31 @@ Report both accuracy values, their arithmetic mean and range, both wall times,
 completion failures, and each hardware/thinking setting. With only two runs,
 the observed spread is descriptive; it is not a precise estimate of run-to-run
 variance. Preserve the fixed scorer and include all failures in each denominator.
+
+## Commands
+
+Set `CDM_ARCHIVE` to the local MIMIC-CDM ZIP. With GPUs 0–5 and ports 8000–8005
+available, the controller reproduces the recorded deployments sequentially:
+
+```bash
+.venv-harness/bin/python scripts/repeat_baselines.py "$CDM_ARCHIVE" \
+  --seed 1 --runs runs/baseline-qwen3-30b-a3b-400 \
+  runs/baseline-qwen35-9b-400 runs/baseline-gemma4-12b-400 runs/baseline-400
+```
+
+Existing repeat directories are deliberately rejected to preserve completed or
+partial attempts. This command has already completed for seed 1. Use a new seed
+for a newly authorized replicate; do not delete artifacts to rerun a scored case.
+
+Regenerate the comparison from the eight audited runs:
+
+```bash
+.venv/bin/python scripts/report_seed_repeats.py \
+  runs/baseline-400 runs/baseline-qwen35-9b-400 \
+  runs/baseline-gemma4-12b-400 runs/baseline-qwen3-30b-a3b-400 \
+  --seed 1 --output docs/seed_comparison.md
+```
+
+The report checks model revisions, deployment arguments excluding engine seed,
+clinical instructions, scoring/source hashes, patient order, GPU layout, timing
+hashes, and session uniqueness before writing the comparison.

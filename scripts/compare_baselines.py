@@ -42,7 +42,7 @@ def main():
         tp = {int(s['argv'][s['argv'].index('--tensor-parallel-size')+1]) for s in servers}
         assert tp == {1} and len(servers) == 6
         hardware.append(f"| {model} | 6 × A6000, 48 GB each | 1 (TP=1) | 6 | 4 / 24 |")
-        rows.append(f"| {model} | {summary['correct']}/400 | {summary['accuracy']:.1%} | "
+        rows.append(f"| {model} | {summary['correct']}/400 | {summary['accuracy']:.2%} | "
                     f"{timing['wall_seconds']/60:.2f} | {speedup:.2f}× | "
                     f"{summary['mean_case_seconds']:.1f} | {failures} | {summary['tokens']['outputTokens']:,} |")
         cohorts.append(f"| {model} | " + ' | '.join(
@@ -87,6 +87,7 @@ remain unchanged. See [comparison protocol](small_model_protocol.md) and
 results must not become feedback for skill learning.
 
 Local artifacts:
+
 ''' + '\n'.join(f'- `{root}`: manifest, timing, scores, audit, and complete traces.' for root in args.runs) + '\n'
     args.output.write_text(text)
     print(args.output)

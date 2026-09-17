@@ -33,7 +33,7 @@ def main():
                             for name, count in summary["tool_calls"].items())
     text = f"""# Interactive baseline: 400 held-out cases
 
-The fixed baseline scored **{summary['correct']}/400 ({summary['accuracy']:.1%})**
+The fixed baseline scored **{summary['correct']}/400 ({summary['accuracy']:.2%})**
 on the primary-diagnosis metric. The Wilson 95% interval is **{low:.1%}–{high:.1%}**;
 macro accuracy is **{summary['macro_accuracy']:.1%}**.
 

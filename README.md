@@ -15,6 +15,18 @@ audit; one output-token-limit failure remains in the scoring denominator.
 See the [baseline results](docs/baseline_results.md) for per-cohort scores,
 timing provenance, tool usage, and the limits of the primary-diagnosis metric.
 
+Two smaller-model baselines are also complete: Qwen3.5-9B scored **75.50%** in
+**18m 16s**, and Gemma 4 12B IT scored **74.25%** in **29m 23s**. Each run used
+**six A6000 GPUs, six independent TP=1 replicas, and 24 workers**. The
+[comparison report](docs/small_model_comparison.md) labels hardware per model
+and includes accuracy, speed, and completion failures. Individual reports:
+[Qwen9B](docs/baseline_qwen35_9b_results.md) and
+[Gemma12B](docs/baseline_gemma4_12b_results.md).
+
+After comparison, the retained local endpoint is Qwen3.5-9B on GPU 0 / port 8000.
+This single retained server is distinct from the six-replica benchmark setup.
+Check it with `.venv/bin/clinical-loop smoke-inference --model Qwen/Qwen3.5-9B`.
+
 After a full run, independently verify the artifacts and generate its report:
 
 ```bash

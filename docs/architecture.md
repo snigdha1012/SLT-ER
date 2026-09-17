@@ -9,13 +9,16 @@ Only create new modules when their first implementation is needed.
 
 | Boundary | Responsibility | Current state |
 | --- | --- | --- |
-| Dataset | Inspect archive, map patients, construct observation/answer views | Audit and index implemented; clinical views pending |
+| Dataset | Inspect archive, map patients, construct observation/answer views | Implemented; observations isolated from controller labels |
 | Split | Fix train/holdout membership and training order | Implemented and saved |
-| Inference | Serve fixed model; validate API semantics | Client and candidate script only |
-| Harness adapter | Start clean sessions; expose permitted skills/tools | Designed, not implemented |
+| Inference | Serve fixed model; validate API semantics | Six local vLLM replicas validated on A6000 GPUs |
+| Harness adapter | Start clean sessions; expose permitted skills/tools | Implemented; actual Harness/MCP isolation integration tested |
 | Skill store | Version persistent instruction files independently of traces | Snapshot helper implemented |
-| Feedback/evaluation | Score final answer; reveal permitted feedback only | Designed, not implemented |
-| Experiment runner | Sequence cases, snapshots, and frozen evaluations | Designed, not implemented |
+| Feedback/evaluation | Score final answer; reveal permitted feedback only | Frozen primary-diagnosis scorer implemented; learning feedback pending |
+| Experiment runner | Sequence cases, snapshots, and frozen evaluations | Baseline implemented; sequential skill learning pending |
+
+The deployed baseline configuration is documented in [baseline_protocol.md](baseline_protocol.md).
+The skill-update transaction below remains a design for the next milestone.
 
 The first runtime adapter should have two explicit operations: solve a case using
 a fixed library; revise that library using the same training case's conversation

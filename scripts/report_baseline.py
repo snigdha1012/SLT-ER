@@ -1,6 +1,7 @@
 """Render an aggregate-only baseline report after the full artifact audit passes."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -13,6 +14,10 @@ def main():
     summary = json.loads((args.run / "summary.json").read_text())
     audit = json.loads((args.run / "audit.json").read_text())
     manifest = json.loads((args.run / "manifest.json").read_text())
+    timing = json.loads((args.run / "timing.json").read_text())
+    if timing["status"] != "completed" or timing["summary_sha256"] != hashlib.sha256(
+            (args.run / "summary.json").read_bytes()).hexdigest():
+        raise ValueError("Completed timing record must match the summary")
     if audit["verified_cases"] != 400 or audit["manifest_sha256"] != summary["manifest_sha256"]:
         raise ValueError("A complete matching baseline audit is required")
     rows = [json.loads(p.read_text()) for p in (args.run / "cases").glob("*/prediction.json")]
@@ -55,6 +60,14 @@ Non-completed cases receive no accuracy credit and remain in the denominator.
 
 Mean model steps: **{summary['mean_steps']:.2f}**.
 Mean case latency under concurrent execution: **{summary['mean_case_seconds']:.1f} seconds**.
+Total wall-clock duration for all 400 cases and automatic scoring:
+**{timing['wall_seconds'] / 60:.2f} minutes ({timing['wall_seconds']:.1f} seconds)**.
+Started: `{timing['started_at_utc']}`; finished: `{timing['finished_at_utc']}`.
+This spans baseline process launch through the summary write, including data
+validation, with 24 workers across six GPUs. Model setup and the later independent
+audit are excluded. The start was recovered from Linux process accounting while
+the run was live; allow about one second of timestamp uncertainty. Individual case
+latencies overlap and must not be summed to obtain wall-clock duration.
 Total input tokens: **{summary['tokens']['inputTokens']:,}**;
 total output tokens, including reasoning: **{summary['tokens']['outputTokens']:,}**.
 Input token totals count repeated conversation prefixes on subsequent model steps.
@@ -97,6 +110,7 @@ feedback for subsequent skill learning.
 - Local run: `{args.run}`.
 - `summary.json`: aggregate metrics; `case_results.csv`: case-level results.
 - `audit.json`: verification and artifact hashes; `manifest.json`: frozen configuration.
+- `timing.json`: start/end timestamps, total wall time, and timing provenance.
 - `cases/*/events.jsonl`: full Harness traces; `cases/*/prediction.json`: scored outputs.
 
 Case-level files and clinical text remain outside Git. This report contains only

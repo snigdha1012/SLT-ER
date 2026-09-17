@@ -4,7 +4,6 @@
 
 - [Architecture and experiment contract](architecture.md)
 - [Operations and command map](operations.md)
-- [Collaboration review](collaboration_review.md)
 - [Next implementation steps](next_steps.md)
 - [Initial research findings](research.md)
 - [Contribution workflow](../CONTRIBUTING.md)

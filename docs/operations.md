@@ -92,10 +92,3 @@ Capture a live PID with `scripts/record_run_timing.py RUN --pid PID` while a new
 is active. Wall time includes validation, inference/tools, and scoring; it excludes
 server loading, compilation, warmup, and subsequent audit. Never sum overlapping
 case latencies to estimate elapsed runtime.
-
-## Runtime state
-
-The project's vLLM servers were stopped after the two-seed comparison. Weights and
-artifacts remain on disk. Before starting work, check current GPU/process ownership;
-only stop processes belonging to this project. Machine availability is operational
-state, not a guarantee made by a committed README.

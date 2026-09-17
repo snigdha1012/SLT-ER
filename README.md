@@ -16,8 +16,6 @@ model conditions, each evaluated twice on the same 400 held-out patients.
 - [Operations](docs/operations.md): environments, command map, and run artifacts.
 - [Two-seed results](docs/seed_comparison.md): accuracy, timing, GPU allocation,
   thinking settings, and limitations.
-- [Collaboration review](docs/collaboration_review.md): verified strengths and
-  remaining limitations.
 - [Next steps](docs/next_steps.md): synthetic skill editing and training-only pilot.
 
 ## What works
@@ -37,24 +35,12 @@ Reflection, skill editing/validation/promotion, persistent learning across cases
 and checkpoint learning curves remain future work. Treatment quality and the
 original paper's full evaluator are not implemented.
 
-## Latest results
+## Results
 
-| Model | Seed 0 | Seed 1 | Mean accuracy | GPUs per run / per replica |
-| --- | ---: | ---: | ---: | --- |
-| Qwen3.8-27B-FP8 | 84.00% | 85.00% | 84.50% | 6 A6000 / 1 |
-| Qwen3.5-9B | 75.50% | 77.00% | 76.25% | 6 A6000 / 1 |
-| Gemma 4 12B IT | 74.25% | 74.75% | 74.50% | 6 A6000 / 1 |
-| Qwen3-30B-A3B-Instruct-2507-FP8 | 79.50% | 81.50% | 80.50% | 6 A6000 / 1 |
-
-Each run used six independent TP=1 replicas, four workers per replica, and 24
-workers total. All eight runs passed their audits; the 3,200 sessions are distinct.
-Engine seeds were 0 and 1, while the patient split remained seed 42. Online
-scheduling still affects reproducibility. Repeating the same patients does not
-create 800 independent test cases. See [full comparison](docs/seed_comparison.md)
-for measured wall times and the thinking-mode difference of the MoE model.
-
-Project vLLM servers were stopped after evaluation to release GPU memory.
-Weights, results, and traces remain in local ignored directories.
+[Two-seed comparison](docs/seed_comparison.md) records all four models' accuracy,
+runtime, and deployment settings. Each run used the same 400 patients and six
+A6000 GPUs: six TP=1 replicas, four workers per replica, 24 workers total.
+Individual runs and frozen protocols are linked in the [documentation index](docs/README.md).
 
 ## CPU quickstart
 
@@ -87,7 +73,7 @@ separate environment and must be validated before an experiment.
 | `scripts/` | Serving, replay, timing, auditing, and reporting commands |
 | `tests/` | Synthetic invariant tests and optional Harness integration |
 | `requirements/` | Recorded Harness and GPU environment snapshots |
-| `docs/` | Protocols, design, research, aggregate results, collaboration review |
+| `docs/` | Protocols, design, research, aggregate results |
 | `.plan/` | Original English experiment proposal |
 
 `data/`, `runs/`, `artifacts/`, `models/`, and `.venv*` are local-only and ignored.

@@ -1,21 +1,10 @@
 # Contributing
 
-Read [README](README.md), [architecture](docs/architecture.md), and the
-[collaboration review](docs/collaboration_review.md) before changing experiment behavior.
-Run all commands from the repository root. Code, comments, commit messages,
-and project documentation are written in English.
+Use English for code, comments, commit messages, and documentation. Run commands
+from the repository root. See [README](README.md#cpu-quickstart) for core setup and
+[architecture](docs/architecture.md) for module boundaries.
 
-## Local development
-
-The core package uses Python 3.11+ and has no runtime dependencies. Linux and
-Python 3.12 are the validated environment for the Harness integration.
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -e .
-.venv/bin/python -m unittest discover -s tests -v
-.venv/bin/clinical-loop --help
-```
+## Tests
 
 Core tests use synthetic data and require neither GPUs nor clinical data.
 The Harness integration test is explicitly skipped without the baseline extra.
@@ -35,12 +24,9 @@ on Linux/Python 3.12; it does not launch a model or access clinical records.
 
 ## Changes and review
 
-- Use one branch per coherent change. Keep data reading, tool behavior, runtime
-  integration, scoring, and reporting in their existing modules.
 - Add focused synthetic tests for changed behavior. Run the tests above,
   `bash -n scripts/serve_vllm.sh`, and `git diff --check` before review.
-- State the problem, behavior change, validation, and any experiment comparability
-  impact in the pull request. Include protocol changes with runner changes.
+- Include protocol changes with changes to experiment behavior.
 - Commit the code before a real experiment. The run manifest records Git history
   and source hashes; dirty source cannot pass the historical-source audit.
 - Preserve scored runs and their manifests. A new condition gets a new directory.
@@ -59,7 +45,10 @@ skills, model weights, credentials, and local environment files outside Git.
 The ignored `data/`, `runs/`, `models/`, and `artifacts/` directories are not
 available to a fresh clone. Collaborators need their own authorized data access.
 
-There is currently no configured Git remote or project-wide license. Coordinate
-the shared repository and intended distribution terms with the project owner
-before external distribution. The bundled upstream mapping has its own MIT
-notice in `src/clinical_skill_loop/resources/`; preserve that attribution.
+Preserve the upstream mapping's MIT notice in
+`src/clinical_skill_loop/resources/MIMIC_FRAMEWORK_LICENSE.txt`.
+
+Document setup, commands, interfaces, and experiment protocols where they are
+used. Keep each instruction in one place and link to it. Put one-off review
+findings, cleanup inventories, and test-run summaries in commit/PR descriptions,
+not permanent documentation. Preserve experiment results with their provenance.

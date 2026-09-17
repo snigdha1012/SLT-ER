@@ -1,93 +1,81 @@
-# Clinical Skill Loop
+# Clinical Agent Improvement Loop
 
-Study whether a clinical agent improves by revising a file-based skill library
-after training feedback, without changing model parameters.
+## Core Idea
 
-**Current milestone: audited interactive baselines. Skill learning is not yet
-implemented.** The project has a working data-to-evaluation pipeline and four
-model conditions, each evaluated twice on the same 400 held-out patients.
+Study whether a clinical agent improves by updating its skill library after
+receiving feedback, without changing model parameters. Compare how different
+feedback signals shape skill evolution and performance on unseen cases.
 
-## Start here
+## Setup
 
-- [Contributing](CONTRIBUTING.md): installation, synthetic tests, review workflow,
-  and what can be shared.
-- [Architecture](docs/architecture.md): module boundaries and the planned skill
-  update transaction.
-- [Operations](docs/operations.md): environments, command map, and run artifacts.
-- [Two-seed results](docs/seed_comparison.md): accuracy, timing, GPU allocation,
-  thinking settings, and limitations.
-- [Next steps](docs/next_steps.md): synthetic skill editing and training-only pilot.
+- **Agent:** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness),
+  using file-based skills. Start a new session for every case and carry over only
+  the skill library, not previous conversations.
+- **Dataset:** [MIMIC-CDM](https://github.com/paulhager/MIMIC-Clinical-Decision-Making-Dataset),
+  containing 2,400 abdominal pathology cases. The initial experiment uses 100
+  training cases and 400 held-out cases, with no patient overlap.
+- **Models:** Local inference through vLLM. We have evaluated Qwen3.8-27B-FP8,
+  Qwen3.5-9B, Gemma4-12B, and Qwen3-30B-A3B-Instruct-2507-FP8 as baseline candidates.
+- **Hardware:** Six RTX A6000 GPUs (48 GB each). Each baseline used one complete
+  model per GPU, with six independent replicas processing cases concurrently.
 
-## What works
+## Improvement Loop
 
-- Archive integrity checks and deterministic patient-disjoint sampling: 100
-  training cases and 400 held-out cases, with one admission per patient.
-- Observation-only clinical tools for examination, laboratory tests, and imaging.
-  Hidden diagnosis labels remain in the controller.
-- Fresh DeepSeek Harness sessions with a restricted tool catalog, local inference,
-  fixed budgets, and an empty frozen skill library.
-- Four-class primary-diagnosis scoring, per-class metrics, completion failures,
-  token counts, elapsed timing, and independent trace/provenance auditing.
-- Skill-tree snapshots with checksums, plus sequential replay of existing model
-  deployments using another engine seed.
+The planned training loop is simple: the agent completes a case, receives
+feedback, reflects, and updates its skill library. The next case starts in a
+fresh session with the revised library.
 
-Reflection, skill editing/validation/promotion, persistent learning across cases,
-and checkpoint learning curves remain future work. Treatment quality and the
-original paper's full evaluator are not implemented.
+Save skill versions and execution traces separately. The agent can use the
+current case and its skill library, but cannot access previous cases, hidden
+answers, or historical traces. This lets us study whether improvements come
+from the skills it develops.
 
-## Results
+## Feedback Conditions
 
-[Two-seed comparison](docs/seed_comparison.md) records all four models' accuracy,
-runtime, and deployment settings. Each run used the same 400 patients and six
-A6000 GPUs: six TP=1 replicas, four workers per replica, 24 workers total.
-Individual runs and frozen protocols are linked in the [documentation index](docs/README.md).
+Start with correct/incorrect feedback only. Later compare this with similar
+solved cases, relevant clinical guidelines, and targeted feedback from a stronger
+LLM. Each condition uses the same student and training cases but maintains a
+separate skill library. These are different forms of supervision, not all scalar
+rewards.
 
-## CPU quickstart
+## Evaluation
 
-Run from the repository root; Python 3.11+ is required:
+Evaluate early, intermediate, and final skill versions on the same 400 held-out
+cases, with no feedback or skill updates during testing. Holdout results must not
+guide training.
+
+Show both the performance curve as training cases accumulate and concrete
+examples of how skills change. The goal is to understand which feedback helps
+the agent improve, how that improvement develops, and whether it transfers to
+unseen cases.
+
+## Current Progress
+
+The baseline pipeline is complete: the agent reads a case history, requests
+physical examination findings, laboratory tests, and imaging through clinical
+tools, then returns a diagnosis and proposed treatment. The current score
+measures primary-diagnosis accuracy; treatment quality is not scored.
+
+All four models have completed two runs on the fixed 400-case holdout, using empty
+skill libraries. See the [baseline comparison](docs/seed_comparison.md) for scores,
+runtimes, and each model's GPU and thinking settings.
+
+**The feedback and skill-update loop is the next step.** It has not been run yet.
+The [implementation plan](docs/next_steps.md) starts with synthetic skill-editing
+tests, followed by a training-only pilot.
+
+## Getting Started
+
+For local development, use Python 3.11+ and run from the repository root:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -e .
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/clinical-loop --help
-GPU_IDS=0 bash scripts/serve_vllm.sh --dry-run
 ```
 
-This needs no GPUs or clinical data. The core has no runtime dependencies.
-The optional real Harness/MCP integration test is skipped until the baseline
-extra is installed; see [contributing](CONTRIBUTING.md). Model serving uses a
-separate environment and must be validated before an experiment.
-
-## Repository map
-
-| Location | Responsibility |
-| --- | --- |
-| `src/clinical_skill_loop/data.py`, `splits.py` | Archive checks and patient-disjoint sampling |
-| `clinical.py`, `clinical_mcp.py` | Observation reader and case-specific clinical tools |
-| `harness.py`, `baseline.py` | Restricted sessions, concurrent execution, run provenance |
-| `evaluation.py` | Frozen primary-diagnosis metric |
-| `skills.py` | Skill-state snapshots; no learning loop yet |
-| `inference.py`, `cli.py` | Synthetic endpoint check and foundation CLI |
-| `run_artifacts.py` | Shared validated artifact reader for reports |
-| `scripts/` | Serving, replay, timing, auditing, and reporting commands |
-| `tests/` | Synthetic invariant tests and optional Harness integration |
-| `requirements/` | Recorded Harness and GPU environment snapshots |
-| `docs/` | Protocols, design, research, aggregate results |
-| `.plan/` | Original English experiment proposal |
-
-`data/`, `runs/`, `artifacts/`, `models/`, and `.venv*` are local-only and ignored.
-A fresh clone contains no clinical data, weights, run traces, or saved split.
-See [operations](docs/operations.md) for recreating the split from an authorized ZIP.
-
-## Protocols and evidence
-
-The [original proposal](.plan/clinical_skill_experiment_plan_en.txt) describes the
-research objective; [research notes](docs/research.md) record the initial survey.
-The current six-GPU budget supersedes the proposal's one-GPU starting assumption.
-
-The experiment contracts are [baseline](docs/baseline_protocol.md),
-[small models](docs/small_model_protocol.md), [MoE](docs/moe_protocol.md), and
-[seed repeat](docs/seed_repeat_protocol.md). Historical results are preserved in
-[first-run comparison](docs/model_comparison.md) and individual reports linked
-from [the documentation index](docs/README.md).
+These checks require neither GPUs nor clinical data. See
+[Contributing](CONTRIBUTING.md) for Harness integration tests and
+[Experiment operations](docs/operations.md) for data setup and model serving.
+Clinical data, model weights, and case-level results are kept outside Git.

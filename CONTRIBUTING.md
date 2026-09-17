@@ -1,7 +1,7 @@
 # Contributing
 
 Use English for code, comments, commit messages, and documentation. Run commands
-from the repository root. See [README](README.md#cpu-quickstart) for core setup and
+from the repository root. See [README](README.md#getting-started) for core setup and
 [architecture](docs/architecture.md) for module boundaries.
 
 ## Tests

@@ -33,7 +33,7 @@ def main():
             k:v for k,v in reference['settings'].items() if k != 'model'}
         for name in ['clinical.py', 'clinical_mcp.py', 'harness.py', 'evaluation.py']:
             assert manifest['source_sha256'][name] == reference['source_sha256'][name]
-    rows, cohorts = [], []
+    rows, cohorts, hardware = [], [], []
     for root, (manifest, summary, timing) in zip(args.runs, loaded):
         model = manifest['settings']['model']
         speedup = reference_time['wall_seconds'] / timing['wall_seconds']
@@ -41,11 +41,12 @@ def main():
         servers = manifest['serving']['servers']
         tp = {int(s['argv'][s['argv'].index('--tensor-parallel-size')+1]) for s in servers}
         assert tp == {1} and len(servers) == 6
-        rows.append(f"| {model} | 6 × A6000 | 1 (TP=1) | 6 | 4 / 24 | {summary['correct']}/400 | {summary['accuracy']:.1%} | "
+        hardware.append(f"| {model} | 6 × A6000, 48 GB each | 1 (TP=1) | 6 | 4 / 24 |")
+        rows.append(f"| {model} | {summary['correct']}/400 | {summary['accuracy']:.1%} | "
                     f"{timing['wall_seconds']/60:.2f} | {speedup:.2f}× | "
                     f"{summary['mean_case_seconds']:.1f} | {failures} | {summary['tokens']['outputTokens']:,} |")
         cohorts.append(f"| {model} | " + ' | '.join(
-            f"{summary['by_class'][label]['accuracy']:.1%}" for label in reference_labels(loaded)) + ' |')
+            f"{summary['by_class'][label]['accuracy']:.1%}" for label in loaded[0][1]['by_class']) + ' |')
     text = '''# Small-model baseline comparison
 
 Each model attempted the same 400 held-out cases once through DeepSeek Harness,
@@ -53,8 +54,12 @@ using six A6000 GPUs, 24 concurrent workers, fresh sessions, identical clinical
 tools and prompts, and empty frozen skills. All runs passed the independent
 artifact audit. Non-completions remain incorrect in the 400-case denominator.
 
-| Model | Total GPUs per run | GPUs per replica | Independent replicas | Workers per replica / total | Correct | Accuracy | Wall minutes | Speedup vs 27B | Mean case seconds | Non-completions | Output tokens |
-| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Model | Total GPUs per run | GPUs per replica | Independent replicas | Workers per replica / total |
+| --- | --- | --- | ---: | --- |
+''' + '\n'.join(hardware) + '''
+
+| Model | Correct | Accuracy | Wall minutes | Speedup vs 27B | Mean case seconds | Non-completions | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 ''' + '\n'.join(rows) + '''
 
 | Model | Appendicitis | Cholecystitis | Diverticulitis | Pancreatitis |
@@ -85,10 +90,6 @@ Local artifacts:
 ''' + '\n'.join(f'- `{root}`: manifest, timing, scores, audit, and complete traces.' for root in args.runs) + '\n'
     args.output.write_text(text)
     print(args.output)
-
-
-def reference_labels(loaded):
-    return loaded[0][1]['by_class'].keys()
 
 
 if __name__ == '__main__':

@@ -1,81 +1,115 @@
 # Clinical Agent Improvement Loop
 
-## Core Idea
+**Can a clinical agent improve by updating its skills, without changing its model weights?**
 
-Study whether a clinical agent improves by updating its skill library after
-receiving feedback, without changing model parameters. Compare how different
-feedback signals shape skill evolution and performance on unseen cases.
+This project studies learning through a persistent library of instruction files.
+After each training case, the agent receives feedback and revises its skills.
+A fresh session handles the next case; only the skill library carries forward.
 
-## Setup
+**Status:** The interactive baseline is implemented and evaluated. The feedback
+and skill-update loop is planned, not yet implemented.
 
-- **Agent:** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness),
-  using file-based skills. Start a new session for every case and carry over only
-  the skill library, not previous conversations.
-- **Dataset:** [MIMIC-CDM](https://github.com/paulhager/MIMIC-Clinical-Decision-Making-Dataset),
-  containing 2,400 abdominal pathology cases. The initial experiment uses 100
-  training cases and 400 held-out cases, with no patient overlap.
-- **Models:** Local inference through vLLM. We have evaluated Qwen3.8-27B-FP8,
-  Qwen3.5-9B, Gemma4-12B, and Qwen3-30B-A3B-Instruct-2507-FP8 as baseline candidates.
-- **Hardware:** Six RTX A6000 GPUs (48 GB each). Each baseline used one complete
-  model per GPU, with six independent replicas processing cases concurrently.
+## Experiment
 
-## Improvement Loop
+- **Data:** MIMIC-CDM, 2,400 cases covering appendicitis, cholecystitis,
+  diverticulitis, and pancreatitis. The saved split uses **100 training cases and
+  400 held-out cases**, with one admission per patient and no patient overlap.
+- **Clinical task:** Read the patient history, request examination findings,
+  laboratory tests, and imaging through tools, then return a diagnosis and
+  proposed treatment. Hidden answers stay with the evaluator.
+- **Planned learning loop:** Solve a case → receive feedback → revise skills →
+  save a snapshot → start the next case in a fresh session.
+- **Feedback comparison:** Begin with correct/incorrect feedback; later compare
+  solved examples, clinical guidelines, and stronger-model feedback. Each
+  condition gets a separate skill library.
+- **Evaluation:** Test saved skill versions on the same holdout, without feedback
+  or updates. Measure accuracy over training and inspect how the skills change.
+  Holdout errors must not guide skill revisions.
 
-The planned training loop is simple: the agent completes a case, receives
-feedback, reflects, and updates its skill library. The next case starts in a
-fresh session with the revised library.
+The current code supports case execution, scoring, skill snapshots, and artifact
+auditing. Reflection and skill revision are the [next implementation steps](docs/next_steps.md).
 
-Save skill versions and execution traces separately. The agent can use the
-current case and its skill library, but cannot access previous cases, hidden
-answers, or historical traces. This lets us study whether improvements come
-from the skills it develops.
+## Baseline Results
 
-## Feedback Conditions
+Empty skill libraries, no learning. Each model ran twice on the **same 400 cases**
+with engine seeds 0 and 1. Values below are the means of those two runs.
 
-Start with correct/incorrect feedback only. Later compare this with similar
-solved cases, relevant clinical guidelines, and targeted feedback from a stronger
-LLM. Each condition uses the same student and training cases but maintains a
-separate skill library. These are different forms of supervision, not all scalar
-rewards.
+| Model | Diagnosis accuracy | Thinking |
+| --- | ---: | --- |
+| [Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) | 84.50% | On |
+| [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | 76.25% | On |
+| [Gemma4-12B-IT](https://huggingface.co/google/gemma-4-12B-it) | 74.50% | On |
+| [Qwen3-30B-A3B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507-FP8) | 80.50% | Off |
 
-## Evaluation
+The score measures primary diagnosis only; treatment quality is not scored.
+Failed or incomplete cases count as incorrect. This is not the full upstream evaluator.
 
-Evaluate early, intermediate, and final skill versions on the same 400 held-out
-cases, with no feedback or skill updates during testing. Holdout results must not
-guide training.
-
-Show both the performance curve as training cases accumulate and concrete
-examples of how skills change. The goal is to understand which feedback helps
-the agent improve, how that improvement develops, and whether it transfers to
-unseen cases.
-
-## Current Progress
-
-The baseline pipeline is complete: the agent reads a case history, requests
-physical examination findings, laboratory tests, and imaging through clinical
-tools, then returns a diagnosis and proposed treatment. The current score
-measures primary-diagnosis accuracy; treatment quality is not scored.
-
-All four models have completed two runs on the fixed 400-case holdout, using empty
-skill libraries. See the [baseline comparison](docs/seed_comparison.md) for scores,
-runtimes, and each model's GPU and thinking settings.
-
-**The feedback and skill-update loop is the next step.** It has not been run yet.
-The [implementation plan](docs/next_steps.md) starts with synthetic skill-editing
-tests, followed by a training-only pilot.
+[Full results](docs/seed_comparison.md) include both seeds, runtime comparisons,
+completion failures, and reproducibility limits. [Baseline protocol](docs/baseline_protocol.md)
+describes the tools, budgets, and exact scoring rules.
 
 ## Getting Started
 
-For local development, use Python 3.11+ and run from the repository root:
+### Develop and test without a GPU
+
+Python 3.11+ is required. Run from the repository root:
 
 ```bash
+git clone https://github.com/jiaweixu98/skillLearningLoop.git
+cd skillLearningLoop
 python3 -m venv .venv
 .venv/bin/python -m pip install -e .
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/clinical-loop --help
 ```
 
-These checks require neither GPUs nor clinical data. See
-[Contributing](CONTRIBUTING.md) for Harness integration tests and
-[Experiment operations](docs/operations.md) for data setup and model serving.
-Clinical data, model weights, and case-level results are kept outside Git.
+The core tests use synthetic data. For tests that exercise the actual Harness
+and MCP processes, install the baseline extra in a separate environment:
+
+```bash
+python3.12 -m venv .venv-harness
+.venv-harness/bin/python -m pip install -e '.[baseline]'
+.venv-harness/bin/python -m unittest discover -s tests -v
+```
+
+### Run clinical experiments
+
+1. Obtain an authorized MIMIC-CDM 1.1 ZIP and [prepare the saved split](docs/operations.md#data-and-environments).
+2. Install vLLM separately and [configure local model serving](docs/baseline_protocol.md#reproduction).
+3. Follow the [baseline run command](docs/baseline_protocol.md#reproduction), then
+   [audit the run and generate its report](docs/operations.md#audit-and-report).
+   For another generation seed, use the [repeat protocol](docs/seed_repeat_protocol.md).
+
+Model revisions, parsers, and thinking settings are specified in the
+[experiment protocols](docs/README.md#frozen-protocols).
+Data, weights, and case-level traces are **not included in this repository**.
+
+## Working on the Code
+
+| Task | Start here |
+| --- | --- |
+| Read data or change patient sampling | [data.py](src/clinical_skill_loop/data.py), [splits.py](src/clinical_skill_loop/splits.py) |
+| Work on clinical tools | [clinical.py](src/clinical_skill_loop/clinical.py), [clinical_mcp.py](src/clinical_skill_loop/clinical_mcp.py) |
+| Change agent execution | [harness.py](src/clinical_skill_loop/harness.py), [baseline.py](src/clinical_skill_loop/baseline.py) |
+| Understand scoring | [evaluation.py](src/clinical_skill_loop/evaluation.py) |
+| Build the skill-update loop | [skills.py](src/clinical_skill_loop/skills.py), [planned update transaction](docs/architecture.md#skill-update-transaction) |
+| Serve, time, audit, or report a run | [scripts/](scripts/), [command reference](docs/operations.md#entrypoints) |
+
+See [Contributing](CONTRIBUTING.md) for tests and experiment-change rules.
+Keep code and documentation in English; keep clinical records and local artifacts
+outside Git. The [documentation index](docs/README.md) links all protocols and reports.
+
+## Acknowledgments
+
+This project builds on work from:
+
+- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — agent runtime,
+  Python SDK, tool integration, and file-based skill support.
+- [MIMIC-CDM Dataset](https://github.com/paulhager/MIMIC-Clinical-Decision-Making-Dataset)
+  — the clinical decision-making dataset.
+- [MIMIC-CDM Framework](https://github.com/paulhager/MIMIC-Clinical-Decision-Making-Framework)
+  — reference clinical-tool behavior and the laboratory/imaging mappings reused
+  here. See [mapping provenance](src/clinical_skill_loop/resources/README.md) and
+  the bundled [MIT notice](src/clinical_skill_loop/resources/MIMIC_FRAMEWORK_LICENSE.txt).
+- [vLLM](https://github.com/vllm-project/vllm) — local model inference and serving.
+- The **Qwen** and **Google Gemma** teams — model checkpoints linked in the results table.

@@ -39,3 +39,20 @@ Compare accuracy, completion failures, output tokens, and total wall time with
 all three previous baselines. Clearly label total GPUs, tensor parallelism,
 replica count, quantization, and thinking mode for every setting. The speed ratio
 measures complete deployments, not the causal effect of MoE architecture alone.
+
+## Pre-run compatibility findings
+
+The first TP=1 replica loaded about 29.53 GiB of model weights using vLLM's
+Marlin FP8 linear and MoE backends. Transient allocation warnings occurred during
+weight conversion, but loading and CUDA-graph warmup completed. Four training-side
+cases completed with valid final answers and the clinical tools in about 5–6
+seconds each. One incorrectly named tool attempt was rejected by Harness and
+the model recovered. The expanded integration suite passed 19 tests, including
+verification that non-thinking requests omit the reasoning-effort field.
+
+The existing extreme repeated-word stress test produced 24 HTTP responses but
+only 21 exact correct answers; diagnostics showed an incorrect answer, extra
+formatting, and a repetition ending at the synthetic 32-token cap. This is
+retained as a model-output limitation, not reported as a clean accuracy pass.
+An additional varied long-text test passed 24/24 with zero transport errors.
+These synthetic findings do not change the clinical prompt, scorer, or budgets.

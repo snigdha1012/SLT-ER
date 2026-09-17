@@ -1,0 +1,60 @@
+"""Record the live local vLLM replicas and pinned model files before a run."""
+
+import argparse
+import importlib.metadata
+import json
+import subprocess
+from pathlib import Path
+from urllib.request import urlopen
+
+from clinical_skill_loop.data import sha256_file
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--model-manifest", type=Path, required=True)
+    parser.add_argument("--validation", nargs="+", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    model_manifest = json.loads(args.model_manifest.read_text())
+    servers = []
+    for proc in Path('/proc').glob('[0-9]*'):
+        try:
+            argv = (proc / 'cmdline').read_bytes().decode().rstrip('\0').split('\0')
+            if '--served-model-name' not in argv or argv[argv.index('--served-model-name')+1] != args.model:
+                continue
+            if len(argv) < 3 or not argv[1].endswith('/vllm') or argv[2] != 'serve':
+                continue
+            env = dict(item.split('=', 1) for item in
+                       (proc / 'environ').read_bytes().decode().split('\0') if '=' in item)
+            assert argv[argv.index('--revision')+1] == model_manifest['revision']
+            port = argv[argv.index('--port')+1]
+            with urlopen(f'http://127.0.0.1:{port}/v1/models', timeout=10) as response:
+                assert args.model in {row['id'] for row in json.load(response)['data']}
+            servers.append({'pid': int(proc.name), 'argv': argv,
+                            'gpu_ids': env['CUDA_VISIBLE_DEVICES'], 'cuda_home': env.get('CUDA_HOME')})
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
+    assert len(servers) == 6 and {s['gpu_ids'] for s in servers} == set('012345')
+    manifest = {
+        'servers': sorted(servers, key=lambda s: s['gpu_ids']),
+        'packages': {name: importlib.metadata.version(name) for name in
+                     ['vllm', 'torch', 'transformers', 'flashinfer-python']},
+        'driver': subprocess.check_output(['nvidia-smi', '--query-gpu=driver_version',
+                                           '--format=csv,noheader'], text=True).splitlines()[0],
+        'model_manifest': model_manifest,
+        'generation_defaults': {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20,
+                                'enable_thinking': True, 'reasoning_effort': 'low'},
+        'validation': {str(p): sha256_file(p) for p in args.validation},
+        'serving_lock_sha256': sha256_file(Path('requirements/serving.lock.txt')),
+        'harness_lock_sha256': sha256_file(Path('requirements/harness.lock.txt')),
+        'launcher_sha256': sha256_file(Path('scripts/serve_vllm.sh')),
+    }
+    with args.output.open('x') as stream:
+        stream.write(json.dumps(manifest, indent=2) + '\n')
+    print(args.output)
+
+
+if __name__ == '__main__':
+    main()

@@ -23,9 +23,18 @@ and includes accuracy, speed, and completion failures. Individual reports:
 [Qwen9B](docs/baseline_qwen35_9b_results.md) and
 [Gemma12B](docs/baseline_gemma4_12b_results.md).
 
-After comparison, the retained local endpoint is Qwen3.5-9B on GPU 0 / port 8000.
+The additional **Qwen3-30B-A3B-Instruct-2507-FP8 MoE** run scored **79.50%**
+in **2m 05s**, with 400 normal completions. It used the same six-GPU / TP=1 /
+24-worker layout. This model is non-thinking only; its speed advantage combines
+architecture, quantization, and shorter output. See the
+[four-model comparison](docs/model_comparison.md),
+[MoE results](docs/baseline_qwen3_moe_results.md), and
+[MoE protocol](docs/moe_protocol.md).
+
+After comparison, the retained local endpoint is the MoE model on GPU 0 / port 8000.
 This single retained server is distinct from the six-replica benchmark setup.
-Check it with `.venv/bin/clinical-loop smoke-inference --model Qwen/Qwen3.5-9B`.
+Check it with
+`.venv/bin/clinical-loop smoke-inference --model Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`.
 
 After a full run, independently verify the artifacts and generate its report:
 

@@ -8,7 +8,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from clinical_skill_loop.harness import HarnessSettings, run_case
+from clinical_skill_loop.agent.harness import HarnessSettings, run_case
 from test_clinical import synthetic_case
 
 
@@ -73,11 +73,14 @@ class HarnessIntegrationTests(unittest.TestCase):
                 assistant = next(m for m in requests[1]["messages"] if m["role"] == "assistant")
                 self.assertIn("Check the recorded observation.", assistant["reasoning_content"])
                 c = run_case(synthetic_case("CASE_C"), root / "c", endpoint,
-                             HarnessSettings(model="synthetic", reasoning_effort=None))
+                             HarnessSettings(model="synthetic", reasoning_effort=None, max_steps=4),
+                             system_prompt="CUSTOM_PROMPT: Finish within {{max_steps}} steps.")
                 self.assertEqual(c["status"], "completed", c)
+                self.assertEqual((root / "c/prompt.md").read_text(), "CUSTOM_PROMPT: Finish within 4 steps.")
                 self.assertNotIn(c["session_id"], {a["session_id"], b["session_id"]})
                 self.assertEqual(len(requests), 12)
                 for payload in requests[8:]:
+                    self.assertIn("CUSTOM_PROMPT: Finish within 4 steps.", json.dumps(payload["messages"]))
                     self.assertNotIn("reasoning_effort", payload)
                     self.assertEqual({t["function"]["name"] for t in payload["tools"]}, expected)
                     self.assertNotIn("CASE_A", json.dumps(payload))

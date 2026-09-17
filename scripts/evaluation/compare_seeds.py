@@ -7,7 +7,8 @@ import argparse
 import json
 from pathlib import Path
 
-from clinical_skill_loop.run_artifacts import read_run
+from clinical_skill_loop.evaluation.artifacts import read_run
+from clinical_skill_loop.evaluation.provenance import frozen_source_hashes
 
 
 def engine_seed(manifest):
@@ -61,8 +62,7 @@ def main():
                 assert manifest[key] == first[key], f'{root}: changed {key}'
             for key in ('cases', 'split_sha256', 'archive_sha256', 'metric', 'skills', 'feedback'):
                 assert manifest[key] == reference[key], f'{root}: changed {key}'
-            for name in ('clinical.py', 'clinical_mcp.py', 'evaluation.py'):
-                assert manifest['source_sha256'][name] == reference['source_sha256'][name]
+            assert frozen_source_hashes(manifest) == frozen_source_hashes(reference)
             assert {k: v for k, v in manifest['settings'].items() if k not in {'model', 'reasoning_effort'}} == {
                 k: v for k, v in reference['settings'].items() if k not in {'model', 'reasoning_effort'}}
             servers = manifest['serving']['servers']

@@ -19,6 +19,6 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e '${{ matrix.install }}'
       - run: python -m unittest discover -s tests -v
-      - run: bash -n scripts/serve_vllm.sh
-      - run: GPU_IDS=0 bash scripts/serve_vllm.sh --dry-run
+      - run: bash -n scripts/serving/launch.sh
+      - run: GPU_IDS=0 bash scripts/serving/launch.sh --dry-run
       - run: git diff --check

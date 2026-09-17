@@ -5,17 +5,16 @@ if not __debug__:
 
 import argparse
 import csv
-import hashlib
 import json
-import subprocess
 from collections import Counter
 from pathlib import Path
 
-from clinical_skill_loop.baseline import validate_split
-from clinical_skill_loop.clinical import ObservationRepository
-from clinical_skill_loop.data import CDMArchive, sha256_file
-from clinical_skill_loop.evaluation import score_response, summarize
-from clinical_skill_loop.harness import ALLOWED_TOOLS
+from clinical_skill_loop.data.validation import validate_split
+from clinical_skill_loop.agent.tools import ObservationRepository
+from clinical_skill_loop.data.archive import CDMArchive, sha256_file
+from clinical_skill_loop.evaluation.diagnosis import score_response, summarize
+from clinical_skill_loop.agent.patch import ALLOWED_TOOLS
+from clinical_skill_loop.evaluation.provenance import verify_sources
 
 
 def verify_rejected_tools(events):
@@ -53,14 +52,13 @@ def main():
     assert manifest["split_sha256"] == sha256_file(args.split)
     assert manifest["feedback"] == "none" and manifest["skills"] == "empty-frozen"
     repo = ObservationRepository(archive)
-    source = Path(__file__).resolve().parents[1] / "src/clinical_skill_loop"
-    for name, expected in manifest["source_sha256"].items():
-        # Historical runs remain auditable after unrelated runner development.
-        committed = subprocess.check_output([
-            "git", "show", f"{manifest['source_commit']}:src/clinical_skill_loop/{name}"])
-        assert hashlib.sha256(committed).hexdigest() == expected, f"Recorded source differs: {name}"
-        if name in {"evaluation.py", "clinical.py", "data.py", "splits.py"}:
-            assert sha256_file(source / name) == expected, f"Audit implementation changed: {name}"
+    verify_sources(manifest)
+    saved_prompt = None
+    if "prompt_sha256" in manifest:
+        assert sha256_file(args.run / "config.toml") == manifest["config_sha256"]
+        assert sha256_file(args.run / "prompt.md") == manifest["prompt_sha256"]
+        assert sha256_file(args.run / "resolved_config.json") == manifest["resolved_config_sha256"]
+        saved_prompt = (args.run / "prompt.md").read_text(encoding="utf-8")
     sessions, results, hashes = set(), [], {}
     tools_by_case = Counter()
     rejected_tools = Counter()
@@ -68,6 +66,11 @@ def main():
         root = args.run / "cases" / f"{position:04d}"
         result = json.loads((root / "prediction.json").read_text())
         raw = json.loads((root / "result.json").read_text())
+        if saved_prompt is not None:
+            patch = json.loads((root / "patch.yml").read_text())
+            actual_prompt = next(e["config"]["personaPrefix"] for e in patch if e.get("id") == "system-prompt")
+            assert actual_prompt == saved_prompt
+            assert (root / "prompt.md").read_text(encoding="utf-8") == saved_prompt
         assert all(result[k] == value for k, value in raw.items())
         assert result["position"] == position and result["admission_id"] == case["admission_id"]
         assert result["expected_label"] == case["pathology"]

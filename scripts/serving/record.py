@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 from urllib.request import urlopen
 
-from clinical_skill_loop.data import sha256_file
+from clinical_skill_loop.data.archive import sha256_file
 
 
 def main():
@@ -58,7 +58,7 @@ def main():
         'validation': {str(p): sha256_file(p) for p in args.validation},
         'serving_lock_sha256': sha256_file(Path('requirements/serving.lock.txt')),
         'harness_lock_sha256': sha256_file(Path('requirements/harness.lock.txt')),
-        'launcher_sha256': sha256_file(Path('scripts/serve_vllm.sh')),
+        'launcher_sha256': sha256_file(Path('scripts/serving/launch.sh')),
     }
     with args.output.open('x') as stream:
         stream.write(json.dumps(manifest, indent=2) + '\n')

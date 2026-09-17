@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from clinical_skill_loop.data import sha256_file
-from scripts.repeat_baselines import server_command, verify_model_files
+from clinical_skill_loop.data.archive import sha256_file
+from scripts.experiments.repeat import server_command, verify_model_files
 
 
 class RepeatPathTests(unittest.TestCase):
@@ -39,7 +39,7 @@ class RepeatPathTests(unittest.TestCase):
                 verify_model_files(root, 'publisher/model', {'files': {'../outside': 'unused'}})
 
     def test_dry_run_resolves_inputs_before_changing_directory(self):
-        script = Path(__file__).resolve().parents[1] / 'scripts/repeat_baselines.py'
+        script = Path(__file__).resolve().parents[1] / 'scripts/experiments/repeat.py'
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / 'original').mkdir()

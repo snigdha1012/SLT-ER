@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from clinical_skill_loop.evaluation import score_response
+from clinical_skill_loop.evaluation.diagnosis import score_response
 
 
 class EvaluationTests(unittest.TestCase):

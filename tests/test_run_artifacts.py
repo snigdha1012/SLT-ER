@@ -8,8 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from clinical_skill_loop.data import sha256_file
-from clinical_skill_loop.run_artifacts import read_run
+from clinical_skill_loop.data.archive import sha256_file
+from clinical_skill_loop.evaluation.artifacts import read_run
 
 
 class RunArtifactTests(unittest.TestCase):
@@ -45,8 +45,8 @@ class RunArtifactTests(unittest.TestCase):
 
     def test_optimized_python_cannot_skip_experiment_validation(self):
         root = Path(__file__).resolve().parents[1]
-        for script in ("audit_baseline.py", "compare_baselines.py", "record_serving.py",
-                       "repeat_baselines.py", "report_seed_repeats.py"):
+        for script in ("evaluation/audit.py", "evaluation/compare.py", "serving/record.py",
+                       "experiments/repeat.py", "evaluation/compare_seeds.py"):
             with self.subTest(script=script):
                 result = subprocess.run(
                     [sys.executable, "-O", str(root / "scripts" / script), "--help"],

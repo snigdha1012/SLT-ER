@@ -10,10 +10,10 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from clinical_skill_loop.cli import write_json
-from clinical_skill_loop.data import CDMArchive, CaseIndex
-from clinical_skill_loop.inference import smoke_test
-from clinical_skill_loop.skills import snapshot
-from clinical_skill_loop.splits import make_split
+from clinical_skill_loop.data.archive import CDMArchive, CaseIndex
+from clinical_skill_loop.agent.inference import smoke_test
+from clinical_skill_loop.agent.skills import snapshot
+from clinical_skill_loop.data.splits import make_split
 
 
 class FoundationTests(unittest.TestCase):

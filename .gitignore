@@ -4,11 +4,11 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-.research/
-data/
-runs/
-artifacts/
-models/
+/.research/
+/data/
+/runs/
+/artifacts/
+/models/
 .env
 .env.*
 !.env.example
@@ -22,5 +22,5 @@ htmlcov/
 .DS_Store
 
 # Local plans, experiment notes, and generated reports
-.plan/
-docs/
+/.plan/
+/docs/

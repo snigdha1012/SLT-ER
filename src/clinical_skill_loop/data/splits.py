@@ -4,7 +4,7 @@ import random
 from collections import defaultdict
 from dataclasses import asdict
 
-from .data import CaseIndex
+from .archive import CaseIndex
 
 
 def make_split(cases: list[CaseIndex], train: int, holdout: int, seed: int) -> dict:

@@ -50,8 +50,8 @@ The score measures primary diagnosis only; treatment quality is not scored.
 Failed or incomplete cases count as incorrect. This is not the full upstream evaluator.
 
 These are two stochastic runs on the same patients, not 800 independent cases.
-The [scorer](src/clinical_skill_loop/evaluation.py) defines the diagnosis metric;
-the [Harness adapter](src/clinical_skill_loop/harness.py) defines prompts and budgets.
+The [scorer](src/clinical_skill_loop/evaluation/diagnosis.py) defines the diagnosis metric;
+the [Harness adapter](src/clinical_skill_loop/agent/harness.py) defines prompts and budgets.
 
 ## Getting Started
 
@@ -89,29 +89,83 @@ python3.12 -m venv .venv-harness
    ```
 
 2. Install vLLM in a separate environment. The recorded dependencies are in
-   [requirements/](requirements/); the [serving script](scripts/serve_vllm.sh)
+   [requirements/](requirements/); the [serving script](scripts/serving/launch.sh)
    accepts model, revision, parser, and device settings through environment variables.
-   Preview a command with `GPU_IDS=0 bash scripts/serve_vllm.sh --dry-run`.
-3. Use `.venv-harness/bin/python -m clinical_skill_loop.baseline --help` for run
+   Preview a command with `GPU_IDS=0 bash scripts/serving/launch.sh --dry-run`.
+3. Use `.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline --help` for run
    arguments. Holdout runs require a saved split and a serving manifest from
-   [record_serving.py](scripts/record_serving.py). Start the
-   [timer](scripts/record_run_timing.py) while the run is live; afterward, use
-   [audit_baseline.py](scripts/audit_baseline.py) and
-   [report_baseline.py](scripts/report_baseline.py) to verify and summarize it.
+   [serving recorder](scripts/serving/record.py). Start the
+   [timer](scripts/experiments/time_run.py) while the run is live; afterward, use
+   [audit script](scripts/evaluation/audit.py) and
+   [report script](scripts/evaluation/report.py) to verify and summarize it.
 
 Data, weights, case-level traces, planning notes, and detailed experiment reports
 are **not included in this repository**.
 
-## Working on the Code
+## Prompts, Tools, Skills, and Logs
 
-| Task | Start here |
+| What you want to inspect or change | Where |
 | --- | --- |
-| Read data or change patient sampling | [data.py](src/clinical_skill_loop/data.py), [splits.py](src/clinical_skill_loop/splits.py) |
-| Work on clinical tools | [clinical.py](src/clinical_skill_loop/clinical.py), [clinical_mcp.py](src/clinical_skill_loop/clinical_mcp.py) |
-| Change agent execution | [harness.py](src/clinical_skill_loop/harness.py), [baseline.py](src/clinical_skill_loop/baseline.py) |
-| Understand scoring | [evaluation.py](src/clinical_skill_loop/evaluation.py) |
-| Build the skill-update loop | [skills.py](src/clinical_skill_loop/skills.py), [harness.py](src/clinical_skill_loop/harness.py) |
-| Serve, time, audit, or report a run | [scripts/](scripts/) (each Python script supports `--help`) |
+| Default system prompt | [agent/prompts/system.md](src/clinical_skill_loop/agent/prompts/system.md) |
+| Model, revision, reasoning mode, solve budgets | [configs/baseline.toml](configs/baseline.toml); [configuration usage](configs/README.md) |
+| Clinical tool behavior and descriptions | [agent/tools.py](src/clinical_skill_loop/agent/tools.py), [agent/mcp.py](src/clinical_skill_loop/agent/mcp.py) |
+| Tool allowlist and Harness plugins | [agent/patch.py](src/clinical_skill_loop/agent/patch.py) |
+| Case execution through DeepSeek Harness | [agent/harness.py](src/clinical_skill_loop/agent/harness.py) |
+| Skill snapshots | [agent/skills.py](src/clinical_skill_loop/agent/skills.py); saved per case |
+
+```bash
+# See the current prompt, tool names, model, and budgets.
+.venv/bin/clinical-loop inspect-config
+
+# Find runs by model, seed, score, and skill mode.
+.venv/bin/clinical-loop list-runs
+
+# See what a particular case actually used, including its skill hashes and log paths.
+.venv/bin/clinical-loop inspect-run runs/baseline-400 --case 0
+```
+
+Every experiment has its own directory under `runs/`. New runs save:
+
+```text
+runs/<experiment>/
+  manifest.json           Model/source versions and artifact hashes
+  config.toml             Original configuration
+  resolved_config.json    Effective agent settings
+  prompt.md               Effective system prompt
+  progress.jsonl          Case progress
+  summary.json            Scores and aggregate metrics
+  cases/0000/
+    patch.yml             Actual Harness configuration
+    events.jsonl          Model messages and tool calls
+    result.json           Raw outcome, usage, and session ID
+    prediction.json       Scored outcome
+    working-skills/       Skills visible to this case
+    skills-before/        Snapshot before the case
+    skills-after/         Snapshot after the case
+```
+
+The earlier baselines retain their original layout: use `inspect-run` to read the
+prompt from `patch.yml`. Their server/console logs remain under `artifacts/`;
+seed-1 logs are in `artifacts/repeats/<experiment>/`. New repeat runs keep those
+logs inside `runs/<experiment>/logs/`. Current baseline skill snapshots are empty;
+the code does not yet produce learned skill versions.
+
+## Code Structure
+
+```text
+configs/                      Editable experiment settings
+src/clinical_skill_loop/
+  agent/                      Prompts, tools, Harness integration, skill snapshots
+  data/                       Archive reading, patient splits, split validation
+  experiments/                Configuration, batch execution, run inspection
+  evaluation/                 Diagnosis scoring and artifact/source verification
+  resources/                  Upstream tool mappings and attribution
+  cli.py                      Inspect configuration/runs and prepare data
+scripts/
+  serving/                    Launch, check, and record model servers
+  experiments/                Repeat runs and record elapsed time
+  evaluation/                 Audit runs and generate comparisons/reports
+```
 
 See [Contributing](CONTRIBUTING.md) for tests and experiment-change rules.
 Keep code and documentation in English; keep clinical records and local artifacts

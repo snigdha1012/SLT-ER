@@ -7,7 +7,7 @@ from collections import defaultdict
 from dataclasses import asdict, dataclass
 from importlib.resources import files
 
-from .data import CDMArchive
+from ..data.archive import CDMArchive
 
 
 def normalize(text: str) -> str:

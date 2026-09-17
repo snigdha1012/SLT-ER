@@ -5,10 +5,15 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from .data import CDMArchive, sha256_file
-from .inference import smoke_test
-from .splits import make_split
-from .skills import snapshot
+from .data.archive import CDMArchive, sha256_file
+from .agent.inference import smoke_test
+from .data.splits import make_split
+from .agent.skills import snapshot
+from .experiments.inspect import list_runs, inspect_run
+from .experiments.config import load_config
+from .agent.settings import render_prompt
+from .agent.patch import ALLOWED_TOOLS
+from dataclasses import asdict
 
 
 def write_json(path: Path, value: dict) -> None:
@@ -37,8 +42,26 @@ def main() -> None:
     skills = commands.add_parser("snapshot-skills", help="Copy a stopped agent's skill library")
     skills.add_argument("source", type=Path)
     skills.add_argument("destination", type=Path)
+    config = commands.add_parser("inspect-config", help="Show the current resolved prompt, budgets, and tool catalog")
+    config.add_argument("--config", type=Path, default=Path("configs/baseline.toml"))
+    config.add_argument("--prompt", type=Path, help="Override the configured prompt file")
+    listing = commands.add_parser("list-runs", help="List saved models, seeds, scores, and skill modes")
+    listing.add_argument("--root", type=Path, default=Path("runs"))
+    inspect = commands.add_parser("inspect-run", help="Show the actual prompt, tools, skills, and log paths for a saved case")
+    inspect.add_argument("run", type=Path)
+    inspect.add_argument("--case", type=int, default=0, help="Zero-based case position")
     args = parser.parse_args()
-    if args.command == "audit-data":
+    if args.command == "inspect-config":
+        config = load_config(args.config)
+        template = args.prompt.read_text(encoding="utf-8") if args.prompt else config.prompt_template
+        result = {"settings": asdict(config.agent), "model_revision": config.model_revision,
+                  "system_prompt": render_prompt(template, config.agent),
+                  "exposed_tools": sorted(ALLOWED_TOOLS), "skills": "empty-frozen"}
+    elif args.command == "list-runs":
+        result = list_runs(args.root)
+    elif args.command == "inspect-run":
+        result = inspect_run(args.run, args.case)
+    elif args.command == "audit-data":
         result = CDMArchive(args.archive).audit()
         if args.output:
             write_json(args.output, result)

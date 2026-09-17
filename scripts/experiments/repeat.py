@@ -12,10 +12,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import urlopen
 
-from clinical_skill_loop.data import sha256_file
+from clinical_skill_loop.data.archive import sha256_file
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def server_command(server, seed, model, serving_python, vllm_bin, model_root):
@@ -77,11 +77,22 @@ def run_condition(original, options):
     seed, archive = options.seed, options.archive
     previous = json.loads((original / 'manifest.json').read_text())
     run = Path(str(original) + f'-seed{seed}')
-    output = Path('artifacts/repeats') / run.name
+    output = run / 'logs'
     # Refuse reuse of partial runs; each attempt must stay reviewable.
     run.mkdir(parents=True, exist_ok=False)
     output.mkdir(parents=True, exist_ok=False)
     model = previous['settings']['model']
+    # Preserve the original agent settings and actual prompt, not today's defaults.
+    patch = json.loads((original / 'cases/0000/patch.yml').read_text())
+    prompt = next(e['config']['personaPrefix'] for e in patch if e.get('id') == 'system-prompt')
+    (output / 'prompt.md').write_text(prompt, encoding='utf-8')
+    config_path = output / 'agent.toml'
+    values = previous['settings']
+    lines = ['model_revision = ' + json.dumps(previous['model_revision']),
+             'prompt = "prompt.md"', '', '[agent]']
+    for name, value in values.items():
+        lines.append(name + ' = ' + json.dumps('none' if value is None else value))
+    config_path.write_text('\n'.join(lines) + '\n')
     processes, streams = [], []
     environment = dict(os.environ)
     environment['PATH'] = str(options.vllm_bin.parent) + ':' + environment['PATH']
@@ -105,7 +116,7 @@ def run_condition(original, options):
 
         def warm(gpu):
             target = output / f'stability-gpu{gpu}.json'
-            result = subprocess.run([str(options.harness_python), 'scripts/check_inference.py', '--model', model,
+            result = subprocess.run([str(options.harness_python), 'scripts/serving/check.py', '--model', model,
                                      '--endpoint', f'http://127.0.0.1:{8000+gpu}/v1',
                                      '--requests', '8', '--output', str(target)], capture_output=True, text=True)
             if not target.exists():
@@ -123,21 +134,21 @@ def run_condition(original, options):
         model_manifest = output / 'model-manifest.json'
         model_manifest.write_text(json.dumps(previous['serving']['model_manifest'], indent=2) + '\n')
         serving_manifest = output / 'serving-manifest.json'
-        record = [str(options.serving_python), 'scripts/record_serving.py', '--model', model,
+        record = [str(options.serving_python), 'scripts/serving/record.py', '--model', model,
                   '--model-manifest', str(model_manifest), '--engine-seed', str(seed),
                   '--validation', *map(str, validations), '--output', str(serving_manifest)]
         if previous['settings']['reasoning_effort'] is None:
             record.append('--no-thinking')
         subprocess.run(record, env=environment, check=True, capture_output=True, text=True)
-        command = [str(options.harness_python), '-m', 'clinical_skill_loop.baseline', str(archive),
-                   '--partition', 'holdout', '--split', str(options.split), '--model', model,
+        command = [str(options.harness_python), '-m', 'clinical_skill_loop.experiments.baseline', str(archive),
+                   '--config', str(config_path), '--partition', 'holdout', '--split', str(options.split), '--model', model,
                    '--model-revision', previous['model_revision'],
                    '--reasoning-effort', previous['settings']['reasoning_effort'] or 'none',
                    '--workers-per-endpoint', '4', '--endpoints', *previous['endpoints'],
                    '--serving-manifest', str(serving_manifest), '--output', str(run)]
         with (output / 'baseline.log').open('w') as log, (output / 'timing.log').open('w') as timer_log:
             process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
-            timer = subprocess.Popen([str(options.harness_python), 'scripts/record_run_timing.py', str(run),
+            timer = subprocess.Popen([str(options.harness_python), 'scripts/experiments/time_run.py', str(run),
                                       '--pid', str(process.pid)], stdout=timer_log, stderr=subprocess.STDOUT)
             print(json.dumps({'model': model, 'phase': 'running', 'pid': process.pid, 'run': str(run)}), flush=True)
             code = process.wait()
@@ -145,7 +156,7 @@ def run_condition(original, options):
             if code or timer_code:
                 raise RuntimeError(f'Run/observer failed: {code}/{timer_code}; inspect {output}')
         with (output / 'audit.log').open('w') as log:
-            subprocess.run([str(options.harness_python), 'scripts/audit_baseline.py', str(run), str(archive), '--split', str(options.split)],
+            subprocess.run([str(options.harness_python), 'scripts/evaluation/audit.py', str(run), str(archive), '--split', str(options.split)],
                            stdout=log, stderr=subprocess.STDOUT, check=True)
         print(json.dumps({'model': model, 'phase': 'audited', 'run': str(run)}), flush=True)
     finally:

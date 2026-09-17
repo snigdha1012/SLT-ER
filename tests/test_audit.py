@@ -2,7 +2,7 @@
 
 import unittest
 
-from scripts.audit_baseline import verify_rejected_tools
+from scripts.evaluation.audit import verify_rejected_tools
 
 
 class RejectedToolTests(unittest.TestCase):

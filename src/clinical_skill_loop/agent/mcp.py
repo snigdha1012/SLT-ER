@@ -6,7 +6,7 @@ from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
-from .clinical import ClinicalTools, Observations
+from .tools import ClinicalTools, Observations
 
 
 def main() -> None:

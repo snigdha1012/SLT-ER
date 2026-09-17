@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from .data import sha256_file
+from ..data.archive import sha256_file
 
 
 def read_run(root: Path) -> tuple[dict, dict, dict]:

@@ -2,7 +2,7 @@
 
 Use English for code, comments, commit messages, and documentation. Run commands
 from the repository root. See [README](README.md#getting-started) for setup and
-[code entrypoints](README.md#working-on-the-code).
+[code entrypoints](README.md#code-structure).
 
 ## Tests
 
@@ -25,8 +25,10 @@ on Linux/Python 3.12; it does not launch a model or access clinical records.
 ## Changes and review
 
 - Add focused synthetic tests for changed behavior. Run the tests above,
-  `bash -n scripts/serve_vllm.sh`, and `git diff --check` before review.
-- Explain changes to experiment behavior in the commit or pull request.
+  `bash -n scripts/serving/launch.sh`, and `git diff --check` before review.
+- Explain changes to experiment behavior in the commit or pull request. Edit
+  prompts and agent settings through `configs/`; use `inspect-config` to review
+  the effective setup before running.
 - Commit the code before a real experiment. The run manifest records Git history
   and source hashes; dirty source cannot pass the historical-source audit.
 - Preserve scored runs and their manifests. A new condition gets a new directory.

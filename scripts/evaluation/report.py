@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from clinical_skill_loop.run_artifacts import read_run
+from clinical_skill_loop.evaluation.artifacts import read_run
 
 
 def main():
@@ -115,7 +115,7 @@ feedback for subsequent skill learning.
 - `cases/*/events.jsonl`: full Harness traces; `cases/*/prediction.json`: scored outputs.
 
 Case-level files and clinical text remain outside Git. This report contains only
-aggregate results. Re-run `scripts/audit_baseline.py` before regenerating it.
+aggregate results. Re-run `scripts/evaluation/audit.py` before regenerating it.
 """
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(text)

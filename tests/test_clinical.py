@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from clinical_skill_loop.clinical import ClinicalTools, Observations
+from clinical_skill_loop.agent.tools import ClinicalTools, Observations
 
 
 def synthetic_case(marker="CASE_A"):

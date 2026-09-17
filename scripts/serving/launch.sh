@@ -57,7 +57,7 @@ if [[ "${1:-}" == "--dry-run" && "$#" == 1 ]]; then
   printf '%q ' "${command_args[@]}"
   printf '\n'
 elif [[ "$#" != 0 ]]; then
-  echo "Usage: GPU_IDS=0 bash scripts/serve_vllm.sh [--dry-run]" >&2
+  echo "Usage: GPU_IDS=0 bash scripts/serving/launch.sh [--dry-run]" >&2
   exit 2
 else
   export CUDA_VISIBLE_DEVICES="$GPU_IDS"

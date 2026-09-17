@@ -8,7 +8,8 @@ import json
 from pathlib import Path
 
 
-from clinical_skill_loop.run_artifacts import read_run
+from clinical_skill_loop.evaluation.artifacts import read_run
+from clinical_skill_loop.evaluation.provenance import frozen_source_hashes
 
 
 def main():
@@ -29,8 +30,7 @@ def main():
         assert len(manifest['endpoints']) == len(reference['endpoints']) == 6
         assert {k:v for k,v in manifest['settings'].items() if k not in {'model', 'reasoning_effort'}} == {
             k:v for k,v in reference['settings'].items() if k not in {'model', 'reasoning_effort'}}
-        for name in ['clinical.py', 'clinical_mcp.py', 'evaluation.py']:
-            assert manifest['source_sha256'][name] == reference['source_sha256'][name]
+        assert frozen_source_hashes(manifest) == frozen_source_hashes(reference)
     rows, cohorts, hardware = [], [], []
     for root, (manifest, summary, timing) in zip(args.runs, loaded):
         model = manifest['settings']['model']

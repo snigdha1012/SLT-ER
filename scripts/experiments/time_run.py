@@ -20,7 +20,7 @@ def main():
     args = parser.parse_args()
     proc = Path(f"/proc/{args.pid}")
     command = (proc / "cmdline").read_bytes().replace(b"\0", b" ").decode().strip()
-    if "clinical_skill_loop.baseline" not in command or str(args.run) not in command:
+    if "clinical_skill_loop.experiments.baseline" not in command or str(args.run) not in command:
         raise ValueError("PID does not identify this baseline run")
     ticks = int((proc / "stat").read_text().rsplit(")", 1)[1].split()[19])
     boot = int(next(line.split()[1] for line in Path("/proc/stat").read_text().splitlines()

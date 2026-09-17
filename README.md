@@ -53,11 +53,9 @@ Individual seed-1 reports: [27B](docs/baseline_27b_seed1_results.md),
 [Gemma12B](docs/baseline_gemma4_12b_seed1_results.md), and
 [MoE](docs/baseline_qwen3_moe_seed1_results.md).
 
-After comparison, the retained local endpoint is the MoE model on GPU 0 / port 8000.
-It uses engine seed 1. This single retained server is distinct from the
-six-replica benchmark setup.
-Check it with
-`.venv/bin/clinical-loop smoke-inference --model Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`.
+After comparison, all project vLLM servers were stopped to release GPU memory.
+The temporary MoE endpoint on GPU 0 / port 8000 is no longer running.
+Model weights and experiment artifacts remain on disk.
 
 After a full run, independently verify the artifacts and generate its report:
 

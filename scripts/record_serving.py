@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--validation", nargs="+", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--no-thinking", action="store_true")
+    parser.add_argument("--engine-seed", type=int, default=0)
     args = parser.parse_args()
     model_manifest = json.loads(args.model_manifest.read_text())
     servers = []
@@ -30,6 +31,8 @@ def main():
             env = dict(item.split('=', 1) for item in
                        (proc / 'environ').read_bytes().decode().split('\0') if '=' in item)
             assert argv[argv.index('--revision')+1] == model_manifest['revision']
+            actual_seed = int(argv[argv.index('--seed')+1]) if '--seed' in argv else 0
+            assert actual_seed == args.engine_seed
             port = argv[argv.index('--port')+1]
             with urlopen(f'http://127.0.0.1:{port}/v1/models', timeout=10) as response:
                 assert args.model in {row['id'] for row in json.load(response)['data']}
@@ -45,6 +48,7 @@ def main():
         'driver': subprocess.check_output(['nvidia-smi', '--query-gpu=driver_version',
                                            '--format=csv,noheader'], text=True).splitlines()[0],
         'model_manifest': model_manifest,
+        'engine_seed': args.engine_seed,
         'generation_defaults': {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20,
                                 'enable_thinking': not args.no_thinking,
                                 'reasoning_effort': None if args.no_thinking else 'low'},

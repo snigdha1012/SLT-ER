@@ -36,6 +36,7 @@ command_args=(
   --max-model-len "${MAX_MODEL_LEN:-16384}" --max-num-seqs "${MAX_NUM_SEQS:-1}"
   --gpu-memory-utilization 0.85
   --dtype bfloat16 --kv-cache-dtype auto
+  --seed "${ENGINE_SEED:-0}"
   --enable-auto-tool-choice --tool-call-parser "${TOOL_PARSER:-qwen3_xml}"
   --language-model-only
 )

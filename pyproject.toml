@@ -9,6 +9,9 @@ description = "Reproducible foundations for clinical agent skill-learning experi
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+baseline = ["deepseek-harness-sdk==0.1.5rc1", "mcp==1.26.0"]
+
 [project.scripts]
 clinical-loop = "clinical_skill_loop.cli:main"
 

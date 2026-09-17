@@ -3,10 +3,11 @@
 Study whether a clinical agent improves on unseen cases by revising a file-based
 skill library after feedback, without changing model parameters.
 
-This repository is at the **research and foundation** stage. It contains working
-dataset auditing, patient-disjoint sampling, skill snapshots, and a local HTTP
-inference smoke client. Clinical case execution, feedback generation, Harness
-integration, and evaluation are designed but not implemented.
+The repository now includes dataset auditing, patient-disjoint sampling, local
+vLLM serving, DeepSeek Harness integration, clinical observation tools, and a
+400-case baseline runner. Skill learning remains a subsequent milestone.
+See the [frozen baseline protocol](docs/baseline_protocol.md) for setup, exact
+tool/metric behavior, validation, and the baseline command.
 
 Start with [research findings](docs/research.md), the
 [architecture and experiment contract](docs/architecture.md), and
@@ -87,6 +88,11 @@ src/clinical_skill_loop/
   data.py                    ZIP inspection, integrity checks, patient index
   splits.py                  Reproducible patient-disjoint sampling
   inference.py               Synthetic local-server smoke test
+  clinical.py                Observation-only case reader and clinical tools
+  clinical_mcp.py            Three-tool, case-specific MCP server
+  harness.py                 Fresh restricted Harness sessions
+  baseline.py                Concurrent baseline execution and provenance
+  evaluation.py              Explicit primary-diagnosis scoring
   skills.py                  Independent skill-state snapshots
   cli.py                     Command-line entry points
 scripts/serve_vllm.sh         Candidate GPU serving command

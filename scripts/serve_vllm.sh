@@ -23,17 +23,21 @@ case "$tp" in
 esac
 
 command_args=(
-  "${VLLM_BIN:-vllm}" serve Qwen/Qwen3.8-27B-FP8
+  "${VLLM_BIN:-vllm}" serve "${MODEL_PATH:-Qwen/Qwen3.8-27B-FP8}"
+  --served-model-name Qwen/Qwen3.8-27B-FP8
   --revision 017b9c7af6b5689d5dd426a76e0bc077eb5ca20a
   --host 127.0.0.1 --port "${PORT:-8000}"
   --tensor-parallel-size "$tp"
-  --max-model-len 16384 --max-num-seqs 1
+  --max-model-len "${MAX_MODEL_LEN:-16384}" --max-num-seqs "${MAX_NUM_SEQS:-1}"
   --gpu-memory-utilization 0.85
   --dtype bfloat16 --kv-cache-dtype auto
   --reasoning-parser qwen3
   --enable-auto-tool-choice --tool-call-parser qwen3_xml
-  --language-model-only --enforce-eager
+  --language-model-only
 )
+if [[ "${EAGER_MODE:-1}" == 1 ]]; then
+  command_args+=(--enforce-eager)
+fi
 if [[ "${1:-}" == "--dry-run" && "$#" == 1 ]]; then
   printf 'CUDA_VISIBLE_DEVICES=%q ' "$GPU_IDS"
   printf '%q ' "${command_args[@]}"
@@ -43,5 +47,8 @@ elif [[ "$#" != 0 ]]; then
   exit 2
 else
   export CUDA_VISIBLE_DEVICES="$GPU_IDS"
+  serving_bin=$(dirname "$(command -v "${command_args[0]}")")
+  export PATH="$serving_bin:$PATH"
+  unset VLLM_BIN
   exec "${command_args[@]}"
 fi

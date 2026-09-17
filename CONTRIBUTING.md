@@ -1,8 +1,8 @@
 # Contributing
 
 Use English for code, comments, commit messages, and documentation. Run commands
-from the repository root. See [README](README.md#getting-started) for core setup and
-[architecture](docs/architecture.md) for module boundaries.
+from the repository root. See [README](README.md#getting-started) for setup and
+[code entrypoints](README.md#working-on-the-code).
 
 ## Tests
 
@@ -26,7 +26,7 @@ on Linux/Python 3.12; it does not launch a model or access clinical records.
 
 - Add focused synthetic tests for changed behavior. Run the tests above,
   `bash -n scripts/serve_vllm.sh`, and `git diff --check` before review.
-- Include protocol changes with changes to experiment behavior.
+- Explain changes to experiment behavior in the commit or pull request.
 - Commit the code before a real experiment. The run manifest records Git history
   and source hashes; dirty source cannot pass the historical-source audit.
 - Preserve scored runs and their manifests. A new condition gets a new directory.
@@ -39,16 +39,17 @@ on Linux/Python 3.12; it does not launch a model or access clinical records.
 
 ## Sharing boundaries
 
-Commit source, synthetic fixtures, dependency manifests, protocols, and aggregate
-reports. Keep clinical records, patient identifiers, run traces, learned clinical
-skills, model weights, credentials, and local environment files outside Git.
+Commit source, synthetic fixtures, dependency manifests, and the root README and
+contribution guide. Keep `.plan/` and `docs/` local; do not force-add them.
+Clinical records, patient identifiers, run traces, learned clinical skills, model
+weights, credentials, and local environments also stay outside Git.
 The ignored `data/`, `runs/`, `models/`, and `artifacts/` directories are not
 available to a fresh clone. Collaborators need their own authorized data access.
 
 Preserve the upstream mapping's MIT notice in
 `src/clinical_skill_loop/resources/MIMIC_FRAMEWORK_LICENSE.txt`.
 
-Document setup, commands, interfaces, and experiment protocols where they are
-used. Keep each instruction in one place and link to it. Put one-off review
+Keep shared setup and usage instructions in the README or beside the relevant
+code. Keep each instruction in one place and link to it. Put one-off review
 findings, cleanup inventories, and test-run summaries in commit/PR descriptions,
 not permanent documentation. Preserve experiment results with their provenance.

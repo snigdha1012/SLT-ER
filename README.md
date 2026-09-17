@@ -32,7 +32,7 @@ and skill-update loop is planned, not yet implemented.
   Holdout errors must not guide skill revisions.
 
 The current code supports case execution, scoring, skill snapshots, and artifact
-auditing. Reflection and skill revision are the [next implementation steps](docs/next_steps.md).
+auditing. Reflection and skill revision are the next implementation steps.
 
 ## Baseline Results
 
@@ -49,9 +49,9 @@ with engine seeds 0 and 1. Values below are the means of those two runs.
 The score measures primary diagnosis only; treatment quality is not scored.
 Failed or incomplete cases count as incorrect. This is not the full upstream evaluator.
 
-[Full results](docs/seed_comparison.md) include both seeds, runtime comparisons,
-completion failures, and reproducibility limits. [Baseline protocol](docs/baseline_protocol.md)
-describes the tools, budgets, and exact scoring rules.
+These are two stochastic runs on the same patients, not 800 independent cases.
+The [scorer](src/clinical_skill_loop/evaluation.py) defines the diagnosis metric;
+the [Harness adapter](src/clinical_skill_loop/harness.py) defines prompts and budgets.
 
 ## Getting Started
 
@@ -79,15 +79,28 @@ python3.12 -m venv .venv-harness
 
 ### Run clinical experiments
 
-1. Obtain an authorized MIMIC-CDM 1.1 ZIP and [prepare the saved split](docs/operations.md#data-and-environments).
-2. Install vLLM separately and [configure local model serving](docs/baseline_protocol.md#reproduction).
-3. Follow the [baseline run command](docs/baseline_protocol.md#reproduction), then
-   [audit the run and generate its report](docs/operations.md#audit-and-report).
-   For another generation seed, use the [repeat protocol](docs/seed_repeat_protocol.md).
+1. Obtain an authorized MIMIC-CDM 1.1 ZIP. Validate it and create the patient split:
 
-Model revisions, parsers, and thinking settings are specified in the
-[experiment protocols](docs/README.md#frozen-protocols).
-Data, weights, and case-level traces are **not included in this repository**.
+   ```bash
+   export CDM_ARCHIVE=/path/to/mimic-cdm-1.1.zip
+   .venv/bin/clinical-loop audit-data "$CDM_ARCHIVE"
+   .venv/bin/clinical-loop split "$CDM_ARCHIVE" \
+     --train 100 --holdout 400 --seed 42 --output data/splits/pilot-seed42.json
+   ```
+
+2. Install vLLM in a separate environment. The recorded dependencies are in
+   [requirements/](requirements/); the [serving script](scripts/serve_vllm.sh)
+   accepts model, revision, parser, and device settings through environment variables.
+   Preview a command with `GPU_IDS=0 bash scripts/serve_vllm.sh --dry-run`.
+3. Use `.venv-harness/bin/python -m clinical_skill_loop.baseline --help` for run
+   arguments. Holdout runs require a saved split and a serving manifest from
+   [record_serving.py](scripts/record_serving.py). Start the
+   [timer](scripts/record_run_timing.py) while the run is live; afterward, use
+   [audit_baseline.py](scripts/audit_baseline.py) and
+   [report_baseline.py](scripts/report_baseline.py) to verify and summarize it.
+
+Data, weights, case-level traces, planning notes, and detailed experiment reports
+are **not included in this repository**.
 
 ## Working on the Code
 
@@ -97,12 +110,12 @@ Data, weights, and case-level traces are **not included in this repository**.
 | Work on clinical tools | [clinical.py](src/clinical_skill_loop/clinical.py), [clinical_mcp.py](src/clinical_skill_loop/clinical_mcp.py) |
 | Change agent execution | [harness.py](src/clinical_skill_loop/harness.py), [baseline.py](src/clinical_skill_loop/baseline.py) |
 | Understand scoring | [evaluation.py](src/clinical_skill_loop/evaluation.py) |
-| Build the skill-update loop | [skills.py](src/clinical_skill_loop/skills.py), [planned update transaction](docs/architecture.md#skill-update-transaction) |
-| Serve, time, audit, or report a run | [scripts/](scripts/), [command reference](docs/operations.md#entrypoints) |
+| Build the skill-update loop | [skills.py](src/clinical_skill_loop/skills.py), [harness.py](src/clinical_skill_loop/harness.py) |
+| Serve, time, audit, or report a run | [scripts/](scripts/) (each Python script supports `--help`) |
 
 See [Contributing](CONTRIBUTING.md) for tests and experiment-change rules.
 Keep code and documentation in English; keep clinical records and local artifacts
-outside Git. The [documentation index](docs/README.md) links all protocols and reports.
+outside Git.
 
 ## Acknowledgments
 

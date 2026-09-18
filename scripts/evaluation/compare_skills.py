@@ -88,6 +88,7 @@ def main():
                   "- Two inference seeds do not measure variation across independently learned libraries.",
                   f"- Training had {training_summary['rejected_updates']} rejected reflections out of {training_summary['training_cases']} cases; these are not intentional no-change decisions.",
                   "- Timing includes case execution and runner setup, but excludes model loading and post-run audits.",
+                  "- Compare the serving configurations above before interpreting runtime: runs with different GPU or worker counts are not direct speed comparisons.",
                   "", "[Machine-readable scores and paths](comparison.json) · [Training chronology](training.md) · "
                   "[Prompts, tools, and traces](index.md)", ""])
     report = {"training_run": str(root), "split_sha256": training_manifest["split_sha256"],

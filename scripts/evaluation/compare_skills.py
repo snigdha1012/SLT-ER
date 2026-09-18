@@ -8,6 +8,14 @@ from clinical_skill_loop.evaluation.artifacts import read_run
 from clinical_skill_loop.agent.skills import verify_snapshot
 
 
+def check_holdout(manifest, reference):
+    """Allow an expanded training split only when the actual holdout is unchanged."""
+    identity = (manifest["archive_sha256"], manifest["cases"])
+    if manifest["partition"] != "holdout" or (reference is not None and identity != reference):
+        raise ValueError("Holdout archive or ordered cases differ")
+    return identity
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("training", type=Path)
@@ -18,7 +26,8 @@ def main():
     if versions != [c["version"] for c in plans[1]]:
         raise ValueError("Both seeds must evaluate the same versions in the same order")
     rows = []
-    split_hash = None
+    holdout_identity = None
+    split_hashes = set()
     for a, b in zip(plans[0], plans[1]):
         if a["tree_sha256"] != b["tree_sha256"]:
             raise ValueError("Skill contents differ between seeds")
@@ -31,9 +40,8 @@ def main():
             manifest, summary, timing = read_run(directory)
             if manifest["serving"].get("engine_seed", 0) != seed:
                 raise ValueError("Wrong inference seed")
-            if split_hash is not None and manifest["split_sha256"] != split_hash:
-                raise ValueError("Holdout split differs")
-            split_hash = manifest["split_sha256"]
+            holdout_identity = check_holdout(manifest, holdout_identity)
+            split_hashes.add(manifest["split_sha256"])
             if a["version"] == 0:
                 if manifest["skills"] != "empty-frozen":
                     raise ValueError("Baseline is not empty")
@@ -82,7 +90,8 @@ def main():
                   "- Timing includes case execution and runner setup, but excludes model loading and post-run audits.",
                   "", "[Machine-readable scores and paths](comparison.json) · [Training chronology](training.md) · "
                   "[Prompts, tools, and traces](index.md)", ""])
-    report = {"training_run": str(root), "split_sha256": split_hash,
+    report = {"training_run": str(root), "split_sha256": training_manifest["split_sha256"],
+              "evaluated_split_sha256": sorted(split_hashes),
               "training_hardware": {k: training_serving[k] for k in ("gpu_count", "replicas", "tensor_parallel_sizes")},
               "rows": rows}
     (root / "comparison.json").write_text(json.dumps(report, indent=2) + "\n")

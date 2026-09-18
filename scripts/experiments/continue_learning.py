@@ -17,6 +17,11 @@ sys.path.insert(0, str(ROOT))
 from scripts.experiments.repeat import server_command, verify_model_files
 
 
+def option_path(name, path):
+    # Resolving a venv Python symlink changes sys.prefix and loses its packages.
+    return path.absolute() if name in {"harness_python", "serving_python", "vllm_bin"} else path.resolve()
+
+
 def read(path):
     return json.loads(path.read_text())
 
@@ -159,7 +164,7 @@ def main():
         raise KeyboardInterrupt("Continuation interrupted; committed checkpoints are preserved")
     signal.signal(signal.SIGTERM, interrupted)
     for key in ("archive", "split", "parent", "output", "config", "feedback_config", "harness_python", "serving_python", "vllm_bin", "model_root"):
-        setattr(options, key, getattr(options, key).resolve())
+        setattr(options, key, option_path(key, getattr(options, key)))
     options.baseline_runs = [p.resolve() for p in options.baseline_runs]
     options.reference = read(options.baseline_runs[0] / "manifest.json")
     from clinical_skill_loop.experiments.config import load_config

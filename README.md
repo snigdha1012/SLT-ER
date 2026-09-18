@@ -13,15 +13,15 @@ session; only the updated skills carry over, not previous conversations.
 We compare different kinds of feedback to see which help this loop produce
 useful skills and better diagnoses on unseen cases.
 
-**Status:** The interactive baseline is evaluated. The first sequential learning
-condition is implemented; runtime validation and the initial experiment are in progress.
+**Status:** The interactive baseline and first sequential skill-learning experiment
+have been evaluated. See the results and limitations below.
 
 ## Feedback Conditions
 
 Each condition starts with an empty skill library and uses a separate training run.
 The checkboxes mark completed experiments, not just available code.
 
-- [ ] **Score + gold diagnosis + full trajectory** — the first experiment. After
+- [x] **Score + gold diagnosis + full trajectory** — the first experiment. After
   submitting an answer, the agent reads its score, the correct diagnosis, all
   actions and observations, and its current skills. Earlier training logs are
   available for optional review. It decides whether to revise the library.
@@ -80,6 +80,30 @@ Failed or incomplete cases count as incorrect. This is not the full upstream eva
 These are two stochastic runs on the same patients, not 800 independent cases.
 The [scorer](src/clinical_skill_loop/evaluation/diagnosis.py) defines the diagnosis metric;
 the [Harness adapter](src/clinical_skill_loop/agent/harness.py) defines prompts and budgets.
+
+## First Skill-Learning Results
+
+Using **Qwen3-30B-A3B-Instruct-2507-FP8**, one sequential run over 100 training
+cases produced **7 skill-library versions**; the final library contains **5 skills**.
+Three versions were selected chronologically and evaluated on the same 400
+holdouts with inference seeds 0 and 1. Empty-skill results reuse the existing baseline.
+
+| Library | Created after training case | Seed 0 | Seed 1 | Mean accuracy | Change vs baseline |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Empty (v0) | 0 | 79.50% | 81.50% | 80.500% | — |
+| v3 | 13 | 77.50% | 77.75% | 77.625% | −2.875 pp |
+| v6 | 48 | 82.25% | 83.75% | **83.000%** | **+2.500 pp** |
+| v7 | 58 | 82.25% | 82.25% | 82.250% | +1.750 pp |
+
+**Limitation:** 65 of the 100 reflections failed to publish, largely because of
+context limits; these were not intentional no-change decisions. The final library
+remained v7 after case 58. These results describe one learning trajectory with two
+inference seeds, not repeated independent training runs. Later skill versions did
+not consistently improve accuracy.
+
+The [comparison script](scripts/evaluation/compare_skills.py) generates a local
+report with per-seed scores, timing, actual GPU/replica/concurrency settings, and
+paths to audited runs. Clinical traces and generated skills stay local.
 
 ## Getting Started
 

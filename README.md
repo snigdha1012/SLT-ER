@@ -13,8 +13,8 @@ session; only the updated skills carry over, not previous conversations.
 We compare different kinds of feedback to see which help this loop produce
 useful skills and better diagnoses on unseen cases.
 
-**Status:** The interactive baseline and first sequential skill-learning experiment
-have been evaluated. See the results and limitations below.
+**Status:** Model baselines and skill checkpoints through 500 training cases have
+been evaluated. The continuation to 1,000 training cases is in progress.
 
 ## Feedback Conditions
 
@@ -44,8 +44,10 @@ quality is not scored.
 ## Experiment
 
 - **Data:** MIMIC-CDM, 2,400 cases covering appendicitis, cholecystitis,
-  diverticulitis, and pancreatitis. The saved split uses **100 training cases and
+  diverticulitis, and pancreatitis. The initial split uses **100 training cases and
   400 held-out cases**, with one admission per patient and no patient overlap.
+  The continuation expands training to 1,000 patients while preserving the original
+  training prefix and all 400 holdouts.
 - **Clinical task:** Read the patient history, request examination findings,
   laboratory tests, and imaging through tools, then return a diagnosis and
   proposed treatment. Gold diagnoses are revealed only after training answers
@@ -109,6 +111,24 @@ The continuation protocol expands to **1,000 training patients**: the first 100
 cases and the 400 holdouts stay fixed, learning continues from v7, and reflection
 context increases from 16K to 64K at case 101. Diagnosis settings stay unchanged.
 See [continuation and recovery commands](configs/README.md#extend-training-without-changing-the-holdout).
+
+Completed continuation checkpoints, evaluated on those same 400 holdouts:
+
+| Training cases | Library | Seed 0 | Seed 1 | Mean accuracy | Change vs baseline |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 250 | v55 | 86.75% | 87.00% | **86.875%** | **+6.375 pp** |
+| 500 | v137 | 84.00% | 87.00% | 85.500% | +5.000 pp |
+
+Both checkpoints passed artifact audits. The 250-case checkpoint had 3 and 6
+failed diagnosis sessions across the two seeds; the 500-case checkpoint had 4
+and 6. These remain in the 400-case denominator. An artifact audit verifies the
+recorded experiment, not that every agent session succeeded.
+
+More training has not produced monotonic improvement. This remains one learning
+trajectory, and the increase in reflection context at case 101 means the effects
+of additional cases and additional context have not been isolated. The 1,000-case
+checkpoint is not yet available. Per-run hardware and timing remain in the local
+comparison reports.
 
 ## Getting Started
 

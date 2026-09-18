@@ -8,6 +8,8 @@ from pathlib import Path
 from .data.archive import CDMArchive, sha256_file
 from .agent.inference import smoke_test
 from .data.splits import make_split
+from .data.extension import extend_training
+from .data.validation import validate_split
 from .agent.skills import snapshot
 from .experiments.inspect import list_runs, inspect_run
 from .experiments.config import load_config
@@ -36,6 +38,11 @@ def main() -> None:
     split.add_argument("--holdout", type=int, default=400)
     split.add_argument("--seed", type=int, default=42)
     split.add_argument("--output", type=Path, required=True)
+    extend = commands.add_parser("extend-split", help="Append training patients while preserving the old prefix and holdout")
+    extend.add_argument("archive", type=Path)
+    extend.add_argument("--split", type=Path, required=True)
+    extend.add_argument("--train", type=int, required=True)
+    extend.add_argument("--output", type=Path, required=True)
     smoke = commands.add_parser("smoke-inference", help="Test a local server with synthetic text")
     smoke.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
     smoke.add_argument("--model", default="Qwen/Qwen3.8-27B-FP8")
@@ -73,6 +80,16 @@ def main() -> None:
         result = {"manifest": str(args.output), "seed": args.seed,
                   "class_counts": {s: dict(Counter(c["pathology"] for c in result[s]))
                                    for s in ("train", "holdout")}}
+    elif args.command == "extend-split":
+        archive = CDMArchive(args.archive)
+        original = json.loads(args.split.read_text())
+        validate_split(archive, original)
+        result = extend_training(archive.index(), original, args.train)
+        result["extension"]["original_split_sha256"] = sha256_file(args.split)
+        validate_split(archive, result)
+        write_json(args.output, result)
+        result = {"manifest": str(args.output), "train": len(result["train"]), "holdout": len(result["holdout"]),
+                  "inherited_training_cases": len(original["train"]), "patient_overlap": 0}
     elif args.command == "snapshot-skills":
         result = snapshot(args.source, args.destination)
     else:

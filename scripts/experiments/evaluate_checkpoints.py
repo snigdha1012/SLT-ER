@@ -33,7 +33,7 @@ def main():
     parser.add_argument("--split", type=Path, default=Path("data/splits/pilot-seed42.json"))
     parser.add_argument("--config", type=Path, default=Path("configs/learning.toml"))
     parser.add_argument("--versions", nargs="+", type=int, required=True,
-                        help="Two or three representative nonempty versions, in chronological order")
+                        help="One to three frozen versions, in chronological order")
     parser.add_argument("--baseline-run", type=Path, required=True)
     parser.add_argument("--serving-manifest", type=Path, required=True)
     parser.add_argument("--endpoints", nargs="+", required=True)
@@ -43,8 +43,8 @@ def main():
     manifest = read(training / "manifest.json")
     audit = read(training / "audit.json")
     summary = read(training / "summary.json")
-    if audit["verified_training_cases"] != 100 or summary["training_cases"] != 100:
-        parser.error("Complete and audit all 100 training cases before evaluating holdouts")
+    if audit["verified_training_cases"] != summary["training_cases"] or summary["training_cases"] > len(manifest["cases"]):
+        parser.error("Pause training and audit its completed prefix before evaluating holdouts")
     if audit["manifest_sha256"] != sha256_file(training / "manifest.json"):
         parser.error("Training audit does not match its manifest")
     config = load_config(args.config)
@@ -54,8 +54,8 @@ def main():
     serving = read(args.serving_manifest)
     if not (baseline["settings"] == manifest["settings"] and baseline["model_revision"] == manifest["model_revision"] == config.model_revision):
         parser.error("Model and solve settings must match the existing baseline")
-    if baseline["split_sha256"] != manifest["split_sha256"] or manifest["split_sha256"] != sha256_file(args.split):
-        parser.error("All runs must use the same saved split")
+    if baseline["cases"] != read(args.split)["holdout"] or manifest["split_sha256"] != sha256_file(args.split):
+        parser.error("The training split must match and the original holdout cases must be unchanged")
     patch = read(args.baseline_run / "cases/0000/patch.yml")
     original_prompt = next(p["config"]["personaPrefix"] for p in patch if p.get("id") == "system-prompt")
     if (training / "solve-prompt.md").read_text().replace("{{max_steps}}", str(config.agent.max_steps)) != original_prompt:
@@ -68,8 +68,8 @@ def main():
         "run": str(args.baseline_run.resolve()), "accuracy": baseline_summary["accuracy"],
         "correct": baseline_summary["correct"], "cases": baseline_summary["cases"],
         "wall_seconds": baseline_timing["wall_seconds"], **hardware(baseline)}}
-    if not 2 <= len(args.versions) <= 3 or args.versions != sorted(set(args.versions)) or args.versions[0] <= 0:
-        parser.error("Select two or three distinct positive versions in chronological order")
+    if not 1 <= len(args.versions) <= 3 or args.versions != sorted(set(args.versions)) or args.versions[0] <= 0:
+        parser.error("Select one to three distinct positive versions in chronological order")
     seed = serving["engine_seed"]
     evaluations = training / "evaluations" / f"seed-{seed}"
     evaluations.mkdir(parents=True, exist_ok=True)
@@ -91,7 +91,27 @@ def main():
             entry["evaluate"] = True
             seen[digest] = f"after-{first['training_cases']:03d}"
         plan.append(entry)
+    prior_path = training / f"evaluation-seed{seed}.json"
+    prior = read(prior_path) if prior_path.exists() else []
+    reusable = {p["tree_sha256"]: p["result"] for p in prior if "result" in p}
+    parent = manifest.get("parent")
+    if parent:
+        inherited_path = Path(parent["path"]) / f"evaluation-seed{seed}.json"
+        if inherited_path.exists():
+            reusable.update({p["tree_sha256"]: p["result"] for p in read(inherited_path) if "result" in p})
     for checkpoint in plan:
+        if checkpoint.get("evaluate") and checkpoint["tree_sha256"] in reusable:
+            cached = reusable[checkpoint["tree_sha256"]]
+            cached_manifest, _, _ = read_run(Path(cached["run"]))
+            if cached_manifest.get("skill_manifest", {}).get("tree_sha256") != checkpoint["tree_sha256"]:
+                raise ValueError("Cached evaluation uses a different library")
+            if cached_manifest["serving"].get("engine_seed", 0) != seed or cached_manifest["model_revision"] != manifest["model_revision"]:
+                raise ValueError("Cached evaluation differs in model revision or seed")
+            if cached_manifest["cases"] != baseline["cases"] or cached_manifest["settings"] != baseline["settings"]:
+                raise ValueError("Cached evaluation differs in patients or solve settings")
+            checkpoint.pop("evaluate")
+            checkpoint["reuse"] = f"after-{checkpoint['training_cases']:03d}"
+            results[checkpoint["reuse"]] = cached
         if checkpoint.get("evaluate"):
             label = f"after-{checkpoint['training_cases']:03d}"
             output = evaluations / label
@@ -115,12 +135,14 @@ def main():
                               "cases": scored["cases"], "wall_seconds": timing["wall_seconds"], **hardware(saved)}
         key = checkpoint.get("reuse", f"after-{checkpoint['training_cases']:03d}")
         checkpoint["result"] = results[key]
-        (training / f"evaluation-seed{seed}.json").write_text(json.dumps(plan, indent=2) + "\n")
+        prior = [p for p in prior if p["version"] != checkpoint["version"]] + [checkpoint]
+        prior.sort(key=lambda p: p["version"])
+        (training / f"evaluation-seed{seed}.json").write_text(json.dumps(prior, indent=2) + "\n")
         print(json.dumps(checkpoint), flush=True)
     lines = ["# Skill checkpoint evaluation", "", "Same 400 holdouts; frozen libraries; no holdout feedback or updates.", "",
              "| Training cases | Skill version | Accuracy | Correct | Delta vs baseline | Seconds | GPUs | Replicas × TP | Workers/replica | Reused |",
              "| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- |"]
-    for checkpoint in plan:
+    for checkpoint in prior:
         r = checkpoint["result"]
         delta = (r["accuracy"] - baseline_summary["accuracy"]) * 100
         lines.append(f"| {checkpoint['training_cases']} | v{checkpoint['version']} | {r['accuracy']:.2%} | "

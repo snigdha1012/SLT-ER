@@ -105,6 +105,11 @@ The [comparison script](scripts/evaluation/compare_skills.py) generates a local
 report with per-seed scores, timing, actual GPU/replica/concurrency settings, and
 paths to audited runs. Clinical traces and generated skills stay local.
 
+A continuation to **1,000 training patients** is being prepared: the first 100
+cases and the 400 holdouts stay fixed, learning continues from v7, and reflection
+context increases from 16K to 64K at case 101. Diagnosis settings stay unchanged.
+See [continuation and recovery commands](configs/README.md#extend-training-without-changing-the-holdout).
+
 ## Getting Started
 
 ### Develop and test without a GPU

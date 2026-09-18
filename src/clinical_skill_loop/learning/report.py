@@ -46,7 +46,7 @@ def write_training_summary(root: Path, steps: list[dict], summary: dict) -> None
     created = [s for s in steps if s["update_status"] == "accepted"]
     wrong = [s for s in steps if not s["correct"]]
     candidates = []
-    for cutoff in (25, 50, 100):
+    for cutoff in (max(1, len(steps) // 4), max(1, len(steps) // 2), len(steps)):
         eligible = [s for s in steps if s["training_cases"] <= cutoff and s["version_after"] > 0]
         if eligible:
             version = eligible[-1]["version_after"]

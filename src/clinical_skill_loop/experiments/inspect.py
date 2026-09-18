@@ -21,6 +21,9 @@ def inspect_run(root: Path, case: int = 0, phase: str = "solve") -> dict:
     manifest = json.loads((root / "manifest.json").read_text())
     if not 0 <= case < len(manifest["cases"]):
         raise ValueError("Case position is outside this run")
+    phase_manifest = manifest
+    while phase_manifest.get("parent") and case < phase_manifest["parent"]["training_cases"]:
+        phase_manifest = phase_manifest["parent"]["manifest"]
     learning = manifest.get("experiment") == "sequential-skill-learning"
     directory = root / "steps" / f"{case:04d}" / phase if learning else root / "cases" / f"{case:04d}"
     if not learning and phase != "solve":
@@ -46,9 +49,9 @@ def inspect_run(root: Path, case: int = 0, phase: str = "solve") -> dict:
     result_path = directory / "result.json"
     result = json.loads(result_path.read_text()) if result_path.exists() else {}
     return {"run": str(root), "case_position": case, "phase": phase,
-            "settings": manifest["reflection_settings"] if learning and phase == "reflection" else manifest["settings"],
+            "settings": phase_manifest["reflection_settings"] if learning and phase == "reflection" else phase_manifest["settings"],
             "session": {name: result.get(name) for name in ("session_id", "status", "steps", "elapsed_seconds")},
-            "model_revision": manifest["model_revision"], "source_commit": manifest["source_commit"],
+            "model_revision": manifest["model_revision"], "source_commit": phase_manifest["source_commit"],
             "system_prompt": prompt, "exposed_tools": tools,
             "skills": {"mode": manifest.get("skills", "versioned-training-library"), "snapshots": skills, "load_attempts": skill_loads,
                        "working_directory": str(directory / "working-skills")},

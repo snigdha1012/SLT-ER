@@ -47,7 +47,9 @@ The diagnosis prompt is unchanged from the empty-skill baseline.
 ```
 
 Omit `--limit` for the full saved training partition. Use a new output directory;
-partial runs are retained, and automatic resume is deliberately not implemented.
+partial phases are retained. Use `--resume` with the same run arguments to recover
+committed progress; completed answers are reused, and interrupted phases are
+archived before retrying them in fresh sessions.
 The solver gets only the current patient observations and a frozen skill copy.
 After its answer is scored, a fresh reflection session of the same model receives
 feedback and can read the full current trajectory, current skills, and any earlier
@@ -91,3 +93,42 @@ seeds 0 and 1. Each seed writes separate evaluation directories and reports; emp
 and duplicate libraries reuse results. Record actual GPU counts, TP sizes, replicas,
 and workers with the serving manifest. The training cutoff number is not a skill
 version number.
+
+## Extend training without changing the holdout
+
+The continuation keeps the original training prefix, final library, and all prior
+training evidence. Additional patients follow the original seeded unused-patient
+order; none come from the frozen holdout.
+
+```bash
+.venv/bin/clinical-loop extend-split "$CDM_ARCHIVE" \
+  --split data/splits/pilot-seed42.json --train 1000 \
+  --output data/splits/train1000-holdout400-seed42.json
+
+.venv-harness/bin/python -m clinical_skill_loop.experiments.learning "$CDM_ARCHIVE" \
+  --split data/splits/train1000-holdout400-seed42.json \
+  --continue-from runs/feedback-gold-100-seed1 \
+  --feedback-config configs/feedback-64k.toml \
+  --serving-manifest /path/to/serving-manifest.json \
+  --output runs/feedback-gold-1000-seed1
+```
+
+The model server must support at least 65536 tokens (`MAX_MODEL_LEN=65536`).
+Diagnosis still uses the original 16384-token agent context; only reflection gets
+65536 tokens. Use a single worker for sequential training. The run manifest records
+the parent and the exact reflection-setting transition at case 101. Old logs and
+versions are copied without internal runtime environments; the original run is
+never edited. Versions continue from the parent's final version.
+
+For an interrupted continuation, repeat the same command with `--resume`. Source,
+prompts, data, model, seed, and serving settings must match. A restarted server may
+have new process IDs; its environment is recorded under `restarts/`. The committed
+case prefix is recovered from `step.json` records, not inferred from directory names.
+
+Use `--stop-after 250` to pause a planned 1000-case run at a committed checkpoint.
+Audit it with `scripts/evaluation/audit_learning.py RUN ARCHIVE --split SPLIT --partial`.
+Evaluate its current frozen version with both inference seeds; the holdout runner
+accepts an audited paused prefix and reuses exact matching libraries from earlier
+checkpoints or the parent run. Then resume with `--resume --stop-after 500`, and
+finally `--resume --stop-after 1000`. Pause training during evaluation so the same
+six-replica serving setup can be used. Holdout scores never enter training feedback.

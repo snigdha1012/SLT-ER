@@ -19,6 +19,7 @@ from ..learning.feedback import evidence_was_read, trajectory
 from ..learning.library import publish
 from ..learning.reflection import reflect
 from ..learning.report import write_index, write_diff, write_training_summary
+from ..learning.state import parent_state, inherit, committed_steps, preserve_incomplete
 from .config import load_config
 
 
@@ -55,8 +56,14 @@ def main() -> None:
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000/v1")
     parser.add_argument("--serving-manifest", type=Path, required=True)
     parser.add_argument("--limit", type=int, help="Pilot only; omit for all training cases")
+    parser.add_argument("--continue-from", type=Path, help="Audited parent run whose prefix and final skills are retained")
+    parser.add_argument("--stop-after", type=int, help="Pause after this cumulative case count without changing the planned split")
+    parser.add_argument("--resume", action="store_true", help="Recover this run using its committed step records")
+    parser.add_argument("--checkpoints", nargs="+", type=int, default=[0, 10, 25, 50, 100, 250, 500, 750, 1000])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.stop_after is not None and args.stop_after <= 0:
+        parser.error("--stop-after must be positive")
     solve, feedback = load_config(args.config), load_config(args.feedback_config)
     if (solve.agent.model, solve.model_revision) != (feedback.agent.model, feedback.model_revision):
         parser.error("This condition uses the same frozen model for solving and reflection")
@@ -69,9 +76,13 @@ def main() -> None:
             parser.error("Invalid training limit")
         cases = cases[:args.limit]
     root = args.output.resolve()
-    if (root / "manifest.json").exists():
-        parser.error("Use a new run directory; interrupted runs remain intact for inspection")
+    exists = (root / "manifest.json").exists()
+    if exists != args.resume:
+        parser.error("Use --resume for an existing run, or a new directory for a new run")
+    parent = parent_state(args.continue_from, cases, asdict(solve.agent), solve.model_revision, solve.prompt_template) if args.continue_from else None
     root.mkdir(parents=True, exist_ok=True)
+    if parent and parent["manifest"]["archive_sha256"] != split["archive_sha256"]:
+        raise ValueError("Continuation archive differs from its parent")
     source = Path(__file__).resolve().parents[1]
     manifest = {"schema_version": 1, "experiment": "sequential-skill-learning", "partition": "train",
                 "cases": cases, "feedback": "score-gold-trajectory", "history": "all-completed-training-cases",
@@ -88,25 +99,66 @@ def main() -> None:
                                   if p.is_file() and "__pycache__" not in p.parts},
                 "serving": json.loads(args.serving_manifest.read_text()),
                 "metric": "single-final-JSON-primary-diagnosis-v2", "started_unix": time.time()}
-    write_json(root / "manifest.json", manifest)
+    if parent:
+        manifest["parent"] = parent
+        manifest["reflection_transition"] = {"starts_at_case": parent["training_cases"] + 1,
+            "previous_settings": parent["manifest"]["reflection_settings"], "current_settings": asdict(feedback.agent)}
+    if args.resume:
+        saved = json.loads((root / "manifest.json").read_text())
+        ignored = {"started_unix", "source_commit", "serving"}
+        if {k: v for k, v in saved.items() if k not in ignored} != {k: v for k, v in manifest.items() if k not in ignored}:
+            raise ValueError("Resume source, data, prompt, or configuration differs from the saved run")
+        stable_serving = ("packages", "driver", "model_manifest", "engine_seed", "generation_defaults", "gpu_count", "replicas", "tensor_parallel_sizes")
+        if any(saved["serving"].get(k) != manifest["serving"].get(k) for k in stable_serving):
+            raise ValueError("Resume serving model, seed, software, or hardware differs")
+        def server_settings(serving):
+            return [{k: v for k, v in server.items() if k != "pid"} for server in serving["servers"]]
+        if server_settings(saved["serving"]) != server_settings(manifest["serving"]):
+            raise ValueError("Resume model-server arguments or GPU assignments differ")
+        restarts = root / "restarts"
+        restarts.mkdir(exist_ok=True)
+        write_json(restarts / f"{time.time_ns()}.json", {"time_unix": time.time(), "serving": manifest["serving"]})
+        manifest = saved
+    else:
+        if parent:
+            inherit(args.continue_from.resolve(), root)
+        write_json(root / "manifest.json", manifest)
     (root / "solve-prompt.md").write_text(solve.prompt_template)
     (root / "reflection-prompt.md").write_text(feedback.prompt_template)
     (root / "config.toml").write_bytes(args.config.read_bytes())
     (root / "feedback.toml").write_bytes(args.feedback_config.read_bytes())
-    empty = root / "empty-skills"
-    empty.mkdir()
     versions = root / "skills"
-    initial = snapshot(empty, versions / "v0")
-    version, steps, predictions, completed = 0, [], [], []
+    if not (versions / "v0").exists():
+        empty = root / "empty-skills"
+        empty.mkdir(exist_ok=True)
+        snapshot(empty, versions / "v0")
+    initial = verify_snapshot(versions / "v0")
+    steps = committed_steps(root)
+    if len(steps) > len(cases):
+        raise ValueError("Saved progress exceeds the requested training partition")
+    version = steps[-1]["version_after"] if steps else 0
+    completed = [root / "steps" / f"{i:04d}/solve" for i in range(len(steps))]
+    predictions = [json.loads((directory / "prediction.json").read_text()) for directory in completed]
     repository = ObservationRepository(archive)
     started = time.monotonic()
-    for position, case in enumerate(cases):
+    inherited_count = parent["training_cases"] if parent else 0
+    stop_at = min(args.stop_after or len(cases), len(cases))
+    if stop_at < len(steps):
+        parser.error("--stop-after precedes already committed progress")
+    for position in range(len(steps), stop_at):
+        case = cases[position]
         step_start = time.monotonic()
         step_root = root / "steps" / f"{position:04d}"
         library = versions / f"v{version}" / "skills"
         directory = step_root / "solve"
-        result = run_case(repository.get(case["admission_id"]), directory, args.endpoint,
-                          solve.agent, solve.prompt_template, skill_source=library)
+        if (directory / "result.json").exists():
+            result = json.loads((directory / "result.json").read_text())
+            if result["skill_hash_before"] != verify_snapshot(versions / f"v{version}")["tree_sha256"]:
+                raise ValueError("Recovered solve used a different skill version")
+        else:
+            preserve_incomplete(directory)
+            result = run_case(repository.get(case["admission_id"]), directory, args.endpoint,
+                              solve.agent, solve.prompt_template, skill_source=library)
         result.update(position=position, admission_id=case["admission_id"], expected_label=case["pathology"])
         result["score"] = score_response(result["final_response"], case["pathology"])
         if result["status"] != "completed":
@@ -118,8 +170,13 @@ def main() -> None:
         predictions.append(result)
         record = {"position": position, "training_cases": position + 1, "version_before": version,
                   "correct": result["score"]["correct"], "solve_status": result["status"]}
-        reflection = reflect(step_root / "reflection", args.endpoint, feedback.agent,
-                             feedback.prompt_template, completed, library)
+        reflection_root = step_root / "reflection"
+        if (reflection_root / "result.json").exists():
+            reflection = json.loads((reflection_root / "result.json").read_text())
+        else:
+            preserve_incomplete(reflection_root)
+            reflection = reflect(reflection_root, args.endpoint, feedback.agent,
+                                 feedback.prompt_template, completed, library)
         record["reflection_status"] = reflection["status"]
         try:
             if reflection["status"] != "completed":
@@ -144,22 +201,25 @@ def main() -> None:
             record.update(update_status="rejected", rejection_reason=str(exc))
             skill_manifest = json.loads((versions / f"v{version}/manifest.json").read_text())
         record.update(version_after=version, tree_sha256=skill_manifest["tree_sha256"],
-                      elapsed_seconds=round(time.monotonic() - step_start, 3))
+                      elapsed_seconds=round(max(time.monotonic() - step_start, result["elapsed_seconds"] + reflection["elapsed_seconds"]), 3))
         write_diff(library, versions / f"v{version}/skills", step_root / "skills.diff")
         steps.append(record)
         write_json(step_root / "step.json", record)
         write_json(root / "steps.json", steps)
         write_index(root, steps)
         print(json.dumps(record), flush=True)
-    cutoffs = [n for n in [0, 10, 25, 50, 100] if n <= len(cases)]
-    if args.limit and len(cases) not in cutoffs:
-        cutoffs.append(len(cases))
+    completed_count = len(steps)
+    cutoffs = sorted({n for n in args.checkpoints if 0 <= n <= completed_count} | {0, completed_count})
     write_json(root / "checkpoints.json", checkpoint_plan(steps, initial["tree_sha256"], cutoffs))
     summary = summarize(predictions)
-    summary.update(training_cases=len(cases), skill_versions=version,
+    summary.update(training_cases=completed_count, planned_training_cases=len(cases),
+                   training_complete=completed_count == len(cases), skill_versions=version,
                    accepted_updates=sum(s["update_status"] == "accepted" for s in steps),
                    rejected_updates=sum(s["update_status"] == "rejected" for s in steps),
-                   elapsed_seconds=round(time.monotonic() - started, 3), finished_unix=time.time())
+                   elapsed_seconds=round(sum(s["elapsed_seconds"] for s in steps), 3),
+                   inherited_training_cases=inherited_count, new_training_cases=completed_count - inherited_count,
+                   new_phase_rejected_updates=sum(s["update_status"] == "rejected" for s in steps[inherited_count:]),
+                   session_elapsed_seconds=round(time.monotonic() - started, 3), finished_unix=time.time())
     write_json(root / "summary.json", summary)
     write_training_summary(root, steps, summary)
     print(json.dumps(summary, indent=2), flush=True)

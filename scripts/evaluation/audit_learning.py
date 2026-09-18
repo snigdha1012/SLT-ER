@@ -31,6 +31,7 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--split", type=Path, default=Path("data/splits/pilot-seed42.json"))
+    parser.add_argument("--partial", action="store_true", help="Audit a deliberately paused contiguous training prefix")
     args = parser.parse_args()
     root = args.run.resolve()
     manifest, steps = read(root / "manifest.json"), read(root / "steps.json")
@@ -38,14 +39,27 @@ def main():
     validate_split(archive, split)
     verify_sources(manifest)
     assert manifest["partition"] == "train"
-    assert manifest["cases"] == split["train"][:len(steps)]
-    assert len(steps) == len(manifest["cases"])
+    assert manifest["cases"] == split["train"][:len(manifest["cases"])]
+    assert 0 < len(steps) <= len(manifest["cases"])
+    if not args.partial:
+        assert len(steps) == len(manifest["cases"])
     assert manifest["split_sha256"] == sha256_file(args.split)
     if "prompt_sha256" in manifest:
         assert sha256_file(root / "solve-prompt.md") == manifest["prompt_sha256"]
         assert sha256_file(root / "reflection-prompt.md") == manifest["reflection_prompt_sha256"]
         assert sha256_file(root / "config.toml") == manifest["config_sha256"]
         assert sha256_file(root / "feedback.toml") == manifest["feedback_config_sha256"]
+    parent = manifest.get("parent")
+    inherited = parent["training_cases"] if parent else 0
+    if parent:
+        assert sha256_file(root / "parent-manifest.json") == parent["manifest_sha256"]
+        assert sha256_file(root / "parent-audit.json") == parent["audit_sha256"]
+        assert read(root / "parent-manifest.json") == parent["manifest"]
+        parent_audit = read(root / "parent-audit.json")
+        assert parent_audit["verified_training_cases"] == inherited
+        for relative, digest in parent_audit["artifact_sha256"].items():
+            assert sha256_file(root / relative) == digest, relative
+        verify_sources(parent["manifest"])
     repository = ObservationRepository(archive)
     sessions, results, hashes = set(), [], {}
     version = 0
@@ -53,6 +67,17 @@ def main():
         directory = root / "steps" / f"{position:04d}"
         assert step == read(directory / "step.json") and step["position"] == position
         assert step["version_before"] == version
+        if position < inherited:
+            version = step["version_after"]
+            result = read(directory / "solve/prediction.json")
+            assert result["expected_label"] == case["pathology"] and result["admission_id"] == case["admission_id"]
+            results.append(result)
+            for phase in ("solve", "reflection"):
+                session = read(directory / phase / "result.json")["session_id"]
+                assert session not in sessions
+                sessions.add(session)
+            assert verify_snapshot(root / f"skills/v{version}")["tree_sha256"] == step["tree_sha256"]
+            continue
         before = verify_snapshot(root / f"skills/v{version}")
         solve, reflection = directory / "solve", directory / "reflection"
         result = read(solve / "prediction.json")
@@ -110,15 +135,22 @@ def main():
         for path in directory.rglob("*"):
             if path.is_file() and "home" not in path.parts and "workspace" not in path.parts:
                 hashes[str(path.relative_to(root))] = sha256_file(path)
+    if parent:
+        hashes.update(read(root / "parent-audit.json")["artifact_sha256"])
     stored = read(root / "summary.json")
     assert all(stored[k] == v for k, v in summarize(results).items())
     plan = read(root / "checkpoints.json")
     assert plan == checkpoint_plan(steps, verify_snapshot(root / "skills/v0")["tree_sha256"], [p["training_cases"] for p in plan])
-    report = {"verified_training_cases": len(steps), "unique_agent_sessions": len(sessions),
+    report = {"verified_training_cases": len(steps), "planned_training_cases": len(manifest["cases"]),
+              "training_complete": len(steps) == len(manifest["cases"]), "unique_agent_sessions": len(sessions),
               "skill_versions": version, "accepted_updates": stored["accepted_updates"],
               "rejected_updates": stored["rejected_updates"], "manifest_sha256": sha256_file(root / "manifest.json"),
               "artifact_sha256": hashes}
     (root / "audit.json").write_text(json.dumps(report, indent=2) + "\n")
+    checkpoint = root / "checkpoints" / f"after-{len(steps):04d}"
+    checkpoint.mkdir(parents=True, exist_ok=True)
+    for name in ("summary.json", "audit.json", "checkpoints.json"):
+        (checkpoint / name).write_bytes((root / name).read_bytes())
     print(json.dumps({k: v for k, v in report.items() if k != "artifact_sha256"}, indent=2))
 
 

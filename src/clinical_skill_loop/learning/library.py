@@ -2,10 +2,10 @@
 
 import json
 import re
-import shutil
+import tempfile
 from pathlib import Path
 
-from ..agent.skills import snapshot
+from ..agent.skills import snapshot, verify_snapshot
 
 MAX_SKILLS = 12
 MAX_LIBRARY_BYTES = 32000
@@ -56,11 +56,16 @@ def apply_proposal(source: Path, destination: Path, proposal: dict) -> None:
 
 def publish(staged: Path, versions: Path, current: int) -> tuple[int, dict]:
     """Increment the version only when the validated content actually changed."""
-    candidate = versions / "candidate"
-    manifest = snapshot(staged, candidate)
-    previous = json.loads((versions / f"v{current}/manifest.json").read_text())
-    if manifest == previous:
-        shutil.rmtree(candidate)
-        return current, manifest
-    candidate.rename(versions / f"v{current + 1}")
-    return current + 1, manifest
+    with tempfile.TemporaryDirectory(prefix=".publish-", dir=versions) as temporary:
+        candidate = Path(temporary) / "snapshot"
+        manifest = snapshot(staged, candidate)
+        previous = verify_snapshot(versions / f"v{current}")
+        if manifest == previous:
+            return current, manifest
+        destination = versions / f"v{current + 1}"
+        if destination.exists():
+            if verify_snapshot(destination) != manifest:
+                raise ValueError("Existing next version differs from recovered publication")
+        else:
+            candidate.rename(destination)
+        return current + 1, manifest

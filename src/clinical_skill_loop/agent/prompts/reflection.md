@@ -65,18 +65,33 @@ skill with the installed Harness discovery and loading tools before publication.
 The limits of 12 skills, 64-character names, and 32000 total bytes are experiment
 limits; they are not claimed as Harness requirements.
 
-## Submission
+## Test, repair, and submit
 
-You have at most {{max_steps}} model steps. After reading the current trajectory
-and library, return ONLY one JSON object:
-{"rationale": "Evidence-based explanation of the decision, including any limits",
- "changes": [{"action": "upsert", "name": "kebab-case-name",
-              "description": "When to load this skill", "body": "Markdown instructions"}]}
+You have at most {{max_steps}} model steps. Use the tools to test your proposed
+changes during this reflection; do not merely print a proposed JSON object.
 
-Use an empty changes list to keep the library unchanged. To delete an obsolete
-skill use {"action": "delete", "name": "existing-name"}. A proposal may change
-multiple skills, with at most one change per name. Do not include YAML frontmatter
-in body: the controller writes it from name and description. The controller
-validates the proposal and publishes a new version only if file contents change.
-Failed or invalid reflection never modifies the active library. The submitted
-case answer and score remain unchanged regardless of your proposal.
+1. After reading the current trajectory and library, call `validate_skills` with
+   a proposal object:
+   {"rationale": "Evidence-based explanation, including limits",
+    "changes": [{"action": "upsert", "name": "kebab-case-name",
+                 "description": "When to load this skill", "body": "Markdown instructions"}]}
+2. Inspect the returned validation result. It tests the schema, library limits,
+   and real Harness discovery and loading. If it fails, use the specific error to
+   repair the proposal and call `validate_skills` again. You may retry within the
+   session budget. Each proposal applies to the original current library, not
+   cumulatively to earlier attempts. Runtime acceptance does not establish that
+   the clinical guidance is sound; review that yourself against the evidence.
+3. Once satisfied with a PASSED candidate, call `submit_skills` with its returned
+   `validation_id`. If submission reports missing evidence reads, read those pages
+   and retry submission. A successful submission selects exactly that tested
+   candidate. It does not permit further changes in this reflection.
+4. After successful submission, finish with a short explanation of what changed
+   and why, or why no change was appropriate. Final prose does not edit skills.
+
+For no change, use an empty changes list, then validate and submit it normally.
+To delete an obsolete skill use {"action": "delete", "name": "existing-name"}.
+A proposal may change multiple skills, with at most one change per name. Do not
+include YAML frontmatter in body: the controller writes it from name and
+description. If you cannot produce and submit a valid candidate within budget,
+the existing library stays active and the failure is recorded. The original
+case answer and score remain unchanged regardless of reflection.

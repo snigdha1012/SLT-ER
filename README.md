@@ -51,7 +51,8 @@ quality is not scored.
   proposed treatment. Gold diagnoses are revealed only after training answers
   are submitted; holdout sessions never receive them.
 - **Training:** Process 100 cases in the saved order. Solve → score → reflect →
-  validate any skill changes, then start the next case in a fresh session.
+  test proposed skill changes through agent-callable validation tools, repair
+  failures, submit a passing candidate, then start the next case in a fresh session.
   Unchanged libraries retain their version; only actual content changes create
   a new version.
 - **Evaluation:** Freeze libraries after **10, 25, 50, and 100 training cases**,
@@ -191,8 +192,9 @@ runs/<learning-experiment>/
   steps/0000/
     solve/                 Prompt, tools.json, events, trajectory, score, skill copies
     reflection/            Prompt, tools.json, events, evidence reads, final proposal
-    proposal.json          Parsed proposed changes, when valid JSON
-    skill-validation/      Real Harness discovery/load check with a synthetic model
+    proposal.json          The validated proposal selected for publication
+    reflection/attempts/   Every candidate, validation error, and Harness load test
+    reflection/selected.json  The exact passing candidate submitted by the agent
     step.json              Accepted, unchanged, or rejected update and reason
     skills.diff            Exact difference between active versions
 ```

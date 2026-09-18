@@ -58,7 +58,11 @@ session. Reflection state does not leak into it.
 Skills use the official [Harness filesystem format](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md)
 and [native skill loader](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/tool-skill/README.md):
 `<name>/SKILL.md`, YAML `name` and `description`, then Markdown instructions.
-The controller writes the frontmatter from the structured proposal; a deterministic
+The agent calls `validate_skills` to test a candidate and receives concrete errors
+it can repair in the same session. Once validation passes, it calls `submit_skills`
+with the returned validation ID. All attempts are saved, and the active library
+stays unchanged until reflection completes. Retries share the reflection step
+and time budgets. The controller writes frontmatter from the proposal; a deterministic
 synthetic server then drives the **installed Harness runtime** to discover and load
 each skill before publication. This validates compatibility, not clinical advice.
 The 12-skill / 32000-byte library cap and 64-character name limit are experiment

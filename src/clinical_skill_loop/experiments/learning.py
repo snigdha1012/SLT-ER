@@ -8,15 +8,14 @@ from dataclasses import asdict
 from pathlib import Path
 
 from ..agent.harness import run_case
-from ..agent.skills import snapshot
+from ..agent.skills import snapshot, verify_snapshot
 from ..agent.tools import ObservationRepository
 from ..data.archive import CDMArchive, sha256_file
 from ..data.validation import validate_split
 from ..evaluation.diagnosis import score_response, summarize
 from ..learning.feedback import evidence_was_read, trajectory
-from ..learning.library import apply_proposal, publish
+from ..learning.library import publish
 from ..learning.reflection import reflect
-from ..learning.validation import validate_runtime
 from ..learning.report import write_index, write_diff
 from .config import load_config
 
@@ -120,13 +119,19 @@ def main() -> None:
                 raise ValueError("Reflection did not complete")
             if not evidence_was_read(step_root / "reflection/access.jsonl", position, len(text)):
                 raise ValueError("Reflection did not read the complete current trajectory and library")
-            proposal = json.loads(reflection["final_response"])
+            selected_path = step_root / "reflection/selected.json"
+            if not selected_path.exists():
+                raise ValueError("No validated proposal submitted through submit_skills")
+            selected = json.loads(selected_path.read_text())
+            attempt = step_root / "reflection/attempts" / selected["validation_id"]
+            skill_manifest = verify_snapshot(attempt / "snapshot")
+            if skill_manifest["tree_sha256"] != selected["tree_sha256"]:
+                raise ValueError("Submitted skill snapshot changed")
+            proposal = json.loads((attempt / "proposal.json").read_text())
             write_json(step_root / "proposal.json", proposal)
-            staged = step_root / "proposed-skills"
-            apply_proposal(library, staged, proposal)
-            validation = validate_runtime(staged, step_root / "skill-validation")
-            write_json(step_root / "skill-validation.json", validation)
-            version, skill_manifest = publish(staged, versions, version)
+            record["validation_id"] = selected["validation_id"]
+            record["validation_attempts"] = len(list((step_root / "reflection/attempts").iterdir()))
+            version, skill_manifest = publish(attempt / "snapshot/skills", versions, version)
             record["update_status"] = "accepted" if version != record["version_before"] else "unchanged"
         except (ValueError, TypeError) as exc:
             record.update(update_status="rejected", rejection_reason=str(exc))

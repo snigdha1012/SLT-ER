@@ -21,7 +21,8 @@ def write_index(root: Path, steps: list[dict]) -> None:
                      f"[prompt]({prefix}/solve/prompt.md), [tools]({prefix}/solve/tools.json), "
                      f"[trace]({prefix}/solve/trajectory.json), [score]({prefix}/solve/prediction.json) | "
                      f"[prompt]({prefix}/reflection/prompt.md), [tools]({prefix}/reflection/tools.json), "
-                     f"[trace]({prefix}/reflection/events.jsonl), [decision]({prefix}/reflection/result.json) | "
+                     f"[trace]({prefix}/reflection/events.jsonl), [decision]({prefix}/reflection/result.json), "
+                     f"[attempts]({prefix}/reflection/attempts/) | "
                      f"[diff]({prefix}/skills.diff) |")
     lines.extend(["", "## Checkpoints", "", "[Evaluation plan](checkpoints.json)", "",
                   "Empty libraries reuse the existing baseline; duplicate library hashes share one holdout evaluation.", ""])

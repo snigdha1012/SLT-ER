@@ -8,7 +8,8 @@ from ..agent.harness import run_session
 from ..agent.patch import baseline_patch
 from ..agent.settings import HarnessSettings
 
-REFLECTION_TOOLS = {"mcp__feedback__read_case", "mcp__feedback__read_library", "mcp__feedback__list_history"}
+REFLECTION_TOOLS = {"mcp__feedback__read_case", "mcp__feedback__read_library", "mcp__feedback__list_history",
+                    "mcp__feedback__validate_skills", "mcp__feedback__submit_skills"}
 
 
 def reflection_patch(root, endpoint, settings, prompt):
@@ -31,6 +32,7 @@ def reflect(root: Path, endpoint: str, settings: HarnessSettings, prompt: str,
     message = (f"Reflect on completed training case at position {len(cases) - 1}. "
                "First read its full trajectory and the current library using the feedback tools. "
                "Library limits: 12 skills, 32000 UTF-8 bytes total. "
+               "Use validate_skills and submit_skills to submit your decision, including no-change decisions. "
                "The score and gold diagnosis follow:\n" + json.dumps(prediction, indent=2))
     return run_session(root, endpoint, settings, prompt, message,
                        patch_factory=reflection_patch, allowed_tools=REFLECTION_TOOLS)

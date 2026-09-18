@@ -69,11 +69,13 @@ def evidence_was_read(access_log: Path, position: int, length: int) -> bool:
 
 def main() -> None:
     from mcp.server.fastmcp import FastMCP
+    from .workshop import SkillWorkshop
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("context", type=Path)
     args = parser.parse_args()
     reader = FeedbackReader(json.loads(args.context.read_text()), args.context.parent / "access.jsonl")
+    workshop = SkillWorkshop(reader.context, args.context.parent)
     mcp = FastMCP("training-feedback")
 
     @mcp.tool()
@@ -93,6 +95,24 @@ def main() -> None:
     def list_history() -> list[dict]:
         """List all completed training cases available for optional review."""
         return reader.list_history()
+
+    @mcp.tool()
+    def validate_skills(proposal: dict) -> dict:
+        """Test a proposed library change without publishing it. Proposal has rationale
+        and changes (upsert: action/name/description/body; delete: action/name).
+        Returns format errors or real Harness discovery/loading results. On failure,
+        fix the proposal and call again. Empty changes means keep the current library.
+        Each call applies to the current library, not the preceding candidate.
+        """
+        return workshop.validate_skills(proposal)
+
+    @mcp.tool()
+    def submit_skills(validation_id: str) -> dict:
+        """Select a successfully tested candidate for publication when reflection finishes.
+        Read the full current trajectory and library first. A rejected submission
+        can be repaired and retried. Only one successful submission is allowed.
+        """
+        return workshop.submit_skills(validation_id)
 
     mcp.run(transport="stdio")
 

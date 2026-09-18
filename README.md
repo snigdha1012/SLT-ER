@@ -13,8 +13,33 @@ session; only the updated skills carry over, not previous conversations.
 We compare different kinds of feedback to see which help this loop produce
 useful skills and better diagnoses on unseen cases.
 
-**Status:** The interactive baseline is implemented and evaluated. The feedback
-and skill-update loop is planned, not yet implemented.
+**Status:** The interactive baseline is evaluated. The first sequential learning
+condition is implemented; runtime validation and the initial experiment are in progress.
+
+## Feedback Conditions
+
+Each condition starts with an empty skill library and uses a separate training run.
+The checkboxes mark completed experiments, not just available code.
+
+- [ ] **Score + gold diagnosis + full trajectory** — the first experiment. After
+  submitting an answer, the agent reads its score, the correct diagnosis, all
+  actions and observations, and its current skills. Earlier training logs are
+  available for optional review. It decides whether to revise the library.
+- [ ] **Correct/incorrect only** — remove the gold diagnosis to measure how much
+  the answer supervision contributes.
+- [ ] **Gold diagnosis with explanation** — add an explanation of the decisive
+  evidence and the error, where a reliable explanation is available.
+- [ ] **Solved examples or clinical guidelines** — provide reference material
+  during reflection, with its provenance recorded.
+- [ ] **Stronger-model critique** — use a separate, stronger model to identify
+  specific reasoning or tool-use errors.
+- [ ] **Process and cost feedback** — additionally assess tool selection,
+  unsupported claims, redundant actions, tokens, or latency. Report these
+  separately from diagnosis accuracy before combining rewards.
+
+The first condition is supervised feedback, not just a scalar reward. Its scalar
+score remains **1 for a correct primary diagnosis and 0 otherwise**; treatment
+quality is not scored.
 
 ## Experiment
 
@@ -23,16 +48,17 @@ and skill-update loop is planned, not yet implemented.
   400 held-out cases**, with one admission per patient and no patient overlap.
 - **Clinical task:** Read the patient history, request examination findings,
   laboratory tests, and imaging through tools, then return a diagnosis and
-  proposed treatment. Hidden answers stay with the evaluator.
-- **Feedback comparison:** Begin with correct/incorrect feedback; later compare
-  solved examples, clinical guidelines, and stronger-model feedback. Each
-  condition gets a separate skill library.
-- **Evaluation:** Test saved skill versions on the same holdout, without feedback
-  or updates. Measure accuracy over training and inspect how the skills change.
+  proposed treatment. Gold diagnoses are revealed only after training answers
+  are submitted; holdout sessions never receive them.
+- **Training:** Process 100 cases in the saved order. Solve → score → reflect →
+  validate any skill changes, then start the next case in a fresh session.
+  Unchanged libraries retain their version; only actual content changes create
+  a new version.
+- **Evaluation:** Freeze libraries after **10, 25, 50, and 100 training cases**,
+  then test each distinct library on the same 400 holdouts without updates.
+  Identical libraries share an evaluation. The empty library reuses the existing
+  baseline. Holdout cases can run concurrently; training cases cannot.
   Holdout errors must not guide skill revisions.
-
-The current code supports case execution, scoring, skill snapshots, and artifact
-auditing. Reflection and skill revision are the next implementation steps.
 
 ## Baseline Results
 
@@ -106,7 +132,9 @@ are **not included in this repository**.
 
 | What you want to inspect or change | Where |
 | --- | --- |
-| Default system prompt | [agent/prompts/system.md](src/clinical_skill_loop/agent/prompts/system.md) |
+| Diagnosis system prompt | [agent/prompts/system.md](src/clinical_skill_loop/agent/prompts/system.md) |
+| Skill-update system prompt | [agent/prompts/reflection.md](src/clinical_skill_loop/agent/prompts/reflection.md) |
+| Learning and reflection settings | [configs/learning.toml](configs/learning.toml), [configs/feedback.toml](configs/feedback.toml) |
 | Model, revision, reasoning mode, solve budgets | [configs/baseline.toml](configs/baseline.toml); [configuration usage](configs/README.md) |
 | Clinical tool behavior and descriptions | [agent/tools.py](src/clinical_skill_loop/agent/tools.py), [agent/mcp.py](src/clinical_skill_loop/agent/mcp.py) |
 | Tool allowlist and Harness plugins | [agent/patch.py](src/clinical_skill_loop/agent/patch.py) |
@@ -148,7 +176,28 @@ The earlier baselines retain their original layout: use `inspect-run` to read th
 prompt from `patch.yml`. Their server/console logs remain under `artifacts/`;
 seed-1 logs are in `artifacts/repeats/<experiment>/`. New repeat runs keep those
 logs inside `runs/<experiment>/logs/`. Current baseline skill snapshots are empty;
-the code does not yet produce learned skill versions.
+sequential learning saves versioned libraries in its own experiment directory.
+
+Learning runs additionally provide a linked **`index.md`** for browsing:
+
+```text
+runs/<learning-experiment>/
+  index.md                 Links to every case, prompt, tool catalog, and skill diff
+  solve-prompt.md           Fixed diagnosis prompt for this run
+  reflection-prompt.md      Fixed skill-update prompt for this run
+  steps.json               Case order and skill version before/after each reflection
+  checkpoints.json         Cutoffs, library hashes, and evaluation reuse
+  skills/vN/               Version manifest and complete skill files
+  steps/0000/
+    solve/                 Prompt, tools.json, events, trajectory, score, skill copies
+    reflection/            Prompt, tools.json, events, evidence reads, final proposal
+    proposal.json          Parsed proposed changes, when valid JSON
+    skill-validation/      Real Harness discovery/load check with a synthetic model
+    step.json              Accepted, unchanged, or rejected update and reason
+    skills.diff            Exact difference between active versions
+```
+
+See [learning configuration and commands](configs/README.md#sequential-skill-learning).
 
 ## Code Structure
 
@@ -157,7 +206,8 @@ configs/                      Editable experiment settings
 src/clinical_skill_loop/
   agent/                      Prompts, tools, Harness integration, skill snapshots
   data/                       Archive reading, patient splits, split validation
-  experiments/                Configuration, batch execution, run inspection
+  learning/                   Reflection evidence and skill version publication
+  experiments/                Configuration, sequential learning, batch execution, run inspection
   evaluation/                 Diagnosis scoring and artifact/source verification
   resources/                  Upstream tool mappings and attribution
   cli.py                      Inspect configuration/runs and prepare data

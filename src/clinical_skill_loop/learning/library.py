@@ -1,0 +1,66 @@
+"""Validate skill proposals and publish content-addressed, immutable snapshots."""
+
+import json
+import re
+import shutil
+from pathlib import Path
+
+from ..agent.skills import snapshot
+
+MAX_SKILLS = 12
+MAX_LIBRARY_BYTES = 32000
+
+
+def apply_proposal(source: Path, destination: Path, proposal: dict) -> None:
+    """Stage a validated proposal. Never modify the source library."""
+    if not isinstance(proposal, dict) or set(proposal) != {"rationale", "changes"}:
+        raise ValueError("Expected rationale and changes")
+    if not isinstance(proposal["rationale"], str) or not proposal["rationale"].strip():
+        raise ValueError("Reflection must explain its decision")
+    changes = proposal["changes"]
+    if not isinstance(changes, list) or len(changes) > MAX_SKILLS * 2:
+        raise ValueError("Invalid changes list")
+    contents = {p.parent.name: p.read_text(encoding="utf-8") for p in source.glob("*/SKILL.md")}
+    seen = set()
+    for change in changes:
+        if not isinstance(change, dict):
+            raise ValueError("Each change must be an object")
+        name = change.get("name")
+        if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
+            raise ValueError("Invalid skill name")
+        if name in seen:
+            raise ValueError("Duplicate skill change")
+        seen.add(name)
+        if change.get("action") == "delete" and set(change) == {"action", "name"}:
+            if name not in contents:
+                raise ValueError("Cannot delete a missing skill")
+            del contents[name]
+        elif change.get("action") == "upsert" and set(change) == {"action", "name", "description", "body"}:
+            description, body = change["description"], change["body"]
+            if not isinstance(description, str) or not 1 <= len(description.strip()) <= 500:
+                raise ValueError("Invalid skill description")
+            if not isinstance(body, str) or not body.strip() or body.lstrip().startswith("---"):
+                raise ValueError("Provide a nonempty Markdown body without frontmatter")
+            contents[name] = (f"---\nname: {name}\ndescription: {json.dumps(description.strip(), ensure_ascii=True)}\n---\n\n"
+                              + body.strip() + "\n")
+        else:
+            raise ValueError("Invalid skill operation")
+    if len(contents) > MAX_SKILLS or sum(len(t.encode()) for t in contents.values()) > MAX_LIBRARY_BYTES:
+        raise ValueError("Library exceeds 12 skills or 32000 bytes")
+    destination.mkdir(parents=True, exist_ok=False)
+    for name, body in contents.items():
+        directory = destination / name
+        directory.mkdir()
+        (directory / "SKILL.md").write_text(body, encoding="utf-8")
+
+
+def publish(staged: Path, versions: Path, current: int) -> tuple[int, dict]:
+    """Increment the version only when the validated content actually changed."""
+    candidate = versions / "candidate"
+    manifest = snapshot(staged, candidate)
+    previous = json.loads((versions / f"v{current}/manifest.json").read_text())
+    if manifest == previous:
+        shutil.rmtree(candidate)
+        return current, manifest
+    candidate.rename(versions / f"v{current + 1}")
+    return current + 1, manifest

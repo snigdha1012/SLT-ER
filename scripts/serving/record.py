@@ -21,6 +21,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--no-thinking", action="store_true")
     parser.add_argument("--engine-seed", type=int, default=0)
+    parser.add_argument("--gpu-ids", nargs="+", default=list("012345"),
+                        help="Expected physical GPU sets, one per replica (e.g. 0 1 or 0,1)")
     args = parser.parse_args()
     model_manifest = json.loads(args.model_manifest.read_text())
     servers = []
@@ -43,8 +45,11 @@ def main():
                             'gpu_ids': env['CUDA_VISIBLE_DEVICES'], 'cuda_home': env.get('CUDA_HOME')})
         except (FileNotFoundError, ProcessLookupError, PermissionError):
             continue
-    assert len(servers) == 6 and {s['gpu_ids'] for s in servers} == set('012345')
+    assert len(servers) == len(args.gpu_ids) and {s['gpu_ids'] for s in servers} == set(args.gpu_ids)
     manifest = {
+        'replicas': len(servers),
+        'gpu_count': len({gpu for s in servers for gpu in s['gpu_ids'].split(',')}),
+        'tensor_parallel_sizes': [int(s['argv'][s['argv'].index('--tensor-parallel-size') + 1]) for s in servers],
         'servers': sorted(servers, key=lambda s: s['gpu_ids']),
         'packages': {name: importlib.metadata.version(name) for name in
                      ['vllm', 'torch', 'transformers', 'flashinfer-python']},

@@ -1,7 +1,7 @@
 """A fresh, restricted DeepSeek Harness runtime for every baseline case."""
 
 import json
-import sys
+import shutil
 import time
 import uuid
 from collections import Counter
@@ -19,16 +19,34 @@ class StepBudgetExceeded(RuntimeError):
 
 def run_case(observations: Observations, root: Path, endpoint: str,
              settings: HarnessSettings = HarnessSettings(),
-             system_prompt: str | None = None) -> dict:
+             system_prompt: str | None = None,
+             skill_source: Path | None = None) -> dict:
+    root = root.resolve()
+    root.mkdir(parents=True, exist_ok=False)
+    (root / "observations.json").write_text(json.dumps(observations.to_dict()))
+    return run_session(root, endpoint, settings, system_prompt,
+                       "Patient history:\n" + observations.history,
+                       skill_source=skill_source)
+
+
+def run_session(root: Path, endpoint: str, settings: HarnessSettings,
+                system_prompt: str | None, message: str, *,
+                skill_source: Path | None = None, patch_factory=baseline_patch,
+                allowed_tools: set[str] = ALLOWED_TOOLS) -> dict:
+    """Run one fresh session with an explicit prompt, tool catalog, and skill copy."""
     from deepseek_harness import DeepSeekHarness
 
     root = root.resolve()
-    root.mkdir(parents=True, exist_ok=False)
+    root.mkdir(parents=True, exist_ok=True)
     (root / "workspace").mkdir()
-    (root / "working-skills").mkdir()
-    (root / "observations.json").write_text(json.dumps(observations.to_dict()))
+    if skill_source is None:
+        (root / "working-skills").mkdir()
+    else:
+        # Validate before copying: a snapshot must never follow symlinks.
+        snapshot(skill_source, root / "source-skills")
+        shutil.copytree(root / "source-skills/skills", root / "working-skills")
     patch_path = root / "patch.yml"
-    patch_path.write_text(json.dumps(baseline_patch(root, endpoint, settings, system_prompt), indent=2))
+    patch_path.write_text(json.dumps(patch_factory(root, endpoint, settings, system_prompt), indent=2))
     (root / "prompt.md").write_text(render_prompt(system_prompt, settings), encoding="utf-8")
     before = snapshot(root / "working-skills", root / "skills-before")
     session_id = "case-" + uuid.uuid4().hex
@@ -45,8 +63,10 @@ def run_case(observations: Observations, root: Path, endpoint: str,
             trace.write(json.dumps(event) + "\n")
             trace.flush()
             if event["type"] == "request/header" and "tools" in event["data"]["header"]:
+                catalog = event["data"]["header"]["tools"]
+                (root / "tools.json").write_text(json.dumps(catalog, indent=2) + "\n")
                 visible = {t["name"] for t in event["data"]["header"]["tools"]}
-                if visible != ALLOWED_TOOLS:
+                if visible != allowed_tools:
                     raise RuntimeError(f"Unexpected model tool catalog: {sorted(visible)}")
             if event["type"] == "step/start" and event["data"]["step"] > settings.max_steps:
                 raise StepBudgetExceeded("Model step budget exhausted")
@@ -61,7 +81,7 @@ def run_case(observations: Observations, root: Path, endpoint: str,
                 env={"LOCAL_LLM_API_KEY": "local", "DSH_AGENTS_HOME": str(root / "empty-agents")},
                 initialize_timeout_seconds=60, request_timeout_seconds=settings.timeout_seconds,
             ) as harness:
-                output = harness.run("Patient history:\n" + observations.history,
+                output = harness.run(message,
                                      session_id=session_id, on_notification=record)
             result.update(final_response=output.final_response, finish_reason=output.finish_reason,
                           status="completed" if output.finish_reason == "completed" else "incomplete")
@@ -76,6 +96,6 @@ def run_case(observations: Observations, root: Path, endpoint: str,
                                   if e["type"] == "assistant/message")
                          for key in ("inputTokens", "outputTokens", "totalTokens")})
     if before != after:
-        result.update(status="error", error="Baseline skills changed")
+        result.update(status="error", error="Frozen session skills changed")
     (root / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     return result

@@ -1,0 +1,101 @@
+"""Expose only completed training evidence and the current skill library."""
+
+import argparse
+import json
+from pathlib import Path
+
+PAGE_SIZE = 6000
+
+
+def trajectory(case: Path) -> str:
+    """Keep every user/model message and tool outcome; omit duplicate wire frames."""
+    records = []
+    for line in (case / "events.jsonl").read_text().splitlines():
+        event = json.loads(line)
+        kind, data = event["type"], event["data"]
+        if kind in {"user/message", "assistant/message", "tool/result"}:
+            message = data.get("message", data)
+            records.append({"type": kind, "content": message.get("content", [])})
+        elif kind == "tool/call":
+            records.append({"type": kind, "name": data["name"], "arguments": data["arguments"]})
+    return json.dumps(records, ensure_ascii=False, indent=2)
+
+
+class FeedbackReader:
+    def __init__(self, context: dict, access_log: Path):
+        self.context = context
+        self.access_log = access_log
+
+    def read_case(self, position: int, offset: int = 0) -> dict:
+        cases = self.context["cases"]
+        if not 0 <= position < len(cases):
+            raise ValueError("Only completed training cases are available")
+        directory = Path(cases[position])
+        text = (directory / "trajectory.json").read_text(encoding="utf-8")
+        if offset < 0 or offset >= max(1, len(text)):
+            raise ValueError("Invalid character offset")
+        stop = min(offset + PAGE_SIZE, len(text))
+        with self.access_log.open("a") as stream:
+            stream.write(json.dumps({"position": position, "start": offset, "stop": stop, "length": len(text)}) + "\n")
+        return {"prediction": json.loads((directory / "prediction.json").read_text()),
+                "trajectory": text[offset:stop], "offset": offset,
+                "next_offset": stop if stop < len(text) else None, "total_characters": len(text)}
+
+    def read_library(self) -> dict:
+        with self.access_log.open("a") as stream:
+            stream.write(json.dumps({"library": True}) + "\n")
+        return {str(p.relative_to(self.context["library"])): p.read_text(encoding="utf-8")
+                for p in sorted(Path(self.context["library"]).glob("*/SKILL.md"))}
+
+    def list_history(self) -> list[dict]:
+        return [{"position": i, "expected_label": record["expected_label"], "score": record["score"]}
+                for i, directory in enumerate(self.context["cases"])
+                for record in [json.loads((Path(directory) / "prediction.json").read_text())]]
+
+
+def evidence_was_read(access_log: Path, position: int, length: int) -> bool:
+    if not access_log.exists():
+        return False
+    records = [json.loads(line) for line in access_log.read_text().splitlines()]
+    if not any(r.get("library") for r in records):
+        return False
+    covered = 0
+    for record in sorted((r for r in records if r.get("position") == position), key=lambda r: r["start"]):
+        if record["start"] > covered:
+            return False
+        covered = max(covered, record["stop"])
+    return covered >= length
+
+
+def main() -> None:
+    from mcp.server.fastmcp import FastMCP
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("context", type=Path)
+    args = parser.parse_args()
+    reader = FeedbackReader(json.loads(args.context.read_text()), args.context.parent / "access.jsonl")
+    mcp = FastMCP("training-feedback")
+
+    @mcp.tool()
+    def read_case(position: int, offset: int = 0) -> dict:
+        """Read a completed training case's score, gold diagnosis, and full trajectory.
+        Continue at next_offset until null to read all actions and observations.
+        Positions are zero-based. No future or holdout cases are accessible.
+        """
+        return reader.read_case(position, offset)
+
+    @mcp.tool()
+    def read_library() -> dict:
+        """Read every current skill's complete Markdown, including its description."""
+        return reader.read_library()
+
+    @mcp.tool()
+    def list_history() -> list[dict]:
+        """List all completed training cases available for optional review."""
+        return reader.list_history()
+
+    mcp.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

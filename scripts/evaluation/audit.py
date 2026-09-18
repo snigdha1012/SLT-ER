@@ -14,6 +14,7 @@ from clinical_skill_loop.agent.tools import ObservationRepository
 from clinical_skill_loop.data.archive import CDMArchive, sha256_file
 from clinical_skill_loop.evaluation.diagnosis import score_response, summarize
 from clinical_skill_loop.agent.patch import ALLOWED_TOOLS
+from clinical_skill_loop.agent.skills import verify_snapshot
 from clinical_skill_loop.evaluation.provenance import verify_sources
 
 
@@ -50,7 +51,10 @@ def main():
     assert manifest["partition"] == "holdout"
     assert manifest["cases"] == split["holdout"] and len(manifest["cases"]) == 400
     assert manifest["split_sha256"] == sha256_file(args.split)
-    assert manifest["feedback"] == "none" and manifest["skills"] == "empty-frozen"
+    assert manifest["feedback"] == "none" and manifest["skills"] in {"empty-frozen", "frozen-library"}
+    library = verify_snapshot(args.run / "skill-library") if manifest["skills"] == "frozen-library" else None
+    if library is not None:
+        assert library == manifest["skill_manifest"]
     repo = ObservationRepository(archive)
     verify_sources(manifest)
     saved_prompt = None
@@ -80,7 +84,8 @@ def main():
         assert observation == repo.get(case["admission_id"]).to_dict()
         events = [json.loads(line) for line in (root / "events.jsonl").read_text().splitlines()]
         assert len({e["seq"] for e in events}) == len(events)
-        users = [e["data"] for e in events if e["type"] == "user/message"]
+        users = [e["data"] for e in events if e["type"] == "user/message"
+                 and e["data"].get("source", {}).get("kind") == "user"]
         assert len(users) == 1
         assert users[0]["content"] == [{"type": "text", "text": "Patient history:\n" + observation["history"]}]
         catalogs = [e["data"]["header"]["tools"] for e in events
@@ -99,8 +104,16 @@ def main():
             assert final_text == result["final_response"]
         before = json.loads((root / "skills-before/manifest.json").read_text())
         after = json.loads((root / "skills-after/manifest.json").read_text())
-        assert before == after and before["files"] == {}
-        assert not list((root / "working-skills").iterdir())
+        assert before == after
+        if library is None:
+            assert before["files"] == {}
+            assert not list((root / "working-skills").iterdir())
+        else:
+            assert verify_snapshot(root / "skills-before") == library
+            assert verify_snapshot(root / "skills-after") == library
+            working = {str(p.relative_to(root / "working-skills")): sha256_file(p)
+                       for p in (root / "working-skills").rglob("*") if p.is_file()}
+            assert working == library["files"]
         assert result["skill_hash_before"] == result["skill_hash_after"] == before["tree_sha256"]
         score = score_response(result["final_response"], case["pathology"])
         if result["status"] != "completed":

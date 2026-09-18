@@ -28,5 +28,53 @@ belong to the separate model server, configured by `scripts/serving/launch.sh`.
 
 New runs save the effective `prompt.md`, `resolved_config.json`, and their hashes.
 The repeat script reconstructs the original prompt and settings from saved
-artifacts, rather than taking today's defaults. Skills remain empty and frozen;
-loading a learned library and revising it are future work.
+artifacts, rather than taking today's defaults. Baselines use empty, frozen skills
+unless a frozen snapshot is explicitly supplied.
+
+## Sequential skill learning
+
+The first condition uses `learning.toml` for diagnosis and `feedback.toml` for
+reflection. Both pin the same model. The editable
+[reflection prompt](../src/clinical_skill_loop/agent/prompts/reflection.md) defines
+what evidence to review, when to keep or revise skills, and the proposal format.
+The diagnosis prompt is unchanged from the empty-skill baseline.
+
+```bash
+.venv-harness/bin/python -m clinical_skill_loop.experiments.learning "$CDM_ARCHIVE" \
+  --endpoint http://127.0.0.1:8000/v1 \
+  --serving-manifest /path/to/serving-manifest.json \
+  --limit 3 --output runs/feedback-pilot
+```
+
+Omit `--limit` for the full saved training partition. Use a new output directory;
+partial runs are retained, and automatic resume is deliberately not implemented.
+The solver gets only the current patient observations and a frozen skill copy.
+After its answer is scored, a fresh reflection session of the same model receives
+feedback and can read the full current trajectory, current skills, and any earlier
+completed training cases. A session that does not finish or read all current
+trajectory pages cannot publish a skill update. The next solve is another fresh
+session. Reflection state does not leak into it.
+
+Skills use the official [Harness filesystem format](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md)
+and [native skill loader](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/tool-skill/README.md):
+`<name>/SKILL.md`, YAML `name` and `description`, then Markdown instructions.
+The controller writes the frontmatter from the structured proposal; a deterministic
+synthetic server then drives the **installed Harness runtime** to discover and load
+each skill before publication. This validates compatibility, not clinical advice.
+The 12-skill / 32000-byte library cap and 64-character name limit are experiment
+choices, not upstream requirements.
+
+Open `runs/<experiment>/index.md` for links to every case's actual prompts, tool
+schemas, trajectory, score, reflection decision, skill version, and diff. Inspect
+one phase without displaying patient observations:
+
+```bash
+.venv/bin/clinical-loop inspect-run runs/feedback-pilot --case 0 --phase reflection
+```
+
+`checkpoints.json` maps training cutoffs to skill versions and content hashes.
+Only distinct nonempty libraries need a holdout run. To evaluate a frozen version,
+use the baseline runner with `--skills-snapshot runs/<experiment>/skills/vN`.
+It copies the library into the evaluation run, preserves the source snapshot,
+and copies it again into each independent case session. No feedback or reflection
+is available during holdout evaluation.

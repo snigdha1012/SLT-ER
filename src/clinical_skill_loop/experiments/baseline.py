@@ -6,6 +6,7 @@ import hashlib
 import json
 import subprocess
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -14,6 +15,7 @@ from ..agent.tools import ObservationRepository
 from ..data.archive import CDMArchive, sha256_file
 from ..evaluation.diagnosis import score_response, summarize
 from ..agent.harness import run_case
+from ..agent.skills import verify_snapshot, snapshot
 from ..agent.settings import render_prompt
 from ..data.validation import validate_split
 from .config import load_config
@@ -29,6 +31,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="Training smoke tests only; holdout always runs all 400")
     parser.add_argument("--endpoints", nargs="+", default=["http://127.0.0.1:8000/v1"])
     parser.add_argument("--workers-per-endpoint", type=int, default=1)
+    parser.add_argument("--skills-snapshot", type=Path, help="Frozen version directory containing manifest.json and skills/")
     parser.add_argument("--serving-manifest", type=Path, help="Required for the final holdout run")
     parser.add_argument("--model", help="Override the configured model; also pin --model-revision")
     parser.add_argument("--model-revision", help="Required when selecting another model")
@@ -47,8 +50,10 @@ def main() -> None:
     template = args.prompt.read_text(encoding="utf-8") if args.prompt else config.prompt_template
     system_prompt = render_prompt(template, settings)
     prompt_sha256 = hashlib.sha256(system_prompt.encode()).hexdigest()
+    skill_manifest = verify_snapshot(args.skills_snapshot) if args.skills_snapshot else None
+    skill_mode = "frozen-library" if skill_manifest else "empty-frozen"
     resolved_config = {"agent": asdict(settings), "model_revision": model_revision,
-                       "prompt_sha256": prompt_sha256, "skills": "empty-frozen"}
+                       "prompt_sha256": prompt_sha256, "skills": skill_mode}
     resolved_bytes = (json.dumps(resolved_config, indent=2) + "\n").encode()
     split = json.loads(args.split.read_text())
     archive = CDMArchive(args.archive)
@@ -82,7 +87,9 @@ def main() -> None:
                 "packages": {p: importlib.metadata.version(p)
                              for p in ["deepseek-harness-sdk", "deepseek-harness-runtime-bin", "mcp"]},
                 "metric": "single-final-JSON-primary-diagnosis-v2",
-                "skills": "empty-frozen", "feedback": "none"}
+                "skills": skill_mode, "feedback": "none"}
+    if skill_manifest:
+        manifest["skill_manifest"] = skill_manifest
     if args.serving_manifest:
         manifest["serving"] = json.loads(args.serving_manifest.read_text())
         manifest["serving_manifest_sha256"] = sha256_file(args.serving_manifest)
@@ -96,6 +103,14 @@ def main() -> None:
     (args.output / "config.toml").write_bytes(args.config.read_bytes())
     (args.output / "prompt.md").write_text(system_prompt, encoding="utf-8")
     (args.output / "resolved_config.json").write_bytes(resolved_bytes)
+    skill_source = None
+    if args.skills_snapshot:
+        saved = args.output / "skill-library"
+        if not saved.exists():
+            snapshot(args.skills_snapshot / "skills", saved)
+        if verify_snapshot(saved) != skill_manifest:
+            raise ValueError("Saved skill library differs from requested snapshot")
+        skill_source = saved / "skills"
     repo = ObservationRepository(archive)
 
     progress_lock = threading.Lock()
@@ -108,7 +123,7 @@ def main() -> None:
             if prediction.exists():
                 result = json.loads(prediction.read_text())
             else:
-                result = run_case(repo.get(case["admission_id"]), directory, endpoint, settings, system_prompt=system_prompt)
+                result = run_case(repo.get(case["admission_id"]), directory, endpoint, settings, system_prompt=system_prompt, skill_source=skill_source)
                 result["position"] = position
                 result["admission_id"] = case["admission_id"]
                 result["expected_label"] = case["pathology"]
@@ -126,6 +141,8 @@ def main() -> None:
                 print(progress, flush=True)
         return output
 
+    started = time.monotonic()
+    started_unix = time.time()
     assignments = args.endpoints * args.workers_per_endpoint
     with ThreadPoolExecutor(max_workers=len(assignments)) as pool:
         futures = [pool.submit(worker, endpoint, list(enumerate(cases))[i::len(assignments)])
@@ -136,6 +153,12 @@ def main() -> None:
     summary = summarize(results)
     summary["manifest_sha256"] = sha256_file(manifest_path)
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    timing = {"status": "completed", "started_unix": started_unix, "finished_unix": time.time(),
+              "elapsed_seconds": round(time.monotonic() - started, 3),
+              "summary_sha256": sha256_file(args.output / "summary.json"),
+              "scope": "case execution and summary; excludes model startup"}
+    if not (args.output / "timing.json").exists():
+        (args.output / "timing.json").write_text(json.dumps(timing, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
 
 

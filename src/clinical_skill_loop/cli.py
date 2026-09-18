@@ -50,6 +50,7 @@ def main() -> None:
     inspect = commands.add_parser("inspect-run", help="Show the actual prompt, tools, skills, and log paths for a saved case")
     inspect.add_argument("run", type=Path)
     inspect.add_argument("--case", type=int, default=0, help="Zero-based case position")
+    inspect.add_argument("--phase", choices=["solve", "reflection"], default="solve")
     args = parser.parse_args()
     if args.command == "inspect-config":
         config = load_config(args.config)
@@ -60,7 +61,7 @@ def main() -> None:
     elif args.command == "list-runs":
         result = list_runs(args.root)
     elif args.command == "inspect-run":
-        result = inspect_run(args.run, args.case)
+        result = inspect_run(args.run, args.case, args.phase)
     elif args.command == "audit-data":
         result = CDMArchive(args.archive).audit()
         if args.output:

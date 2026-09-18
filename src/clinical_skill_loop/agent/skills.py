@@ -39,3 +39,21 @@ def snapshot(source: Path, destination: Path) -> dict:
     (destination / "manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return manifest
+
+
+def verify_snapshot(root: Path) -> dict:
+    """Verify every saved file and reject extra files or links before reuse."""
+    manifest = json.loads((root / "manifest.json").read_text())
+    source = root / "skills"
+    if source.is_symlink() or not source.is_dir():
+        raise ValueError("Invalid snapshot directory")
+    files = {}
+    for path in sorted(source.rglob("*")):
+        if path.is_symlink() or (not path.is_file() and not path.is_dir()):
+            raise ValueError("Invalid snapshot entry")
+        if path.is_file():
+            files[path.relative_to(source).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+    if manifest != {"schema_version": 1, "tree_sha256": digest, "files": files}:
+        raise ValueError("Skill snapshot content differs from its manifest")
+    return manifest

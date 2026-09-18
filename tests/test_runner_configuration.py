@@ -29,7 +29,8 @@ class RunnerConfigurationTests(unittest.TestCase):
                     '--partition', 'train', '--limit', '1', '--output', str(output)]
             calls = []
 
-            def solve(observation, directory, endpoint, settings, system_prompt):
+            def solve(observation, directory, endpoint, settings, system_prompt, skill_source=None):
+                self.assertIsNone(skill_source)
                 calls.append((settings, system_prompt))
                 directory.mkdir(parents=True)
                 return {'session_id': 'synthetic-session', 'status': 'completed',

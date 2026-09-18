@@ -132,3 +132,19 @@ accepts an audited paused prefix and reuses exact matching libraries from earlie
 checkpoints or the parent run. Then resume with `--resume --stop-after 500`, and
 finally `--resume --stop-after 1000`. Pause training during evaluation so the same
 six-replica serving setup can be used. Holdout scores never enter training feedback.
+
+The orchestration script runs those stages, records model-server settings, stops
+its own servers between phases, and releases GPUs after completion:
+
+```bash
+.venv-harness/bin/python scripts/experiments/continue_learning.py "$CDM_ARCHIVE" \
+  --split data/splits/train1000-holdout400-seed42.json \
+  --parent runs/feedback-gold-100-seed1 --output runs/feedback-gold-1000-seed1 \
+  --baseline-runs runs/baseline-qwen3-30b-a3b-400 runs/baseline-qwen3-30b-a3b-400-seed1
+```
+
+It defaults to milestones 250/500/1000, one training GPU, and six independent
+holdout replicas. It waits for the requested devices to be free and never stops
+unrelated GPU processes. If interrupted, rerun the same command: training resumes
+from committed cases, completed evaluations are reused, and a partial holdout run
+is archived before restarting its full 400 cases with a fresh serving instance.

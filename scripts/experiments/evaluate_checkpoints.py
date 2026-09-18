@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from dataclasses import asdict
 from pathlib import Path
 
@@ -119,6 +120,10 @@ def main():
             if verify_snapshot(library)["tree_sha256"] != checkpoint["tree_sha256"]:
                 raise ValueError("Checkpoint skill contents changed")
             if not (output / "summary.json").exists():
+                if output.exists():
+                    interrupted = evaluations / "interrupted"
+                    interrupted.mkdir(exist_ok=True)
+                    output.rename(interrupted / f"{label}-{time.time_ns()}")
                 command = [sys.executable, "-m", "clinical_skill_loop.experiments.baseline", str(args.archive),
                            "--config", str(args.config), "--split", str(args.split), "--partition", "holdout",
                            "--skills-snapshot", str(library), "--serving-manifest", str(args.serving_manifest),

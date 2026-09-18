@@ -28,6 +28,7 @@ def inspect_run(root: Path, case: int = 0, phase: str = "solve") -> dict:
     patch = json.loads((directory / "patch.yml").read_text())
     prompt = next(p["config"]["personaPrefix"] for p in patch if p.get("id") == "system-prompt")
     tools = None
+    skill_loads = []
     with (directory / "events.jsonl").open() as stream:
         for line in stream:
             try:
@@ -36,7 +37,8 @@ def inspect_run(root: Path, case: int = 0, phase: str = "solve") -> dict:
                 continue  # An active run may still be writing its last event.
             if event.get("type") == "request/header" and "tools" in event["data"]["header"]:
                 tools = [t["name"] for t in event["data"]["header"]["tools"]]
-                break
+            if event.get("type") == "tool/call" and event["data"]["name"] == "skill":
+                skill_loads.append({"call_id": event["data"]["callId"], "arguments": event["data"]["arguments"]})
     skills = {}
     for phase in ("before", "after"):
         path = directory / f"skills-{phase}/manifest.json"
@@ -48,7 +50,7 @@ def inspect_run(root: Path, case: int = 0, phase: str = "solve") -> dict:
             "session": {name: result.get(name) for name in ("session_id", "status", "steps", "elapsed_seconds")},
             "model_revision": manifest["model_revision"], "source_commit": manifest["source_commit"],
             "system_prompt": prompt, "exposed_tools": tools,
-            "skills": {"mode": manifest.get("skills", "versioned-training-library"), "snapshots": skills,
+            "skills": {"mode": manifest.get("skills", "versioned-training-library"), "snapshots": skills, "load_attempts": skill_loads,
                        "working_directory": str(directory / "working-skills")},
             "files": {name: str(directory / name) for name in (
                 "prompt.md", "tools.json", "trace.md", "patch.yml", "events.jsonl", "result.json", "prediction.json")},

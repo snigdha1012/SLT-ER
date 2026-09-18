@@ -82,3 +82,12 @@ use the baseline runner with `--skills-snapshot runs/<experiment>/skills/vN`.
 It copies the library into the evaluation run, preserves the source snapshot,
 and copies it again into each independent case session. No feedback or reflection
 is available during holdout evaluation.
+
+After completing and auditing 100 training cases, select two or three representative
+versions in chronological order. Use `scripts/experiments/evaluate_checkpoints.py`
+with `--versions 2 5 8` (replace with actual selected versions), the matching
+`--baseline-run`, `--serving-manifest`, and `--endpoints`. Run once for each of engine
+seeds 0 and 1. Each seed writes separate evaluation directories and reports; empty
+and duplicate libraries reuse results. Record actual GPU counts, TP sizes, replicas,
+and workers with the serving manifest. The training cutoff number is not a skill
+version number.

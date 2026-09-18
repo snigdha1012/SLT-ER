@@ -1,6 +1,8 @@
 """Sequential training: solve, score, reflect, validate, publish, then next case."""
 
 import argparse
+import hashlib
+import importlib.metadata
 import json
 import subprocess
 import time
@@ -16,7 +18,7 @@ from ..evaluation.diagnosis import score_response, summarize
 from ..learning.feedback import evidence_was_read, trajectory
 from ..learning.library import publish
 from ..learning.reflection import reflect
-from ..learning.report import write_index, write_diff
+from ..learning.report import write_index, write_diff, write_training_summary
 from .config import load_config
 
 
@@ -75,6 +77,11 @@ def main() -> None:
                 "cases": cases, "feedback": "score-gold-trajectory", "history": "all-completed-training-cases",
                 "settings": asdict(solve.agent), "reflection_settings": asdict(feedback.agent),
                 "model_revision": solve.model_revision, "endpoint": args.endpoint,
+                "prompt_sha256": hashlib.sha256(solve.prompt_template.encode()).hexdigest(),
+                "reflection_prompt_sha256": hashlib.sha256(feedback.prompt_template.encode()).hexdigest(),
+                "config_sha256": sha256_file(args.config), "feedback_config_sha256": sha256_file(args.feedback_config),
+                "packages": {p: importlib.metadata.version(p)
+                             for p in ["deepseek-harness-sdk", "deepseek-harness-runtime-bin", "mcp"]},
                 "archive_sha256": split["archive_sha256"], "split_sha256": sha256_file(args.split),
                 "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                 "source_sha256": {str(p.relative_to(source)): sha256_file(p) for p in sorted(source.rglob("*"))
@@ -154,6 +161,7 @@ def main() -> None:
                    rejected_updates=sum(s["update_status"] == "rejected" for s in steps),
                    elapsed_seconds=round(time.monotonic() - started, 3), finished_unix=time.time())
     write_json(root / "summary.json", summary)
+    write_training_summary(root, steps, summary)
     print(json.dumps(summary, indent=2), flush=True)
 
 

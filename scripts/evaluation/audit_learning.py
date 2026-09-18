@@ -41,6 +41,11 @@ def main():
     assert manifest["cases"] == split["train"][:len(steps)]
     assert len(steps) == len(manifest["cases"])
     assert manifest["split_sha256"] == sha256_file(args.split)
+    if "prompt_sha256" in manifest:
+        assert sha256_file(root / "solve-prompt.md") == manifest["prompt_sha256"]
+        assert sha256_file(root / "reflection-prompt.md") == manifest["reflection_prompt_sha256"]
+        assert sha256_file(root / "config.toml") == manifest["config_sha256"]
+        assert sha256_file(root / "feedback.toml") == manifest["feedback_config_sha256"]
     repository = ObservationRepository(archive)
     sessions, results, hashes = set(), [], {}
     version = 0

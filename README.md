@@ -55,11 +55,12 @@ quality is not scored.
   failures, submit a passing candidate, then start the next case in a fresh session.
   Unchanged libraries retain their version; only actual content changes create
   a new version.
-- **Evaluation:** Freeze libraries after **10, 25, 50, and 100 training cases**,
-  then test each distinct library on the same 400 holdouts without updates.
-  Identical libraries share an evaluation. The empty library reuses the existing
-  baseline. Holdout cases can run concurrently; training cases cannot.
-  Holdout errors must not guide skill revisions.
+- **Evaluation:** Preserve checkpoints after **10, 25, 50, and 100 training cases**
+  and retain every intermediate skill version. After training, select **2–3
+  representative versions in chronological order** and evaluate each on the same
+  400 holdouts with **two engine seeds**. Identical libraries share an evaluation;
+  empty libraries reuse the corresponding existing baseline. Holdout cases can run
+  concurrently; training cases cannot. Holdout errors must not guide skill revisions.
 
 ## Baseline Results
 
@@ -187,6 +188,7 @@ Learning runs additionally provide a linked **`index.md`** for browsing:
 ```text
 runs/<learning-experiment>/
   index.md                 Links to every case, prompt, tool catalog, and skill diff
+  training.md              Version chronology and incorrect-case learning decisions
   solve-prompt.md           Fixed diagnosis prompt for this run
   reflection-prompt.md      Fixed skill-update prompt for this run
   steps.json               Case order and skill version before/after each reflection

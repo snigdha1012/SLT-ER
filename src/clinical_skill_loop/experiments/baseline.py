@@ -22,6 +22,8 @@ from .config import load_config
 
 
 def main() -> None:
+    started = time.monotonic()
+    started_unix = time.time()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--config", type=Path, default=Path("configs/baseline.toml"))
@@ -141,8 +143,6 @@ def main() -> None:
                 print(progress, flush=True)
         return output
 
-    started = time.monotonic()
-    started_unix = time.time()
     assignments = args.endpoints * args.workers_per_endpoint
     with ThreadPoolExecutor(max_workers=len(assignments)) as pool:
         futures = [pool.submit(worker, endpoint, list(enumerate(cases))[i::len(assignments)])
@@ -154,9 +154,9 @@ def main() -> None:
     summary["manifest_sha256"] = sha256_file(manifest_path)
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     timing = {"status": "completed", "started_unix": started_unix, "finished_unix": time.time(),
-              "elapsed_seconds": round(time.monotonic() - started, 3),
+              "wall_seconds": round(time.monotonic() - started, 3),
               "summary_sha256": sha256_file(args.output / "summary.json"),
-              "scope": "case execution and summary; excludes model startup"}
+              "scope": "runner startup, data validation, cases and summary; excludes model startup"}
     if not (args.output / "timing.json").exists():
         (args.output / "timing.json").write_text(json.dumps(timing, indent=2) + "\n")
     print(json.dumps(summary, indent=2))

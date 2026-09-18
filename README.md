@@ -165,7 +165,10 @@ runs/<experiment>/
   summary.json            Scores and aggregate metrics
   cases/0000/
     patch.yml             Actual Harness configuration
-    events.jsonl          Model messages and tool calls
+    trace.md              Readable complete model messages and tool interactions
+    events.jsonl          Original event stream
+    tools.json            Actual tool schemas exposed to the model
+    .runtime/             Internal Harness home and workspace
     result.json           Raw outcome, usage, and session ID
     prediction.json       Scored outcome
     working-skills/       Skills visible to this case

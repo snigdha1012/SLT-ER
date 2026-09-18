@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from .tools import Observations
+from .trace import render_trace
 from .skills import snapshot
 from .settings import HarnessSettings, render_prompt
 from .patch import ALLOWED_TOOLS, baseline_patch
@@ -38,7 +39,9 @@ def run_session(root: Path, endpoint: str, settings: HarnessSettings,
 
     root = root.resolve()
     root.mkdir(parents=True, exist_ok=True)
-    (root / "workspace").mkdir()
+    runtime = root / ".runtime"
+    runtime.mkdir()
+    (runtime / "workspace").mkdir()
     if skill_source is None:
         (root / "working-skills").mkdir()
     else:
@@ -75,10 +78,10 @@ def run_session(root: Path, endpoint: str, settings: HarnessSettings,
 
         try:
             with DeepSeekHarness(
-                dsh_home=str(root / "home"), cwd=str(root / "workspace"), profile="sdk-minimal",
+                dsh_home=str(runtime / "home"), cwd=str(runtime / "workspace"), profile="sdk-minimal",
                 patches=(str(patch_path),), provider="local-qwen", model=settings.model,
                 reasoning_effort=settings.reasoning_effort, max_tokens=settings.max_tokens,
-                env={"LOCAL_LLM_API_KEY": "local", "DSH_AGENTS_HOME": str(root / "empty-agents")},
+                env={"LOCAL_LLM_API_KEY": "local", "DSH_AGENTS_HOME": str(runtime / "empty-agents")},
                 initialize_timeout_seconds=60, request_timeout_seconds=settings.timeout_seconds,
             ) as harness:
                 output = harness.run(message,
@@ -98,4 +101,5 @@ def run_session(root: Path, endpoint: str, settings: HarnessSettings,
     if before != after:
         result.update(status="error", error="Frozen session skills changed")
     (root / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    render_trace(root)
     return result

@@ -1,0 +1,121 @@
+"""Verify a completed sequential learning run and every skill publication."""
+
+if not __debug__:
+    raise RuntimeError("Run without -O or PYTHONOPTIMIZE")
+
+import argparse
+import json
+import tempfile
+from pathlib import Path
+
+from clinical_skill_loop.agent.settings import render_prompt, HarnessSettings
+from clinical_skill_loop.agent.skills import snapshot, verify_snapshot
+from clinical_skill_loop.agent.tools import ObservationRepository
+from clinical_skill_loop.data.archive import CDMArchive, sha256_file
+from clinical_skill_loop.data.validation import validate_split
+from clinical_skill_loop.evaluation.diagnosis import score_response, summarize
+from clinical_skill_loop.evaluation.provenance import verify_sources
+from clinical_skill_loop.experiments.learning import checkpoint_plan
+from clinical_skill_loop.learning.feedback import trajectory, evidence_was_read
+from clinical_skill_loop.learning.library import apply_proposal
+from clinical_skill_loop.learning.reflection import REFLECTION_TOOLS
+from clinical_skill_loop.agent.patch import ALLOWED_TOOLS
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--split", type=Path, default=Path("data/splits/pilot-seed42.json"))
+    args = parser.parse_args()
+    root = args.run.resolve()
+    manifest, steps = read(root / "manifest.json"), read(root / "steps.json")
+    archive, split = CDMArchive(args.archive), read(args.split)
+    validate_split(archive, split)
+    verify_sources(manifest)
+    assert manifest["partition"] == "train"
+    assert manifest["cases"] == split["train"][:len(steps)]
+    assert len(steps) == len(manifest["cases"])
+    assert manifest["split_sha256"] == sha256_file(args.split)
+    repository = ObservationRepository(archive)
+    sessions, results, hashes = set(), [], {}
+    version = 0
+    for position, (step, case) in enumerate(zip(steps, manifest["cases"])):
+        directory = root / "steps" / f"{position:04d}"
+        assert step == read(directory / "step.json") and step["position"] == position
+        assert step["version_before"] == version
+        before = verify_snapshot(root / f"skills/v{version}")
+        solve, reflection = directory / "solve", directory / "reflection"
+        result = read(solve / "prediction.json")
+        raw = read(solve / "result.json")
+        assert all(result[k] == v for k, v in raw.items())
+        assert result["expected_label"] == case["pathology"]
+        assert result["admission_id"] == case["admission_id"]
+        assert read(solve / "observations.json") == repository.get(case["admission_id"]).to_dict()
+        assert verify_snapshot(solve / "skills-before") == verify_snapshot(solve / "skills-after") == before
+        assert result["skill_hash_before"] == result["skill_hash_after"] == before["tree_sha256"]
+        assert (solve / "trajectory.json").read_text() == trajectory(solve)
+        score = score_response(result["final_response"], case["pathology"])
+        if result["status"] != "completed":
+            score["correct"] = False
+        assert result["score"] == score and step["correct"] == score["correct"]
+        results.append(result)
+        context = read(reflection / "context.json")
+        assert [Path(p) for p in context["cases"]] == [root / "steps" / f"{i:04d}/solve" for i in range(position + 1)]
+        assert Path(context["library"]) == root / f"skills/v{version}/skills"
+        for phase, allowed, settings, prompt_name in [
+            (solve, ALLOWED_TOOLS, manifest["settings"], "solve-prompt.md"),
+            (reflection, REFLECTION_TOOLS, manifest["reflection_settings"], "reflection-prompt.md")]:
+            raw = read(phase / "result.json")
+            assert raw["session_id"] not in sessions
+            sessions.add(raw["session_id"])
+            prompt = render_prompt((root / prompt_name).read_text(), HarnessSettings(**settings))
+            assert (phase / "prompt.md").read_text() == prompt
+            patch = read(phase / "patch.yml")
+            assert next(p["config"]["personaPrefix"] for p in patch if p.get("id") == "system-prompt") == prompt
+            events = [json.loads(line) for line in (phase / "events.jsonl").read_text().splitlines()]
+            catalogs = [e["data"]["header"]["tools"] for e in events if e["type"] == "request/header" and "tools" in e["data"]["header"]]
+            assert catalogs and all({t["name"] for t in tools} == allowed for tools in catalogs)
+            assert read(phase / "tools.json") == catalogs[-1]
+            if raw["status"] == "completed":
+                last = [e["data"]["message"] for e in events if e["type"] == "assistant/message"][-1]
+                assert "".join(b["text"] for b in last["content"] if b["type"] == "text") == raw["final_response"]
+        if step["update_status"] in {"accepted", "unchanged"}:
+            assert read(reflection / "result.json")["status"] == "completed"
+            assert evidence_was_read(reflection / "access.jsonl", position, len(trajectory(solve)))
+            selected = read(reflection / "selected.json")
+            attempt = reflection / "attempts" / selected["validation_id"]
+            assert read(attempt / "validation.json")["status"] == "passed"
+            proposed = verify_snapshot(attempt / "snapshot")
+            assert selected["tree_sha256"] == proposed["tree_sha256"]
+            with tempfile.TemporaryDirectory() as temporary:
+                temp = Path(temporary)
+                apply_proposal(root / f"skills/v{version}/skills", temp / "candidate", read(attempt / "proposal.json"))
+                assert snapshot(temp / "candidate", temp / "snapshot") == proposed
+            version += proposed != before
+            assert verify_snapshot(root / f"skills/v{version}") == proposed
+        else:
+            assert step["update_status"] == "rejected" and step["rejection_reason"]
+        assert step["version_after"] == version
+        assert step["tree_sha256"] == verify_snapshot(root / f"skills/v{version}")["tree_sha256"]
+        for path in directory.rglob("*"):
+            if path.is_file() and "home" not in path.parts and "workspace" not in path.parts:
+                hashes[str(path.relative_to(root))] = sha256_file(path)
+    stored = read(root / "summary.json")
+    assert all(stored[k] == v for k, v in summarize(results).items())
+    plan = read(root / "checkpoints.json")
+    assert plan == checkpoint_plan(steps, verify_snapshot(root / "skills/v0")["tree_sha256"], [p["training_cases"] for p in plan])
+    report = {"verified_training_cases": len(steps), "unique_agent_sessions": len(sessions),
+              "skill_versions": version, "accepted_updates": stored["accepted_updates"],
+              "rejected_updates": stored["rejected_updates"], "manifest_sha256": sha256_file(root / "manifest.json"),
+              "artifact_sha256": hashes}
+    (root / "audit.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in report.items() if k != "artifact_sha256"}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

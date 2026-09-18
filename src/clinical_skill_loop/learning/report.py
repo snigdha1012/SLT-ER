@@ -19,9 +19,9 @@ def write_index(root: Path, steps: list[dict]) -> None:
         lines.append(f"| {position + 1} | {row['correct']} | [v{before}](skills/v{before}/skills/) → "
                      f"[v{after}](skills/v{after}/skills/) | {row['update_status']} | "
                      f"[prompt]({prefix}/solve/prompt.md), [tools]({prefix}/solve/tools.json), "
-                     f"[trace]({prefix}/solve/trajectory.json), [score]({prefix}/solve/prediction.json) | "
+                     f"[trace]({prefix}/solve/trace.md), [score]({prefix}/solve/prediction.json) | "
                      f"[prompt]({prefix}/reflection/prompt.md), [tools]({prefix}/reflection/tools.json), "
-                     f"[trace]({prefix}/reflection/events.jsonl), [decision]({prefix}/reflection/result.json), "
+                     f"[trace]({prefix}/reflection/trace.md), [decision]({prefix}/reflection/result.json), "
                      f"[attempts]({prefix}/reflection/attempts/) | "
                      f"[diff]({prefix}/skills.diff) |")
     lines.extend(["", "## Checkpoints", "", "[Evaluation plan](checkpoints.json)", "",

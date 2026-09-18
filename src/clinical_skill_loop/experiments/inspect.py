@@ -51,7 +51,7 @@ def inspect_run(root: Path, case: int = 0, phase: str = "solve") -> dict:
             "skills": {"mode": manifest.get("skills", "versioned-training-library"), "snapshots": skills,
                        "working_directory": str(directory / "working-skills")},
             "files": {name: str(directory / name) for name in (
-                "prompt.md", "tools.json", "patch.yml", "events.jsonl", "result.json", "prediction.json")},
+                "prompt.md", "tools.json", "trace.md", "patch.yml", "events.jsonl", "result.json", "prediction.json")},
             "run_files": {name: str(root / name) for name in (
                 "manifest.json", "summary.json", "timing.json", "audit.json",
                 "config.toml", "prompt.md", "resolved_config.json", "progress.jsonl",

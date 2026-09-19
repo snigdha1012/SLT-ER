@@ -13,8 +13,8 @@ session; only the updated skills carry over, not previous conversations.
 We compare different kinds of feedback to see which help this loop produce
 useful skills and better diagnoses on unseen cases.
 
-**Status:** Model baselines and skill checkpoints through 500 training cases have
-been evaluated. The continuation to 1,000 training cases is in progress.
+**Status:** Model baselines and the sequential run over 1,000 training cases are
+complete, including two-seed holdout evaluations at 250, 500, and 1,000 cases.
 
 ## Feedback Conditions
 
@@ -118,16 +118,27 @@ Completed continuation checkpoints, evaluated on those same 400 holdouts:
 | ---: | --- | ---: | ---: | ---: | ---: |
 | 250 | v55 | 86.75% | 87.00% | **86.875%** | **+6.375 pp** |
 | 500 | v137 | 84.00% | 87.00% | 85.500% | +5.000 pp |
+| 1,000 | v192 | 85.75% | 86.25% | 86.000% | +5.500 pp |
 
-Both checkpoints passed artifact audits. The 250-case checkpoint had 3 and 6
+All three checkpoints passed artifact audits. The 250-case checkpoint had 3 and 6
 failed diagnosis sessions across the two seeds; the 500-case checkpoint had 4
-and 6. These remain in the 400-case denominator. An artifact audit verifies the
-recorded experiment, not that every agent session succeeded.
+and 6; the final checkpoint had 4 and 2. These remain in the 400-case denominator.
+An artifact audit verifies the recorded experiment, not that every agent session
+succeeded.
+
+The full run produced **192 nonempty library versions**, with **12 skills** in the
+final library. v192 was created after case 999 and remained the final version
+after case 1,000. There were 455 validated no-change decisions and 353 rejected
+reflections across the full trajectory. Of the 900 continuation reflections,
+288 were rejected: 282 exceeded the 64K context window, three exhausted the step
+budget, and three did not submit a validated proposal. Increasing context helped
+early in the continuation but did not eliminate the later reflection bottleneck.
 
 More training has not produced monotonic improvement. This remains one learning
 trajectory, and the increase in reflection context at case 101 means the effects
-of additional cases and additional context have not been isolated. The 1,000-case
-checkpoint is not yet available. Per-run hardware and timing remain in the local
+of additional cases and additional context have not been isolated. v55 has the
+highest measured mean, but selecting it using these holdout results requires
+independent confirmation. Per-run hardware and timing remain in the local
 comparison reports.
 
 ## Getting Started

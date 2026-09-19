@@ -148,3 +148,22 @@ holdout replicas. It waits for the requested devices to be free and never stops
 unrelated GPU processes. If interrupted, rerun the same command: training resumes
 from committed cases, completed evaluations are reused, and a partial holdout run
 is archived before restarting its full 400 cases with a fresh serving instance.
+
+To evaluate additional saved training positions, use the milestone runner. It
+selects the library retained after each requested case, records that mapping in
+the run's logs, and evaluates distinct snapshots with seeds 0 and 1. Completed
+matching evaluations are reused. Set GPU IDs explicitly for the desired allocation:
+
+```bash
+.venv-harness/bin/python scripts/experiments/evaluate_milestones.py \
+  runs/feedback-gold-1000-seed1 "$CDM_ARCHIVE" \
+  --split data/splits/train1000-holdout400-seed42.json \
+  --milestones 150 350 450 550 650 750 850 \
+  --baseline-runs runs/baseline-qwen3-30b-a3b-400 runs/baseline-qwen3-30b-a3b-400-seed1 \
+  --evaluation-gpus 0 1 2
+```
+
+The training prefix must already be audited. This runner only evaluates frozen
+libraries; it does not resume training or update skills. Evaluation directories
+use the case that created the library, which may precede the requested milestone
+when intervening cases left the library unchanged.

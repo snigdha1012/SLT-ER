@@ -14,7 +14,8 @@ We compare different kinds of feedback to see which help this loop produce
 useful skills and better diagnoses on unseen cases.
 
 **Status:** Model baselines and the sequential run over 1,000 training cases are
-complete, including two-seed holdout evaluations at 250, 500, and 1,000 cases.
+complete, including two-seed holdout evaluations at ten continuation checkpoints
+from 150 through 1,000 cases.
 
 ## Feedback Conditions
 
@@ -112,19 +113,32 @@ cases and the 400 holdouts stay fixed, learning continues from v7, and reflectio
 context increases from 16K to 64K at case 101. Diagnosis settings stay unchanged.
 See [continuation and recovery commands](configs/README.md#extend-training-without-changing-the-holdout).
 
-Completed continuation checkpoints, evaluated on those same 400 holdouts:
+Completed continuation checkpoints, evaluated on those same 400 holdouts. The
+150, 350, 450, 550, 650, 750, and 850 checkpoints were added after training,
+using saved libraries without further skill updates.
 
 | Training cases | Library | Seed 0 | Seed 1 | Mean accuracy | Change vs baseline |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 250 | v55 | 86.75% | 87.00% | **86.875%** | **+6.375 pp** |
+| 150 | v19 | 89.50% | 89.25% | **89.375%** | **+8.875 pp** |
+| 250 | v55 | 86.75% | 87.00% | 86.875% | +6.375 pp |
+| 350 | v96 | 83.25% | 84.50% | 83.875% | +3.375 pp |
+| 450 | v123 | 85.25% | 85.00% | 85.125% | +4.625 pp |
 | 500 | v137 | 84.00% | 87.00% | 85.500% | +5.000 pp |
+| 550 | v149 | 80.25% | 78.25% | 79.250% | −1.250 pp |
+| 650 | v164 | 85.00% | 86.50% | 85.750% | +5.250 pp |
+| 750 | v172 | 85.00% | 82.50% | 83.750% | +3.250 pp |
+| 850 | v179 | 87.00% | 85.25% | 86.125% | +5.625 pp |
 | 1,000 | v192 | 85.75% | 86.25% | 86.000% | +5.500 pp |
 
-All three checkpoints passed artifact audits. The 250-case checkpoint had 3 and 6
-failed diagnosis sessions across the two seeds; the 500-case checkpoint had 4
-and 6; the final checkpoint had 4 and 2. These remain in the 400-case denominator.
-An artifact audit verifies the recorded experiment, not that every agent session
-succeeded.
+Each row uses the library retained after that training case. Its creation can be
+earlier: for example, v179 was created at case 802 and remained in use at case
+850. Local reports identify both library versions and their creation cases.
+
+All 20 continuation evaluation runs passed artifact audits. Failed or incomplete
+diagnosis sessions remain in the 400-case denominator: their counts range from
+0 to 21 per run and are recorded in each run's summary. Both v19 runs completed
+all 400 diagnosis sessions. An artifact audit verifies the recorded experiment,
+not that every agent session succeeded.
 
 The full run produced **192 nonempty library versions**, with **12 skills** in the
 final library. v192 was created after case 999 and remained the final version
@@ -136,9 +150,9 @@ early in the continuation but did not eliminate the later reflection bottleneck.
 
 More training has not produced monotonic improvement. This remains one learning
 trajectory, and the increase in reflection context at case 101 means the effects
-of additional cases and additional context have not been isolated. v55 has the
-highest measured mean, but selecting it using these holdout results requires
-independent confirmation. Per-run hardware and timing remain in the local
+of additional cases and additional context have not been isolated. v19 has the
+highest measured mean, but it was selected among multiple checkpoints using
+these same holdouts; its advantage needs confirmation on independent data. Per-run hardware and timing remain in the local
 comparison reports.
 
 ## Getting Started

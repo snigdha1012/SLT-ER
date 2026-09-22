@@ -8,7 +8,7 @@ import argparse
 import hashlib
 import json
 import shutil
-import tarfile
+import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -50,8 +50,9 @@ def mirror(source, destination):
         archive = destination / 'archives' / (relative.replace('/', '-') + '.tar.gz')
         archive.parent.mkdir(parents=True, exist_ok=True)
         local = source / ('.mirror-' + relative.replace('/', '-') + '.tar.gz')
-        with tarfile.open(local, 'w:gz', compresslevel=1) as stream:
-            stream.add(directory, arcname='.')
+        # Avoid repeated NSS group lookups on HPC hosts with large account files.
+        subprocess.run(['tar', '--numeric-owner', '-I', 'gzip -1', '-cf', str(local),
+                        '-C', str(directory), '.'], check=True)
         expected = digest(local)
         temporary = archive.with_suffix(archive.suffix + '.tmp')
         shutil.copyfile(local, temporary)
@@ -72,7 +73,8 @@ def mirror(source, destination):
     for directory in ['checkpoints', 'restarts']:
         metadata.extend((source / directory).rglob('*'))
     for path in metadata:
-        if not path.is_file() or path.name.startswith('.') or path.suffix == '.tmp':
+        if (not path.is_file() or path.name.startswith('.') or path.suffix == '.tmp'
+                or path.name in {'archive-index.json', 'archive-verification.json', 'storage.json'}):
             continue
         target = destination / path.relative_to(source)
         target.parent.mkdir(parents=True, exist_ok=True)

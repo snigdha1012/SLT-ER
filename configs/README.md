@@ -303,3 +303,12 @@ before publishing its index. It omits uncommitted steps until they finish. Pass
 recorded process runs. Restore indexed archives into their `relative_directory`
 under the restored run root, retain the root metadata, and run the normal audit
 with the recorded runtime root. Keep clinical artifacts outside Git.
+
+Both archive helpers use GNU tar and gzip with numeric owners, avoiding repeated
+user/group database lookups on cluster hosts. For completed holdout cases, use
+`python -m scripts.experiments.mirror_cases --source RUN --destination DURABLE`;
+add `--process-record RECORD` to mirror while a recorded process runs. After the
+standard experiment audit finishes, repeat the command with `--verify` to check
+every archived audited file, the complete case count, and the manifest binding.
+Do not request archive verification before the standard audit exists. Storage
+metadata from a restored runtime does not overwrite the new archive index.

@@ -15,6 +15,8 @@ class LearningMirrorTests(unittest.TestCase):
             (source / name).mkdir(parents=True)
             (source / name / 'evidence.txt').write_text(name)
         (source / 'manifest.json').write_text('{}')
+        # Restored runtime roots can retain old storage metadata.
+        (source / 'archive-index.json').write_text('{"obsolete": {}}')
         (source / 'skills/v0/manifest.json').write_text('{}')
         (source / 'steps/0000/step.json').write_text(json.dumps(
             {'version_before': 0, 'version_after': 1}))
@@ -31,7 +33,7 @@ class LearningMirrorTests(unittest.TestCase):
                 self.assertEqual(digest(archive), record['sha256'])
                 with tarfile.open(archive) as stream:
                     self.assertEqual(stream.extractfile('./evidence.txt').read().decode(), relative)
-            with patch('scripts.experiments.mirror_learning.tarfile.open',
+            with patch('scripts.experiments.mirror_learning.subprocess.run',
                        side_effect=AssertionError('Committed archives must not be rewritten')):
                 mirror(source, destination)
 

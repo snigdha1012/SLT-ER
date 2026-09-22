@@ -53,17 +53,17 @@ quality is not scored.
   laboratory tests, and imaging through tools, then return a diagnosis and
   proposed treatment. Gold diagnoses are revealed only after training answers
   are submitted; holdout sessions never receive them.
-- **Training:** Process 100 cases in the saved order. Solve → score → reflect →
+- **Training:** Process cases sequentially in the saved order, initially 100
+  and then extended to 1,000. Solve → score → reflect →
   test proposed skill changes through agent-callable validation tools, repair
   failures, submit a passing candidate, then start the next case in a fresh session.
   Unchanged libraries retain their version; only actual content changes create
   a new version.
-- **Evaluation:** Preserve checkpoints after **10, 25, 50, and 100 training cases**
-  and retain every intermediate skill version. After training, select **2–3
-  representative versions in chronological order** and evaluate each on the same
-  400 holdouts with **two engine seeds**. Identical libraries share an evaluation;
-  empty libraries reuse the corresponding existing baseline. Holdout cases can run
-  concurrently; training cases cannot. Holdout errors must not guide skill revisions.
+- **Evaluation:** Evaluate frozen skill libraries on the same **400 holdouts**
+  with **two engine seeds (0 and 1)**. The completed checkpoints are listed below.
+  Identical libraries share an evaluation; empty libraries reuse the corresponding
+  existing baseline. Holdout cases can run concurrently; training cases cannot.
+  Holdout errors must not guide skill revisions.
 
 ## Baseline Results
 
@@ -84,76 +84,120 @@ These are two stochastic runs on the same patients, not 800 independent cases.
 The [scorer](src/clinical_skill_loop/evaluation/diagnosis.py) defines the diagnosis metric;
 the [Harness adapter](src/clinical_skill_loop/agent/harness.py) defines prompts and budgets.
 
-## First Skill-Learning Results
+## Skill-Learning Results
 
-Using **Qwen3-30B-A3B-Instruct-2507-FP8**, one sequential run over 100 training
-cases produced **7 skill-library versions**; the final library contains **5 skills**.
-Three versions were selected chronologically and evaluated on the same 400
-holdouts with inference seeds 0 and 1. Empty-skill results reuse the existing baseline.
+**One learning trajectory, 1,000 training cases, 192 nonempty library versions.**
+Qwen3-30B-A3B-Instruct-2507-FP8 handled both diagnosis and skill updates using
+score + gold diagnosis + full trajectory feedback. The first 100 cases produced
+v1–v7; training then continued from v7 through case 1,000, ending with v192 and
+12 active skills. These are two stages of the same trajectory, not independent
+training runs.
 
-| Library | Created after training case | Seed 0 | Seed 1 | Mean accuracy | Change vs baseline |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Empty (v0) | 0 | 79.50% | 81.50% | 80.500% | — |
-| v3 | 13 | 77.50% | 77.75% | 77.625% | −2.875 pp |
-| v6 | 48 | 82.25% | 83.75% | **83.000%** | **+2.500 pp** |
-| v7 | 58 | 82.25% | 82.25% | 82.250% | +1.750 pp |
+Reflection context was **16K for cases 1–100 and 64K for cases 101–1,000**.
+Diagnosis settings, the first 100 training cases, and all 400 holdouts stayed
+unchanged. See [continuation commands](configs/README.md#extend-training-without-changing-the-holdout).
 
-**Limitation:** 65 of the 100 reflections failed to publish, largely because of
-context limits; these were not intentional no-change decisions. The final library
-remained v7 after case 58. These results describe one learning trajectory with two
-inference seeds, not repeated independent training runs. Later skill versions did
-not consistently improve accuracy.
+The table combines every evaluated library from both stages. "Created at" is
+when the library content last changed; "Checkpoint" is the training position
+represented by that snapshot. v7 was already created at case 58 and remained
+unchanged through case 100. All scores use the same 400 holdouts per seed.
 
-The [comparison script](scripts/evaluation/compare_skills.py) generates a local
-report with per-seed scores, timing, actual GPU/replica/concurrency settings, and
-paths to audited runs. Clinical traces and generated skills stay local.
+| Checkpoint | Library | Created at | Seed 0 | Seed 1 | Mean accuracy | Change vs empty |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | Empty (v0) | 0 | 79.50% | 81.50% | 80.500% | — |
+| 13 | v3 | 13 | 77.50% | 77.75% | 77.625% | −2.875 pp |
+| 48 | v6 | 48 | 82.25% | 83.75% | 83.000% | +2.500 pp |
+| 100 | v7 | 58 | 82.25% | 82.25% | 82.250% | +1.750 pp |
+| 150 | v19 | 149 | 89.50% | 89.25% | **89.375%** | **+8.875 pp** |
+| 250 | v55 | 250 | 86.75% | 87.00% | 86.875% | +6.375 pp |
+| 350 | v96 | 347 | 83.25% | 84.50% | 83.875% | +3.375 pp |
+| 450 | v123 | 450 | 85.25% | 85.00% | 85.125% | +4.625 pp |
+| 500 | v137 | 500 | 84.00% | 87.00% | 85.500% | +5.000 pp |
+| 550 | v149 | 546 | 80.25% | 78.25% | 79.250% | −1.250 pp |
+| 650 | v164 | 648 | 85.00% | 86.50% | 85.750% | +5.250 pp |
+| 750 | v172 | 737 | 85.00% | 82.50% | 83.750% | +3.250 pp |
+| 850 | v179 | 802 | 87.00% | 85.25% | 86.125% | +5.625 pp |
+| 1,000 | v192 | 999 | 85.75% | 86.25% | 86.000% | +5.500 pp |
 
-The continuation protocol expands to **1,000 training patients**: the first 100
-cases and the 400 holdouts stay fixed, learning continues from v7, and reflection
-context increases from 16K to 64K at case 101. Diagnosis settings stay unchanged.
-See [continuation and recovery commands](configs/README.md#extend-training-without-changing-the-holdout).
+The 150, 350, 450, 550, 650, 750, and 850 checkpoints were added after training,
+using saved libraries without further skill updates. All 26 learned-library
+holdout runs passed artifact audits; the two empty-library runs were reused.
+Failed or incomplete diagnosis sessions count as incorrect. Passing an artifact
+audit does not mean every agent session succeeded.
 
-Completed continuation checkpoints, evaluated on those same 400 holdouts. The
-150, 350, 450, 550, 650, 750, and 850 checkpoints were added after training,
-using saved libraries without further skill updates.
+**What the results show:** the final library improves on the empty baseline by
+5.5 percentage points, but improvement is not monotonic. v19 has the highest
+measured mean; it was selected among multiple checkpoints on these same holdouts,
+so its advantage needs confirmation on independent data. Two inference seeds
+measure neither independent patients nor independent learning trajectories.
+The context change at case 101 also prevents isolating the effect of more
+training cases from the effect of more reflection context.
 
-| Training cases | Library | Seed 0 | Seed 1 | Mean accuracy | Change vs baseline |
-| ---: | --- | ---: | ---: | ---: | ---: |
-| 150 | v19 | 89.50% | 89.25% | **89.375%** | **+8.875 pp** |
-| 250 | v55 | 86.75% | 87.00% | 86.875% | +6.375 pp |
-| 350 | v96 | 83.25% | 84.50% | 83.875% | +3.375 pp |
-| 450 | v123 | 85.25% | 85.00% | 85.125% | +4.625 pp |
-| 500 | v137 | 84.00% | 87.00% | 85.500% | +5.000 pp |
-| 550 | v149 | 80.25% | 78.25% | 79.250% | −1.250 pp |
-| 650 | v164 | 85.00% | 86.50% | 85.750% | +5.250 pp |
-| 750 | v172 | 85.00% | 82.50% | 83.750% | +3.250 pp |
-| 850 | v179 | 87.00% | 85.25% | 86.125% | +5.625 pp |
-| 1,000 | v192 | 85.75% | 86.25% | 86.000% | +5.500 pp |
+**Reflection failures remain a bottleneck:** 192 updates, 455 validated no-change
+decisions, and 353 rejected reflections across 1,000 cases. The first 100 cases
+had 65 rejections. Of the 288 rejections in the next 900 cases, 282 exceeded the
+64K context window, three exhausted the step budget, and three did not submit a
+validated proposal. Rejections are not intentional decisions to retain skills.
 
-Each row uses the library retained after that training case. Its creation can be
-earlier: for example, v179 was created at case 802 and remained in use at case
-850. Local reports identify both library versions and their creation cases.
+The [comparison script](scripts/evaluation/compare_skills.py) generates local
+reports with per-seed scores, timing, GPU counts, replicas, tensor parallelism,
+concurrency, and paths to audited runs. Clinical traces and generated skills
+stay local.
 
-All 20 continuation evaluation runs passed artifact audits. Failed or incomplete
-diagnosis sessions remain in the 400-case denominator: their counts range from
-0 to 21 per run and are recorded in each run's summary. Both v19 runs completed
-all 400 diagnosis sessions. An artifact audit verifies the recorded experiment,
-not that every agent session succeeded.
+## Next Experiment: A Stronger Skill-Update Model
 
-The full run produced **192 nonempty library versions**, with **12 skills** in the
-final library. v192 was created after case 999 and remained the final version
-after case 1,000. There were 455 validated no-change decisions and 353 rejected
-reflections across the full trajectory. Of the 900 continuation reflections,
-288 were rejected: 282 exceeded the 64K context window, three exhausted the step
-budget, and three did not submit a validated proposal. Increasing context helped
-early in the continuation but did not eliminate the later reflection bottleneck.
+**Planned, not yet run.** Does changing only the skill-update model improve the
+skills used by the same diagnosis model? This tests direct skill editing by a
+stronger-model candidate, rather than the separate critique-only feedback
+condition above. Qwen3.8's higher diagnosis baseline motivates the choice; its
+skill-editing advantage has not been established.
 
-More training has not produced monotonic improvement. This remains one learning
-trajectory, and the increase in reflection context at case 101 means the effects
-of additional cases and additional context have not been isolated. v19 has the
-highest measured mean, but it was selected among multiple checkpoints using
-these same holdouts; its advantage needs confirmation on independent data. Per-run hardware and timing remain in the local
-comparison reports.
+| Setting | Matched control | Stronger-editor experiment |
+| --- | --- | --- |
+| Diagnosis model | Qwen3-30B-A3B-Instruct-2507-FP8 | Same MoE |
+| Skill-update model | Same MoE | Qwen3.8-27B-FP8 |
+| Initial skills | Empty | Empty |
+| Training data | Existing ordered 1,000-case split | Identical split and order |
+| Feedback | Score + gold diagnosis + full trajectory | Identical feedback |
+| Reflection context | 64K from case 1 | 64K from case 1 |
+| Evaluation checkpoints | 100, 250, 500, 1,000 | Same checkpoints |
+
+Keep diagnosis settings, both prompt templates, tools, history access, skill
+limits, and validation rules aligned across arms. Match reflection output-token
+and step budgets; pin and record each model's revision and thinking settings.
+Retain the current limits of 12 skills and 32,000 UTF-8 bytes. Any prerequisite
+fixes must apply to both arms and be frozen before the formal runs.
+
+Process training cases sequentially: solve, score, update or retain skills, then
+start a fresh diagnosis session for the next case. Evaluate each distinct saved
+library on the existing 400 holdouts with seeds 0 and 1, without holdout feedback
+or skill updates. Reuse the MoE empty-skill baseline for accuracy comparisons;
+Qwen3.8's 84.5% diagnosis baseline is not the baseline for this experiment because
+Qwen3.8 does not diagnose the holdout cases.
+
+**Primary comparison:** two-seed mean diagnosis accuracy after 1,000 training
+cases. Earlier checkpoints show the learning trajectory, not a reason to select
+a different endpoint after seeing scores. Also report reflection failures,
+validated no-change decisions, skill counts, tokens, and wall time with actual
+hardware and concurrency. Do not interpret hardware differences as model speed
+improvements.
+
+**Cost-conscious execution:** first verify a few cases in a separate disposable
+run, including restart and skill submission. Prioritize the stronger-editor arm
+if resources cannot support both arms immediately; its comparison with the old
+trajectory is exploratory because the first 100 reflection budgets differ.
+Complete the matched control before claiming a controlled editor-model effect.
+Use the existing 1,000-case split to align with prior work; do not expand training
+or add other feedback conditions in this experiment.
+
+**Implementation and handoff:** current main requires the same model and endpoint
+for diagnosis and reflection. Before this experiment can run, add independent
+reflection serving configuration and provenance, and update orchestration,
+resume checks, and audits for both models. Collaborators also need authorized
+access to MIMIC-CDM and the exact saved split, which are not in Git. Starting from
+empty skills does not require transferring the old learned libraries. Existing
+baseline artifacts are needed to reuse audited baseline results. Validate memory
+and model compatibility on the target hardware before fixing the serving setup.
 
 ## Getting Started
 

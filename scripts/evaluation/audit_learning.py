@@ -130,6 +130,13 @@ def main():
                 validate_phase_connection(patch, raw, settings, endpoint)
             assert next(p["config"]["personaPrefix"] for p in patch if p.get("id") == "system-prompt") == prompt
             events = [json.loads(line) for line in (phase / "events.jsonl").read_text().splitlines()]
+            if manifest.get("schema_version", 1) >= 2:
+                headers = [e["data"]["header"]["config"] for e in events if e["type"] == "request/header"]
+                assert headers
+                for header in headers:
+                    assert header["provider"] == "local-qwen" and header["model"] == settings["model"]
+                    assert header["maxTokens"] == settings["max_tokens"]
+                    assert header.get("reasoningEffort") == settings["reasoning_effort"]
             catalogs = [e["data"]["header"]["tools"] for e in events if e["type"] == "request/header" and "tools" in e["data"]["header"]]
             assert catalogs and all({t["name"] for t in tools} == allowed for tools in catalogs)
             assert read(phase / "tools.json") == catalogs[-1]

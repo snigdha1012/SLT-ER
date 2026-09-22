@@ -203,3 +203,19 @@ engine seeds 0 and 1, all 400 holdouts, and a frozen skill snapshot. Historical
 80.5% is a reported reference until its baseline artifacts are available locally;
 it is not a newly audited measurement. Do not select the checkpoint using holdout
 scores. Save all intermediate libraries for subsequent evaluations.
+
+For a time-bounded three-GPU window, `scripts/experiments/stronger_editor_window.py`
+uses a verified pilot artifact, restarts both training services at seed 1, and
+trains toward 100/250/500/1000 in order. Its explicit `--train-until` Unix deadline
+requests a stop between cases. Before advancing to another checkpoint it records
+an elapsed-time estimate with a 20% allowance. It then evaluates the largest
+reached predefined checkpoint with three single-GPU MoE replicas, one case per
+replica, for each of seeds 0 and 1. It saves the selection before any holdout
+results and retains the explicit training resume command. Original baseline
+artifacts are optional for this runner: without them, the historical 80.5% figure
+is labeled as a reported reference rather than an audited local baseline.
+
+Keep model caches, large environments, `runs`, and `artifacts` on scratch on
+quota-limited clusters. The latter directories may be symlinks and remain ignored
+by Git. A scratch filesystem may have a retention policy; copy completed artifacts
+to authorized durable storage before their retention period expires.

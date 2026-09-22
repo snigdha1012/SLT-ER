@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--memory', type=float, default=0.90)
     parser.add_argument('--max-num-seqs', type=int, default=1)
+    parser.add_argument('--cuda-graphs', action='store_true', help='Capture decode batches without changing token budgets')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     model, revision, context, tool_parser, thinking = MODELS[args.role]
@@ -33,12 +34,19 @@ def main():
                '--max-num-seqs', str(args.max_num_seqs), '--max-num-batched-tokens', '1024',
                '--gpu-memory-utilization', str(args.memory), '--dtype', 'bfloat16', '--kv-cache-dtype', 'auto',
                '--seed', str(args.seed), '--enable-auto-tool-choice', '--tool-call-parser', tool_parser,
-               '--enforce-eager', '--default-chat-template-kwargs', json.dumps({'enable_thinking': thinking}),
+               '--default-chat-template-kwargs', json.dumps({'enable_thinking': thinking}),
                '--override-generation-config', json.dumps({'temperature': 1.0, 'top_p': 0.95, 'top_k': 20})]
+    if args.cuda_graphs:
+        command += ['--compilation-config', json.dumps({'mode': 0, 'cudagraph_mode': 'FULL_DECODE_ONLY',
+                    'cudagraph_capture_sizes': [args.max_num_seqs], 'max_cudagraph_capture_size': args.max_num_seqs})]
+    else:
+        command.append('--enforce-eager')
     if thinking:
         command += ['--reasoning-parser', 'qwen3', '--language-model-only']
-    env = dict(os.environ, CUDA_VISIBLE_DEVICES=args.gpu_ids, OMP_NUM_THREADS='8',
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=args.gpu_ids, OMP_NUM_THREADS='1',
                VLLM_WORKER_MULTIPROC_METHOD='spawn', TOKENIZERS_PARALLELISM='false')
+    cache_root = args.cache.parent / 'kernel-cache'
+    env.update(VLLM_CACHE_ROOT=str(cache_root/'vllm'), TRITON_CACHE_DIR=str(cache_root/'triton'))
     env['PATH'] = str(root/'.venv-serving/bin') + ':' + env['PATH']
     with (args.output/'server.log').open('w') as log:
         process = subprocess.Popen(command, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)

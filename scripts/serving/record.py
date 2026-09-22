@@ -42,7 +42,9 @@ def main():
             with urlopen(f'http://127.0.0.1:{port}/v1/models', timeout=10) as response:
                 assert args.model in {row['id'] for row in json.load(response)['data']}
             servers.append({'pid': int(proc.name), 'argv': argv,
-                            'gpu_ids': env['CUDA_VISIBLE_DEVICES'], 'cuda_home': env.get('CUDA_HOME')})
+                            'gpu_ids': env['CUDA_VISIBLE_DEVICES'], 'cuda_home': env.get('CUDA_HOME'),
+                            'environment': {k: env[k] for k in ('OMP_NUM_THREADS', 'VLLM_WORKER_MULTIPROC_METHOD',
+                                'VLLM_CACHE_ROOT', 'TRITON_CACHE_DIR', 'TOKENIZERS_PARALLELISM') if k in env}})
         except (FileNotFoundError, ProcessLookupError, PermissionError):
             continue
     assert len(servers) == len(args.gpu_ids) and {s['gpu_ids'] for s in servers} == set(args.gpu_ids)

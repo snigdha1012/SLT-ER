@@ -1,4 +1,4 @@
-.venv*/
+/.venv*
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -6,9 +6,9 @@ __pycache__/
 .ruff_cache/
 /.research/
 /data/
-/runs/
-/artifacts/
-/models/
+/runs
+/artifacts
+/models
 .env
 .env.*
 !.env.example

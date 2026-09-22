@@ -1,5 +1,6 @@
 """Only the exact owned process may be stopped by the window runner."""
 import subprocess
+import time
 import unittest
 from pathlib import Path
 from scripts.experiments.stronger_editor_window import live
@@ -9,6 +10,14 @@ class WindowProcessTests(unittest.TestCase):
         process = subprocess.Popen(['/bin/sleep','30'])
         record = {'pid':process.pid, 'argv':['/bin/sleep','30']}
         try:
+            # Popen may return before exec installs the child's final argv.
+            # Synchronize the fixture without relaxing the identity guard.
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                actual = Path(f'/proc/{process.pid}/cmdline').read_bytes().rstrip(b'\0').decode().split('\0')
+                if actual == record['argv']:
+                    break
+                time.sleep(.01)
             self.assertTrue(live(record))
             with self.assertRaisesRegex(RuntimeError, 'identity changed'):
                 live({'pid':process.pid,'argv':['another-program']})

@@ -193,6 +193,12 @@ case one. These results do not establish a controlled editor-model effect.
 The 1,000-case target and matched editor control remain unfinished. Clinical
 traces, generated skills, serving manifests, and detailed reports remain local.
 
+A separate two-case pilot has verified single-GPU model switching, validated skill
+publication, loading the resulting library in the next case, and recovery without
+replaying completed cases. See [single-GPU serving](configs/README.md#single-gpu-sequential-serving)
+for timings and the recorded deployment differences. This pilot does not add cases
+to the formal learning trajectory.
+
 | Setting | Matched control | Stronger-editor experiment |
 | --- | --- | --- |
 | Diagnosis model | Qwen3-30B-A3B-Instruct-2507-FP8 | Same MoE |

@@ -242,3 +242,64 @@ PY
 This requires both seeds, 400 audited cases each, and summaries matching the
 saved evaluation results. Retain the original controller error log. The report
 also counts failed or incomplete sessions; they remain in the denominator.
+
+### Single-GPU sequential serving
+
+A separate two-case pilot on one A100 40GB verified the pinned MoE solver at
+16K and Qwen3.8 editor at 64K, both TP=1. The editor retains a CPU weight backup
+with vLLM sleep level 1; the ordinary-allocator solver is stopped after diagnosis
+and restarted before the next case. The editor also passed a synthetic request
+with 60,060 prompt tokens. Solver sleep mode failed during FP8 Marlin weight
+repacking on this machine, so the verified path uses ordinary solver restarts.
+
+The pilot published a validated library after case one. Case two loaded that
+same library and submitted a validated no-change decision. A completed-run resume
+made no model calls and preserved every step; all 92 audited case files matched
+the durable archives. The second complete case took 437 seconds, including a
+309-second solver restart, using the serving environment on shared storage.
+These are feasibility measurements from two training cases, not accuracy results
+or a guarantee of steady-state throughput.
+
+The wrapper calls the unchanged diagnosis and reflection implementations. Model
+activation happens before each session's existing 900-second timer and remains
+included in the enclosing case time. Per-call output remains 4,096 tokens and
+both sessions retain 20 steps. Each solver restart resets its seed-1 random-number
+stream; record this deployment transition when comparing with continuously
+running servers. Start the formal editor with a fresh seed after the pilot.
+
+From the repository root, use a recorded solver template containing `argv`,
+`environment`, `endpoint`, `model`, `revision`, and `gpu_ids`. Its command must use
+the ordinary allocator. Initially start and record both endpoints while the
+editor sleeps; then invoke:
+
+```bash
+.venv-harness/bin/python -m scripts.experiments.single_gpu_learning \
+  --switch-log /path/to/control/switches.jsonl \
+  --lock-file /path/to/control/gpu.lock \
+  --solver-restart-template /path/to/control/solver-template.json \
+  -- "$CDM_ARCHIVE" \
+  --split splits/train1000-holdout400-seed42.json \
+  --config configs/learning.toml \
+  --feedback-config configs/feedback-qwen38-64k.toml \
+  --endpoint http://127.0.0.1:8000/v1 \
+  --serving-manifest /path/to/control/solve-serving.json \
+  --reflection-endpoint http://127.0.0.1:8001/v1 \
+  --reflection-serving-manifest /path/to/control/reflection-serving.json \
+  --output /node-local/path/to/run \
+  --checkpoints 100 250 500 1000
+```
+
+Use the existing continuation protocol for an audited completed prefix; do not
+bypass hardware resume checks to overwrite an earlier run's manifest. Keep the
+original prefix, export metadata, and audit hashes. For a relocated unchanged
+copy, `audit_learning.py --recorded-root ORIGINAL_ABSOLUTE_ROOT` checks the
+recorded path references against that original root while verifying artifact
+bytes at the new location. It does not repair or rewrite traces.
+
+`scripts.experiments.mirror_learning` archives committed steps and referenced
+skill versions from local disk to durable storage, verifying each archive copy
+before publishing its index. It omits uncommitted steps until they finish. Pass
+`--source`, `--destination`, and optionally `--process-record` to mirror while a
+recorded process runs. Restore indexed archives into their `relative_directory`
+under the restored run root, retain the root metadata, and run the normal audit
+with the recorded runtime root. Keep clinical artifacts outside Git.

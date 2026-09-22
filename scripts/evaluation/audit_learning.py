@@ -30,14 +30,24 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def validate_context_paths(context, recorded_root, position, version):
+    """Validate original absolute references without rewriting relocated evidence."""
+    assert [Path(p) for p in context["cases"]] == [
+        recorded_root / "steps" / f"{i:04d}/solve" for i in range(position + 1)]
+    assert Path(context["library"]) == recorded_root / f"skills/v{version}/skills"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--split", type=Path, default=Path("data/splits/pilot-seed42.json"))
     parser.add_argument("--partial", action="store_true", help="Audit a deliberately paused contiguous training prefix")
+    parser.add_argument("--recorded-root", type=Path,
+                        help="Original absolute run root when auditing a relocated, unchanged artifact copy")
     args = parser.parse_args()
     root = args.run.resolve()
+    recorded_root = args.recorded_root.resolve() if args.recorded_root else root
     manifest, steps = read(root / "manifest.json"), read(root / "steps.json")
     archive, split = CDMArchive(args.archive), read(args.split)
     validate_split(archive, split)
@@ -114,8 +124,7 @@ def main():
         assert result["score"] == score and step["correct"] == score["correct"]
         results.append(result)
         context = read(reflection / "context.json")
-        assert [Path(p) for p in context["cases"]] == [root / "steps" / f"{i:04d}/solve" for i in range(position + 1)]
-        assert Path(context["library"]) == root / f"skills/v{version}/skills"
+        validate_context_paths(context, recorded_root, position, version)
         for phase, allowed, settings, prompt_name in [
             (solve, ALLOWED_TOOLS, manifest["settings"], "solve-prompt.md"),
             (reflection, REFLECTION_TOOLS, manifest["reflection_settings"], "reflection-prompt.md")]:
@@ -175,6 +184,8 @@ def main():
               "skill_versions": version, "accepted_updates": stored["accepted_updates"],
               "rejected_updates": stored["rejected_updates"], "manifest_sha256": sha256_file(root / "manifest.json"),
               "artifact_sha256": hashes}
+    if args.recorded_root:
+        report["recorded_root"] = str(recorded_root)
     (root / "audit.json").write_text(json.dumps(report, indent=2) + "\n")
     checkpoint = root / "checkpoints" / f"after-{len(steps):04d}"
     checkpoint.mkdir(parents=True, exist_ok=True)

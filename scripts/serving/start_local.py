@@ -1,0 +1,51 @@
+"""Start one pinned model server; save its command and process identity locally."""
+import argparse
+import json
+import os
+import subprocess
+from pathlib import Path
+
+MODELS = {
+    'solve': ('Qwen/Qwen3-30B-A3B-Instruct-2507-FP8', '5a5a776300a41aaa681dd7ff0106608ef2bc90db', 16384, 'hermes', False),
+    'reflection': ('Qwen/Qwen3.8-27B-FP8', '017b9c7af6b5689d5dd426a76e0bc077eb5ca20a', 65536, 'qwen3_xml', True),
+}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('role', choices=MODELS)
+    parser.add_argument('--gpu-ids', required=True)
+    parser.add_argument('--port', type=int, required=True)
+    parser.add_argument('--seed', type=int, default=1)
+    parser.add_argument('--cache', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--memory', type=float, default=0.90)
+    parser.add_argument('--max-num-seqs', type=int, default=1)
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[2]
+    model, revision, context, tool_parser, thinking = MODELS[args.role]
+    snapshot = args.cache / ('models--' + model.replace('/', '--')) / 'snapshots' / revision
+    if not (snapshot/'config.json').exists():
+        raise ValueError('Pinned model snapshot is missing')
+    args.output.mkdir(parents=True, exist_ok=False)
+    command = [str(root/'.venv-serving/bin/python'), str(root/'.venv-serving/bin/vllm'), 'serve', str(snapshot),
+               '--served-model-name', model, '--revision', revision, '--host', '127.0.0.1', '--port', str(args.port),
+               '--tensor-parallel-size', str(len(args.gpu_ids.split(','))), '--max-model-len', str(context),
+               '--max-num-seqs', str(args.max_num_seqs), '--max-num-batched-tokens', '1024',
+               '--gpu-memory-utilization', str(args.memory), '--dtype', 'bfloat16', '--kv-cache-dtype', 'auto',
+               '--seed', str(args.seed), '--enable-auto-tool-choice', '--tool-call-parser', tool_parser,
+               '--enforce-eager', '--default-chat-template-kwargs', json.dumps({'enable_thinking': thinking}),
+               '--override-generation-config', json.dumps({'temperature': 1.0, 'top_p': 0.95, 'top_k': 20})]
+    if thinking:
+        command += ['--reasoning-parser', 'qwen3', '--language-model-only']
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=args.gpu_ids, OMP_NUM_THREADS='8',
+               VLLM_WORKER_MULTIPROC_METHOD='spawn', TOKENIZERS_PARALLELISM='false')
+    env['PATH'] = str(root/'.venv-serving/bin') + ':' + env['PATH']
+    with (args.output/'server.log').open('w') as log:
+        process = subprocess.Popen(command, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    record = {'pid': process.pid, 'argv': command, 'gpu_ids': args.gpu_ids,
+              'model': model, 'revision': revision, 'endpoint': f'http://127.0.0.1:{args.port}/v1'}
+    (args.output/'process.json').write_text(json.dumps(record, indent=2)+'\n')
+    print(json.dumps(record))
+
+if __name__ == '__main__':
+    main()

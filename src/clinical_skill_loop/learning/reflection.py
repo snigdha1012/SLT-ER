@@ -1,4 +1,4 @@
-"""Run post-answer reflection through the same model and DeepSeek Harness."""
+"""Run post-answer reflection through the configured model and DeepSeek Harness."""
 
 import json
 import sys

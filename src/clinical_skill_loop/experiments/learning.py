@@ -21,6 +21,7 @@ from ..learning.reflection import reflect
 from ..learning.report import write_index, write_diff, write_training_summary
 from ..learning.state import parent_state, inherit, committed_steps, preserve_incomplete
 from .config import load_config
+from .serving import validate_serving, check_serving_resume
 
 
 def write_json(path: Path, value) -> None:
@@ -55,18 +56,27 @@ def main() -> None:
     parser.add_argument("--feedback-config", type=Path, default=Path("configs/feedback.toml"))
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000/v1")
     parser.add_argument("--serving-manifest", type=Path, required=True)
+    parser.add_argument("--reflection-endpoint", help="Independent skill-update endpoint; defaults to the solver")
+    parser.add_argument("--reflection-serving-manifest", type=Path)
     parser.add_argument("--limit", type=int, help="Pilot only; omit for all training cases")
     parser.add_argument("--continue-from", type=Path, help="Audited parent run whose prefix and final skills are retained")
     parser.add_argument("--stop-after", type=int, help="Pause after this cumulative case count without changing the planned split")
     parser.add_argument("--resume", action="store_true", help="Recover this run using its committed step records")
+    parser.add_argument("--stop-file", type=Path, help="Finish the current case and pause when this file exists")
     parser.add_argument("--checkpoints", nargs="+", type=int, default=[0, 10, 25, 50, 100, 250, 500, 750, 1000])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.stop_after is not None and args.stop_after <= 0:
         parser.error("--stop-after must be positive")
     solve, feedback = load_config(args.config), load_config(args.feedback_config)
-    if (solve.agent.model, solve.model_revision) != (feedback.agent.model, feedback.model_revision):
-        parser.error("This condition uses the same frozen model for solving and reflection")
+    different_model = (solve.agent.model, solve.model_revision) != (feedback.agent.model, feedback.model_revision)
+    if different_model and (not args.reflection_endpoint or not args.reflection_serving_manifest):
+        parser.error("A different reflection model requires its own endpoint and serving manifest")
+    reflection_endpoint = args.reflection_endpoint or args.endpoint
+    serving = json.loads(args.serving_manifest.read_text())
+    reflection_serving = json.loads(args.reflection_serving_manifest.read_text()) if args.reflection_serving_manifest else serving
+    validate_serving(serving, solve, args.endpoint)
+    validate_serving(reflection_serving, feedback, reflection_endpoint)
     split = json.loads(args.split.read_text())
     archive = CDMArchive(args.archive)
     validate_split(archive, split)
@@ -84,10 +94,12 @@ def main() -> None:
     if parent and parent["manifest"]["archive_sha256"] != split["archive_sha256"]:
         raise ValueError("Continuation archive differs from its parent")
     source = Path(__file__).resolve().parents[1]
-    manifest = {"schema_version": 1, "experiment": "sequential-skill-learning", "partition": "train",
+    manifest = {"schema_version": 2, "experiment": "sequential-skill-learning", "partition": "train",
                 "cases": cases, "feedback": "score-gold-trajectory", "history": "all-completed-training-cases",
                 "settings": asdict(solve.agent), "reflection_settings": asdict(feedback.agent),
                 "model_revision": solve.model_revision, "endpoint": args.endpoint,
+                "reflection_model_revision": feedback.model_revision, "reflection_endpoint": reflection_endpoint,
+                "reflection_serving": reflection_serving,
                 "prompt_sha256": hashlib.sha256(solve.prompt_template.encode()).hexdigest(),
                 "reflection_prompt_sha256": hashlib.sha256(feedback.prompt_template.encode()).hexdigest(),
                 "config_sha256": sha256_file(args.config), "feedback_config_sha256": sha256_file(args.feedback_config),
@@ -97,7 +109,7 @@ def main() -> None:
                 "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                 "source_sha256": {str(p.relative_to(source)): sha256_file(p) for p in sorted(source.rglob("*"))
                                   if p.is_file() and "__pycache__" not in p.parts},
-                "serving": json.loads(args.serving_manifest.read_text()),
+                "serving": serving,
                 "metric": "single-final-JSON-primary-diagnosis-v2", "started_unix": time.time()}
     if parent:
         manifest["parent"] = parent
@@ -105,19 +117,15 @@ def main() -> None:
             "previous_settings": parent["manifest"]["reflection_settings"], "current_settings": asdict(feedback.agent)}
     if args.resume:
         saved = json.loads((root / "manifest.json").read_text())
-        ignored = {"started_unix", "source_commit", "serving"}
+        ignored = {"started_unix", "source_commit", "serving", "reflection_serving"}
         if {k: v for k, v in saved.items() if k not in ignored} != {k: v for k, v in manifest.items() if k not in ignored}:
             raise ValueError("Resume source, data, prompt, or configuration differs from the saved run")
-        stable_serving = ("packages", "driver", "model_manifest", "engine_seed", "generation_defaults", "gpu_count", "replicas", "tensor_parallel_sizes")
-        if any(saved["serving"].get(k) != manifest["serving"].get(k) for k in stable_serving):
-            raise ValueError("Resume serving model, seed, software, or hardware differs")
-        def server_settings(serving):
-            return [{k: v for k, v in server.items() if k != "pid"} for server in serving["servers"]]
-        if server_settings(saved["serving"]) != server_settings(manifest["serving"]):
-            raise ValueError("Resume model-server arguments or GPU assignments differ")
+        check_serving_resume(saved["serving"], manifest["serving"])
+        check_serving_resume(saved["reflection_serving"], manifest["reflection_serving"])
         restarts = root / "restarts"
         restarts.mkdir(exist_ok=True)
-        write_json(restarts / f"{time.time_ns()}.json", {"time_unix": time.time(), "serving": manifest["serving"]})
+        write_json(restarts / f"{time.time_ns()}.json", {"time_unix": time.time(), "serving": manifest["serving"],
+                                                       "reflection_serving": manifest["reflection_serving"]})
         manifest = saved
     else:
         if parent:
@@ -146,6 +154,9 @@ def main() -> None:
     if stop_at < len(steps):
         parser.error("--stop-after precedes already committed progress")
     for position in range(len(steps), stop_at):
+        if args.stop_file and args.stop_file.exists():
+            print(json.dumps({"paused": "stop-file", "committed_cases": len(steps)}), flush=True)
+            break
         case = cases[position]
         step_start = time.monotonic()
         step_root = root / "steps" / f"{position:04d}"
@@ -175,7 +186,7 @@ def main() -> None:
             reflection = json.loads((reflection_root / "result.json").read_text())
         else:
             preserve_incomplete(reflection_root)
-            reflection = reflect(reflection_root, args.endpoint, feedback.agent,
+            reflection = reflect(reflection_root, reflection_endpoint, feedback.agent,
                                  feedback.prompt_template, completed, library)
         record["reflection_status"] = reflection["status"]
         try:
@@ -206,6 +217,8 @@ def main() -> None:
         steps.append(record)
         write_json(step_root / "step.json", record)
         write_json(root / "steps.json", steps)
+        cutoffs = sorted({n for n in args.checkpoints if 0 <= n <= len(steps)} | {0, len(steps)})
+        write_json(root / "checkpoints.json", checkpoint_plan(steps, initial["tree_sha256"], cutoffs))
         write_index(root, steps)
         print(json.dumps(record), flush=True)
     completed_count = len(steps)

@@ -6,6 +6,8 @@ if not __debug__:
 import argparse
 import json
 import tempfile
+import tomllib
+from dataclasses import asdict
 from pathlib import Path
 
 from clinical_skill_loop.agent.settings import render_prompt, HarnessSettings
@@ -16,6 +18,8 @@ from clinical_skill_loop.data.validation import validate_split
 from clinical_skill_loop.evaluation.diagnosis import score_response, summarize
 from clinical_skill_loop.evaluation.provenance import verify_sources
 from clinical_skill_loop.experiments.learning import checkpoint_plan
+from clinical_skill_loop.experiments.config import ExperimentConfig
+from clinical_skill_loop.experiments.serving import validate_serving, validate_phase_connection
 from clinical_skill_loop.learning.feedback import trajectory, evidence_was_read
 from clinical_skill_loop.learning.library import apply_proposal
 from clinical_skill_loop.learning.reflection import REFLECTION_TOOLS
@@ -38,6 +42,21 @@ def main():
     archive, split = CDMArchive(args.archive), read(args.split)
     validate_split(archive, split)
     verify_sources(manifest)
+    if manifest.get("schema_version", 1) >= 2:
+        def saved_config(name, prompt, settings):
+            raw = tomllib.loads((root / name).read_text())
+            values = dict(raw["agent"])
+            if values["reasoning_effort"] == "none":
+                values["reasoning_effort"] = None
+            agent = HarnessSettings(**values)
+            assert asdict(agent) == settings
+            return ExperimentConfig(agent, raw["model_revision"], (root / prompt).read_text())
+        solve_config = saved_config("config.toml", "solve-prompt.md", manifest["settings"])
+        feedback_config = saved_config("feedback.toml", "reflection-prompt.md", manifest["reflection_settings"])
+        assert solve_config.model_revision == manifest["model_revision"]
+        validate_serving(manifest["serving"], solve_config, manifest["endpoint"])
+        validate_serving(manifest["reflection_serving"], feedback_config, manifest["reflection_endpoint"])
+        assert feedback_config.model_revision == manifest["reflection_model_revision"]
     assert manifest["partition"] == "train"
     assert manifest["cases"] == split["train"][:len(manifest["cases"])]
     assert 0 < len(steps) <= len(manifest["cases"])
@@ -106,6 +125,9 @@ def main():
             prompt = render_prompt((root / prompt_name).read_text(), HarnessSettings(**settings))
             assert (phase / "prompt.md").read_text() == prompt
             patch = read(phase / "patch.yml")
+            if manifest.get("schema_version", 1) >= 2:
+                endpoint = manifest["endpoint"] if phase == solve else manifest["reflection_endpoint"]
+                validate_phase_connection(patch, raw, settings, endpoint)
             assert next(p["config"]["personaPrefix"] for p in patch if p.get("id") == "system-prompt") == prompt
             events = [json.loads(line) for line in (phase / "events.jsonl").read_text().splitlines()]
             catalogs = [e["data"]["header"]["tools"] for e in events if e["type"] == "request/header" and "tools" in e["data"]["header"]]

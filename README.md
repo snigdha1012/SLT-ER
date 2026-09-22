@@ -190,15 +190,14 @@ Complete the matched control before claiming a controlled editor-model effect.
 Use the existing 1,000-case split to align with prior work; do not expand training
 or add other feedback conditions in this experiment.
 
-**Implementation and handoff:** current main requires the same model and endpoint
-for diagnosis and reflection. Before this experiment can run, add independent
-reflection serving configuration and provenance, and update orchestration,
-resume checks, and audits for both models. Collaborators also need authorized
-access to MIMIC-CDM separately; the exact ordered splits are included in
-[splits/](splits/README.md). Starting from
-empty skills does not require transferring the old learned libraries. Existing
-baseline artifacts are needed to reuse audited baseline results. Validate memory
-and model compatibility on the target hardware before fixing the serving setup.
+**Implementation and handoff:** the learning runner supports independent reflection
+configuration, endpoint, and serving provenance. Resume checks protect both model
+servers; the learning audit checks each phase's endpoint, model, context, and
+thinking mode. See the [dual-model command](configs/README.md#independent-skill-update-model).
+Use the exact committed split and separately authorized MIMIC-CDM archive. Start
+from empty skills; existing learned libraries are not needed. Historical baseline
+artifacts are required to reuse audited baseline results. Validate memory and
+model compatibility on the target hardware before fixing the serving setup.
 
 ## Getting Started
 

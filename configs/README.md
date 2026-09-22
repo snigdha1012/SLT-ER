@@ -166,3 +166,40 @@ The training prefix must already be audited. This runner only evaluates frozen
 libraries; it does not resume training or update skills. Evaluation directories
 use the case that created the library, which may precede the requested milestone
 when intervening cases left the library unchanged.
+
+## Independent skill-update model
+
+Keep `learning.toml` for diagnosis and use `feedback-qwen38-64k.toml` for the
+Qwen3.8 editor, with low reasoning effort and 64K context from case one. Both
+models retain 4096 output tokens per call, 20 steps per session, and 900 seconds.
+The prompts, clinical tools, feedback, and skill limits are unchanged.
+
+```bash
+.venv-harness/bin/python -m clinical_skill_loop.experiments.learning "$CDM_ARCHIVE" \
+  --split splits/train1000-holdout400-seed42.json \
+  --config configs/learning.toml --feedback-config configs/feedback-qwen38-64k.toml \
+  --endpoint http://127.0.0.1:8000/v1 --serving-manifest /path/to/solve-serving.json \
+  --reflection-endpoint http://127.0.0.1:8001/v1 \
+  --reflection-serving-manifest /path/to/reflection-serving.json \
+  --checkpoints 100 250 500 1000 --stop-after 100 --output runs/stronger-editor-seed1
+```
+
+Use a separate `--limit 3` output for the pilot. Omit `--continue-from` to start
+with empty skills. Resume formal training with the same arguments plus `--resume`
+and a larger `--stop-after`. Both servers use engine seed 1 for training. Keep
+sampling at temperature 1.0, top-p 0.95, top-k 20. Record each service separately
+with `scripts/serving/record.py`; use `--no-thinking` for the solver only.
+`scripts/serving/start_local.py` starts one pinned service in `.venv-serving`,
+records its PID/command, and accepts explicit physical GPU IDs, port, model cache,
+and a fresh log directory. Its candidate memory settings require validation.
+
+The new manifest schema records both model revisions and services. Resume permits
+PID changes, but rejects changes to either service's model files, inference flags,
+seed, software, or GPU allocation. Runs from older source commits should resume
+with their original code. The audit remains compatible with historical manifests.
+
+Evaluate the largest reached predefined checkpoint with the original MoE and
+engine seeds 0 and 1, all 400 holdouts, and a frozen skill snapshot. Historical
+80.5% is a reported reference until its baseline artifacts are available locally;
+it is not a newly audited measurement. Do not select the checkpoint using holdout
+scores. Save all intermediate libraries for subsequent evaluations.

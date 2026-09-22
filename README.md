@@ -194,7 +194,8 @@ or add other feedback conditions in this experiment.
 for diagnosis and reflection. Before this experiment can run, add independent
 reflection serving configuration and provenance, and update orchestration,
 resume checks, and audits for both models. Collaborators also need authorized
-access to MIMIC-CDM and the exact saved split, which are not in Git. Starting from
+access to MIMIC-CDM separately; the exact ordered splits are included in
+[splits/](splits/README.md). Starting from
 empty skills does not require transferring the old learned libraries. Existing
 baseline artifacts are needed to reuse audited baseline results. Validate memory
 and model compatibility on the target hardware before fixing the serving setup.
@@ -225,13 +226,13 @@ python3.12 -m venv .venv-harness
 
 ### Run clinical experiments
 
-1. Obtain an authorized MIMIC-CDM 1.1 ZIP. Validate it and create the patient split:
+1. Obtain an authorized MIMIC-CDM 1.1 ZIP. Validate it and use the
+   [fixed experiment splits](splits/README.md) included in this repository:
 
    ```bash
    export CDM_ARCHIVE=/path/to/mimic-cdm-1.1.zip
    .venv/bin/clinical-loop audit-data "$CDM_ARCHIVE"
-   .venv/bin/clinical-loop split "$CDM_ARCHIVE" \
-     --train 100 --holdout 400 --seed 42 --output data/splits/pilot-seed42.json
+   (cd splits && sha256sum -c SHA256SUMS)
    ```
 
 2. Install vLLM in a separate environment. The recorded dependencies are in
@@ -239,13 +240,15 @@ python3.12 -m venv .venv-harness
    accepts model, revision, parser, and device settings through environment variables.
    Preview a command with `GPU_IDS=0 bash scripts/serving/launch.sh --dry-run`.
 3. Use `.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline --help` for run
-   arguments. Holdout runs require a saved split and a serving manifest from
+   arguments. Pass `--split splits/pilot-seed42.json` for the original pilot or
+   `--split splits/train1000-holdout400-seed42.json` for the 1,000-case experiment.
+   Holdout runs also require a serving manifest from
    [serving recorder](scripts/serving/record.py). Start the
    [timer](scripts/experiments/time_run.py) while the run is live; afterward, use
    [audit script](scripts/evaluation/audit.py) and
    [report script](scripts/evaluation/report.py) to verify and summarize it.
 
-Data, weights, case-level traces, planning notes, and detailed experiment reports
+Clinical source data, weights, case-level traces, planning notes, and detailed experiment reports
 are **not included in this repository**.
 
 ## Prompts, Tools, Skills, and Logs

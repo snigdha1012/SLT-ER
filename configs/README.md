@@ -16,6 +16,7 @@ For a prompt variant, copy the Markdown file and pass `--prompt`:
 
 ```bash
 .venv-harness/bin/python -m clinical_skill_loop.experiments.baseline "$CDM_ARCHIVE" \
+  --split splits/pilot-seed42.json \
   --config configs/baseline.toml --prompt /path/to/variant.md \
   --partition train --limit 1 --output runs/prompt-variant-smoke
 ```
@@ -41,6 +42,7 @@ The diagnosis prompt is unchanged from the empty-skill baseline.
 
 ```bash
 .venv-harness/bin/python -m clinical_skill_loop.experiments.learning "$CDM_ARCHIVE" \
+  --split splits/pilot-seed42.json \
   --endpoint http://127.0.0.1:8000/v1 \
   --serving-manifest /path/to/serving-manifest.json \
   --limit 3 --output runs/feedback-pilot
@@ -98,15 +100,12 @@ version number.
 
 The continuation keeps the original training prefix, final library, and all prior
 training evidence. Additional patients follow the original seeded unused-patient
-order; none come from the frozen holdout.
+order; none come from the frozen holdout. The exact extended split is already
+tracked in [splits/](../splits/README.md); reuse it without regenerating it.
 
 ```bash
-.venv/bin/clinical-loop extend-split "$CDM_ARCHIVE" \
-  --split data/splits/pilot-seed42.json --train 1000 \
-  --output data/splits/train1000-holdout400-seed42.json
-
 .venv-harness/bin/python -m clinical_skill_loop.experiments.learning "$CDM_ARCHIVE" \
-  --split data/splits/train1000-holdout400-seed42.json \
+  --split splits/train1000-holdout400-seed42.json \
   --continue-from runs/feedback-gold-100-seed1 \
   --feedback-config configs/feedback-64k.toml \
   --serving-manifest /path/to/serving-manifest.json \
@@ -138,7 +137,7 @@ its own servers between phases, and releases GPUs after completion:
 
 ```bash
 .venv-harness/bin/python scripts/experiments/continue_learning.py "$CDM_ARCHIVE" \
-  --split data/splits/train1000-holdout400-seed42.json \
+  --split splits/train1000-holdout400-seed42.json \
   --parent runs/feedback-gold-100-seed1 --output runs/feedback-gold-1000-seed1 \
   --baseline-runs runs/baseline-qwen3-30b-a3b-400 runs/baseline-qwen3-30b-a3b-400-seed1
 ```
@@ -157,7 +156,7 @@ matching evaluations are reused. Set GPU IDs explicitly for the desired allocati
 ```bash
 .venv-harness/bin/python scripts/experiments/evaluate_milestones.py \
   runs/feedback-gold-1000-seed1 "$CDM_ARCHIVE" \
-  --split data/splits/train1000-holdout400-seed42.json \
+  --split splits/train1000-holdout400-seed42.json \
   --milestones 150 350 450 550 650 750 850 \
   --baseline-runs runs/baseline-qwen3-30b-a3b-400 runs/baseline-qwen3-30b-a3b-400-seed1 \
   --evaluation-gpus 0 1 2

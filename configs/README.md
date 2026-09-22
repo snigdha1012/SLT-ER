@@ -215,6 +215,12 @@ results and retains the explicit training resume command. Original baseline
 artifacts are optional for this runner: without them, the historical 80.5% figure
 is labeled as a reported reference rather than an audited local baseline.
 
+The exported `resume-command.json` omits the completed window's `--stop-file`,
+so its retained pause marker cannot immediately stop the next session. Start
+matching training services and record their fresh serving manifests before
+resuming; update the two serving-manifest paths in the command accordingly.
+For a new time limit, pass a fresh stop-file path and manage its deadline.
+
 Keep model caches, large environments, `runs`, and `artifacts` on scratch on
 quota-limited clusters. The latter directories may be symlinks and remain ignored
 by Git. A scratch filesystem may have a retention policy; copy completed artifacts

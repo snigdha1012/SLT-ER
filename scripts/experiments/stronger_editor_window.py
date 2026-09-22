@@ -30,6 +30,14 @@ def write(path, value):
     temporary.replace(path)
 
 
+def training_resume_command(base):
+    command = list(map(str, base))
+    if '--stop-file' in command:
+        position = command.index('--stop-file')
+        del command[position:position + 2]
+    return command + ['--resume', '--stop-after', '1000']
+
+
 def live(record):
     proc = Path('/proc') / str(record['pid'])
     try:
@@ -219,7 +227,7 @@ def main():
                 write(args.control/f'decision-after-{len(steps):04d}.json', decision)
                 if time.time()+projected > args.train_until:
                     break
-            write(args.control/'resume-command.json', list(map(str, base+['--resume','--stop-after','1000'])))
+            write(args.control/'resume-command.json', training_resume_command(base))
             run_logged(command, args.control/f'train-to-{cutoff}.log', stop_file, args.train_until)
             run_logged([PYTHON, 'scripts/evaluation/audit_learning.py', args.output, args.archive,
                         '--split', args.split, '--partial'], args.control/f'audit-{cutoff}.log')

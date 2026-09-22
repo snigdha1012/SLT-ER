@@ -15,6 +15,7 @@ from clinical_skill_loop.experiments import learning
 from clinical_skill_loop.experiments.config import ExperimentConfig
 from clinical_skill_loop.experiments.serving import check_serving_resume, validate_serving, validate_phase_connection
 from test_clinical import synthetic_case
+from scripts.experiments.stronger_editor_window import training_resume_command
 
 
 def serving(model, port, context, thinking):
@@ -90,10 +91,16 @@ class DualModelTests(unittest.TestCase):
                 learning.main()
                 self.assertEqual(routes, [('solver','http://127.0.0.1:8000/v1'), ('editor','http://127.0.0.1:8001/v1')])
                 saved = (output/'steps/0000/step.json').read_bytes()
-                args[-1] = '2'
-                args.append('--resume')
+                stop_file = root/'window-ended'
+                stop_file.touch()
+                base = args[:-2] + ['--stop-file', str(stop_file)]
+                args[:] = base + ['--resume', '--stop-after', '2']
+                learning.main()
+                self.assertEqual(len(routes), 2)
+                args[:] = training_resume_command(base)
                 learning.main()
                 self.assertEqual(len(routes), 4)
+                self.assertTrue(stop_file.exists())
                 self.assertEqual(saved, (output/'steps/0000/step.json').read_bytes())
                 self.assertEqual(json.loads((output/'summary.json').read_text())['rejected_updates'], 2)
                 changed = json.loads((root/'feedback.json').read_text())

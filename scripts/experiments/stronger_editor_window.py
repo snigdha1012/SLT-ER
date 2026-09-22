@@ -151,8 +151,26 @@ def evaluate(args, selection):
                             'correct': summary['correct'], 'cases': summary['cases'],
                             'timing': read(output/'timing.json'), 'hardware': read(serving)})
             write(args.control/'evaluation-results.json', results)
+            if len(results) == 2:
+                write_evaluation_report(args.control, selection, results)
         finally:
             stop(records)
+
+
+def write_evaluation_report(control, selection, results):
+    """Rebuild the report from complete audited evaluations without model calls."""
+    if len(results) != 2 or {r["seed"] for r in results} != {0, 1}:
+        raise ValueError("Both evaluation seeds are required")
+    for result in results:
+        run = Path(result["run"])
+        summary, audit = read(run/"summary.json"), read(run/"audit.json")
+        if result["cases"] != 400 or audit["verified_cases"] != 400:
+            raise ValueError("Each evaluation must cover all 400 holdouts")
+        if any(result[k] != summary[k] for k in ("cases", "correct", "accuracy")):
+            raise ValueError("Evaluation result differs from its saved summary")
+        if audit["manifest_sha256"] != summary["manifest_sha256"]:
+            raise ValueError("Audit and summary refer to different manifests")
+        result["statuses"] = summary["statuses"]
     mean = sum(r['accuracy'] for r in results)/2
     report = {'checkpoint': selection, 'evaluations': results, 'mean_accuracy': mean,
               'historical_empty_baseline': 0.805, 'difference_percentage_points': 100*(mean-0.805),
@@ -160,15 +178,15 @@ def evaluate(args, selection):
               'limitations': ['One learning trajectory', 'Two seeds on the same 400 patients',
                              'Historical self-editor used 16K reflection context for its first 100 cases',
                              'A matched MoE editor control at 64K from case one remains necessary']}
-    write(args.control/'result.json', report)
+    write(control/'result.json', report)
     lines = ['# Stronger-editor experiment', '',
              f"Evaluated fixed checkpoint: {selection['training_cases']} training cases, v{selection['version']}.", '',
-             '| Seed | Correct / cases | Accuracy |', '| --- | --- | --- |']
-    lines.extend(f"| {r['seed']} | {r['correct']}/{r['cases']} | {r['accuracy']:.2%} |" for r in results)
+             '| Seed | Correct / cases | Accuracy | Failed or incomplete |', '| --- | --- | --- | --- |']
+    lines.extend(f"| {r['seed']} | {r['correct']}/{r['cases']} | {r['accuracy']:.2%} | {sum(n for status, n in r['statuses'].items() if status != 'completed')} |" for r in results)
     lines += ['', f'Mean accuracy: **{mean:.3%}**. Difference from the reported historical 80.5% empty baseline: **{100*(mean-.805):+.3f} pp**.', '',
               'Exploratory comparison: original baseline artifacts were not available locally; historical reflection budgets differed for the first 100 cases. A matched control is needed before attributing differences to the editor model.', '',
               'All skill versions, case records, serving provenance, and both 400-case holdout audits are retained locally.']
-    (args.control/'result.md').write_text('\n'.join(lines)+'\n')
+    (control/'result.md').write_text('\n'.join(lines)+'\n')
     print(json.dumps({'status': 'evaluated', 'checkpoint': selection, 'mean_accuracy': mean}), flush=True)
 
 

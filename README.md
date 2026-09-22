@@ -144,13 +144,37 @@ reports with per-seed scores, timing, GPU counts, replicas, tensor parallelism,
 concurrency, and paths to audited runs. Clinical traces and generated skills
 stay local.
 
-## Next Experiment: A Stronger Skill-Update Model
+## Stronger Skill-Update Model
 
-**Planned, not yet run.** Does changing only the skill-update model improve the
-skills used by the same diagnosis model? This tests direct skill editing by a
+**In progress: 100 of 1,000 training cases completed.** Does changing only the
+skill-update model improve the skills used by the same diagnosis model? This tests direct skill editing by a
 stronger-model candidate, rather than the separate critique-only feedback
 condition above. Qwen3.8's higher diagnosis baseline motivates the choice; its
 skill-editing advantage has not been established.
+
+The first fixed checkpoint, v23 (created after case 98 and retained at case 100),
+was evaluated on all 400 holdouts with both engine seeds:
+
+| Training cases | Library | Seed 0 | Seed 1 | Mean | Change vs reported empty baseline |
+| --- | --- | --- | --- | --- | --- |
+| 100 | v23 | 89.25% (357/400) | 91.25% (365/400) | 90.25% | +9.75 pp |
+
+Both evaluations passed artifact audits. Each had one failed or incomplete
+session, counted as incorrect in the full 400-case denominator. Training produced
+23 published updates, 68 validated no-change decisions, and 9 rejected reflections;
+all nine stopped at the per-call 4,096-token output limit. Cumulative training-case
+processing time was 10,189.619 seconds. Each holdout evaluation took approximately
+21 minutes using three independent single-GPU MoE replicas, one case per replica.
+These timings exclude model startup and artifact audits.
+
+The checkpoint was chosen from elapsed-time projections before evaluating it.
+This is one learning trajectory, with two inference seeds on the same patients.
+The 80.5% reference is the previously reported historical baseline; its original
+artifacts were unavailable on this machine. The old self-editor run also used
+16K reflection context for its first 100 cases, whereas this run used 64K from
+case one. These results do not establish a controlled editor-model effect.
+The 1,000-case target and matched editor control remain unfinished. Clinical
+traces, generated skills, serving manifests, and detailed reports remain local.
 
 | Setting | Matched control | Stronger-editor experiment |
 | --- | --- | --- |

@@ -225,3 +225,20 @@ Keep model caches, large environments, `runs`, and `artifacts` on scratch on
 quota-limited clusters. The latter directories may be symlinks and remain ignored
 by Git. A scratch filesystem may have a retention policy; copy completed artifacts
 to authorized durable storage before their retention period expires.
+
+If both holdout evaluations and their audits completed but final server cleanup
+interrupted report creation, recover the report without rerunning inference:
+
+```bash
+.venv-harness/bin/python - <<'PY'
+from pathlib import Path
+from scripts.experiments.stronger_editor_window import read, write_evaluation_report
+control = Path('artifacts/stronger-editor/formal-window')
+write_evaluation_report(control, read(control/'selected-checkpoint.json'),
+                        read(control/'evaluation-results.json'))
+PY
+```
+
+This requires both seeds, 400 audited cases each, and summaries matching the
+saved evaluation results. Retain the original controller error log. The report
+also counts failed or incomplete sessions; they remain in the denominator.

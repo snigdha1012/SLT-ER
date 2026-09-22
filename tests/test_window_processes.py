@@ -16,3 +16,33 @@ class WindowProcessTests(unittest.TestCase):
             process.terminate()
             process.wait()
         self.assertFalse(live(record))
+
+
+class EvaluationReportTests(unittest.TestCase):
+    def test_recover_complete_report_and_reject_partial_or_changed_results(self):
+        import json
+        import tempfile
+        from scripts.experiments.stronger_editor_window import write_evaluation_report
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            results = []
+            for seed in [0, 1]:
+                run = root / str(seed)
+                run.mkdir()
+                summary = {'cases': 400, 'correct': 360, 'accuracy': .9,
+                           'statuses': {'completed': 399, 'error': 1},
+                           'manifest_sha256': 'same-manifest'}
+                (run/'summary.json').write_text(json.dumps(summary))
+                (run/'audit.json').write_text(json.dumps({'verified_cases': 400,
+                    'manifest_sha256': 'same-manifest'}))
+                results.append({'seed': seed, 'run': str(run), 'cases': 400,
+                                'correct': 360, 'accuracy': .9})
+            selection = {'training_cases': 100, 'version': 23}
+            write_evaluation_report(root, selection, results)
+            self.assertAlmostEqual(json.loads((root/'result.json').read_text())['mean_accuracy'], .9)
+            self.assertIn('Failed or incomplete', (root/'result.md').read_text())
+            with self.assertRaisesRegex(ValueError, 'Both evaluation seeds'):
+                write_evaluation_report(root, selection, results[:1])
+            results[1]['correct'] = 399
+            with self.assertRaisesRegex(ValueError, 'differs from its saved summary'):
+                write_evaluation_report(root, selection, results)

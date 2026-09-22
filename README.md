@@ -167,6 +167,23 @@ processing time was 10,189.619 seconds. Each holdout evaluation took approximate
 21 minutes using three independent single-GPU MoE replicas, one case per replica.
 These timings exclude model startup and artifact audits.
 
+A subsequent local empty-library baseline used the same MoE revision, prompts,
+case order, sampling settings, and solve budgets on those 400 holdouts:
+
+| Library | Seed 0 | Seed 1 | Mean |
+| --- | --- | --- | --- |
+| Empty, local repeat | 82.00% (328/400) | 79.50% (318/400) | 80.75% |
+| Fixed case-100 v23 | 89.25% (357/400) | 91.25% (365/400) | 90.25% |
+
+The local difference is +9.50 percentage points. Both empty-library runs completed
+all 400 sessions and passed artifact audits; compressed durable copies were also
+checked against the audited case-file hashes. The repeat used one A100 replica,
+whereas v23 used three, so request scheduling and random-number consumption were
+not matched. It supplements the historical reference, not a matched editor-model
+control. An earlier attempt failed during Harness initialization before model
+requests; that attempt is retained separately. The complete repeat used node-local
+runtime storage with completed cases archived to scratch.
+
 The checkpoint was chosen from elapsed-time projections before evaluating it.
 This is one learning trajectory, with two inference seeds on the same patients.
 The 80.5% reference is the previously reported historical baseline; its original

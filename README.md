@@ -196,9 +196,14 @@ artifacts were unavailable on this machine. The old self-editor run also used
 16K reflection context for its first 100 cases, whereas this run used 64K from
 case one. These results do not establish a controlled editor-model effect.
 The 1,000-case comparison remains unfinished. The stronger-editor trajectory
-was subsequently paused at case 114 (v30); those extra cases have not been
-evaluated and are not used in the comparison below. Clinical traces, generated
-skills, serving manifests, and detailed reports remain local.
+was transferred after case 114 (v30) and is now continuing to case 250, where
+its frozen library will be evaluated on all 400 holdouts with both seeds. The
+verified first 114 cases are retained without replay. Continuation uses three
+A6000 GPUs: one TP=1 MoE solver and a TP=2 Qwen3.8 editor. The hardware change
+and restarted inference RNG stream at case 115 distinguish this continuation
+from an uninterrupted run. No continuation accuracy is reported yet; the
+100-case comparison below is unchanged. Clinical traces, generated skills,
+serving manifests, and detailed reports remain local.
 
 ### MoE self-reflection versus Qwen3.8 skill updates at 100 cases
 

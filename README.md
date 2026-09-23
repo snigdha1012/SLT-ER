@@ -430,6 +430,35 @@ condition on the learned libraries and do not include training-run variability.
 There is one trajectory per condition and 400 distinct holdout patients, not
 800 independent patients. Holdout errors did not guide revisions or scheduling.
 
+A post-hoc review of the gold arm recomputed all 1,600 recorded answers at cases
+100 and 250 with the frozen scorer. Counts matched all four summaries. The
+review checked identical holdout cases and source observations, distinct
+sessions, expected skill hashes, actual restricted tool catalogs and initial
+messages, plus training-only reflection histories for all 250 training cases.
+No explicit gold-answer exposure to the diagnosis sessions was found in these
+checks. Failed sessions remained incorrect. This review does not rule out
+pretraining contamination or diagnoses already stated in clinical observations.
+
+The increase is concentrated in pancreatitis, rather than all four classes:
+
+| Gold-arm correct diagnoses | Cases per seed | Case 100: seeds 0 / 1 | Case 250: seeds 0 / 1 |
+| --- | --- | --- | --- |
+| Appendicitis | 178 | 169 / 168 | 167 / 167 |
+| Cholecystitis | 81 | 77 / 77 | 73 / 75 |
+| Diverticulitis | 46 | 40 / 40 | 43 / 42 |
+| Pancreatitis | 95 | 57 / 59 | 85 / 81 |
+
+On paired cases, seed 0 has 40 wrong-to-correct and 15 correct-to-wrong changes;
+seed 1 has 35 and 14. Pancreatitis supplies 50 net additional correct answers
+across the two seeds, while the total gain is 46. Local skill and call-log
+inspection suggests a shift toward pancreatitis recognition and priority,
+including broader use of imaging evidence. This is a descriptive mechanism
+hypothesis, not a causal attribution to an individual skill. Some generated
+rules are broad, forceful heuristics without clinical validation. Higher
+cohort-label accuracy therefore does not establish clinically sound rules or
+better treatment. This analysis did not revise skills or change the scheduled
+retrospective evaluations; clinical logs and generated skill text stay local.
+
 | Training outcome through case 250 | Gold feedback | Correctness-only |
 | --- | --- | --- |
 | Published updates | 67 | 85 |

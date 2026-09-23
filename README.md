@@ -7,7 +7,7 @@ while its model weights stay fixed.
 
 ![Clinical Agent Learning Loop: one patient case per cycle, feedback-driven skill revision, and a separate case-retrieval baseline.](figures/clinical-agent-learning-loop.png)
 
-*Each cycle handles one patient case. Skills carry forward to a fresh conversation with the next patient; model weights stay fixed. The separate retrieval baseline accumulates case summaries instead of revising skills. Feedback marked “To explore” is planned, not yet tested.*
+*The diagram shows training: each cycle handles one patient case, carrying skills into a fresh conversation while keeping model weights fixed. Holdout evaluation freezes the skills or retrieval collection, provides no feedback and performs no updates. The separate retrieval baseline accumulates case summaries instead of revising skills. Feedback marked “To explore” is planned, not yet tested.*
 
 > **The agent loop**
 >

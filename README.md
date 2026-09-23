@@ -467,14 +467,16 @@ Audited retrospective evaluations so far (pending entries are not results):
 
 | Feedback | Training cases | Seed 0 | Seed 1 | Mean accuracy |
 | --- | --- | --- | --- | --- |
-| Correctness-only | 50 | 86.50% (346/400) | Pending | Pending |
+| Correctness-only | 50 | 86.50% (346/400) | 84.75% (339/400) | **85.625%** |
 | Gold diagnosis | 50 | Pending | Pending | Pending |
 | Correctness-only | 150 | Pending | Pending | Pending |
 | Gold diagnosis | 150 | Pending | Pending | Pending |
 
 The correctness-only case-50 seed-0 run had 395 completed sessions, two errors
-and three incomplete sessions. All failures count as incorrect. Its artifact
-audit and durable archive verification passed; seed 1 is running.
+and three incomplete sessions; seed 1 had 396 completed sessions, three errors
+and one incomplete session. All failures count as incorrect. Both artifact
+audits and durable archive verifications passed. The gold case-50 evaluations
+are now running; no additional training is performed.
 
 ## Learning from Searchable Case Experience
 

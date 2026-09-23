@@ -196,13 +196,15 @@ artifacts were unavailable on this machine. The old self-editor run also used
 16K reflection context for its first 100 cases, whereas this run used 64K from
 case one. These results do not establish a controlled editor-model effect.
 The 1,000-case comparison remains unfinished. The stronger-editor trajectory
-was transferred after case 114 (v30) and is now continuing to case 250, where
-its frozen library will be evaluated on all 400 holdouts with both seeds. The
-verified first 114 cases are retained without replay. Continuation uses three
+was transferred after case 114 (v30) and has completed and audited 250 training
+cases: 58 updates, 154 validated no-change decisions and 38 rejected reflections.
+The retained library is v58, created at case 243, with seven skills. Seed 0
+completed all 400 holdouts and passed audit (354/400, 88.50%; one incomplete
+session counted as incorrect). Seed 1 remains pending, so there is no two-seed
+case-250 result yet. The verified first 114 cases are retained without replay. Continuation uses three
 A6000 GPUs: one TP=1 MoE solver and a TP=2 Qwen3.8 editor. The hardware change
 and restarted inference RNG stream at case 115 distinguish this continuation
-from an uninterrupted run. No continuation accuracy is reported yet; the
-100-case comparison below is unchanged. Clinical traces, generated skills,
+from an uninterrupted run. The 100-case comparison below is unchanged. Clinical traces, generated skills,
 serving manifests, and detailed reports remain local.
 
 ### MoE self-reflection versus Qwen3.8 skill updates at 100 cases
@@ -504,9 +506,14 @@ ran concurrently as at case 100.
 Doubling the experience library did not improve mean accuracy at this checkpoint:
 the difference is -0.250 percentage points, or one fewer correct answer per seed.
 The next planned checkpoints remain 400 and 800, subject to the recorded time
-window. Further training waits while the priority stronger-editor case-250
-seed-1 evaluation finishes on two of the available GPUs. The experience training
-service remains resident, preserving its inference RNG stream.
+window. Further work is currently waiting for GPU availability. After the
+case-200 evaluation and the stronger-editor seed-0 evaluation, model-service
+handoff encountered another user's GPU allocations. The attempted stronger-editor
+seed-1 servers failed during initialization before any cases ran. The experience
+training service was also stopped during recovery cleanup. All completed runs
+remain intact; continuation must record a new serving instance and inference-RNG
+restart at case 201. The priority on recovery is the stronger-editor seed 1,
+followed by the remaining time-feasible experience checkpoints.
 
 | Inspect or run | Entry point |
 | --- | --- |

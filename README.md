@@ -52,7 +52,7 @@ After each training case, it receives feedback. We test two ways to update its s
   After the answer is submitted, provide its score, the correct diagnosis and
   all actions and observations. Reflection also has access to the current skills.
 
-  - [x] **Self-update:** both evaluation seeds complete at 100 and 250 training cases.
+  - [x] **Self-update:** both evaluation seeds complete at 50, 100, 150 and 250 training cases.
   - [x] **Stronger-model update:** both seeds complete at 100 cases; seed 1 pending at 250.
 
 - [x] **Correct/incorrect only**
@@ -60,7 +60,7 @@ After each training case, it receives feedback. We test two ways to update its s
   Keep the submitted answer and trajectory, but withhold the explicit gold
   diagnosis from reflection and its readable history.
 
-  - [x] **Self-update:** both evaluation seeds complete at 100 and 250 training cases.
+  - [x] **Self-update:** both evaluation seeds complete at 50, 100, 150 and 250 training cases.
   - [ ] **Stronger-model update:** not tested.
 
 ### Additional feedback to test
@@ -153,23 +153,30 @@ have no reported mean.
 ![Holdout accuracy across training checkpoints for gold diagnosis feedback and correctness-only feedback.](figures/feedback-learning-curve.png)
 
 *Circles show two-seed means on the same 400 holdouts. Open circles mark the
-retrospectively added 50/150-case checkpoints. The dashed segment connects
-measured endpoints without an intermediate measurement. [SVG](figures/feedback-learning-curve.svg) ·
+retrospectively added 50/150-case checkpoints. Lines connect measured means;
+individual seed marks are not confidence intervals. [SVG](figures/feedback-learning-curve.svg) ·
 [Plot script](scripts/evaluation/plot_feedback.py) ·
 [Source data](results/skills/checkpoints.json).*
 
 | Training cases | Gold diagnosis feedback | Correctness-only |
 | ---: | ---: | ---: |
+| 50* | **[83.750%](results/skills/self-update-gold/v19)**<br>83.50% / 84.00% | **[85.625%](results/skills/self-update-correctness-only/v22)**<br>86.50% / 84.75% |
 | 100 | **[85.875%](results/skills/self-update-gold/v35)**<br>85.75% / 86.00% | **[86.375%](results/skills/self-update-correctness-only/v35)**<br>86.25% / 86.50% |
+| 150* | **[91.500%](results/skills/self-update-gold/v44)**<br>91.00% / 92.00% | **[81.500%](results/skills/self-update-correctness-only/v48)**<br>81.00% / 82.00% |
 | 250 | **[91.625%](results/skills/self-update-gold/v67)**<br>92.00% / 91.25% | **[79.125%](results/skills/self-update-correctness-only/v85)**<br>79.50% / 78.75% |
 
 Each cell shows **mean accuracy**, then seed 0 / seed 1. Click a mean to inspect
 the exact evaluated skill library. The [snapshot index](results/skills/README.md)
 maps each training cutoff to its version, creation case and original hashes.
+Asterisks mark retrospective evaluations of saved libraries; no training was repeated.
 
-**Finding: the conditions are close at 100 cases but diverge by 250.**
+**Finding: the conditions are close at 100 cases, then diverge by 150.**
 
-Gold feedback rises
+At 150 cases, gold feedback leads by **10.000 percentage points**. Its mean
+changes little from 150 to 250 (91.500% to 91.625%), while correctness-only
+continues declining (81.500% to 79.125%).
+
+From 100 to 250 cases, gold feedback rises
 5.750 percentage points; correctness-only falls 7.250 points. The case-250 gap is
 **12.500 points**, or an average of 50 more correct answers per 400-case
 evaluation with gold feedback.
@@ -263,22 +270,15 @@ content. Checks found no cross-use of skills or case collections. Planned
 
 </details>
 
-### Retrospective checkpoints in progress
+### Retrospective checkpoint evaluation
 
-These evaluations use saved libraries without repeating training. The 50/150
-cutoffs were added after the 100-case results were seen; they describe learning
-curves, not independent confirmation of a best checkpoint. Completed entries
-passed artifact audits and archive verification.
-
-| Training cases | Gold diagnosis feedback | Correctness-only |
-| ---: | ---: | ---: |
-| 50 | **[83.750%](results/skills/self-update-gold/v19)**<br>83.50% / 84.00% | **[85.625%](results/skills/self-update-correctness-only/v22)**<br>86.50% / 84.75% |
-| 150 | Pending<br>[91.00%](results/feedback.md#additional-checkpoints-at-50-and-150-cases) / Pending | **[81.500%](results/skills/self-update-correctness-only/v48)**<br>81.00% / 82.00% |
-
-Cells show **mean accuracy**, then seed 0 / seed 1, as above. Completed means
-link to their evaluated skill libraries; Pending entries are not results.
-
-See [detailed feedback results](results/feedback.md) for failure counts and the schedule.
+The 50/150-case evaluations are complete: eight additional runs of 400 holdouts,
+all audited and archived, using saved libraries without repeating training.
+These cutoffs were added after the 100-case results were seen; they describe
+learning curves, not independent confirmation of a best checkpoint. The full
+50/100/150/250 comparison above contains 16 evaluation runs in total.
+See [detailed feedback results](results/feedback.md#additional-checkpoints-at-50-and-150-cases)
+for failure counts and checkpoint provenance.
 
 ### Learning curves across methods
 

@@ -37,6 +37,7 @@ file/tree hashes. Both seeds evaluate the same 400 holdout patients.
 | Correctness-only | 100 | [v35](self-update-correctness-only/v35) | 99 | 12 | 86.375% |
 | Gold diagnosis | 100 | [v35](self-update-gold/v35) | 97 | 12 | 85.875% |
 | Correctness-only | 150 | [v48](self-update-correctness-only/v48) | 145 | 12 | 81.500% |
+| Gold diagnosis | 150 | [v44](self-update-gold/v44) | 146 | 12 | 91.500% |
 | Correctness-only | 250 | [v85](self-update-correctness-only/v85) | 247 | 12 | 79.125% |
 | Gold diagnosis | 250 | [v67](self-update-gold/v67) | 246 | 12 | 91.625% |
 
@@ -45,5 +46,5 @@ These are not snapshots from the historical run whose first 100 reflections used
 16K. Each folder includes a skill-file index, the original manifest and complete
 `skills/` contents. The [checkpoint map](checkpoints.json) also records the two
 evaluation manifest hashes, audit hashes and scores for each self-update library.
-The gold-feedback 150-case evaluations are still in progress; their library and
-results will be added after both evaluations pass audit. See [feedback results](../feedback.md).
+All eight self-update checkpoint libraries and their two-seed evaluations are
+complete. See [feedback results](../feedback.md) for the full learning curves.

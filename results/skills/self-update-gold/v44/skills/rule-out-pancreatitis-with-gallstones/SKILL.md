@@ -1,0 +1,6 @@
+---
+name: rule-out-pancreatitis-with-gallstones
+description: "When a patient has epigastric pain and gallstones, order lipase/amylase and diagnose pancreatitis if lipase >8\u00d7 ULN, even with cholecystitis findings. Prevents diagnostic masking."
+---
+
+When a patient has epigastric pain and gallstones are confirmed on imaging, order serum lipase and amylase tests to evaluate for acute pancreatitis. This is required even if the patient has no history of gastrectomy or other known risk factors. Epigastric pain in the setting of gallstones should raise suspicion for pancreatitis. A lipase level >8× ULN is highly suggestive of pancreatitis, even if imaging shows gallbladder wall thickening or other cholecystitis findings. Do not delay or defer this test based on an initial diagnosis of cholecystitis. If lipase is >8× ULN, diagnose acute pancreatitis immediately and initiate management accordingly, even if cholecystitis findings are present. Additionally, if the patient has acute epigastric or RUQ pain and elevated liver function tests (e.g., ALT >100 IU/L, AST >100 IU/L), diagnose acute cholecystitis using the findings of gallstones, clinical pain, and abnormal LFTs, even if imaging does not show wall thickening or pericholecystic fluid. Use this skill to prevent missing either condition when both are present.

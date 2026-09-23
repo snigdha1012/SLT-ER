@@ -162,22 +162,21 @@ and case-100 evaluations are preserved. The historical gold run whose first
 
 ### Additional checkpoints at 50 and 150 cases
 
-**Retrospective backfill is now running:** after the gold-feedback and correctness-only case-250 evaluations passed audit,
-the follow-up began evaluating saved case-50 and case-150 libraries from each
-experiment with seeds 0 and 1, using the same 400 holdouts. It requires no further
-training and reuses identical-library evaluations. These checkpoints were added
+**Retrospective backfill is complete:** after the gold-feedback and correctness-only case-250 evaluations passed audit,
+the follow-up evaluated saved case-50 and case-150 libraries from each
+experiment with seeds 0 and 1, using the same 400 holdouts. No further training was performed. These checkpoints were added
 after the 100-case results were seen; they describe learning curves and are
 not independent confirmation of a best checkpoint. This is additional work
-beyond the initial work window: eight further 400-case evaluations before reuse.
+beyond the initial work window: eight further 400-case evaluations, all completed and audited.
 
-Audited retrospective evaluations so far (pending entries are not results):
+Completed retrospective evaluations:
 
 | Feedback | Training cases | Seed 0 | Seed 1 | Mean accuracy |
 | --- | --- | --- | --- | --- |
 | Correctness-only | 50 | 86.50% (346/400) | 84.75% (339/400) | **85.625%** |
 | Gold diagnosis | 50 | 83.50% (334/400) | 84.00% (336/400) | **83.750%** |
 | Correctness-only | 150 | 81.00% (324/400) | 82.00% (328/400) | **81.500%** |
-| Gold diagnosis | 150 | 91.00% (364/400) | Pending | Pending |
+| Gold diagnosis | 150 | 91.00% (364/400) | 92.00% (368/400) | **91.500%** |
 
 The correctness-only case-50 seed-0 run had 395 completed sessions, two errors
 and three incomplete sessions; seed 1 had 396 completed sessions, three errors
@@ -185,8 +184,7 @@ and one incomplete session. All failures count as incorrect. Both artifact
 audits and durable archive verifications passed. Both gold case-50 runs also passed
 both checks, with all 400 sessions completed in each seed. At this checkpoint,
 correctness-only leads by 1.875 percentage points; the direction differs from
-the case-250 comparison. The gold-feedback case-150 evaluations remain pending. No additional
-training is performed.
+the case-250 comparison. No additional training was performed.
 
 Both correctness-only case-150 evaluations used the saved [v48 library](skills/self-update-correctness-only/v48)
 and passed artifact audit and durable archive verification. Seed 0 had 398
@@ -196,6 +194,10 @@ is 81.500%, down 4.875 percentage points from this arm's case-100 mean. Its decl
 is already visible at case 150, before the 79.125% case-250 result. These are
 retrospective measurements of one trajectory, not independent learning runs.
 
-Gold-feedback case-150 seed 0 used the saved v44 library, scored 364/400
-(91.00%) with all 400 sessions completed, and passed artifact audit and durable
-archive verification. Seed 1 remains pending; no two-seed mean is reported yet.
+Both gold-feedback case-150 evaluations used the saved [v44 library](skills/self-update-gold/v44),
+scoring 364/400 and 368/400 (mean 91.500%). Both completed all 400 sessions
+and passed artifact audit and durable archive verification. Gold feedback leads
+correctness-only by 10.000 percentage points at case 150. Its mean rises only
+0.125 points further by case 250, while correctness-only falls another 2.375
+points. These observations locate the divergence between the measured 100/150
+checkpoints; they do not identify which skill change caused it.

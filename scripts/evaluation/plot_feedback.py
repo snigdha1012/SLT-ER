@@ -55,7 +55,7 @@ def main():
                 y = means[-1]
                 ax.scatter(x, y, s=72, marker="o", facecolor="white" if x in (50, 150) else color,
                            edgecolor=color, linewidth=2, zorder=5)
-                offset = -25 if experiment == "self-update-gold" and x == 100 else 15
+                offset = -25 if experiment == "self-update-gold" and x in (50, 100) else 15
                 ax.annotate(f"{y:.3f}%", (x, y), xytext=(0, offset), textcoords="offset points",
                             ha="center", color=color, weight="bold", fontsize=10)
         # Connect measured means; dashed segments span unreported checkpoints.
@@ -79,7 +79,7 @@ def main():
     ax.tick_params(length=0, pad=9)
     fig.text(.09, .125, "Circles: two-seed means. Small marks: individual seeds, not confidence intervals.",
              fontsize=10, color="#52616D")
-    fig.text(.09, .085, "* Open circles: retrospective checkpoints. Dashed connector: no intermediate measurement.",
+    fig.text(.09, .085, "* Open circles: retrospective checkpoints evaluated from saved libraries.",
              fontsize=10, color="#52616D")
     fig.text(.09, .045, "Same 400 holdout patients at every point; one learning trajectory per condition.",
              fontsize=10, color="#52616D")

@@ -239,5 +239,36 @@
         "audit_sha256": "c6a2b430ec0e0b52125a55f97946e01092e987dd8b7b619160b34f2196706cb5"
       }
     ]
+  },
+  {
+    "experiment": "self-update-gold",
+    "training_cases": 150,
+    "created_after_case": 146,
+    "version": "v44",
+    "skills": 12,
+    "tree_sha256": "ac4071b4d7438cb9ad713e7aa62bcb2486505e7ed412a1c82cb8cd09d4ae54aa",
+    "snapshot": "self-update-gold/v44",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "score-gold-trajectory",
+    "reflection_context_tokens": 65536,
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 364,
+        "accuracy": 0.91,
+        "manifest_sha256": "8d5c1ad676458039f0911638c8c171097189c33aaf63b0029de02cd154e8c2ef",
+        "audit_sha256": "d1ad12cb2cda92b119666b5474b7140719e3086aef003f97b3c8680e9606e717"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 368,
+        "accuracy": 0.92,
+        "manifest_sha256": "a7ea0d103e937c08af9afac538aa66d31ee0cbe84c4f19a6f401652858115dd0",
+        "audit_sha256": "d7a0ac30dab8acaaa37b2ccef1e12b2db2c17fe776380d81e3c6f60a89b9396d"
+      }
+    ]
   }
 ]

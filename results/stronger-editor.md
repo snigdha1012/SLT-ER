@@ -55,8 +55,8 @@ session counted as incorrect). Seed 1 remains pending, so there is no two-seed
 case-250 result yet. The verified first 114 cases are retained without replay. Continuation uses three
 A6000 GPUs: one TP=1 MoE solver and a TP=2 Qwen3.8 editor. The hardware change
 and restarted inference RNG stream at case 115 distinguish this continuation
-from an uninterrupted run. The 100-case comparison below is unchanged. Clinical traces, generated skills,
-serving manifests, and detailed reports remain local.
+from an uninterrupted run. The 100-case comparison below is unchanged. Clinical traces, serving manifests and detailed reports remain local. Selected
+[v23 and v58 skill snapshots](skills/README.md) are published with their original hashes.
 
 ### MoE self-reflection versus Qwen3.8 skill updates at 100 cases
 

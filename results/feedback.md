@@ -158,6 +158,8 @@ remain predefined cutoffs for future continuation. All intermediate libraries
 and case-100 evaluations are preserved. The historical gold run whose first
 100 reflections used 16K is separate from this matched comparison.
 
+### Additional checkpoints at 50 and 150 cases
+
 **Retrospective backfill is now running:** after the gold-feedback and correctness-only case-250 evaluations passed audit,
 the follow-up began evaluating saved case-50 and case-150 libraries from each
 experiment with seeds 0 and 1, using the same 400 holdouts. It requires no further

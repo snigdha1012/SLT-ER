@@ -1,0 +1,28 @@
+{
+  "training_case": 2,
+  "fields_preserved_verbatim": [
+    "experience_pattern",
+    "test_ordering_experience",
+    "diagnostic_decision_experience"
+  ],
+  "published_file_sha256": "6c46cf0871730eeaae40c1d273d6934b5d9b91371096864f9d5049e705854ef6",
+  "checkpoints": [
+    {
+      "training_cases": 100,
+      "snapshot_sha256": "81abd3e3d4c5fe2f7c471d6b1a085f27048398f2c60c504fa391b668dd808677",
+      "experiences": 100
+    },
+    {
+      "training_cases": 200,
+      "snapshot_sha256": "e4ac681ce19cba75cc32c85de12e615b0420f8cc8452cba1d62451c62dc4b406",
+      "experiences": 200
+    }
+  ],
+  "omitted_fields": [
+    "admission_id",
+    "vector",
+    "source_prediction_sha256"
+  ],
+  "source": "moe-experience-search-800",
+  "content_status": "Original model-generated summary; clinical claims have not been independently validated."
+}

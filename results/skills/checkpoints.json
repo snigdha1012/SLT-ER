@@ -1,0 +1,26 @@
+[
+  {
+    "experiment": "qwen38-editor",
+    "training_cases": 100,
+    "created_after_case": 98,
+    "version": "v23",
+    "skills": 7,
+    "tree_sha256": "4f9bae0e2a20b488fb1b24024169a0a7231d9c1522fe5e7ab4db3ba9f767b045",
+    "snapshot": "qwen38-editor/v23",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3.8-27B-FP8",
+    "feedback": "score-gold-trajectory"
+  },
+  {
+    "experiment": "qwen38-editor",
+    "training_cases": 250,
+    "created_after_case": 243,
+    "version": "v58",
+    "skills": 7,
+    "tree_sha256": "0535df84fb382e3c81574545a4dbd6461f1d90b86ebf8a350a9571bee31c0d02",
+    "snapshot": "qwen38-editor/v58",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3.8-27B-FP8",
+    "feedback": "score-gold-trajectory"
+  }
+]

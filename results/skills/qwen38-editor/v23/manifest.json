@@ -1,0 +1,13 @@
+{
+  "files": {
+    "biliary-colic-vs-cholecystitis/SKILL.md": "ee4ed2c63faaf82fb6b082cd8a61a9e150e41ee8308fa005fd0575518cd890e8",
+    "clinical-tool-usage/SKILL.md": "b90dce09cd107552741e085893b201ac590b55ea73f6b45b17d2a445ec92016e",
+    "diverticulitis/SKILL.md": "3c04b19b4287ffb49a37104d647c1979f7a2a554a86b89d9b8d6db96ce8cd713",
+    "elevated-inflammation-source/SKILL.md": "f4f9b34b67e905f0301c10a6a5dd5da1b2c014e828bae8d8c84d896b2b8f16c4",
+    "elevated-lipase-abdominal-pain/SKILL.md": "5a83970c2e58cbd237bbdd140b8770050fe7bdd41aad97c342ef5568adbf1b31",
+    "post-surgical-abdominal-pain/SKILL.md": "5b0f553948052646d59b80d110ea40453fd02218fe04878db142215160de6f7f",
+    "rlq-pain-differential/SKILL.md": "f07741e352570882630219c5ce18961f175ea3bba2e6f92ff4f57a9e4d763737"
+  },
+  "schema_version": 1,
+  "tree_sha256": "4f9bae0e2a20b488fb1b24024169a0a7231d9c1522fe5e7ab4db3ba9f767b045"
+}

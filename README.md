@@ -116,10 +116,10 @@ cases**. Accuracy is the mean of inference seeds 0 and 1.
 
 | Diagnosis model | Mean accuracy | Thinking |
 | --- | ---: | --- |
-| [Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) | **84.50%** | On |
-| [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | 76.25% | On |
-| [Gemma4-12B-IT](https://huggingface.co/google/gemma-4-12B-it) | 74.50% | On |
-| [Qwen3-30B-A3B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507-FP8) | 80.75% | Off |
+| [Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) | **[84.50%](results/baselines.md)** | On |
+| [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | [76.25%](results/baselines.md) | On |
+| [Gemma4-12B-IT](https://huggingface.co/google/gemma-4-12B-it) | [74.50%](results/baselines.md) | On |
+| [Qwen3-30B-A3B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507-FP8) | [80.75%](results/baselines.md) | Off |
 
 ### Skill-learning setup
 
@@ -144,13 +144,15 @@ from before the library was frozen. Each seed evaluates that library on the
 same 400 holdout patients. Mean accuracy averages the two seeds; pending seeds
 have no reported mean.
 
-| Training cases | Feedback | Seed 0 | Seed 1 | Mean accuracy |
-| ---: | --- | ---: | ---: | ---: |
-| 0 | Empty skills, local baseline | 82.00% | 79.50% | 80.750% |
-| 100 | Gold diagnosis feedback | 85.75% | 86.00% | **85.875%** |
-| 100 | Correctness-only | 86.25% | 86.50% | **86.375%** |
-| 250 | Gold diagnosis feedback | 92.00% | 91.25% | **91.625%** |
-| 250 | Correctness-only | 79.50% | 78.75% | **79.125%** |
+**Empty-skill baseline:** [80.750%](results/baselines.md) (seed 0: 82.00%; seed 1: 79.50%).
+
+| Training cases | Gold diagnosis feedback | Correctness-only |
+| ---: | ---: | ---: |
+| 100 | **[85.875%](results/feedback.md#correctness-only-versus-gold-diagnosis-feedback-at-100-cases)**<br>85.75% / 86.00% | **[86.375%](results/feedback.md#correctness-only-versus-gold-diagnosis-feedback-at-100-cases)**<br>86.25% / 86.50% |
+| 250 | **[91.625%](results/feedback.md#matched-feedback-comparison-at-250-cases)**<br>92.00% / 91.25% | **[79.125%](results/feedback.md#matched-feedback-comparison-at-250-cases)**<br>79.50% / 78.75% |
+
+Each cell shows **mean accuracy**, then seed 0 / seed 1. The linked result records
+identify the evaluated skill versions; their [snapshot folders await upload](results/skills/README.md#self-updated-skills-awaiting-upload).
 
 **Finding: the conditions are close at 100 cases but diverge by 250.**
 
@@ -182,10 +184,12 @@ Qwen3-30B-A3B for diagnosis in both conditions.
 
 | Skill-update method | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Self-update | 100 | 85.75% | 86.00% | 85.875% | 1 A100 |
-| Qwen3.8-27B update | 100 | 89.25% | 91.25% | **90.250%** | 3 A100s |
-| Self-update | 250 | 92.00% | 91.25% | **91.625%** | 1 A100 |
-| Qwen3.8-27B update | 250 | 88.50% | Pending | Pending | 3 A6000s (seed 0) |
+| Self-update | 100 | 85.75% | 86.00% | [85.875%](results/feedback.md#correctness-only-versus-gold-diagnosis-feedback-at-100-cases) | 1 A100 |
+| Qwen3.8-27B update | 100 | 89.25% | 91.25% | **[90.250%](results/skills/qwen38-editor/v23)** | 3 A100s |
+| Self-update | 250 | 92.00% | 91.25% | **[91.625%](results/feedback.md#matched-feedback-comparison-at-250-cases)** | 1 A100 |
+| Qwen3.8-27B update | 250 | [88.50%](results/skills/qwen38-editor/v58) | Pending | Pending | 3 A6000s (seed 0) |
+
+The Qwen3.8 result links open the exact evaluated [v23 and v58 skill folders](results/skills/README.md).
 
 **Finding: the stronger updater leads by 4.375 percentage points at 100 cases.**
 
@@ -222,8 +226,11 @@ adapted from [DxEvolve](https://github.com/yhao-wang/DxEvolve).
 
 | Training cases accumulated | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | ---: | ---: | ---: | ---: | --- |
-| 100 | 91.00% | 91.00% | **91.000%** | 1 A6000 |
-| 200 | 90.75% | 90.75% | **90.750%** | 1 A6000 |
+| 100 | 91.00% | 91.00% | **[91.000%](results/experience-example)** | 1 A6000 |
+| 200 | 90.75% | 90.75% | **[90.750%](results/experience-example)** | 1 A6000 |
+
+Click either mean to see an [actual generated case experience](results/experience-example),
+including its case pattern, test-ordering advice and diagnostic advice.
 
 At 100 cases, this baseline is 5.125 points above self-updated skills and 0.750
 points above Qwen3.8-27B-updated skills. It is a comparison of complete approaches:
@@ -248,12 +255,12 @@ cutoffs were added after the 100-case results were seen; they describe learning
 curves, not independent confirmation of a best checkpoint. Completed entries
 passed artifact audits and archive verification.
 
-| Feedback | Training cases | Seed 0 | Seed 1 | Mean accuracy |
-| --- | ---: | ---: | ---: | ---: |
-| Correctness-only | 50 | 86.50% | 84.75% | **85.625%** |
-| Gold diagnosis feedback | 50 | 83.50% | 84.00% | **83.750%** |
-| Correctness-only | 150 | Pending | Pending | Pending |
-| Gold diagnosis feedback | 150 | Pending | Pending | Pending |
+| Training cases | Gold diagnosis feedback | Correctness-only |
+| ---: | ---: | ---: |
+| 50 | **[83.750%](results/feedback.md#additional-checkpoints-at-50-and-150-cases)**<br>83.50% / 84.00% | **[85.625%](results/feedback.md#additional-checkpoints-at-50-and-150-cases)**<br>86.50% / 84.75% |
+| 150 | Pending | Pending |
+
+Cells show **mean accuracy**, then seed 0 / seed 1, as above.
 
 See [detailed feedback results](results/feedback.md) for failure counts and the schedule.
 
@@ -341,9 +348,10 @@ are **not included in this repository**.
 
 Use `clinical-loop inspect-config`, `list-runs` and `inspect-run` to inspect
 local experiments. See [Contributing](CONTRIBUTING.md) for tests and change rules.
-Code and documentation are in English. Patient data, clinical traces, generated
-skills, weights and local environments stay outside Git; `results/` contains
-only shareable aggregate results and documentation.
+Code and documentation are in English. Patient data, clinical traces, model
+weights and local environments stay outside Git. Selected generated skills and
+a case-experience example are published under `results/` with provenance;
+full case collections and all other generated artifacts remain local.
 
 ## Acknowledgments
 

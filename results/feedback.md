@@ -72,12 +72,12 @@ generated skills and detailed reports remain local.
 
 ### Matched feedback comparison at 250 cases
 
-Both MoE arms have completed **250 training cases and two audited holdout
+The gold-feedback and correctness-only experiments have each completed **250 training cases and two audited holdout
 runs**. Each resumed its own saved case-100 trajectory in the same training
 order, without replaying cases or sharing skills. Both restarted a seed-1
 training service after the case-100 evaluation. Reflection context was 64K
 from the first case; diagnosis context, output/step/time budgets, model revision,
-thinking mode, clinical tools and skill limits stayed fixed. The gold arm used
+thinking mode, clinical tools and skill limits stayed fixed. The gold-feedback experiment used
 its original frozen source checkout to preserve its recorded behavior.
 
 | Feedback condition | Training cases | Library | Seed 0 | Seed 1 | Mean accuracy |
@@ -89,11 +89,11 @@ its original frozen source checkout to preserve its recorded behavior.
 
 **Observed result:** the conditions are close at case 100 but diverge by case
 250. Gold feedback rises 5.750 percentage points; correctness-only falls 7.250
-points. The gold arm leads by **12.500 percentage points** at case 250, with
+points. Gold diagnosis feedback leads by **12.500 percentage points** at case 250, with
 50 more correct diagnoses in each inference seed. This supports a benefit of
 explicit gold feedback for these two learning trajectories at this checkpoint;
 it does not establish that the effect generalizes across training runs or datasets.
-Version numbers are local to each arm, so their two v35 libraries are different.
+Version numbers are local to each experiment, so their two v35 libraries are different.
 
 A paired patient bootstrap (20,000 resamples, preserving both seeds per patient)
 gives a descriptive 95% interval of [+9.125, +16.000] points for gold minus
@@ -104,7 +104,7 @@ condition on the learned libraries and do not include training-run variability.
 There is one trajectory per condition and 400 distinct holdout patients, not
 800 independent patients. Holdout errors did not guide revisions or scheduling.
 
-A post-hoc review of the gold arm recomputed all 1,600 recorded answers at cases
+A post-hoc review of the gold-feedback experiment recomputed all 1,600 recorded answers at cases
 100 and 250 with the frozen scorer. Counts matched all four summaries. The
 review checked identical holdout cases and source observations, distinct
 sessions, expected skill hashes, actual restricted tool catalogs and initial
@@ -115,7 +115,7 @@ pretraining contamination or diagnoses already stated in clinical observations.
 
 The increase is concentrated in pancreatitis, rather than all four classes:
 
-| Gold-arm correct diagnoses | Cases per seed | Case 100: seeds 0 / 1 | Case 250: seeds 0 / 1 |
+| Correct diagnoses with gold feedback | Cases per seed | Case 100: seeds 0 / 1 | Case 250: seeds 0 / 1 |
 | --- | --- | --- | --- |
 | Appendicitis | 178 | 169 / 168 | 167 / 167 |
 | Cholecystitis | 81 | 77 / 77 | 73 / 75 |
@@ -158,9 +158,9 @@ remain predefined cutoffs for future continuation. All intermediate libraries
 and case-100 evaluations are preserved. The historical gold run whose first
 100 reflections used 16K is separate from this matched comparison.
 
-**Retrospective backfill is now running:** after both case-250 arms passed audit,
+**Retrospective backfill is now running:** after the gold-feedback and correctness-only case-250 evaluations passed audit,
 the follow-up began evaluating saved case-50 and case-150 libraries from each
-arm with seeds 0 and 1, using the same 400 holdouts. It requires no further
+experiment with seeds 0 and 1, using the same 400 holdouts. It requires no further
 training and reuses identical-library evaluations. These checkpoints were added
 after the 100-case results were seen; they describe learning curves and are
 not independent confirmation of a best checkpoint. This is additional work

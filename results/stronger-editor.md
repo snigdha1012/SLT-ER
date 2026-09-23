@@ -5,7 +5,7 @@
 **The fixed 100-case comparison is complete; the 1,000-case comparison remains
 unfinished.** Does using Qwen3.8 instead of the MoE to update skills help the
 same MoE diagnosis agent? This tests direct skill editing by the update model,
-rather than the [critique-only feedback condition](../README.md#feedback-conditions). Both arms
+rather than the [critique-only feedback condition](../README.md#feedback-conditions). The self-update and stronger-model update experiments both
 start with empty libraries and use 64K reflection context from case one.
 
 The first fixed checkpoint, v23 (created after case 98 and retained at case 100),
@@ -61,9 +61,8 @@ serving manifests, and detailed reports remain local.
 ### MoE self-reflection versus Qwen3.8 skill updates at 100 cases
 
 The MoE control learned the same first 100 training cases in the saved order,
-starting from empty skills. Diagnosis remained on the original MoE in both
-arms. Reflection context was 64K from the first case, with identical prompts,
-feedback, tools, history access, and skill limits. Both arms used 4,096 output
+starting from empty skills. Diagnosis used the original MoE for both self-update and stronger-model update. Reflection context was 64K from the first case, with identical prompts,
+feedback, tools, history access, and skill limits. Both update methods used 4,096 output
 tokens per call, 20 steps and 900 seconds per session; diagnosis context stayed
 at 16K. MoE thinking was off; Qwen3.8 used its recorded `low` reasoning setting.
 The case-100 cutoff was fixed before this control was evaluated.
@@ -102,7 +101,7 @@ The MoE control used one A100 40GB with a resident TP=1 service, a 64K server
 limit and 92% GPU memory budget; the diagnosis agent still enforced 16K. A
 capacity test processed 60,028 input plus 4,096 output tokens before an
 independent two-case clinical pilot. The service was restarted with seed 1
-before formal training. The Qwen3.8 arm used three A100s: one for MoE diagnosis
+before formal training. The Qwen3.8 skill-update experiment used three A100s: one for MoE diagnosis
 and two for the TP=2 editor. Case timings include solving, reflection and skill
 validation, but exclude model startup and post-run audits. They describe these
 deployments, not hardware-normalized model speed. All control holdouts used a
@@ -141,10 +140,10 @@ to the formal learning trajectory.
 | Evaluation checkpoints | 100, 250, 500, 1,000 | Same checkpoints |
 
 Keep diagnosis settings, both prompt templates, tools, history access, skill
-limits, and validation rules aligned across arms. Match reflection output-token
+limits, and validation rules aligned across the two update methods. Match reflection output-token
 and step budgets; pin and record each model's revision and thinking settings.
 Retain the current limits of 12 skills and 32,000 UTF-8 bytes. Any prerequisite
-fixes must apply to both arms and be frozen before the formal runs.
+fixes must apply to both update methods and be frozen before the formal runs.
 
 Process training cases sequentially: solve, score, update or retain skills, then
 start a fresh diagnosis session for the next case. Evaluate each distinct saved
@@ -161,10 +160,10 @@ hardware and concurrency. Do not interpret hardware differences as model speed
 improvements.
 
 **Cost-conscious execution:** first verify a few cases in a separate disposable
-run, including restart and skill submission. Prioritize the stronger-editor arm
-if resources cannot support both arms immediately; its comparison with the old
+run, including restart and skill submission. Prioritize the stronger-editor experiment
+if resources cannot run both update methods immediately; its comparison with the old
 trajectory is exploratory because the first 100 reflection budgets differ.
-The 100-case comparison matches reflection budgets. The MoE + GT arm has
+The 100-case comparison matches reflection budgets. The MoE self-update experiment with gold feedback has
 since completed its 250-case comparison with correctness-only feedback;
 see [current feedback results](../README.md#feedback-comparison). The
 stronger-editor case-250 two-seed result remains pending.
@@ -233,7 +232,7 @@ replicas, one case per replica. Seed 1 is still pending.
 
 For a future protocol revision, test a short explicit loading example in the
 shared diagnosis prompt and actionable error guidance, with the same change in
-all relevant comparison arms. Do not silently convert unknown skill-name calls
+all relevant experiment settings. Do not silently convert unknown skill-name calls
 into successful loads or alter the current frozen evaluation. No prompts,
 skills, scores or serving behavior were changed by this review. Detailed
 case references and diagnostic scripts remain in local artifacts.

@@ -132,10 +132,6 @@ cases**. Accuracy is the mean of inference seeds 0 and 1.
 | Skill-library capacity | 12 skills; 32,000 UTF-8 bytes |
 | Thinking | Qwen3-30B-A3B: off; Qwen3.8-27B: recorded `low` reasoning setting |
 
-These comparisons use 64K reflection context from the first training case.
-The earlier run with 16K for its first 100 reflections is reported separately
-in [historical results](results/historical-moe.md).
-
 ### Feedback comparison
 
 In both conditions, the clinical agent updates its own skills. It receives its
@@ -162,7 +158,7 @@ Gold feedback rises
 5.750 percentage points; correctness-only falls 7.250 points. The case-250 gap is
 **12.500 points**, or 50 more correct answers per seed with gold feedback.
 
-Most of the gold arm's improvement comes from pancreatitis: correct answers rise
+Most of the improvement with gold diagnosis feedback comes from pancreatitis: correct answers rise
 from 57 / 59 to 85 / 81, out of 95 patients per seed. This contributes 50 net
 additional correct answers across both seeds, while the overall gain is 46.
 The improvement is therefore not uniform across diagnoses.
@@ -171,7 +167,7 @@ The improvement is therefore not uniform across diagnoses.
 <summary>Audit and class-level analysis</summary>
 
 Training and evaluations passed artifact audits. A review rescored all 1,600
-gold-arm answers at cases 100/250 and found no explicit gold-answer exposure in
+answers from the gold diagnosis feedback experiment at cases 100/250 and found no explicit gold-answer exposure in
 diagnosis inputs. These results describe one learning trajectory per condition;
 they do not establish general clinical improvement. See [feedback results](results/feedback.md)
 for class breakdowns, uncertainty estimates, failures, timing and audit scope.

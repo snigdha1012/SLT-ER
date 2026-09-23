@@ -17,7 +17,9 @@ useful skills and better diagnoses on unseen cases.
 complete, including two-seed holdout evaluations at ten continuation checkpoints
 from 150 through 1,000 cases. The 100-case comparison of MoE self-reflection
 and Qwen3.8 skill updates at the same 64K reflection budget is also complete,
-with two-seed holdout evaluations for each arm.
+with two-seed holdout evaluations for each arm. A separate 100-case MoE
+correctness-only feedback run is complete and audited (86.375% mean); its
+continuation to 250 cases is in progress.
 
 ## Feedback Conditions
 
@@ -28,8 +30,9 @@ The checkboxes mark completed experiments, not just available code.
   submitting an answer, the agent reads its score, the correct diagnosis, all
   actions and observations, and its current skills. Earlier training logs are
   available for optional review. It decides whether to revise the library.
-- [ ] **Correct/incorrect only** — remove the gold diagnosis to measure how much
-  the answer supervision contributes.
+- [x] **Correct/incorrect only** — remove the explicit gold diagnosis while
+  retaining the trajectory and the model's own answer. The first 100-case run
+  and both holdout seeds are complete; see the comparison below.
 - [ ] **Gold diagnosis with explanation** — add an explanation of the decisive
   evidence and the error, where a reliable explanation is available.
 - [ ] **Solved examples or clinical guidelines** — provide reference material
@@ -316,6 +319,77 @@ Use the exact committed split and separately authorized MIMIC-CDM archive. Start
 from empty skills; existing learned libraries are not needed. Historical baseline
 artifacts are required to reuse audited baseline results. Validate memory and
 model compatibility on the target hardware before fixing the serving setup.
+
+### Correctness-only versus gold-diagnosis feedback at 100 cases
+
+This separate run starts with empty skills and uses the original MoE for both
+solving and reflection, with thinking off. It uses the same ordered training
+prefix and 400 holdouts as the MoE gold-feedback control above. Reflection has
+64K context from case one; diagnosis has 16K. Output, step and time budgets
+remain 4,096 tokens, 20 steps and 900 seconds, with at most 12 skills and
+32,000 UTF-8 bytes. The feedback condition removes the explicit gold diagnosis
+from the initial reflection message, case-reading tool and history tool.
+Clinical observations, the model's own answer and binary correctness remain.
+The score-only reflection prompt describes this reduced feedback.
+
+| Feedback / reference | Seed 0 | Seed 1 | Mean accuracy |
+| --- | --- | --- | --- |
+| Empty MoE skills | 82.00% (328/400) | 79.50% (318/400) | 80.750% |
+| MoE: score + gold diagnosis + trajectory | 85.75% (343/400) | 86.00% (344/400) | 85.875% |
+| MoE: correctness + trajectory | 86.25% (345/400) | 86.50% (346/400) | **86.375%** |
+
+**Observed result:** correctness-only feedback is competitive with gold-diagnosis
+feedback at this checkpoint: +0.500 percentage points versus the gold condition
+and +5.625 points versus empty skills. This does not establish that removing
+the gold diagnosis improves learning, or that the two conditions are equivalent.
+A descriptive paired patient bootstrap (20,000 resamples, keeping both seeds
+of each patient together) gives a 95% interval of [-3.125, +4.125] points for
+the difference from gold feedback and [+2.125, +9.125] from empty skills.
+These intervals condition on the trained libraries; there is only one learning
+trajectory per condition and 400 distinct holdout patients, not 800.
+
+The correctness-only run published 35 updates, retained skills after 61 validated
+no-change decisions and rejected four reflections for exhausting the step budget.
+The case-100 library is v35 (version numbers are local to each run), with tree
+SHA-256 `917aca840d2d051429a41730705c6f5e74b8bb5b78d5c5d5eb4fef97b999f856`.
+Cumulative case-processing time was 2,723.316 seconds (45.4 minutes), excluding
+startup and audits. Training used one A100 40GB, TP=1, seed 1 and a resident
+64K service; each holdout seed used a fresh 16K service. Seed 0 had four error
+sessions and one incomplete session; seed 1 had one error and two incomplete
+sessions. All remain in the 400-case denominator and count as incorrect.
+Training and both evaluations passed artifact audits; durable archives were
+verified against their audited hashes.
+
+**Leakage review:** recorded inputs for all 100 reflections were checked,
+including 531 case-reading responses and 13 history responses. Initial feedback
+and tool predictions matched the correctness-only allowlist; trajectory pages
+matched the corresponding recorded training solve. Training and holdout patients
+and admissions have no overlap. The 900 diagnosis sessions (100 training plus
+800 holdout) had distinct session IDs and restricted clinical/skill tools;
+reflection used only the five feedback tools. Both holdout runs retained the
+same case-100 skill hash before and after every case, with zero skill updates.
+No explicit gold-answer or holdout-feedback leakage was found in these checks.
+This does not rule out model pretraining overlap or diagnoses appearing in the
+original clinical observations. Correct feedback confirms the submitted answer,
+so this condition still provides supervision.
+
+The implementation and frozen experiment source are commit `1099a47`, using
+[`configs/feedback-score-only-64k.toml`](configs/feedback-score-only-64k.toml)
+and `--feedback-mode score-only-trajectory`. Private gold labels remain in
+scorer artifacts for audit, but are not exposed by the model's feedback tools.
+To recheck recorded feedback on an unpacked run (with the package installed):
+
+```bash
+python scripts/evaluation/verify_score_only_feedback.py /path/to/run --limit 100
+```
+
+Use `--recorded-root /original/run/path` when checking a relocated copy. This
+feedback checker complements the full learning/evaluation artifact audits;
+it does not itself verify the split or holdout snapshots. Clinical traces,
+generated skills and detailed reports remain local. The continuation to 250
+cases resumes this trajectory without replaying cases; the 100-case library
+and evaluation records are preserved. Extension decisions use available time
+and operational checks, not holdout errors or accuracy.
 
 ## Getting Started
 

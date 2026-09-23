@@ -1,8 +1,9 @@
 # Clinical Agent Improvement Loop
 
-We build a clinical **agent loop** with DeepSeek Harness: the agent diagnoses
-cases, learns from feedback by writing and revising **skills**, and uses those
-skills on subsequent cases. Its model weights stay fixed.
+We study how a clinical agent can improve through a repeated **agent loop**:
+diagnose a patient, learn from feedback, and apply what it learned to the next
+patient. DeepSeek Harness runs the agent; **skills** carry its learning forward
+while its model weights stay fixed.
 
 **Diagnose a case → receive feedback → review the full trajectory → decide whether
 to update skills → carry those skills forward to the next patient → repeat.**
@@ -28,20 +29,51 @@ several models, and a separate **case knowledge base** that accumulates training
 case summaries and retrieves them through a search tool. The latter does not
 create or update skills.
 
-**Status:** skill-learning comparisons are complete at 100 cases, and the MoE
-feedback comparison also has both holdout seeds at 250 cases. The stronger-editor
-250-case result has one completed seed. The case-retrieval baseline has completed
-100/200-case evaluations. Additional 50/150-case feedback evaluations are in progress.
-
 [Model baselines](#model-baselines-without-skill-learning) ·
 [Feedback conditions](#feedback-conditions) ·
 [Skill-learning results](#moe-feedback-comparison) ·
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
 [Run experiments](#getting-started)
 
+## Experiment
+
+The agent loop connects two activities: gathering evidence to diagnose the
+current patient, then learning from that completed case. Updated skills return
+to the diagnosis stage when the agent sees the next patient.
+
+- **Data:** MIMIC-CDM 1.1, covering appendicitis, cholecystitis, diverticulitis and
+  pancreatitis. All current arms use the [saved patient split](splits/README.md)
+  and training order, with **400 fixed holdout patients**, one admission per
+  patient and no overlap with training. The saved training pool has 1,000 patients.
+- **Diagnose:** read the history, consult relevant skills, choose a clinical
+  tool, and inspect its returned findings. The agent uses those findings to
+  decide which skill or tool to use next, repeating until it submits a diagnosis
+  and proposed treatment or reaches its budget.
+  DeepSeek Harness runs the loop and records the model messages and tool calls.
+  Holdout sessions receive no evaluator feedback.
+- **Learn and carry forward:** start with an empty skill library. After each training
+  diagnosis, score the answer and let the reflection agent review the trajectory
+  and decide whether to update skills. Proposed edits must pass format, capacity
+  and Harness-loading checks; the agent can repair and resubmit rejected proposals
+  within its budget. These checks do not validate medical correctness. Save the
+  resulting library so the clinical agent can use what it has learned when
+  diagnosing the next patient. Cases are sequential, and unchanged skill content
+  retains its existing version.
+- **Evaluate what the loop has learned:** freeze the skill library at a checkpoint
+  and run the diagnosis stage on all 400 holdouts with inference seeds **0 and 1**.
+  The agent still selects skills and calls clinical tools, but the learning stage
+  is disabled: no holdout feedback or skill updates are allowed.
+  Identical libraries reuse evaluations. Holdout errors never guide skill edits.
+- **Metric:** primary diagnosis accuracy under the [frozen scorer](src/clinical_skill_loop/evaluation/diagnosis.py).
+  Failed or incomplete sessions count as incorrect. Treatment quality is not
+  scored, and this is not the full upstream evaluator.
+
 ## Feedback Conditions
 
-The checkboxes mark conditions with completed experiments, not just available code.
+These conditions change the feedback available during the reflection stage of
+the agent loop. We ask how that feedback affects the skills the agent develops
+and its diagnoses on later patients. Checkboxes mark conditions with completed
+experiments, not just available code.
 
 - [x] **Score + gold diagnosis + full trajectory** — reveal the correct diagnosis
   after the training answer; reflect on the trace and current skills.
@@ -61,39 +93,14 @@ Reflection can inspect the completed trajectory and current skills, and optional
 review earlier training logs. The score is **1 for a correct primary diagnosis
 and 0 otherwise**; treatment quality is not scored.
 
-## Experiment
-
-- **Data:** MIMIC-CDM 1.1, covering appendicitis, cholecystitis, diverticulitis and
-  pancreatitis. All current arms use the [saved patient split](splits/README.md)
-  and training order, with **400 fixed holdout patients**, one admission per
-  patient and no overlap with training. The saved training pool has 1,000 patients.
-- **Diagnosis agent loop:** read the history → choose a clinical tool → inspect
-  its returned findings → decide what to do next. The agent repeats this cycle
-  until it submits a diagnosis and proposed treatment or reaches its budget.
-  DeepSeek Harness runs the loop and records the model messages and tool calls.
-  Holdout sessions receive no evaluator feedback.
-- **Skill-learning loop:** start with an empty skill library. After each training
-  diagnosis, score the answer and let the reflection agent review the trajectory
-  and decide whether to update skills. Proposed edits must pass format, capacity
-  and Harness-loading checks; the agent can repair and resubmit rejected proposals
-  within its budget. These checks do not validate medical correctness. Save the
-  resulting library so the clinical agent can use what it has learned when
-  diagnosing the next patient. Cases are sequential, and unchanged skill content
-  retains its existing version.
-- **Evaluation:** freeze the skill library at a checkpoint and evaluate all 400 holdouts
-  with inference seeds **0 and 1**. No skill updates occur during evaluation.
-  Identical libraries reuse evaluations. Holdout errors never guide skill edits.
-- **Metric:** primary diagnosis accuracy under the [frozen scorer](src/clinical_skill_loop/evaluation/diagnosis.py).
-  Failed or incomplete sessions count as incorrect. Treatment quality is not
-  scored, and this is not the full upstream evaluator.
-
 ## Results
 
 ### Model baselines without skill learning
 
-Each model diagnosed the same **400 holdout cases**, with an empty skill library
-and no case-retrieval tool. Accuracy is the mean of inference seeds 0 and 1.
-These results compare diagnosis models before any skill learning.
+These baselines run only the diagnosis stage of the agent loop: the model can
+request clinical evidence and answer, but it has no learned skills, case-retrieval
+tool, or updates between patients. Each model diagnosed the same **400 holdout
+cases**. Accuracy is the mean of inference seeds 0 and 1.
 
 | Diagnosis model | Mean accuracy | Thinking |
 | --- | ---: | --- |
@@ -125,8 +132,9 @@ these comparisons.
 
 ### MoE feedback comparison
 
-Both arms use MoE for diagnosis and skill updates. They retain the model's own
-answer and full clinical trajectory. **MoE + GT** additionally supplies the
+This comparison changes the feedback in the learning stage of the loop. Both
+arms use MoE for diagnosis and skill updates, retaining the model's own answer
+and full clinical trajectory. **MoE + GT** additionally supplies the
 correct diagnosis; **correctness-only** supplies the binary correctness result
 without that explicit label. The reflection prompt describes the available
 feedback. Correctness-only is still supervised: positive feedback confirms the
@@ -172,9 +180,11 @@ clinical rules are sound or identify a single skill as the cause.
 
 ### Stronger model for skill updates
 
+This comparison changes who updates skills in the learning stage of the loop.
 The MoE diagnoses cases in both conditions. After each training answer, either
 the MoE itself or Qwen3.8-27B-FP8 reviews the score, gold diagnosis, full trajectory
-and current skills, then decides whether to revise the skill library.
+and current skills, then decides whether to revise the skill library. The MoE
+uses the resulting skills when it diagnoses the next patient.
 
 | Skill-update model | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -202,8 +212,9 @@ tools. These are call counts, not failed-session counts; the final score is
 
 ### Case knowledge base: retrieval baseline
 
-This baseline accumulates knowledge from completed cases **without writing skills**.
-The same MoE diagnoses each training case, receives its score and gold diagnosis,
+This baseline keeps the diagnosis agent loop but replaces skill updates with
+**case accumulation and retrieval**. The same MoE diagnoses each training case,
+receives its score and gold diagnosis,
 and summarizes the trajectory into a clinical pattern, test-ordering advice and
 diagnostic advice. The summaries are appended to a case knowledge base.
 
@@ -231,9 +242,8 @@ but its 14 attempted calls all failed and returned no skill content. Together wi
 the stronger-editor review, checks covered 2,000 distinct sessions and found no
 cross-use of skills or case collections. See [baseline protocol, timing and checks](results/experience.md).
 
-The planned 400/800-case checkpoints have not started. The original A6000 work
-window ended; this baseline and stronger-editor seed 1 await GPU availability.
-The separate MoE feedback backfill below is still in progress.
+The 100/200-case evaluations are complete; the planned 400/800-case checkpoints
+have not started. See the detailed report for continuation requirements.
 
 ### Retrospective checkpoints in progress
 
@@ -251,7 +261,7 @@ has passed artifact audit and durable archive verification.
 | MoE + GT | 150 | Pending | Pending | Pending |
 
 See [detailed feedback results](results/feedback.md) for denominators and failed
-session counts. No 500/1,000-case extension is part of this work window.
+session counts and the evaluation schedule.
 
 ### Interpretation limits
 

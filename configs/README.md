@@ -312,3 +312,28 @@ standard experiment audit finishes, repeat the command with `--verify` to check
 every archived audited file, the complete case count, and the manifest binding.
 Do not request archive verification before the standard audit exists. Storage
 metadata from a restored runtime does not overwrite the new archive index.
+
+## Correct/incorrect feedback without a gold diagnosis
+
+Use a new empty-library run for this condition; do not inherit skills or history
+learned with gold feedback. Keep the same MoE, ordered split, diagnosis budgets,
+64K reflection window and scalar correctness scorer:
+
+```bash
+.venv-harness/bin/python -m clinical_skill_loop.experiments.learning \
+ "$CDM_ARCHIVE" --split splits/train1000-holdout400-seed42.json \
+ --config configs/learning.toml --feedback-config configs/feedback-score-only-64k.toml \
+ --feedback-mode score-only-trajectory \
+ --endpoint http://127.0.0.1:8000/v1 --serving-manifest "$SERVING_MANIFEST" \
+ --stop-after 100 --checkpoints 100 250 500 1000 --output "$NEW_RUN"
+```
+
+The feedback mode is recorded in the run manifest and protected on resume.
+Private scored predictions retain the gold diagnosis for auditing. The model's
+initial reflection message, `read_case`, and `list_history` expose correctness
+without explicit gold labels or additional evaluator fields. Full clinical
+trajectories, the model's own submitted answers, and its new library remain
+available. The reflection prompt and `read_case` description state this evidence
+boundary. Correct feedback still confirms the model's submitted diagnosis;
+this is weaker supervision, not an unsupervised condition. Scalar scoring stays
+1/0; this experiment changes the information supplied during reflection.

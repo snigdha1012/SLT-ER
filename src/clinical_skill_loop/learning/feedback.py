@@ -5,6 +5,20 @@ import json
 from pathlib import Path
 
 PAGE_SIZE = 6000
+FEEDBACK_MODES = ("score-gold-trajectory", "score-only-trajectory")
+
+
+def visible_prediction(prediction: dict, mode: str) -> dict:
+    """Expose only authorized supervision; keep the private scored record intact."""
+    if mode not in FEEDBACK_MODES:
+        raise ValueError("Unknown feedback mode")
+    if mode == "score-gold-trajectory":
+        return prediction
+    # An allowlist also excludes future evaluator fields that might reveal gold.
+    visible = {key: prediction[key] for key in ("position", "status", "final_response")
+               if key in prediction}
+    visible["score"] = {"correct": prediction["score"]["correct"]}
+    return visible
 
 
 def trajectory(case: Path) -> str:
@@ -25,6 +39,9 @@ class FeedbackReader:
     def __init__(self, context: dict, access_log: Path):
         self.context = context
         self.access_log = access_log
+        self.mode = context.get("feedback_mode", "score-gold-trajectory")
+        if self.mode not in FEEDBACK_MODES:
+            raise ValueError("Unknown feedback mode")
 
     def read_case(self, position: int, offset: int = 0) -> dict:
         cases = self.context["cases"]
@@ -37,7 +54,7 @@ class FeedbackReader:
         stop = min(offset + PAGE_SIZE, len(text))
         with self.access_log.open("a") as stream:
             stream.write(json.dumps({"position": position, "start": offset, "stop": stop, "length": len(text)}) + "\n")
-        return {"prediction": json.loads((directory / "prediction.json").read_text()),
+        return {"prediction": visible_prediction(json.loads((directory / "prediction.json").read_text()), self.mode),
                 "trajectory": text[offset:stop], "offset": offset,
                 "next_offset": stop if stop < len(text) else None, "total_characters": len(text)}
 
@@ -48,6 +65,10 @@ class FeedbackReader:
                 for p in sorted(Path(self.context["library"]).glob("*/SKILL.md"))}
 
     def list_history(self) -> list[dict]:
+        if self.mode == "score-only-trajectory":
+            return [{"position": i, "score": {"correct": record["score"]["correct"]}}
+                    for i, directory in enumerate(self.context["cases"])
+                    for record in [json.loads((Path(directory) / "prediction.json").read_text())]]
         return [{"position": i, "expected_label": record["expected_label"], "score": record["score"]}
                 for i, directory in enumerate(self.context["cases"])
                 for record in [json.loads((Path(directory) / "prediction.json").read_text())]]
@@ -78,7 +99,10 @@ def main() -> None:
     workshop = SkillWorkshop(reader.context, args.context.parent)
     mcp = FastMCP("training-feedback")
 
-    @mcp.tool()
+    @mcp.tool(description=("Read a completed training case's submitted answer, correctness, and full trajectory. "
+                          "No gold diagnosis is provided. Continue at next_offset until null. "
+                          "Positions are zero-based; no future or holdout cases are accessible."
+                          if reader.mode == "score-only-trajectory" else None))
     def read_case(position: int, offset: int = 0) -> dict:
         """Read a completed training case's score, gold diagnosis, and full trajectory.
         Continue at next_offset until null to read all actions and observations.

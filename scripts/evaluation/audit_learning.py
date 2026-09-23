@@ -20,7 +20,7 @@ from clinical_skill_loop.evaluation.provenance import verify_sources
 from clinical_skill_loop.experiments.learning import checkpoint_plan
 from clinical_skill_loop.experiments.config import ExperimentConfig
 from clinical_skill_loop.experiments.serving import validate_serving, validate_phase_connection
-from clinical_skill_loop.learning.feedback import trajectory, evidence_was_read
+from clinical_skill_loop.learning.feedback import FEEDBACK_MODES, trajectory, evidence_was_read
 from clinical_skill_loop.learning.library import apply_proposal
 from clinical_skill_loop.learning.reflection import REFLECTION_TOOLS
 from clinical_skill_loop.agent.patch import ALLOWED_TOOLS
@@ -49,6 +49,7 @@ def main():
     root = args.run.resolve()
     recorded_root = args.recorded_root.resolve() if args.recorded_root else root
     manifest, steps = read(root / "manifest.json"), read(root / "steps.json")
+    assert manifest["feedback"] in FEEDBACK_MODES
     archive, split = CDMArchive(args.archive), read(args.split)
     validate_split(archive, split)
     verify_sources(manifest)
@@ -124,6 +125,7 @@ def main():
         assert result["score"] == score and step["correct"] == score["correct"]
         results.append(result)
         context = read(reflection / "context.json")
+        assert context.get("feedback_mode", "score-gold-trajectory") == manifest["feedback"]
         validate_context_paths(context, recorded_root, position, version)
         for phase, allowed, settings, prompt_name in [
             (solve, ALLOWED_TOOLS, manifest["settings"], "solve-prompt.md"),

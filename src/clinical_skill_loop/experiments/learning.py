@@ -15,7 +15,7 @@ from ..agent.tools import ObservationRepository
 from ..data.archive import CDMArchive, sha256_file
 from ..data.validation import validate_split
 from ..evaluation.diagnosis import score_response, summarize
-from ..learning.feedback import evidence_was_read, trajectory
+from ..learning.feedback import FEEDBACK_MODES, evidence_was_read, trajectory
 from ..learning.library import publish
 from ..learning.reflection import reflect
 from ..learning.report import write_index, write_diff, write_training_summary
@@ -54,6 +54,7 @@ def main() -> None:
     parser.add_argument("--split", type=Path, default=Path("data/splits/pilot-seed42.json"))
     parser.add_argument("--config", type=Path, default=Path("configs/learning.toml"))
     parser.add_argument("--feedback-config", type=Path, default=Path("configs/feedback.toml"))
+    parser.add_argument("--feedback-mode", choices=FEEDBACK_MODES, default="score-gold-trajectory")
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000/v1")
     parser.add_argument("--serving-manifest", type=Path, required=True)
     parser.add_argument("--reflection-endpoint", help="Independent skill-update endpoint; defaults to the solver")
@@ -95,7 +96,7 @@ def main() -> None:
         raise ValueError("Continuation archive differs from its parent")
     source = Path(__file__).resolve().parents[1]
     manifest = {"schema_version": 2, "experiment": "sequential-skill-learning", "partition": "train",
-                "cases": cases, "feedback": "score-gold-trajectory", "history": "all-completed-training-cases",
+                "cases": cases, "feedback": args.feedback_mode, "history": "all-completed-training-cases",
                 "settings": asdict(solve.agent), "reflection_settings": asdict(feedback.agent),
                 "model_revision": solve.model_revision, "endpoint": args.endpoint,
                 "reflection_model_revision": feedback.model_revision, "reflection_endpoint": reflection_endpoint,
@@ -186,8 +187,10 @@ def main() -> None:
             reflection = json.loads((reflection_root / "result.json").read_text())
         else:
             preserve_incomplete(reflection_root)
+            mode_options = ({"feedback_mode": args.feedback_mode}
+                            if args.feedback_mode != "score-gold-trajectory" else {})
             reflection = reflect(reflection_root, reflection_endpoint, feedback.agent,
-                                 feedback.prompt_template, completed, library)
+                                 feedback.prompt_template, completed, library, **mode_options)
         record["reflection_status"] = reflection["status"]
         try:
             if reflection["status"] != "completed":

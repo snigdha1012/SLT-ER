@@ -15,12 +15,18 @@ from clinical_skill_loop.learning.reflection import reflect
 @unittest.skipUnless(importlib.util.find_spec("deepseek_harness"), "Install the baseline extra")
 class ReflectionIntegrationTests(unittest.TestCase):
     def test_agent_receives_failure_repairs_and_submits_validated_skill(self):
+        self.run_reflection("score-gold-trajectory")
+
+    def test_score_only_hides_gold_from_initial_message_and_both_feedback_tools(self):
+        self.run_reflection("score-only-trajectory")
+
+    def run_reflection(self, feedback_mode):
         requests = []
         proposal = {"rationale": "Synthetic reusable lesson", "changes": [
             {"action": "upsert", "name": "synthetic-retry", "description": "Use for synthetic testing",
              "body": "Check the synthetic evidence."}]}
         actions = [
-            ("read_case", {"position": 0}), ("read_library", {}),
+            ("read_case", {"position": 0}), ("list_history", {}), ("read_library", {}),
             ("validate_skills", {"proposal": {"rationale": "", "changes": []}}),
             ("validate_skills", {"proposal": proposal}),
             ("submit_skills", {"validation_id": "attempt-0002"}),
@@ -59,17 +65,26 @@ class ReflectionIntegrationTests(unittest.TestCase):
                 root = Path(temporary)
                 case, library = root / "case", root / "library"
                 case.mkdir(); library.mkdir()
-                (case / "prediction.json").write_text(json.dumps({"expected_label": "synthetic", "score": {"correct": False}}))
+                original = {"expected_label": "SECRET_GOLD_SENTINEL", "score": {"correct": False},
+                            "future_gold_field": "SECRET_GOLD_SENTINEL", "final_response": "My own diagnosis"}
+                (case / "prediction.json").write_text(json.dumps(original))
                 (case / "trajectory.json").write_text("Synthetic full trajectory")
                 result = reflect(root / "reflection", f"http://127.0.0.1:{server.server_port}/v1",
                                  HarnessSettings(model="synthetic", reasoning_effort=None),
-                                 "Synthetic reflection", [case], library)
+                                 "Synthetic reflection", [case], library, feedback_mode=feedback_mode)
                 self.assertEqual(result["status"], "completed", result)
                 attempts = root / "reflection/attempts"
                 self.assertEqual(json.loads((attempts / "attempt-0001/validation.json").read_text())["status"], "failed")
                 self.assertEqual(json.loads((attempts / "attempt-0002/validation.json").read_text())["status"], "passed")
                 self.assertEqual(json.loads((root / "reflection/selected.json").read_text())["validation_id"], "attempt-0002")
-                self.assertIn("Reflection must explain its decision", json.dumps(requests[3]))
+                self.assertIn("Reflection must explain its decision", json.dumps(requests))
+                if feedback_mode == "score-only-trajectory":
+                    self.assertNotIn("SECRET_GOLD_SENTINEL", json.dumps(requests))
+                    self.assertNotIn("expected_label", json.dumps(requests))
+                    self.assertIn("My own diagnosis", json.dumps(requests))
+                else:
+                    self.assertIn("SECRET_GOLD_SENTINEL", json.dumps(requests))
+                self.assertEqual(json.loads((case / "prediction.json").read_text()), original)
                 self.assertEqual(list(library.iterdir()), [])
         finally:
             server.shutdown(); thread.join(); server.server_close()

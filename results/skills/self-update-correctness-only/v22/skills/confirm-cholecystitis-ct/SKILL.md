@@ -1,0 +1,6 @@
+---
+name: confirm-cholecystitis-ct
+description: "Apply this skill only when CT or MRI is the imaging modality and reports gallbladder wall thickening (>4 mm), pericholecystic fluid, or fat stranding. Do not apply it when ultrasound or other modalities are used. Use this skill to prevent misapplication in non-CT/MRI settings."
+---
+
+Before diagnosing acute cholecystitis, confirm the presence of specific imaging findings on CT or MRI, such as gallbladder wall thickening (>4 mm), pericholecystic fluid, or fat stranding around the gallbladder. If these findings are absent, even in the presence of gallstones, elevated WBC, and RUQ pain, do not diagnose acute cholecystitis. Instead, consider biliary colic, mild cholestasis, or gallstone disease as the primary diagnosis. This skill must be applied only after confirming the availability and content of a relevant CT or MRI report. If no CT or MRI report is available, or if ultrasound is the primary imaging modality, do not use this skill. The absence of these imaging findings means the condition is not acute cholecystitis, regardless of laboratory or clinical evidence. Prioritize the imaging findings over clinical and lab data in such cases. The skill is not applicable when the imaging modality is ultrasound, X-ray, or other non-CT/MRI modalities.

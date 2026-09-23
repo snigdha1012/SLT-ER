@@ -1,0 +1,6 @@
+---
+name: interpret-duodenal-perforation
+description: "When a CT of the abdomen shows a fluid collection adjacent to the duodenum with air and peripheral enhancement (e.g., non-contiguous enhancing rim), consider a duodenal perforation with abscess formation, especially if a diverticulum is identified. Prioritize this diagnosis over non-specific or alternative causes. Initiate urgent infectious disease and surgical consultation."
+---
+
+When a CT scan of the abdomen with contrast shows a fluid collection adjacent to the duodenum containing air (e.g., in a diverticulum) and peripheral enhancement (e.g., non-contiguous enhancing rim), this is highly suggestive of a contained duodenal perforation with abscess formation. Even if the patient lacks fever or elevated CRP, the presence of air and enhancing rim strongly supports active infection and leakage. This finding should prompt immediate evaluation by infectious disease and surgical services. Do not delay intervention based on the absence of systemic inflammatory markers. The diagnosis should be prioritized over other possibilities such as non-specific fluid collection or delayed complications from prior illness. Use the presence of a diverticulum, air, and enhancing margins as key indicators.

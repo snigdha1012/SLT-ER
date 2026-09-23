@@ -148,11 +148,12 @@ have no reported mean.
 
 | Training cases | Gold diagnosis feedback | Correctness-only |
 | ---: | ---: | ---: |
-| 100 | **[85.875%](results/feedback.md#correctness-only-versus-gold-diagnosis-feedback-at-100-cases)**<br>85.75% / 86.00% | **[86.375%](results/feedback.md#correctness-only-versus-gold-diagnosis-feedback-at-100-cases)**<br>86.25% / 86.50% |
-| 250 | **[91.625%](results/feedback.md#matched-feedback-comparison-at-250-cases)**<br>92.00% / 91.25% | **[79.125%](results/feedback.md#matched-feedback-comparison-at-250-cases)**<br>79.50% / 78.75% |
+| 100 | **[85.875%](results/skills/self-update-gold/v35)**<br>85.75% / 86.00% | **[86.375%](results/skills/self-update-correctness-only/v35)**<br>86.25% / 86.50% |
+| 250 | **[91.625%](results/skills/self-update-gold/v67)**<br>92.00% / 91.25% | **[79.125%](results/skills/self-update-correctness-only/v85)**<br>79.50% / 78.75% |
 
-Each cell shows **mean accuracy**, then seed 0 / seed 1. The linked result records
-identify the evaluated skill versions; their [snapshot folders await upload](results/skills/README.md#self-updated-skills-awaiting-upload).
+Each cell shows **mean accuracy**, then seed 0 / seed 1. Click a mean to inspect
+the exact evaluated skill library. The [snapshot index](results/skills/README.md)
+maps each training cutoff to its version, creation case and original hashes.
 
 **Finding: the conditions are close at 100 cases but diverge by 250.**
 
@@ -185,12 +186,13 @@ Qwen3-30B-A3B for diagnosis in both conditions.
 
 | Skill-update method | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Self-update | 100 | 85.75% | 86.00% | [85.875%](results/feedback.md#correctness-only-versus-gold-diagnosis-feedback-at-100-cases) | 1 A100 |
+| Self-update | 100 | 85.75% | 86.00% | [85.875%](results/skills/self-update-gold/v35) | 1 A100 |
 | Qwen3.8-27B update | 100 | 89.25% | 91.25% | **[90.250%](results/skills/qwen38-editor/v23)** | 3 A100s |
-| Self-update | 250 | 92.00% | 91.25% | **[91.625%](results/feedback.md#matched-feedback-comparison-at-250-cases)** | 1 A100 |
+| Self-update | 250 | 92.00% | 91.25% | **[91.625%](results/skills/self-update-gold/v67)** | 1 A100 |
 | Qwen3.8-27B update | 250 | [88.50%](results/skills/qwen38-editor/v58) | Pending | Pending | 3 A6000s (seed 0) |
 
-The Qwen3.8 result links open the exact evaluated [v23 and v58 skill folders](results/skills/README.md).
+Accuracy links open the exact evaluated skill folders for each update model;
+see the [snapshot index](results/skills/README.md) for versions and provenance.
 
 **Finding: the stronger updater leads by 4.375 percentage points at 100 cases.**
 
@@ -258,10 +260,11 @@ passed artifact audits and archive verification.
 
 | Training cases | Gold diagnosis feedback | Correctness-only |
 | ---: | ---: | ---: |
-| 50 | **[83.750%](results/feedback.md#additional-checkpoints-at-50-and-150-cases)**<br>83.50% / 84.00% | **[85.625%](results/feedback.md#additional-checkpoints-at-50-and-150-cases)**<br>86.50% / 84.75% |
+| 50 | **[83.750%](results/skills/self-update-gold/v19)**<br>83.50% / 84.00% | **[85.625%](results/skills/self-update-correctness-only/v22)**<br>86.50% / 84.75% |
 | 150 | Pending | Pending |
 
-Cells show **mean accuracy**, then seed 0 / seed 1, as above.
+Cells show **mean accuracy**, then seed 0 / seed 1, as above. Completed means
+link to their evaluated skill libraries; Pending entries are not results.
 
 See [detailed feedback results](results/feedback.md) for failure counts and the schedule.
 

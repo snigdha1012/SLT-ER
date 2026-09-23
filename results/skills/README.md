@@ -23,26 +23,26 @@ frozen case-250 seed-0 evaluation snapshot. The v23 transfer matches the recorde
 case-100 checkpoint hash; its two evaluation scores are the previously published
 results from the originating machine. See [experiment provenance](../stronger-editor.md).
 
-## Self-updated skills awaiting upload
+## Self-updated skills
 
-These results were produced on the collaborator's machine. Their skill folders
-are not yet in this repository; score links currently open the result records.
-Do not substitute similarly numbered versions from the older 1,000-case run.
+These six snapshots come from the matched MoE feedback experiments, with 64K
+reflection context from the first training case. Each snapshot matches both
+seed-specific evaluation manifests, the saved training checkpoint and its original
+file/tree hashes. Both seeds evaluate the same 400 holdout patients.
 
-| Feedback | Training cases | Library reported | Mean accuracy | Result record |
-| --- | ---: | --- | ---: | --- |
-| Gold diagnosis | 50 | Verify from the saved checkpoint | 83.750% | [50-case results](../feedback.md#additional-checkpoints-at-50-and-150-cases) |
-| Correctness-only | 50 | Verify from the saved checkpoint | 85.625% | [50-case results](../feedback.md#additional-checkpoints-at-50-and-150-cases) |
-| Gold diagnosis | 100 | v35 | 85.875% | [100-case results](../feedback.md#correctness-only-versus-gold-diagnosis-feedback-at-100-cases) |
-| Correctness-only | 100 | v35 | 86.375% | [100-case results](../feedback.md#correctness-only-versus-gold-diagnosis-feedback-at-100-cases) |
-| Gold diagnosis | 250 | v67 | 91.625% | [250-case results](../feedback.md#matched-feedback-comparison-at-250-cases) |
-| Correctness-only | 250 | v85 | 79.125% | [250-case results](../feedback.md#matched-feedback-comparison-at-250-cases) |
+| Feedback | Training cases | Library | Created after case | Skills | Mean accuracy |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Correctness-only | 50 | [v22](self-update-correctness-only/v22) | 50 | 12 | 85.625% |
+| Gold diagnosis | 50 | [v19](self-update-gold/v19) | 49 | 10 | 83.750% |
+| Correctness-only | 100 | [v35](self-update-correctness-only/v35) | 99 | 12 | 86.375% |
+| Gold diagnosis | 100 | [v35](self-update-gold/v35) | 97 | 12 | 85.875% |
+| Correctness-only | 250 | [v85](self-update-correctness-only/v85) | 247 | 12 | 79.125% |
+| Gold diagnosis | 250 | [v67](self-update-gold/v67) | 246 | 12 | 91.625% |
 
-For each missing snapshot, publish the original `manifest.json` and complete
-`skills/` folder under a distinct experiment directory, for example
-`self-update-gold/v35/` or `self-update-correctness-only/v35/`. Record the training
-cutoff, creation case and evaluation library hash in the checkpoint map, check
-for patient-specific content, and update the score link to the published folder.
-Version numbers are local to an experiment: the two v35 libraries are different.
-Any modified or redacted copy must be labeled as such and must not be described
-as the exact evaluated snapshot.
+The two v35 libraries are different: version numbers are local to each experiment.
+These are not snapshots from the historical run whose first 100 reflections used
+16K. Each folder includes a skill-file index, the original manifest and complete
+`skills/` contents. The [checkpoint map](checkpoints.json) also records the two
+evaluation manifest hashes, audit hashes and scores for each self-update library.
+The 150-case evaluations are still in progress; their libraries and results will
+be added after the evaluations pass audit. See [feedback results](../feedback.md).

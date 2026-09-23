@@ -1,0 +1,6 @@
+---
+name: interpret-negative-appendix-ct
+description: "Apply only when CT explicitly states no wall thickening, no fat stranding, normal caliber, and no mass. If any positive finding (e.g., dilation, thickening, fat stranding, fecalith, extraluminal air) is present, use positive diagnostic criteria to confirm appendicitis with perforation. Do not use exclusion logic if positive signs are evident."
+---
+
+Apply the 'interpret-negative-appendix-ct' skill only when the CT report explicitly states no wall thickening, no periappendiceal fat stranding, normal caliber, and no associated mass, fluid collection, or calcific density. If any positive finding—such as appendiceal dilation (>1.0 cm), wall thickening, fat stranding, fecalith, or extraluminal air—is present, the diagnosis of appendicitis with perforation is confirmed. Do not apply the exclusion-based logic in such cases. Instead, use the positive imaging findings as definitive evidence for appendicitis with perforation, especially when combined with clinical symptoms (e.g., RLQ pain, migration of pain, RLQ tenderness). Initiate emergency surgical evaluation and empiric broad-spectrum IV antibiotics immediately. This guidance prevents delay in diagnosis due to over-reliance on exclusion criteria when positive signs are evident.

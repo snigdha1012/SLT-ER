@@ -67,8 +67,10 @@ python scripts/evaluation/verify_score_only_feedback.py /path/to/run --limit 100
 
 Use `--recorded-root /original/run/path` when checking a relocated copy. This
 feedback checker complements the full learning/evaluation artifact audits;
-it does not itself verify the split or holdout snapshots. Clinical traces,
-generated skills and detailed reports remain local.
+it does not itself verify the split or holdout snapshots. Clinical traces and
+detailed local reports remain outside Git. The exact evaluated 50/100/250-case
+[skill libraries](skills/README.md#self-updated-skills) are published with their
+original hashes and checkpoint provenance.
 
 ### Matched feedback comparison at 250 cases
 

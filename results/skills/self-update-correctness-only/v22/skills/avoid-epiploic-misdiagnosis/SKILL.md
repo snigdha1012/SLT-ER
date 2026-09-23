@@ -1,0 +1,6 @@
+---
+name: avoid-epiploic-misdiagnosis
+description: "Do not apply the 'confirm-epiploic-appendagitis-ct' skill when CT shows colonic wall thickening, fat stranding, or extraluminal gas in the context of diverticulosis. If such findings are present, prioritize diverticulitis with perforation over epiploic appendagitis. Use this skill to prevent overdiagnosis of benign epiploic appendagitis when imaging features of diverticulitis are present."
+---
+
+When a CT of the abdomen with contrast shows colonic wall thickening, fat stranding, or extraluminal gas—especially in the setting of known diverticulosis—do not consider epiploic appendagitis as a differential. These findings are specific to diverticulitis and indicate active inflammation or perforation. The presence of a discrete, encapsulated fat collection with surrounding stranding in the peritoneal fat is required for epiploic appendagitis. If such a collection is absent, even if the patient has localized pain, do not diagnose epiploic appendagitis. Prioritize diverticulitis with perforation and manage accordingly. This skill must be applied before any diagnostic decision involving epiploic appendagitis, particularly when diverticulosis is present.

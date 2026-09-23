@@ -1,0 +1,6 @@
+---
+name: diagnose-pancreatitis-contrast
+description: "Diagnose acute pancreatitis when contrast-enhanced CT shows pancreatic head edema, peripancreatic fat stranding, and fluid tracking along the duodenum, even without necrosis or ductal dilation. Use this when non-contrast criteria do not apply and clinical features support pancreatitis."
+---
+
+When a contrast-enhanced CT of the abdomen shows pancreatic head edema, peripancreatic fat stranding, and fluid tracking along the duodenum—especially when accompanied by hyperglycemia, ketonuria, and elevated lipase (115 IU/L, near upper limit)—diagnose acute pancreatitis. The presence of these imaging findings, even without necrosis, ductal obstruction, or contrast extravasation, is sufficient for diagnosis. Apply this rule when non-contrast imaging is not available and clinical context (e.g., abdominal pain, elevated CRP) supports pancreatitis. Do not diagnose duodenitis based on duodenal wall thickening or surrounding fluid unless confirmed by separate imaging features of duodenal inflammation. This skill ensures accurate diagnosis of pancreatitis in contrast-enhanced CTs and prevents misattribution of pancreatitis-related findings to duodenitis.

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "apply-interpret-negative-appendix-ct/SKILL.md": "6a0db3a2547921cce2fd121adf1d192bbc310ade37d6b5af51c2942e10937cfd",
+    "avoid-epiploic-misdiagnosis/SKILL.md": "5fef15e5807b5dcf6b4c32e36284d4223a2e3085d15d963f5d4243ce254f6128",
+    "confirm-cholecystitis-ct/SKILL.md": "572cf7edf340a9f5640a79f5bf074d81eebfef93c983cc719490c7d6c47a32cd",
+    "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+    "confirm-epiploic-appendagitis-ct/SKILL.md": "ad84940dbdb24dfc66cfafba5e05dcdead509bfd0bace757b2c9bfb055803c5b",
+    "confirm-pancreatitis-lab/SKILL.md": "6ebd8d2ec56056fd426ed0b146783fb3227f2d274115d7818ec471a8f72c4517",
+    "enforce-epiploic-ct-verification/SKILL.md": "164f06be1b62ef2f9acf9fb6b4ea87ae4f943241dcf570010254dffff87c8f63",
+    "evaluate-cholecystitis-risk/SKILL.md": "5f8498894f2757d4d8a730a9c240a89a42c883119c3aa507ce1ced33343ebfca",
+    "interpret-duodenal-perforation/SKILL.md": "d8ee5848ea40869d611522214622ff7161699d590e637b0fb2ed33fa3f13a644",
+    "interpret-negative-appendix-ct/SKILL.md": "be2c9aaf009c7a864669cdd383c55a22ec0b5cb758304a3d59cddd94622a9e62",
+    "verify-duodenal-leak-ct/SKILL.md": "7dd3114f3c035af8c63d07f664445cb97b44a201f598fe50c89da558c0ab1e3a",
+    "verify-epiploic-appendagitis-ct/SKILL.md": "a20f61a942fd31faea2890818fc4528053528c8f6af4957a46c12a721d86d569"
+  },
+  "schema_version": 1,
+  "tree_sha256": "9d79cbc6f76edd530881d9b0adf7414ae973cf2bd8b5cdcf225c9473a437f6ad"
+}

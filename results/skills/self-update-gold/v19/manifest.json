@@ -1,0 +1,16 @@
+{
+  "files": {
+    "diagnose-appendicitis-ct/SKILL.md": "a3d495c7ae74bf4f4ce36271efc918f5047ab5ae0e1a04c3d9a19193aa9703e8",
+    "diagnose-cholecystitis-clinical-extended/SKILL.md": "5057b403f8e983d51f0b1eb6fa052c46f7f0614350dddeb4bf8c3dc945a5edf7",
+    "diagnose-cholecystitis-clinical/SKILL.md": "931afc82234a4d133fd766e4bcec47611f3d0975c3a769fb181db5bc23dc8883",
+    "diagnose-diverticulitis-clinical/SKILL.md": "10476e2d69d18188166c7dbb59d6ffec9c709303d27e9ba58aebf78905e877bd",
+    "diagnose-diverticulitis-ct/SKILL.md": "802ce35bde4d03e6fe9057c99662695d5c67f87438441f1b1f8cd8fe914308e1",
+    "diagnose-diverticulitis-general/SKILL.md": "1f0078db38ef40a32b9a9b2553e204bb5054e02eec9e764a8bc25a4777671021",
+    "diagnose-duodenal-diverticulitis-ct/SKILL.md": "eb8d8b009574039e3b9e217860a68208837fe4667ba31daeee59f00109c64de4",
+    "diagnose-epiploic-appendagitis-ct/SKILL.md": "e59008d874b86b1ddecb6bc61a3cf2ef2ac77eca1b7968d1b59f2cb4647d5412",
+    "rule-out-pancreatitis-post-gastrectomy/SKILL.md": "cdf9e4323055dc63a3979d008e7944c55d74cc9dd43d21630051eeb8d2b90274",
+    "rule-out-pancreatitis-with-lipase/SKILL.md": "a740985c60f6f02d5c0b49bbef2539ed6b87456b8f4feb62f9c1e425347c0860"
+  },
+  "schema_version": 1,
+  "tree_sha256": "9c4da6e1b7ef0a39f322624440a2bd1d3569351a89b73862fd35b7364e3a9bdd"
+}

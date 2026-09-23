@@ -1,0 +1,6 @@
+---
+name: verify-epiploic-appendagitis-ct
+description: "Before applying the 'confirm-epiploic-appendagitis-ct' skill, verify that the CT report explicitly describes a well-defined, encapsulated fat collection with surrounding fat stranding in the peritoneal fat. If no such finding is present, do not diagnose epiploic appendagitis, even if symptoms are consistent. Use this skill to prevent false-positive diagnoses due to misapplication of the imaging criteria."
+---
+
+Before using the 'confirm-epiploic-appendagitis-ct' skill, first confirm that the CT report explicitly states the presence of a well-defined, encapsulated fat collection with surrounding fat stranding in the peritoneal fat (e.g., in the left or right lower quadrant). If the report does not describe such a lesion, or if the only findings are a normal-appearing appendix, normal bowel, and no abnormal fat collection, then do not diagnose epiploic appendagitis. Even if the patient has RLQ pain and mild leukocytosis, the absence of this specific imaging finding rules out the diagnosis. Use the CT report’s text, not clinical suspicion, to determine whether the required imaging features are present. This verification step prevents overdiagnosis when imaging is negative or non-specific.

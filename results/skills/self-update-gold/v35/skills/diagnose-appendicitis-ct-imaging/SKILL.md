@@ -1,0 +1,6 @@
+---
+name: diagnose-appendicitis-ct-imaging
+description: "When CT imaging shows a thick-walled, fluid-filled appendix with periappendiceal fat stranding and the patient has RLQ pain, diagnose acute appendicitis. Apply even if the appendix is not completely non-visualized. Use this skill when imaging findings are consistent with appendicitis."
+---
+
+If CT imaging reveals a distended, thick-walled appendix (diameter >6 mm) with surrounding fat stranding, and the patient presents with right lower quadrant (RLQ) abdominal pain, diagnose acute appendicitis. This applies even if the appendix is partially visualized, provided it is clearly abnormal. Do not require complete non-visualization. The presence of periappendiceal fat stranding, thickened wall, and a fluid-filled lumen is sufficient evidence. Leukocytosis (WBC >10.0 K/uL) supports but is not required. Use this skill to formalize diagnosis from definitive imaging findings. Do not apply when imaging shows colonic wall thickening, a hyperenhancing focus in the cecum, or findings consistent with diverticulitis, even if they are near the appendix. Avoid confusion with duodenal diverticulitis or other fluid collections. Prioritize this skill when CT findings are clear and the clinical presentation aligns with appendicitis.

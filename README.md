@@ -317,6 +317,44 @@ from empty skills; existing learned libraries are not needed. Historical baselin
 artifacts are required to reuse audited baseline results. Validate memory and
 model compatibility on the target hardware before fixing the serving setup.
 
+## Learning from Searchable Case Experience
+
+This separate experiment asks whether the same MoE benefits from searching
+past training cases instead of loading learned skills. It still uses DeepSeek
+Harness and the same clinical observation tools and diagnosis scorer.
+
+**Solve a case → receive score and gold diagnosis → summarize the full trace →
+append an experience → search earlier experiences in the next fresh session.**
+
+- **Model:** Qwen3-30B-A3B-Instruct-2507-FP8 handles both diagnosis and summaries,
+  with thinking off. Diagnosis context is 16K; summary context is 64K.
+- **Memory:** Each experience contains a clinical pattern, test-ordering advice,
+  and diagnostic-decision advice. The new `search_experience` tool embeds a query
+  with BGE-large-en-v1.5 and returns up to ten earlier training experiences.
+  The diagnosis prompt asks the agent to search before answering; no learned
+  skills are loaded in this condition.
+- **Data:** Start empty and process at most the first 800 training patients in
+  the saved order. Freeze libraries at **100, 200, 400, and 800 cases**; evaluate
+  each completed checkpoint on the same **400 holdouts with seeds 0 and 1**.
+  Holdouts cannot add experiences or update the frozen library.
+- **Scheduling:** Within the current eight-hour window, prioritize complete
+  100- and 200-case evaluations. Attempt 400 and 800 only when projected time
+  permits, reserving at least two hours for evaluation. Scheduling uses elapsed
+  time, not accuracy.
+
+The experience mechanism is adapted from [DxEvolve](https://github.com/yhao-wang/DxEvolve),
+not its complete system. This condition changes the memory, update procedure,
+and search instructions together; it does not isolate retrieval alone.
+Results will be added after both seeds finish and pass artifact checks.
+
+| Inspect or run | Entry point |
+| --- | --- |
+| Diagnosis and summary prompts | [Diagnosis](src/clinical_skill_loop/experience/prompts/diagnosis.md), [summary](src/clinical_skill_loop/experience/prompts/summarize.md) |
+| Settings and protocol | [Experience configuration](configs/experience/README.md) |
+| Search tool and saved libraries | [MCP tool](src/clinical_skill_loop/experience/mcp.py), [experience store](src/clinical_skill_loop/experience/store.py) |
+| Sequential training and frozen evaluation | [Runner](src/clinical_skill_loop/experience/runner.py) |
+| Verify and report complete checkpoints | [Audit](src/clinical_skill_loop/experience/audit.py), [aggregate report](scripts/evaluation/report_experience.py) |
+
 ## Getting Started
 
 ### Develop and test without a GPU
@@ -452,6 +490,7 @@ src/clinical_skill_loop/
   agent/                      Prompts, tools, Harness integration, skill snapshots
   data/                       Archive reading, patient splits, split validation
   learning/                   Reflection evidence and skill version publication
+  experience/                 Case summaries, retrieval, frozen evaluation, and audits
   experiments/                Configuration, sequential learning, batch execution, run inspection
   evaluation/                 Diagnosis scoring and artifact/source verification
   resources/                  Upstream tool mappings and attribution
@@ -478,5 +517,8 @@ This project builds on work from:
   — reference clinical-tool behavior and the laboratory/imaging mappings reused
   here. See [mapping provenance](src/clinical_skill_loop/resources/README.md) and
   the bundled [MIT notice](src/clinical_skill_loop/resources/MIMIC_FRAMEWORK_LICENSE.txt).
+- [DxEvolve](https://github.com/yhao-wang/DxEvolve) — the case-experience
+  summarization and retrieval mechanism adapted for the independent search condition.
+  See the bundled [MIT notice](src/clinical_skill_loop/experience/DXEVOLVE_LICENSE.txt).
 - [vLLM](https://github.com/vllm-project/vllm) — local model inference and serving.
 - The **Qwen** and **Google Gemma** teams — model checkpoints linked in the results table.

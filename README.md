@@ -70,21 +70,35 @@ to the diagnosis stage when the agent sees the next patient.
 
 ## Feedback Conditions
 
-These conditions change the feedback available during the reflection stage of
-the agent loop. We ask how that feedback affects the skills the agent develops
-and its diagnoses on later patients. Checkboxes mark conditions with completed
-experiments, not just available code.
+We distinguish **what feedback the agent receives** from **which model updates
+its skills**. The top-level checklist lists feedback conditions; the sublists
+show the skill updater tested under each condition. In both updater settings,
+the same MoE clinical agent diagnoses patients and uses the resulting skills.
+
+A checked feedback condition has at least one completed experiment. A checked
+updater has a completed two-seed holdout evaluation at the stated checkpoint;
+this does not imply that all later checkpoints are complete.
 
 - [x] **Score + gold diagnosis + full trajectory** — reveal the correct diagnosis
   after the training answer; reflect on the trace and current skills.
+  - [x] **Self-update:** the MoE clinical agent reviews its own case and updates
+    its skills. Two-seed evaluations are complete at 100 and 250 training cases.
+  - [x] **Stronger-model update:** Qwen3.8-27B-FP8 reviews the case and directly
+    revises skills for the MoE clinical agent. Both seeds are complete at 100
+    training cases; the 250-case evaluation still needs seed 1.
 - [x] **Correct/incorrect only** — retain the trace and submitted answer, but
   withhold the explicit gold label from reflection and its readable history.
+  - [x] **Self-update:** the MoE clinical agent updates its own skills. Two-seed
+    evaluations are complete at 100 and 250 training cases.
+  - [ ] **Stronger-model update:** Qwen3.8-27B-FP8 updates the skills using only
+    this feedback. This combination has not been tested.
 - [ ] **Gold diagnosis with explanation** — add a reliable explanation of the
   decisive evidence and the error.
 - [ ] **Solved examples or clinical guidelines** — supply reference material
   during reflection and record its provenance.
-- [ ] **Stronger-model critique** — a stronger model critiques the case while
-  the MoE edits skills. Direct Qwen3.8 skill editing is a different condition.
+- [ ] **Stronger-model critique** — a stronger model supplies a critique as
+  additional feedback; the MoE still writes the skill changes. This differs
+  from the completed experiment where Qwen3.8 directly edits the skills.
 - [ ] **Process and cost feedback** — assess tool use, unsupported claims,
   redundant actions, tokens or latency separately from diagnosis accuracy.
 

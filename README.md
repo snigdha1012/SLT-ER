@@ -7,17 +7,19 @@ skills on subsequent cases. Its model weights stay fixed.
 **Diagnose a case → receive feedback → review the full trajectory → decide whether
 to update skills → carry those skills forward to the next patient → repeat.**
 
-**A skill is a reusable guide the agent develops from case experience and
-feedback.** It describes when it applies, what steps to take, and what mistakes
-to avoid—for example, which evidence to check before choosing between competing
-diagnoses. The agent can consult a relevant skill while treating the next case
-and revise it as it learns from further cases.
+**A skill is a reusable package that gives an agent specialized knowledge and
+procedures for carrying out a task.** It contains instructions and can include
+scripts, reference materials, templates, and other resources the agent accesses
+as needed. See the [Agent Skills overview](https://agentskills.io/home) and
+[DeepSeek Harness skill support](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill).
 
-Skills are how learning carries forward in this project. The same clinical agent
-approaches each new patient with its accumulated skills, while keeping patient
-conversations separate. During reflection, it can also review allowed logs from
-earlier training cases. A revision creates a new skill-library version; deciding
-not to revise keeps the existing version.
+**In this project, we study learning through skill updates.** Starting with an
+empty library, the agent writes and revises clinical instructions based on
+completed cases and feedback. The same clinical agent carries these skills
+forward to each new patient, while keeping patient conversations separate.
+During reflection, it can also review allowed logs from earlier training cases.
+A revision creates a new skill-library version; deciding not to revise keeps
+the existing version.
 
 The main experiments ask **which feedback helps the agent learn useful skills**
 and **whether a stronger model can write better skills for the same diagnosis

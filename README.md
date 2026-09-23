@@ -150,6 +150,14 @@ have no reported mean.
 
 **Empty-skill baseline:** [80.750%](results/baselines.md) (seed 0: 82.00%; seed 1: 79.50%).
 
+![Holdout accuracy across training checkpoints for gold diagnosis feedback and correctness-only feedback.](figures/feedback-learning-curve.png)
+
+*Circles show two-seed means on the same 400 holdouts. Open circles mark the
+retrospectively added 50/150-case checkpoints; gold-feedback results at 150 cases
+are pending. [SVG](figures/feedback-learning-curve.svg) ·
+[Plot script](scripts/evaluation/plot_feedback.py) ·
+[Source data](results/skills/checkpoints.json).*
+
 | Training cases | Gold diagnosis feedback | Correctness-only |
 | ---: | ---: | ---: |
 | 100 | **[85.875%](results/skills/self-update-gold/v35)**<br>85.75% / 86.00% | **[86.375%](results/skills/self-update-correctness-only/v35)**<br>86.25% / 86.50% |

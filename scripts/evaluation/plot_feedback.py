@@ -85,6 +85,8 @@ def main():
     output.mkdir(exist_ok=True)
     fig.savefig(output / "feedback-learning-curve.png", dpi=180, facecolor="white")
     fig.savefig(output / "feedback-learning-curve.svg", facecolor="white", metadata={"Date": None})
+    svg = output / "feedback-learning-curve.svg"
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 

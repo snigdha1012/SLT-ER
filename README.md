@@ -404,6 +404,14 @@ and evaluation records are preserved. Cutoffs and scheduling use runtime and
 operational checks, not holdout errors or accuracy. The historical gold run,
 whose first 100 reflections used 16K, is separate from this matched comparison.
 
+After both 250-case arms and their evaluations pass audit, the queued follow-up
+will evaluate the saved case-50 and case-150 libraries from each arm with both
+seeds. This requires no further training and reuses identical-library evaluations.
+These retrospective checkpoints were added after the 100-case results were seen;
+they describe the learning curves and are not independent confirmation of a
+best checkpoint. This backfill is additional work beyond the initial 7–8-hour
+window, with an estimated eight further 400-case evaluations before reuse.
+
 ## Getting Started
 
 ### Develop and test without a GPU

@@ -50,7 +50,7 @@ The 1,000-case comparison remains unfinished. The stronger-editor trajectory
 was transferred after case 114 (v30) and has completed and audited 250 training
 cases: 58 updates, 154 validated no-change decisions and 38 rejected reflections.
 The retained library is v58, created at case 243, with seven skills. Seed 0
-completed all 400 holdouts and passed audit (354/400, 88.50%; one incomplete
+evaluated all 400 holdouts and passed audit (354/400, 88.50%; one incomplete
 session counted as incorrect). Seed 1 remains pending, so there is no two-seed
 case-250 result yet. The verified first 114 cases are retained without replay. Continuation uses three
 A6000 GPUs: one TP=1 MoE solver and a TP=2 Qwen3.8 editor. The hardware change
@@ -179,3 +179,61 @@ Use the exact committed split and separately authorized MIMIC-CDM archive. Start
 from empty skills; existing learned libraries are not needed. Historical baseline
 artifacts are required to reuse audited baseline results. Validate memory and
 model compatibility on the target hardware before fixing the serving setup.
+
+## Case-250 tool-call review
+
+A review of all 400 seed-0 event logs found **255 rejected unknown-tool calls
+across 194 cases (48.5%)**. These calls did not execute hidden tools or load
+another experiment's skills. Every rejection was recorded as `UNKNOWN_TOOL`.
+
+| Model-generated tool name | Rejected calls | What went wrong |
+| --- | ---: | --- |
+| `clinical-tool-usage` | 191 | Skill name used as a tool name |
+| `elevated-lipase-abdominal-pain` | 22 | Skill name used as a tool name |
+| `biliary-colic-vs-cholecystitis` | 14 | Skill name used as a tool name |
+| `diverticulitis` | 10 | Skill name used as a tool name |
+| `rlq-pain-differential` | 5 | Skill name used as a tool name |
+| `elevated-inflammation-source` | 4 | Skill name used as a tool name |
+| `post-surgical-abdominal-pain` | 3 | Skill name used as a tool name |
+| `laboratory_tests` | 4 | Missing `mcp__clinical__` prefix |
+| `physical_examination` | 2 | Missing `mcp__clinical__` prefix |
+
+The distinction is concrete: the valid tool is `skill`, with arguments
+`{"name": "clinical-tool-usage"}`. Calling `clinical-tool-usage` with `{}` is
+invalid. The skill catalog and the `skill` tool schema already state the loading
+rule; the catalog also describes this skill as something to load before the
+first clinical tool call. All 191 wrong calls to this name occurred at step 1.
+The logs therefore show confusion between a listed skill and a callable tool,
+despite explicit instructions. The strong loading instruction may contribute
+to the pattern, but these logs cannot establish its causal role or distinguish
+all model-versus-serving effects.
+
+Only four of those 191 attempts were followed later in the same session by a
+correct load of `clinical-tool-usage`. Most sessions proceeded to clinical tools
+instead. The skill body repeats the loading rule, but the failed call never
+returns that body. Across all 255 errors, only one occurred after this particular
+skill had been successfully loaded; this association is not a controlled test
+of whether loading it prevents errors. Twenty-six errors called a skill name
+whose body had already been loaded earlier, so confusion was not limited to
+initial loading.
+
+Cases with unknown-tool calls averaged 10.40 model steps versus 6.86 without
+such calls. Accuracy was 172/194 (88.66%) versus 182/206 (88.35%). These groups
+were not randomized: the logs show wasted calls, but do not show that fixing
+them would improve accuracy. The one incomplete session belonged to the former
+group and remains incorrect in the reported 354/400 result.
+
+**Condition isolation passed the recorded checks.** All 400 cases retained the
+same seven-skill v58 library before and after diagnosis; every working copy
+matched its file hashes. Default skill roots were disabled. All 894 successful
+`skill` loads returned bodies from those seven files. There was no experience
+search tool in any request catalog and no search calls. The diagnosis model was
+the pinned MoE, not the Qwen3.8 editor. Seed 0 used three independent TP=1 A6000
+replicas, one case per replica. Seed 1 is still pending.
+
+For a future protocol revision, test a short explicit loading example in the
+shared diagnosis prompt and actionable error guidance, with the same change in
+all relevant comparison arms. Do not silently convert unknown skill-name calls
+into successful loads or alter the current frozen evaluation. No prompts,
+skills, scores or serving behavior were changed by this review. Detailed
+case references and diagnostic scripts remain in local artifacts.

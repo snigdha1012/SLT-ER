@@ -20,15 +20,15 @@ append an experience → search earlier experiences in the next fresh session.**
   the saved order. Freeze libraries at **100, 200, 400, and 800 cases**; evaluate
   each completed checkpoint on the same **400 holdouts with seeds 0 and 1**.
   Holdouts cannot add experiences or update the frozen library.
-- **Scheduling:** Within the current eight-hour window, prioritize complete
-  100- and 200-case evaluations. Attempt 400 and 800 only when projected time
-  permits, reserving at least two hours for evaluation. Scheduling uses elapsed
-  time, not accuracy.
+- **Scheduling:** The original eight-hour window prioritized complete
+  100- and 200-case evaluations, with 400 and 800 conditional on projected
+  runtime and at least two hours reserved for evaluation. That window has ended;
+  only the 100/200 checkpoints completed. Scheduling used time, not accuracy.
 
 The experience mechanism is adapted from [DxEvolve](https://github.com/yhao-wang/DxEvolve),
 not its complete system. This condition changes the memory, update procedure,
 and search instructions together; it does not isolate retrieval alone.
-**The first 100-case checkpoint is complete and audited.** All conditions below
+**The 100- and 200-case checkpoints are complete and audited.** All conditions below
 use the same MoE diagnosis model, ordered training prefix, and 400 holdout patients.
 The skill-learning rows are the previously reported 64K-from-case-one experiments.
 
@@ -78,15 +78,57 @@ ran concurrently as at case 100.
 
 Doubling the experience library did not improve mean accuracy at this checkpoint:
 the difference is -0.250 percentage points, or one fewer correct answer per seed.
-The next planned checkpoints remain 400 and 800, subject to the recorded time
-window. Further work is currently waiting for GPU availability. After the
+The 400/800 checkpoints have not started. The original time window has ended;
+further work is waiting for GPU availability. After the
 case-200 evaluation and the stronger-editor seed-0 evaluation, model-service
 handoff encountered another user's GPU allocations. The attempted stronger-editor
 seed-1 servers failed during initialization before any cases ran. The experience
 training service was also stopped during recovery cleanup. All completed runs
 remain intact; continuation must record a new serving instance and inference-RNG
 restart at case 201. The priority on recovery is the stronger-editor seed 1,
-followed by the remaining time-feasible experience checkpoints.
+followed by experience continuation under a new runtime allocation.
+
+## Memory isolation review
+
+A fresh inspection covered all **1,600 holdout sessions**, alongside the
+stronger-editor case-250 seed-0 run (2,000 distinct sessions in total). It checked
+recorded artifact hashes, per-case prompts and Harness patches, actual tool
+catalogs and return values, and before/after/working skill directories.
+
+| Checkpoint / seed | Cases using search | Calls to the empty `skill` tool | Successful skill loads |
+| --- | ---: | ---: | ---: |
+| 100 / 0 | 398/400 | 7 | 0 |
+| 100 / 1 | 395/400 | 6 | 0 |
+| 200 / 0 | 400/400 | 1 | 0 |
+| 200 / 1 | 397/400 | 0 | 0 |
+
+All skill directories were empty. Default skill roots were disabled, and each
+session pointed only to its own working directory. The inherited Harness `skill`
+tool remained visible, but all 14 calls returned errors and no skill text.
+This unused tool can distract the model; removing it would define a revised
+protocol, so the recorded evaluations are left unchanged.
+
+All 15,900 returned experience entries matched the appropriate frozen training
+snapshot, including the text actually delivered in tool responses. The 100-case
+runs used only the first 100 training cases; the 200-case runs used only the
+first 200. Training and holdout patients are disjoint. A fresh training audit
+passed all 200 steps: training began empty, each solve saw only earlier cases,
+and summaries were appended afterward. All 200 summary sessions had no tools
+and made no tool calls, so they could not fetch another experiment's skills.
+
+The equal seed scores are not copied results: 28 patients at case 100 and 34 at
+case 200 changed correctness between seeds. Final response text differed for
+392 and 387 patients, respectively. Each evaluation used a separate seed-specific
+serving process and distinct session IDs.
+
+One metadata caveat: evaluation manifests retain the training field
+`feedback: score-gold-trajectory`. This describes how memory was learned, not
+feedback sent during holdout diagnosis. The evaluation code supplies patient
+history, scores only after submission, and does not run summaries or append
+holdout experiences. Recorded initial user messages contained only patient
+history. The checks found no explicit evaluator-answer exposure; they do not
+rule out diagnostic statements already present in source clinical records or
+model pretraining overlap.
 
 | Inspect or run | Entry point |
 | --- | --- |

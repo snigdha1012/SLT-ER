@@ -12,7 +12,12 @@ training cases. Previous conversations are not carried into the next session.
 **Status:** the MoE gold-feedback versus correctness-only comparison is complete
 and audited at 100 and 250 training cases. Retrospective evaluations at 50 and
 150 cases are underway. The 100-case stronger-editor comparison and the
-100/200-case experience-search evaluations are also complete.
+100/200-case experience-search evaluations are also complete. The stronger-editor
+case-250 evaluation has one completed seed; its second seed is pending.
+
+[Feedback comparison](#moe-feedback-comparison) ·
+[Skills versus case experience](#update-model-and-memory-comparisons) ·
+[Run experiments](#getting-started) · [Inspect logs and prompts](results/artifacts.md)
 
 ## Experiment
 
@@ -78,60 +83,55 @@ seed-1 model service. Training, all four case-250 evaluations and durable
 archives passed audits. See [feedback results and provenance](results/feedback.md)
 for skill versions, failures, token/budget settings, timings and audit scope.
 
-### Why did MoE + GT improve at 250 cases?
-
-**Most of the gain comes from pancreatitis, not uniform improvement across
-all diagnoses.** Entries below are correct answers in seeds 0 / 1.
-
-| Diagnosis | Patients per seed | After 100 training cases | After 250 training cases |
-| --- | ---: | ---: | ---: |
-| Appendicitis | 178 | 169 / 168 | 167 / 167 |
-| Cholecystitis | 81 | 77 / 77 | 73 / 75 |
-| Diverticulitis | 46 | 40 / 40 | 43 / 42 |
-| **Pancreatitis** | **95** | **57 / 59** | **85 / 81** |
-
-Pancreatitis contributes 50 net additional correct answers across both seeds;
-the overall net gain is 46. Skill and call-log inspection suggests greater
-priority for pancreatitis and broader use of imaging evidence. This is a
-post-hoc explanation consistent with the logs, not proof that any single
-skill caused the gain. Some generated rules are broad, unvalidated heuristics:
-high cohort-label accuracy does not establish clinically sound reasoning or
-better treatment.
-
-A fresh review rescored all **1,600 answers** from the GT arm's 100/250-case
-checkpoints and reproduced the totals. It checked held-out case identity,
-unchanged source observations, skill hashes, distinct sessions, actual tool
-permissions and training-only reflection histories. No explicit gold-answer
-leakage was found in those checks. This does not rule out pretraining overlap
-or diagnoses already present in the original clinical observations. The
-[review details](results/feedback.md#matched-feedback-comparison-at-250-cases)
-include class counts, paired changes and failure accounting; clinical traces
-and generated skills remain local.
+The gold arm's improvement is concentrated in **pancreatitis**: correct answers
+rise from 57 / 59 to 85 / 81 across the two seeds. This explains 50 net additional
+correct answers, while the overall gain is 46. A review rescored all 1,600 answers
+at the 100/250 checkpoints and reproduced the totals. The reported checks found
+no explicit gold-answer exposure to the diagnosis sessions. The
+[class breakdown and log review](results/feedback.md#matched-feedback-comparison-at-250-cases)
+explain the evidence and its limits; they do not establish that the generated
+clinical rules are sound or identify a single skill as the cause.
 
 ### Update model and memory comparisons
 
-These completed 100-case results use the same MoE diagnosis model and holdouts,
-but change how memory is written or retrieved. All three receive gold feedback.
+The diagnosis model is the same MoE in every row. All these conditions receive
+score, gold diagnosis and the completed trajectory during training. The updater
+writes either reusable skills or searchable case summaries; holdout memory is frozen.
 
-| Memory / updater after 100 cases | Seed 0 | Seed 1 | Mean accuracy |
-| --- | ---: | ---: | ---: |
-| Skills updated by MoE (MoE + GT above) | 85.75% | 86.00% | 85.875% |
-| Skills updated by Qwen3.8-27B-FP8 | 89.25% | 91.25% | **90.250%** |
-| Searchable case experiences written by MoE | 91.00% | 91.00% | **91.000%** |
+| Memory / updater | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Skills / MoE | 100 | 85.75% | 86.00% | 85.875% | 1 A100 |
+| Skills / Qwen3.8-27B-FP8 | 100 | 89.25% | 91.25% | **90.250%** | 3 A100s |
+| Case experiences / MoE | 100 | 91.00% | 91.00% | **91.000%** | 1 A6000 |
+| Case experiences / MoE | 200 | 90.75% | 90.75% | **90.750%** | 1 A6000 |
+| Skills / Qwen3.8-27B-FP8 | 250 | 88.50% | Pending | — | 3 A6000s (seed 0) |
 
-Qwen3.8 skill editing is 4.375 points above MoE skill editing at this checkpoint.
-Experience search is 5.125 points above MoE skills, but it changes memory
-capacity, prompts and retrieval together; it does not isolate retrieval alone.
-Hardware, request scheduling and updater thinking settings also differ. The
-Qwen3.8 diagnosis-only baseline is not the reference for a MoE diagnosis agent.
+Evaluation uses one complete model per GPU (TP=1); multi-GPU rows distribute
+cases across independent replicas. These are deployment counts, not a claim of
+hardware-matched speed. Training allocations and timings are in the detailed reports.
 
-- **Stronger editor:** training through case 250 is audited; seed 0 is 88.50%
-  (354/400), with seed 1 pending. The transfer at case 114 changes hardware and
-  restarts inference RNG. See [results, hardware and continuation](results/stronger-editor.md).
-- **Experience search:** the 200-case checkpoint is also audited, with 90.75%
-  in both seeds (90.750% mean), compared with 91.000% at case 100. Further
-  continuation is waiting for GPU availability on that machine. See
-  [experience results and protocol](results/experience.md).
+At 100 cases, Qwen3.8 skill editing is **4.375 percentage points** above MoE
+skill editing. Experience search is **5.125 points** above MoE skills, but it
+changes memory capacity, prompts and retrieval together. Increasing experience
+from 100 to 200 cases has not improved accuracy. The stronger-editor case-250
+result needs its second seed; it is not a completed comparison with the MoE's
+91.625% case-250 mean. The Qwen3.8 diagnosis-only baseline is a separate experiment.
+
+**Log checks found no mixing between these memory conditions.** Across all 2,000
+holdout sessions in the four experience evaluations and stronger-editor case-250
+seed 0, experience runs retained empty skills and training-only retrieval;
+the skills run retained only its seven-skill v58 library, with no search tool.
+There were tool-use errors: 14 rejected attempts to load nonexistent skills in
+the experience runs, and 255 rejected unknown-tool calls in the skills run.
+These are recorded errors, not successful access to another condition's memory.
+
+- [Stronger-editor results and tool-call diagnosis](results/stronger-editor.md#case-250-tool-call-review):
+  250 training cases complete; seed 0 is 354/400 with one incomplete session
+  counted as incorrect. Seed 1 has not started successfully.
+- [Experience results and isolation checks](results/experience.md): 200 training
+  cases and four holdout runs complete; 400/800 checkpoints have not started.
+  The original eight-hour window ended. Both local continuations await GPU
+  availability and must record new serving instances before resuming.
 
 ### Retrospective checkpoints in progress
 
@@ -163,10 +163,20 @@ model comparison and historical baseline provenance.
 
 ## Other feedback conditions
 
-Gold feedback and correctness-only feedback have completed experiments above.
-Not yet completed: gold with a reliable explanation; sourced solved examples
-or guidelines; stronger-model critique while MoE edits skills; and process/cost
-feedback. Direct Qwen3.8 skill editing is different from critique-only feedback.
+The checkboxes mark conditions with completed experiments, not just available code.
+
+- [x] **Score + gold diagnosis + full trajectory** — reveal the correct diagnosis
+  after the training answer; reflect on the trace and current skills.
+- [x] **Correct/incorrect only** — retain the trace and submitted answer, but
+  withhold the explicit gold label from reflection and its readable history.
+- [ ] **Gold diagnosis with explanation** — add a reliable explanation of the
+  decisive evidence and the error.
+- [ ] **Solved examples or clinical guidelines** — supply reference material
+  during reflection and record its provenance.
+- [ ] **Stronger-model critique** — a stronger model critiques the case while
+  the MoE edits skills. Direct Qwen3.8 skill editing above is a different condition.
+- [ ] **Process and cost feedback** — assess tool use, unsupported claims,
+  redundant actions, tokens or latency separately from diagnosis accuracy.
 
 ## Getting Started
 

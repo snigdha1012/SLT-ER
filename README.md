@@ -1,7 +1,8 @@
 # Clinical Agent Improvement Loop
 
-We study whether a clinical agent can learn from completed cases by writing and
-revising **skills**, without changing its model weights.
+We build a clinical **agent loop** with DeepSeek Harness: the agent diagnoses
+cases, learns from feedback by writing and revising **skills**, and uses those
+skills on subsequent cases. Its model weights stay fixed.
 
 **Diagnose a case → receive feedback → review the full trajectory → decide whether
 to update skills → start a fresh session on the next case → repeat.**
@@ -58,13 +59,18 @@ and 0 otherwise**; treatment quality is not scored.
   pancreatitis. All current arms use the [saved patient split](splits/README.md)
   and training order, with **400 fixed holdout patients**, one admission per
   patient and no overlap with training. The saved training pool has 1,000 patients.
-- **Task:** read history, request examinations, labs and imaging through tools,
-  then submit a diagnosis and proposed treatment. Feedback is provided only
-  after a training answer; holdout sessions receive no evaluator feedback.
-- **Learning:** start each skill-learning condition with an empty skill library.
-  Process training cases sequentially. Skill edits must pass format, capacity and Harness-loading
-  checks before publication; these checks do not validate medical correctness.
-  Unchanged content retains its version. Every intermediate library is saved.
+- **Diagnosis agent loop:** read the history → choose a clinical tool → inspect
+  its returned findings → decide what to do next. The agent repeats this cycle
+  until it submits a diagnosis and proposed treatment or reaches its budget.
+  DeepSeek Harness runs the loop and records the model messages and tool calls.
+  Holdout sessions receive no evaluator feedback.
+- **Skill-learning loop:** start with an empty skill library. After each training
+  diagnosis, score the answer and let the reflection agent review the trajectory
+  and decide whether to update skills. Proposed edits must pass format, capacity
+  and Harness-loading checks; the agent can repair and resubmit rejected proposals
+  within its budget. These checks do not validate medical correctness. Save the
+  resulting library, then start the next diagnosis in a fresh session. Cases are
+  sequential, and unchanged skill content retains its existing version.
 - **Evaluation:** freeze the skill library at a checkpoint and evaluate all 400 holdouts
   with inference seeds **0 and 1**. No skill updates occur during evaluation.
   Identical libraries reuse evaluations. Holdout errors never guide skill edits.

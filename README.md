@@ -424,9 +424,15 @@ seeds per patient. Seed 0 has 398 completed sessions and two errors; seed 1 has
 397 completed sessions, two errors and one incomplete session. All failures
 remain in the 400-case denominators; neither evaluation changed skills.
 
-The matched 64K-from-case-one gold continuation has started from its own
-case-100 library. Its case-250 result is pending; the correctness-only decline
-does not yet establish an effect of removing gold feedback. The fixed schedule
+The matched 64K-from-case-one gold continuation has also completed 250 cases,
+retaining v67: 67 published updates, 181 validated no-change decisions and two
+rejected reflections. Its training audit passed and 36,392 archived artifact
+hashes were verified. Cumulative processing times through case 250 are
+7,540.621 seconds for gold feedback and 7,739.486 seconds for correctness-only,
+excluding service startup, audits and holdout evaluation. Both arms restarted
+their seed-1 training service after the case-100 evaluation without replaying
+cases. The gold case-250 holdout evaluation is in progress; the correctness-only
+decline does not yet establish an effect of removing gold feedback. The fixed schedule
 and conditions are unchanged. Each distinct case-250 library is evaluated on the
 same 400 holdouts with seeds 0 and 1. The local work window is budgeted at 7–8
 hours, not a completion guarantee; safe checkpoints preserve incomplete work.

@@ -450,7 +450,44 @@ append an experience → search earlier experiences in the next fresh session.**
 The experience mechanism is adapted from [DxEvolve](https://github.com/yhao-wang/DxEvolve),
 not its complete system. This condition changes the memory, update procedure,
 and search instructions together; it does not isolate retrieval alone.
-Results will be added after both seeds finish and pass artifact checks.
+**The first 100-case checkpoint is complete and audited.** All conditions below
+use the same MoE diagnosis model, ordered training prefix, and 400 holdout patients.
+The skill-learning rows are the previously reported 64K-from-case-one experiments.
+
+| Memory learned after 100 cases | Seed 0 | Seed 1 | Mean accuracy |
+| --- | ---: | ---: | ---: |
+| MoE updates skills | 85.75% | 86.00% | 85.875% |
+| Qwen3.8 updates skills | 89.25% | 91.25% | 90.250% |
+| MoE writes searchable case experiences | 91.00% (364/400) | 91.00% (364/400) | **91.000%** |
+
+Searchable experience is **5.125 percentage points above MoE self-updated skills**
+at this checkpoint and 0.750 points above Qwen3.8-updated skills. These are observed
+differences from one learning trajectory per condition, not evidence that one
+method will consistently win. Memory capacity and update procedures differ;
+the skill libraries have a 12-skill/32,000-byte cap, while retrieval searches all
+100 experiences and returns up to ten. Hardware and request scheduling also
+differ. Two inference seeds on the same patients are not independent replications
+of learning.
+
+The run published 100 experiences with no rejected summaries. All 400 diagnosis
+sessions completed in each holdout seed; seed 1 included one invalid-format
+answer, counted as incorrect. Search was actually called in 398 and 395 cases,
+respectively, despite the prompt asking for it before every final answer. Training
+and both holdout runs passed artifact audits, including training-only memory,
+chronology, frozen retrieval contents, scoring, and recorded source/configuration.
+
+| Experience-search stage | Hardware used | Model parallelism and concurrency | Time |
+| --- | --- | --- | ---: |
+| First 100 training cases | 1 A6000 48GB | TP=1; sequential solve then summary | 20.8 min |
+| Holdout seed 0 | 1 A6000 48GB | TP=1; one case at a time | 41.3 min |
+| Holdout seed 1 | 1 A6000 48GB | TP=1; one case at a time | 41.2 min |
+
+The two holdout seeds ran concurrently on separate GPUs. The training service
+remained resident on a third GPU and received no training requests during
+evaluation. Embeddings ran on CPU. Times exclude model startup and audits;
+training time sums case processing. Earlier skill-learning deployments are
+specified above, so these timings are not hardware-normalized speed comparisons.
+The next checkpoint is 200 cases; no later accuracy is reported yet.
 
 | Inspect or run | Entry point |
 | --- | --- |

@@ -106,14 +106,15 @@ def main():
                 status('window_finished', completed_checkpoint=previous,
                        deferred_checkpoint=checkpoint, reason='Insufficient projected time for training and complete two-seed evaluation')
                 break
-            if remaining <= 1800:
+            reserve = max(window.get('evaluation_reserve_seconds', 7200), estimated_evaluation_seconds * 1.25)
+            if remaining <= reserve:
                 status('window_finished', completed_checkpoint=previous, deferred_checkpoint=checkpoint,
                        reason='Wall-time window nearly exhausted')
                 break
             status('training', target=checkpoint)
             run_logged(base('train',args.output,serving,[train['endpoint']]) + ['--stop-after',str(checkpoint),
                        '--stop-file',args.control / 'stop-training'], args.control / f'train-{checkpoint:04d}.log',
-                       stop_file=args.control / 'stop-training', deadline=deadline-1800)
+                       stop_file=args.control / 'stop-training', deadline=deadline-reserve)
             summary = read(args.output / 'summary.json')
             audit(args.output,args.control / f'audit-train-{checkpoint:04d}.log')
             if summary['training_cases'] != checkpoint:

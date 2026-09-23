@@ -17,9 +17,10 @@ useful skills and better diagnoses on unseen cases.
 complete, including two-seed holdout evaluations at ten continuation checkpoints
 from 150 through 1,000 cases. The 100-case comparison of MoE self-reflection
 and Qwen3.8 skill updates at the same 64K reflection budget is also complete,
-with two-seed holdout evaluations for each arm. A separate 100-case MoE
-correctness-only feedback run is complete and audited (86.375% mean); its
-continuation to 250 cases is in progress.
+with two-seed holdout evaluations for each arm. The matched MoE feedback
+comparison is complete through 250 cases: gold-diagnosis feedback scores
+91.625% and correctness-only feedback 79.125%, with both seeds audited.
+Retrospective evaluations of both arms at 50 and 150 cases are in progress.
 
 ## Feedback Conditions
 
@@ -393,64 +394,74 @@ python scripts/evaluation/verify_score_only_feedback.py /path/to/run --limit 100
 Use `--recorded-root /original/run/path` when checking a relocated copy. This
 feedback checker complements the full learning/evaluation artifact audits;
 it does not itself verify the split or holdout snapshots. Clinical traces,
-generated skills and detailed reports remain local. The next planned comparison extends **both the correctness-only and the
-64K-from-case-one gold-feedback MoE runs to 250 training cases**. Each arm resumes
-its own saved case-100 trajectory in the same case order; neither replays cases
-nor inherits the other arm's skills. Both restart a seed-1 training service after
-their case-100 evaluations. Contexts, output/step/time budgets, model revision,
-thinking mode and skill limits remain fixed. The gold arm uses its original
-frozen source checkout so that resume checks preserve its recorded behavior.
+generated skills and detailed reports remain local.
 
-The correctness-only continuation has completed 250 training cases and passed
-its training artifact audit: 85 published updates, 158 validated no-change
-decisions and 7 rejected reflections, retaining library v85. Durable
-archives were verified against 36,229 audited file hashes. Recorded initial
-feedback for all 250 cases, 1,265 case-reading responses and 30 history responses
-passed the correctness-only feedback check. Both case-250 holdout runs have
-now passed artifact audits and durable archive verification:
+### Matched feedback comparison at 250 cases
 
-| Correctness-only checkpoint | Library | Seed 0 | Seed 1 | Mean accuracy |
-| --- | --- | --- | --- | --- |
-| 100 cases | v35 | 86.25% (345/400) | 86.50% (346/400) | 86.375% |
-| 250 cases | v85 | 79.50% (318/400) | 78.75% (315/400) | **79.125%** |
+Both MoE arms have completed **250 training cases and two audited holdout
+runs**. Each resumed its own saved case-100 trajectory in the same training
+order, without replaying cases or sharing skills. Both restarted a seed-1
+training service after the case-100 evaluation. Reflection context was 64K
+from the first case; diagnosis context, output/step/time budgets, model revision,
+thinking mode, clinical tools and skill limits stayed fixed. The gold arm used
+its original frozen source checkout to preserve its recorded behavior.
 
-The mean falls **7.250 percentage points** between these checkpoints and is
-1.625 points below the local empty-library mean (80.750%). This trajectory
-therefore does not show sustained improvement with more correctness-only
-training. A paired patient bootstrap gives descriptive 95% intervals of
-[-10.875, -3.625] points versus case 100 and [-5.250, +2.000] versus empty skills.
-These intervals condition on this trajectory and preserve the two inference
-seeds per patient. Seed 0 has 398 completed sessions and two errors; seed 1 has
+| Feedback condition | Training cases | Library | Seed 0 | Seed 1 | Mean accuracy |
+| --- | --- | --- | --- | --- | --- |
+| Score + gold diagnosis + trajectory | 100 | v35 | 85.75% (343/400) | 86.00% (344/400) | 85.875% |
+| Correctness + trajectory | 100 | v35 | 86.25% (345/400) | 86.50% (346/400) | 86.375% |
+| Score + gold diagnosis + trajectory | 250 | v67 | 92.00% (368/400) | 91.25% (365/400) | **91.625%** |
+| Correctness + trajectory | 250 | v85 | 79.50% (318/400) | 78.75% (315/400) | **79.125%** |
+
+**Observed result:** the conditions are close at case 100 but diverge by case
+250. Gold feedback rises 5.750 percentage points; correctness-only falls 7.250
+points. The gold arm leads by **12.500 percentage points** at case 250, with
+50 more correct diagnoses in each inference seed. This supports a benefit of
+explicit gold feedback for these two learning trajectories at this checkpoint;
+it does not establish that the effect generalizes across training runs or datasets.
+Version numbers are local to each arm, so their two v35 libraries are different.
+
+A paired patient bootstrap (20,000 resamples, preserving both seeds per patient)
+gives a descriptive 95% interval of [+9.125, +16.000] points for gold minus
+correctness-only at case 250. The correctness-only change from case 100 has an
+interval of [-10.875, -3.625] points; its difference from the local empty-library
+mean (80.750%) is -1.625 points, interval [-5.250, +2.000]. These intervals
+condition on the learned libraries and do not include training-run variability.
+There is one trajectory per condition and 400 distinct holdout patients, not
+800 independent patients. Holdout errors did not guide revisions or scheduling.
+
+| Training outcome through case 250 | Gold feedback | Correctness-only |
+| --- | --- | --- |
+| Published updates | 67 | 85 |
+| Validated no-change decisions | 181 | 158 |
+| Rejected reflections | 2 | 7 |
+| Cumulative case-processing time | 7,540.621 s | 7,739.486 s |
+| Durable audited files verified | 36,392 | 36,229 |
+
+Times exclude model startup, audits and holdout evaluation. Both training runs
+passed artifact audits, and all four case-250 evaluations passed their audits
+and durable archive verification. No evaluation changed the skills. Gold seed
+0 had 394 completed sessions, five incomplete sessions and one error; gold seed
+1 had 392 completed sessions, six incomplete sessions and two errors.
+Correctness-only seed 0 had 398 completed sessions and two errors; seed 1 had
 397 completed sessions, two errors and one incomplete session. All failures
-remain in the 400-case denominators; neither evaluation changed skills.
+count as incorrect in the 400-case denominators. Recorded initial feedback for
+all 250 correctness-only cases, 1,265 case-reading responses and 30 history
+responses passed the gold-isolation feedback check.
 
-The matched 64K-from-case-one gold continuation has also completed 250 cases,
-retaining v67: 67 published updates, 181 validated no-change decisions and two
-rejected reflections. Its training audit passed and 36,392 archived artifact
-hashes were verified. Cumulative processing times through case 250 are
-7,540.621 seconds for gold feedback and 7,739.486 seconds for correctness-only,
-excluding service startup, audits and holdout evaluation. Both arms restarted
-their seed-1 training service after the case-100 evaluation without replaying
-cases. Gold case-250 seed 0 has completed and passed audit: **92.00% (368/400)**,
-with 394 completed sessions, five incomplete sessions and one error; failures
-remain in the denominator. Seed 1 is pending, so the matched two-seed case-250
-comparison is not yet complete. The fixed schedule
-and conditions are unchanged. Each distinct case-250 library is evaluated on the
-same 400 holdouts with seeds 0 and 1. The local work window is budgeted at 7–8
-hours, not a completion guarantee; safe checkpoints preserve incomplete work.
-No 500- or 1,000-case extension is scheduled within this window. Those remain
-predefined evaluation cutoffs for future continuation. The 100-case libraries
-and evaluation records are preserved. Cutoffs and scheduling use runtime and
-operational checks, not holdout errors or accuracy. The historical gold run,
-whose first 100 reflections used 16K, is separate from this matched comparison.
+The case-250 comparison finished within the planned eight-hour work window.
+No 500- or 1,000-case extension is scheduled in this experiment window. Those
+remain predefined cutoffs for future continuation. All intermediate libraries
+and case-100 evaluations are preserved. The historical gold run whose first
+100 reflections used 16K is separate from this matched comparison.
 
-After both 250-case arms and their evaluations pass audit, the queued follow-up
-will evaluate the saved case-50 and case-150 libraries from each arm with both
-seeds. This requires no further training and reuses identical-library evaluations.
-These retrospective checkpoints were added after the 100-case results were seen;
-they describe the learning curves and are not independent confirmation of a
-best checkpoint. This backfill is additional work beyond the initial 7–8-hour
-window, with an estimated eight further 400-case evaluations before reuse.
+**Retrospective backfill is now running:** after both case-250 arms passed audit,
+the follow-up began evaluating saved case-50 and case-150 libraries from each
+arm with seeds 0 and 1, using the same 400 holdouts. It requires no further
+training and reuses identical-library evaluations. These checkpoints were added
+after the 100-case results were seen; they describe learning curves and are
+not independent confirmation of a best checkpoint. This is additional work
+beyond the initial work window: eight further 400-case evaluations before reuse.
 
 ## Learning from Searchable Case Experience
 

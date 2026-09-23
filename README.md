@@ -463,6 +463,19 @@ after the 100-case results were seen; they describe learning curves and are
 not independent confirmation of a best checkpoint. This is additional work
 beyond the initial work window: eight further 400-case evaluations before reuse.
 
+Audited retrospective evaluations so far (pending entries are not results):
+
+| Feedback | Training cases | Seed 0 | Seed 1 | Mean accuracy |
+| --- | --- | --- | --- | --- |
+| Correctness-only | 50 | 86.50% (346/400) | Pending | Pending |
+| Gold diagnosis | 50 | Pending | Pending | Pending |
+| Correctness-only | 150 | Pending | Pending | Pending |
+| Gold diagnosis | 150 | Pending | Pending | Pending |
+
+The correctness-only case-50 seed-0 run had 395 completed sessions, two errors
+and three incomplete sessions. All failures count as incorrect. Its artifact
+audit and durable archive verification passed; seed 1 is running.
+
 ## Learning from Searchable Case Experience
 
 This separate experiment asks whether the same MoE benefits from searching

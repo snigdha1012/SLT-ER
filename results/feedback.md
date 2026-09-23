@@ -176,7 +176,7 @@ Audited retrospective evaluations so far (pending entries are not results):
 | --- | --- | --- | --- | --- |
 | Correctness-only | 50 | 86.50% (346/400) | 84.75% (339/400) | **85.625%** |
 | Gold diagnosis | 50 | 83.50% (334/400) | 84.00% (336/400) | **83.750%** |
-| Correctness-only | 150 | Pending | Pending | Pending |
+| Correctness-only | 150 | 81.00% (324/400) | Pending | Pending |
 | Gold diagnosis | 150 | Pending | Pending | Pending |
 
 The correctness-only case-50 seed-0 run had 395 completed sessions, two errors
@@ -187,3 +187,8 @@ both checks, with all 400 sessions completed in each seed. At this checkpoint,
 correctness-only leads by 1.875 percentage points; the direction differs from
 the case-250 comparison. The case-150 evaluations remain pending. No additional
 training is performed.
+
+The correctness-only case-150 seed-0 evaluation used the saved v48 library and
+passed artifact audit and durable archive verification: 398 completed sessions,
+one error and one incomplete session. The latter two count as incorrect. Seed 1
+is pending, so no case-150 mean is reported yet.

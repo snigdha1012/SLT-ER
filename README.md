@@ -406,12 +406,28 @@ its training artifact audit: 85 published updates, 158 validated no-change
 decisions and 7 rejected reflections, retaining library v85. Durable
 archives were verified against 36,229 audited file hashes. Recorded initial
 feedback for all 250 cases, 1,265 case-reading responses and 30 history responses
-passed the correctness-only feedback check. At case 250, holdout seed 0 has
-completed and passed audit: **79.50% (318/400)**, with 398 completed sessions
-and two error sessions counted as incorrect. Seed 1 is pending, so no two-seed
-mean or completed 250-case condition comparison is reported yet. The gold
-continuation is queued behind that evaluation. This partial result does not
-change the fixed evaluation schedule or training conditions. At case 250, each distinct library is evaluated on the
+passed the correctness-only feedback check. Both case-250 holdout runs have
+now passed artifact audits and durable archive verification:
+
+| Correctness-only checkpoint | Library | Seed 0 | Seed 1 | Mean accuracy |
+| --- | --- | --- | --- | --- |
+| 100 cases | v35 | 86.25% (345/400) | 86.50% (346/400) | 86.375% |
+| 250 cases | v85 | 79.50% (318/400) | 78.75% (315/400) | **79.125%** |
+
+The mean falls **7.250 percentage points** between these checkpoints and is
+1.625 points below the local empty-library mean (80.750%). This trajectory
+therefore does not show sustained improvement with more correctness-only
+training. A paired patient bootstrap gives descriptive 95% intervals of
+[-10.875, -3.625] points versus case 100 and [-5.250, +2.000] versus empty skills.
+These intervals condition on this trajectory and preserve the two inference
+seeds per patient. Seed 0 has 398 completed sessions and two errors; seed 1 has
+397 completed sessions, two errors and one incomplete session. All failures
+remain in the 400-case denominators; neither evaluation changed skills.
+
+The matched 64K-from-case-one gold continuation has started from its own
+case-100 library. Its case-250 result is pending; the correctness-only decline
+does not yet establish an effect of removing gold feedback. The fixed schedule
+and conditions are unchanged. Each distinct case-250 library is evaluated on the
 same 400 holdouts with seeds 0 and 1. The local work window is budgeted at 7–8
 hours, not a completion guarantee; safe checkpoints preserve incomplete work.
 No 500- or 1,000-case extension is scheduled within this window. Those remain
@@ -427,6 +443,7 @@ These retrospective checkpoints were added after the 100-case results were seen;
 they describe the learning curves and are not independent confirmation of a
 best checkpoint. This backfill is additional work beyond the initial 7–8-hour
 window, with an estimated eight further 400-case evaluations before reuse.
+
 ## Learning from Searchable Case Experience
 
 This separate experiment asks whether the same MoE benefits from searching

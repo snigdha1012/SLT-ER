@@ -166,7 +166,7 @@ if resources cannot support both arms immediately; its comparison with the old
 trajectory is exploratory because the first 100 reflection budgets differ.
 The 100-case comparison matches reflection budgets. The MoE + GT arm has
 since completed its 250-case comparison with correctness-only feedback;
-see [current feedback results](../README.md#moe-feedback-comparison). The
+see [current feedback results](../README.md#feedback-comparison). The
 stronger-editor case-250 two-seed result remains pending.
 Use the existing 1,000-case split to align with prior work; do not expand training
 or add other feedback conditions in this experiment.

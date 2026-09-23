@@ -26,19 +26,20 @@ base of accumulated training cases.
 
 [Model baselines](#model-baselines-without-skill-learning) ·
 [Feedback conditions](#feedback-conditions) ·
-[Skill-learning results](#moe-feedback-comparison) ·
+[Skill-learning results](#feedback-comparison) ·
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
 [Run experiments](#getting-started)
 
 ## Feedback Conditions
 
-After each training case, the agent receives feedback and decides whether to revise
-its skills. We test two ways to make that update:
+In the learning experiments, the **clinical agent** uses
+**Qwen3-30B-A3B** (`Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`) to diagnose patients.
+After each training case, it receives feedback. We test two ways to update its skills:
 
 | Who updates the skills? | What happens? |
 | --- | --- |
-| **Self-update** | The clinical agent, Qwen3-30B-A3B-Instruct-2507-FP8 (**MoE**), reviews its own case and revises its skills. |
-| **Stronger-model update** | Qwen3.8-27B-FP8 reviews the case and revises skills for the same MoE clinical agent. |
+| **Self-update** | The clinical agent uses the same Qwen3-30B-A3B model to review its case and revise its skills. |
+| **Stronger-model update** | Qwen3.8-27B (`Qwen/Qwen3.8-27B-FP8`) reviews the case and revises skills for the clinical agent. |
 
 ### Feedback tested so far
 
@@ -67,7 +68,7 @@ its skills. We test two ways to make that update:
   during reflection and record its provenance.
 
 - [ ] **Stronger-model critique** — a stronger model supplies a critique;
-  the MoE writes the skill changes. This differs from direct stronger-model editing.
+  the clinical agent writes the skill changes. This differs from direct stronger-model editing.
 
 - [ ] **Process and cost feedback** — assess tool use, unsupported claims,
   redundant actions, tokens or latency separately from diagnosis accuracy.
@@ -122,9 +123,6 @@ cases**. Accuracy is the mean of inference seeds 0 and 1.
 
 ### Skill-learning setup
 
-**MoE** is the clinical diagnosis model defined above. **GT** means the gold
-(correct) diagnosis supplied after a training answer.
-
 | Setting | Current skill-learning experiments |
 | --- | --- |
 | Diagnosis context | 16K tokens |
@@ -132,18 +130,17 @@ cases**. Accuracy is the mean of inference seeds 0 and 1.
 | Per-call output limit | 4,096 tokens |
 | Per-session limits | 20 steps; 900 seconds |
 | Skill-library capacity | 12 skills; 32,000 UTF-8 bytes |
-| Thinking | MoE: off; Qwen3.8 editor: recorded `low` reasoning setting |
+| Thinking | Qwen3-30B-A3B: off; Qwen3.8-27B: recorded `low` reasoning setting |
 
-**“MoE + GT” below always means the new 64K-from-case-one trajectory.** The older
-run that used 16K for its first 100 reflections is retained only in
-[historical results](results/historical-moe.md); its scores are not mixed into
-these comparisons.
+These comparisons use 64K reflection context from the first training case.
+The earlier run with 16K for its first 100 reflections is reported separately
+in [historical results](results/historical-moe.md).
 
-### MoE feedback comparison
+### Feedback comparison
 
-Both arms use MoE for diagnosis and skill updates. They receive their own answer,
-full trajectory and correctness score; **MoE + GT** also receives the correct
-diagnosis. Correctness-only still provides supervision: a positive score confirms
+In both conditions, the clinical agent updates its own skills. It receives its
+answer, full trajectory and correctness score; **gold diagnosis feedback** also
+provides the correct diagnosis. Correctness-only still provides supervision: a positive score confirms
 the submitted answer.
 
 **Reading the tables:** training cases count how many cases the agent learned
@@ -154,10 +151,10 @@ have no reported mean.
 | Training cases | Feedback | Seed 0 | Seed 1 | Mean accuracy |
 | ---: | --- | ---: | ---: | ---: |
 | 0 | Empty skills, local baseline | 82.00% | 79.50% | 80.750% |
-| 100 | MoE + GT | 85.75% | 86.00% | **85.875%** |
-| 100 | MoE + correctness-only | 86.25% | 86.50% | **86.375%** |
-| 250 | MoE + GT | 92.00% | 91.25% | **91.625%** |
-| 250 | MoE + correctness-only | 79.50% | 78.75% | **79.125%** |
+| 100 | Gold diagnosis feedback | 85.75% | 86.00% | **85.875%** |
+| 100 | Correctness-only | 86.25% | 86.50% | **86.375%** |
+| 250 | Gold diagnosis feedback | 92.00% | 91.25% | **91.625%** |
+| 250 | Correctness-only | 79.50% | 78.75% | **79.125%** |
 
 **Finding: the conditions are close at 100 cases but diverge by 250.**
 
@@ -183,22 +180,22 @@ for class breakdowns, uncertainty estimates, failures, timing and audit scope.
 
 ### Stronger model for skill updates
 
-This changes the skill-update stage of the loop: either the MoE itself or
-Qwen3.8-27B-FP8 reviews the same type of feedback and revises skills. The MoE
-continues to diagnose patients using the resulting skills in both conditions.
+Here we keep the diagnosis model and feedback fixed, and change who updates
+the skills: the clinical agent itself or Qwen3.8-27B. The clinical agent uses
+Qwen3-30B-A3B for diagnosis in both conditions.
 
-| Skill-update model | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
+| Skill-update method | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | --- | ---: | ---: | ---: | ---: | --- |
-| MoE | 100 | 85.75% | 86.00% | 85.875% | 1 A100 |
-| Qwen3.8-27B-FP8 | 100 | 89.25% | 91.25% | **90.250%** | 3 A100s |
-| MoE | 250 | 92.00% | 91.25% | **91.625%** | 1 A100 |
-| Qwen3.8-27B-FP8 | 250 | 88.50% | Pending | Pending | 3 A6000s (seed 0) |
+| Self-update | 100 | 85.75% | 86.00% | 85.875% | 1 A100 |
+| Qwen3.8-27B update | 100 | 89.25% | 91.25% | **90.250%** | 3 A100s |
+| Self-update | 250 | 92.00% | 91.25% | **91.625%** | 1 A100 |
+| Qwen3.8-27B update | 250 | 88.50% | Pending | Pending | 3 A6000s (seed 0) |
 
 **Finding: the stronger updater leads by 4.375 percentage points at 100 cases.**
 
 Its 250-case evaluation still needs seed 1, so the longer-run comparison is incomplete.
-The Qwen3.8 diagnosis-only baseline above is a different experiment: here Qwen3.8
-only updates skills, and the MoE still answers the holdout cases.
+The Qwen3.8-27B diagnosis-only baseline above is a different experiment: here it
+only updates skills, while the clinical agent answers the holdout cases.
 
 Evaluation uses one complete model per GPU (TP=1); multi-GPU runs distribute cases
 across independent replicas. Hardware and request scheduling differ. Training
@@ -218,7 +215,7 @@ session is included as incorrect. See the [tool-call review](results/stronger-ed
 ### Case knowledge base: retrieval baseline
 
 This baseline keeps the diagnosis agent loop but replaces skill updates with
-**case accumulation and retrieval**. After each training case, the MoE uses its
+**case accumulation and retrieval**. After each training case, the clinical agent uses its
 score, gold diagnosis and trajectory to summarize a clinical pattern,
 test-ordering advice and diagnostic advice into a case knowledge base.
 
@@ -232,8 +229,8 @@ adapted from [DxEvolve](https://github.com/yhao-wang/DxEvolve).
 | 100 | 91.00% | 91.00% | **91.000%** | 1 A6000 |
 | 200 | 90.75% | 90.75% | **90.750%** | 1 A6000 |
 
-At 100 cases, this baseline is 5.125 points above MoE-updated skills and 0.750
-points above Qwen3.8-updated skills. It is a comparison of complete approaches:
+At 100 cases, this baseline is 5.125 points above self-updated skills and 0.750
+points above Qwen3.8-27B-updated skills. It is a comparison of complete approaches:
 skills are capped at 12 files / 32,000 bytes, while retrieval searches all saved
 training summaries. Prompts, update procedures and capacity differ. Increasing
 the case collection from 100 to 200 did not improve measured accuracy.
@@ -258,9 +255,9 @@ passed artifact audits and archive verification.
 | Feedback | Training cases | Seed 0 | Seed 1 | Mean accuracy |
 | --- | ---: | ---: | ---: | ---: |
 | Correctness-only | 50 | 86.50% | 84.75% | **85.625%** |
-| MoE + GT | 50 | 83.50% | 84.00% | **83.750%** |
+| Gold diagnosis feedback | 50 | 83.50% | 84.00% | **83.750%** |
 | Correctness-only | 150 | Pending | Pending | Pending |
-| MoE + GT | 150 | Pending | Pending | Pending |
+| Gold diagnosis feedback | 150 | Pending | Pending | Pending |
 
 See [detailed feedback results](results/feedback.md) for failure counts and the schedule.
 
@@ -339,7 +336,7 @@ are **not included in this repository**.
 | Inspect or change | Entry point |
 | --- | --- |
 | Diagnosis prompt and clinical tools | [Prompt](src/clinical_skill_loop/agent/prompts/system.md), [tools](src/clinical_skill_loop/agent/tools.py) |
-| GT / correctness-only reflection | [GT prompt](src/clinical_skill_loop/agent/prompts/reflection.md), [correctness-only prompt](src/clinical_skill_loop/agent/prompts/reflection-score-only.md) |
+| Gold / correctness-only reflection | [Gold-feedback prompt](src/clinical_skill_loop/agent/prompts/reflection.md), [correctness-only prompt](src/clinical_skill_loop/agent/prompts/reflection-score-only.md) |
 | Model settings, learning, serving and resume | [Configuration guide](configs/README.md), [fixed splits](splits/README.md) |
 | Harness integration and skill snapshots | [Harness](src/clinical_skill_loop/agent/harness.py), [skills](src/clinical_skill_loop/agent/skills.py) |
 | Experience search | [Configuration and commands](configs/experience/README.md), [implementation](src/clinical_skill_loop/experience) |

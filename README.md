@@ -15,7 +15,9 @@ useful skills and better diagnoses on unseen cases.
 
 **Status:** Model baselines and the sequential run over 1,000 training cases are
 complete, including two-seed holdout evaluations at ten continuation checkpoints
-from 150 through 1,000 cases.
+from 150 through 1,000 cases. The 100-case comparison of MoE self-reflection
+and Qwen3.8 skill updates at the same 64K reflection budget is also complete,
+with two-seed holdout evaluations for each arm.
 
 ## Feedback Conditions
 
@@ -146,11 +148,11 @@ stay local.
 
 ## Stronger Skill-Update Model
 
-**In progress: 100 of 1,000 training cases completed.** Does changing only the
-skill-update model improve the skills used by the same diagnosis model? This tests direct skill editing by a
-stronger-model candidate, rather than the separate critique-only feedback
-condition above. Qwen3.8's higher diagnosis baseline motivates the choice; its
-skill-editing advantage has not been established.
+**The fixed 100-case comparison is complete; the 1,000-case comparison remains
+unfinished.** Does using Qwen3.8 instead of the MoE to update skills help the
+same MoE diagnosis agent? This tests direct skill editing by the update model,
+rather than the separate critique-only feedback condition above. Both new arms
+start with empty libraries and use 64K reflection context from case one.
 
 The first fixed checkpoint, v23 (created after case 98 and retained at case 100),
 was evaluated on all 400 holdouts with both engine seeds:
@@ -190,8 +192,76 @@ The 80.5% reference is the previously reported historical baseline; its original
 artifacts were unavailable on this machine. The old self-editor run also used
 16K reflection context for its first 100 cases, whereas this run used 64K from
 case one. These results do not establish a controlled editor-model effect.
-The 1,000-case target and matched editor control remain unfinished. Clinical
-traces, generated skills, serving manifests, and detailed reports remain local.
+The 1,000-case comparison remains unfinished. The stronger-editor trajectory
+was subsequently paused at case 114 (v30); those extra cases have not been
+evaluated and are not used in the comparison below. Clinical traces, generated
+skills, serving manifests, and detailed reports remain local.
+
+### MoE self-reflection versus Qwen3.8 skill updates at 100 cases
+
+The MoE control learned the same first 100 training cases in the saved order,
+starting from empty skills. Diagnosis remained on the original MoE in both
+arms. Reflection context was 64K from the first case, with identical prompts,
+feedback, tools, history access, and skill limits. Both arms used 4,096 output
+tokens per call, 20 steps and 900 seconds per session; diagnosis context stayed
+at 16K. MoE thinking was off; Qwen3.8 used its recorded `low` reasoning setting.
+The case-100 cutoff was fixed before this control was evaluated.
+
+| Skill-update condition | Library at case 100 | Seed 0 | Seed 1 | Mean accuracy | Change vs local empty baseline |
+| --- | --- | --- | --- | --- | --- |
+| Empty skills, no learning | v0 | 82.00% (328/400) | 79.50% (318/400) | 80.750% | — |
+| MoE self-reflection, 64K | v35 | 85.75% (343/400) | 86.00% (344/400) | 85.875% | +5.125 pp |
+| Qwen3.8 skill updates, 64K | v23 | 89.25% (357/400) | 91.25% (365/400) | 90.250% | +9.500 pp |
+
+**Observed result:** both learned libraries outperform the local empty-library
+reference. Qwen3.8 skill updates score higher than MoE self-reflection in both
+inference seeds, by 3.50 and 5.25 percentage points; the mean advantage is
+**4.375 percentage points**. This supports an advantage for the stronger update
+model in this 100-case comparison. It does not establish that the advantage
+persists with more training or on other datasets.
+
+| Training outcome, first 100 cases | MoE self-reflection | Qwen3.8 skill updates |
+| --- | --- | --- |
+| Published updates | 35 | 23 |
+| Validated no-change decisions | 63 | 68 |
+| Rejected reflections | 2 | 9 |
+| Rejection cause | 20-step budget exhausted | Per-call 4,096-token output limit |
+| Final skill count | 12 | 7 |
+| Final library created after case | 97 | 98 |
+| Cumulative case-processing time | 2,889.582 s (48.2 min) | 10,189.619 s (169.8 min) |
+| Reflection input tokens, summed across calls | 11,684,778 | 11,910,726 |
+| Reflection output tokens, summed across calls | 95,566 | 356,589 |
+
+The MoE completed more reflections and published more versions, but its final
+library scored lower. Successful publication and update count are therefore not
+substitutes for held-out diagnosis accuracy. Token totals include repeated input
+and are not a cache-adjusted compute or monetary cost measure.
+
+The MoE control used one A100 40GB with a resident TP=1 service, a 64K server
+limit and 92% GPU memory budget; the diagnosis agent still enforced 16K. A
+capacity test processed 60,028 input plus 4,096 output tokens before an
+independent two-case clinical pilot. The service was restarted with seed 1
+before formal training. The Qwen3.8 arm used three A100s: one for MoE diagnosis
+and two for the TP=2 editor. Case timings include solving, reflection and skill
+validation, but exclude model startup and post-run audits. They describe these
+deployments, not hardware-normalized model speed. All control holdouts used a
+fresh single-GPU MoE service at seed 0 or 1 and a 16K server limit.
+
+Both control holdout runs completed all 400 sessions and passed artifact audits.
+Their durable archives were verified against audited file hashes. The 100-case
+training prefix also passed its audit, and every audited training artifact was
+verified in durable storage. The control source was commit `09029da`, using
+`configs/learning.toml` and `configs/feedback-64k.toml`; pinned model revisions
+are unchanged. Local evidence is retained under `runs/moe-self-64k-seed1/` and
+`artifacts/moe-self-64k/`, including manifests, per-case records, audit results,
+token totals and the comparison report.
+
+These are one learning trajectory per condition and two inference seeds on the
+same 400 patients, not 800 independent patients. The models retain their own
+thinking settings; deployment and shared-versus-separate inference RNG streams
+also differ. The earlier 16K MoE result (82.25% at case 100) is historical context,
+not the main comparator here. The frozen metric scores primary diagnosis only;
+treatment quality is not evaluated. Holdout errors were not used to revise skills.
 
 A separate two-case pilot has verified single-GPU model switching, validated skill
 publication, loading the resulting library in the next case, and recovery without
@@ -222,8 +292,8 @@ or skill updates. Reuse the MoE empty-skill baseline for accuracy comparisons;
 Qwen3.8's 84.5% diagnosis baseline is not the baseline for this experiment because
 Qwen3.8 does not diagnose the holdout cases.
 
-**Primary comparison:** two-seed mean diagnosis accuracy after 1,000 training
-cases. Earlier checkpoints show the learning trajectory, not a reason to select
+**Longer-run protocol (not yet completed):** two-seed mean diagnosis accuracy
+after 1,000 training cases. Earlier checkpoints show the learning trajectory, not a reason to select
 a different endpoint after seeing scores. Also report reflection failures,
 validated no-change decisions, skill counts, tokens, and wall time with actual
 hardware and concurrency. Do not interpret hardware differences as model speed
@@ -233,7 +303,8 @@ improvements.
 run, including restart and skill submission. Prioritize the stronger-editor arm
 if resources cannot support both arms immediately; its comparison with the old
 trajectory is exploratory because the first 100 reflection budgets differ.
-Complete the matched control before claiming a controlled editor-model effect.
+The completed 100-case control above matches reflection budgets; larger
+checkpoints remain future work.
 Use the existing 1,000-case split to align with prior work; do not expand training
 or add other feedback conditions in this experiment.
 

@@ -35,6 +35,9 @@ def main():
                 continue
             env = dict(item.split('=', 1) for item in
                        (proc / 'environ').read_bytes().decode().split('\0') if '=' in item)
+            # Other experiments can serve the same model on disjoint GPUs.
+            if env.get('CUDA_VISIBLE_DEVICES') not in args.gpu_ids:
+                continue
             assert argv[argv.index('--revision')+1] == model_manifest['revision']
             actual_seed = int(argv[argv.index('--seed')+1]) if '--seed' in argv else 0
             assert actual_seed == args.engine_seed

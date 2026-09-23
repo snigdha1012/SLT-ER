@@ -20,10 +20,15 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--memory', type=float, default=0.90)
     parser.add_argument('--max-num-seqs', type=int, default=1)
+    parser.add_argument('--context-window', type=int, help='Explicit server capacity; agent budgets remain separate')
     parser.add_argument('--cuda-graphs', action='store_true', help='Capture decode batches without changing token budgets')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     model, revision, context, tool_parser, thinking = MODELS[args.role]
+    if args.context_window is not None:
+        if args.context_window <= 0:
+            parser.error('Context window must be positive')
+        context = args.context_window
     snapshot = args.cache / ('models--' + model.replace('/', '--')) / 'snapshots' / revision
     if not (snapshot/'config.json').exists():
         raise ValueError('Pinned model snapshot is missing')

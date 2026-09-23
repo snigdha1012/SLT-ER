@@ -280,6 +280,17 @@ link to their evaluated skill libraries; Pending entries are not results.
 
 See [detailed feedback results](results/feedback.md) for failure counts and the schedule.
 
+### Learning curves across methods
+
+![Holdout accuracy versus training cases for self-updated skills, stronger-model skill updates, and case retrieval.](figures/method-learning-curves.png)
+
+All curves use the same diagnosis model and show the reported checkpoints from
+these experiments. Filled markers are two-seed means; the open diamond is the
+stronger updater's 250-case **seed-0-only** result. Dashed segments connect
+measured endpoints across a missing checkpoint or to that single-seed result.
+Costs, prompts and knowledge capacity differ across methods.
+[SVG](figures/method-learning-curves.svg) · [Plot script](scripts/evaluation/plot_methods.py).
+
 ### Interpretation limits
 
 Each condition has **one learning trajectory**. Two inference seeds use the

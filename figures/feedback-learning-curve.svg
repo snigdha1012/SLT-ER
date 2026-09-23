@@ -150,34 +150,42 @@ L 760.32 372.096
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #087f8c" x="272.25" y="267.871273" transform="rotate(-0 272.25 267.871273)">85.875%</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #087f8c" transform="translate(354.526562 139.352178)">Gold diagnosis feedback</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #087f8c" transform="translate(395.474219 150.54999)">pending</text>
-   </g>
-   <g id="text_16">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #087f8c" x="702.9" y="139.149818" transform="rotate(-0 702.9 139.149818)">91.625%</text>
    </g>
    <g id="line2d_16">
     <path d="M 128.7 275.659636
 L 272.25 242.871273
-M 702.9 154.149818
 " clip-path="url(#p68957c33c5)" style="fill: none; stroke: #087f8c; stroke-width: 2.1; stroke-linecap: square"/>
    </g>
-   <g id="text_17">
+   <g id="line2d_17">
+    <path d="M 272.25 242.871273
+L 702.9 154.149818
+" clip-path="url(#p68957c33c5)" style="fill: none; stroke-dasharray: 7.77,3.36; stroke-dashoffset: 0; stroke: #087f8c; stroke-width: 2.1"/>
+   </g>
+   <g id="text_16">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #c45a21" x="128.7" y="231.728727" transform="rotate(-0 128.7 231.728727)">85.625%</text>
    </g>
-   <g id="text_18">
+   <g id="text_17">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #c45a21" x="272.25" y="220.156364" transform="rotate(-0 272.25 220.156364)">86.375%</text>
    </g>
-   <g id="text_19">
+   <g id="text_18">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #c45a21" x="415.8" y="295.376727" transform="rotate(-0 415.8 295.376727)">81.500%</text>
    </g>
-   <g id="text_20">
+   <g id="text_19">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #c45a21" x="702.9" y="332.022545" transform="rotate(-0 702.9 332.022545)">79.125%</text>
    </g>
-   <g id="line2d_17">
+   <g id="line2d_18">
     <path d="M 128.7 246.728727
 L 272.25 235.156364
+" clip-path="url(#p68957c33c5)" style="fill: none; stroke: #c45a21; stroke-width: 2.1; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_19">
+    <path d="M 272.25 235.156364
 L 415.8 310.376727
+" clip-path="url(#p68957c33c5)" style="fill: none; stroke: #c45a21; stroke-width: 2.1; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_20">
+    <path d="M 415.8 310.376727
 L 702.9 347.022545
 " clip-path="url(#p68957c33c5)" style="fill: none; stroke: #c45a21; stroke-width: 2.1; stroke-linecap: square"/>
    </g>
@@ -363,23 +371,23 @@ z
     </g>
    </g>
   </g>
-  <g id="text_21">
+  <g id="text_20">
    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182b3a" x="71.28" y="26.928" transform="rotate(-0 71.28 26.928)">Feedback and skill-learning performance</text>
   </g>
-  <g id="text_22">
+  <g id="text_21">
    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="71.28" y="49.9392" transform="rotate(-0 71.28 49.9392)">Self-updated skills · Qwen3-30B-A3B-Instruct-2507-FP8 · fixed model weights</text>
   </g>
-  <g id="text_23">
+  <g id="text_22">
    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="71.28" y="428.4" transform="rotate(-0 71.28 428.4)">Circles: two-seed means. Small marks: individual seeds, not confidence intervals.</text>
   </g>
-  <g id="text_24">
-   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="71.28" y="447.984" transform="rotate(-0 71.28 447.984)">* Open circles: checkpoints added retrospectively. No result is inferred across the gap.</text>
+  <g id="text_23">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="71.28" y="447.984" transform="rotate(-0 71.28 447.984)">* Open circles: retrospective checkpoints. Dashed connector: no intermediate measurement.</text>
   </g>
-  <g id="text_25">
+  <g id="text_24">
    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="71.28" y="467.568" transform="rotate(-0 71.28 467.568)">Same 400 holdout patients at every point; one learning trajectory per condition.</text>
   </g>
   <g id="legend_1">
-   <g id="line2d_18">
+   <g id="line2d_21">
     <path d="M 73.26 80.014681
 L 84.26 80.014681
 L 95.26 80.014681
@@ -401,10 +409,10 @@ z
      <use xlink:href="#m69bc1e77f7" x="84.26" y="80.014681" style="fill: #087f8c; stroke: #087f8c"/>
     </g>
    </g>
-   <g id="text_26">
+   <g id="text_25">
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="104.06" y="83.864681" transform="rotate(-0 104.06 83.864681)">Gold diagnosis feedback</text>
    </g>
-   <g id="line2d_19">
+   <g id="line2d_22">
     <path d="M 260.861562 80.014681
 L 271.861562 80.014681
 L 282.861562 80.014681
@@ -426,10 +434,10 @@ z
      <use xlink:href="#mdd48c23b8c" x="271.861562" y="80.014681" style="fill: #c45a21; stroke: #c45a21"/>
     </g>
    </g>
-   <g id="text_27">
+   <g id="text_26">
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="291.661563" y="83.864681" transform="rotate(-0 291.661563 83.864681)">Correctness-only</text>
    </g>
-   <g id="line2d_20">
+   <g id="line2d_23">
     <defs>
      <path id="mba1b3e4bd2" d="M 5 0
 L -5 -0
@@ -439,10 +447,10 @@ L -5 -0
      <use xlink:href="#mba1b3e4bd2" x="417.45" y="80.014681" style="fill: #52616d; stroke: #52616d"/>
     </g>
    </g>
-   <g id="text_28">
+   <g id="text_27">
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="437.25" y="83.864681" transform="rotate(-0 437.25 83.864681)">Seed 0</text>
    </g>
-   <g id="line2d_21">
+   <g id="line2d_24">
     <defs>
      <path id="mf797becc17" d="M -3 3
 L 3 -3
@@ -454,7 +462,7 @@ L 3 3
      <use xlink:href="#mf797becc17" x="508.248125" y="80.014681" style="fill: #52616d; stroke: #52616d"/>
     </g>
    </g>
-   <g id="text_29">
+   <g id="text_28">
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="528.048125" y="83.864681" transform="rotate(-0 528.048125 83.864681)">Seed 1</text>
    </g>
   </g>

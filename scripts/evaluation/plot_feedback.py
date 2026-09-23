@@ -5,6 +5,7 @@ no clinical data, local runs, or GPU is needed. Outputs PNG and SVG in figures/.
 """
 
 import json
+import math
 from pathlib import Path
 
 import matplotlib
@@ -57,11 +58,12 @@ def main():
                 offset = -25 if experiment == "self-update-gold" and x == 100 else 15
                 ax.annotate(f"{y:.3f}%", (x, y), xytext=(0, offset), textcoords="offset points",
                             ha="center", color=color, weight="bold", fontsize=10)
-            else:
-                ax.text(x, 92.4 if experiment == "self-update-gold" else 78,
-                        f"{label}\npending", ha="center", va="center", fontsize=10, color=color)
-        # NaN breaks the line at unreported checkpoints; never interpolate missing results.
-        ax.plot(CHECKPOINTS, means, color=color, linewidth=2.1, zorder=3)
+        # Connect measured means; dashed segments span unreported checkpoints.
+        measured = [i for i, mean in enumerate(means) if math.isfinite(mean)]
+        for left, right in zip(measured, measured[1:]):
+            ax.plot([CHECKPOINTS[left], CHECKPOINTS[right]], [means[left], means[right]],
+                    color=color, linewidth=2.1, zorder=3,
+                    linestyle="--" if right > left + 1 else "-")
         legend.append(Line2D([], [], color=color, marker="o", label=label, linewidth=2))
     legend.extend([
         Line2D([], [], color="#52616D", marker="_", linestyle="none", markersize=10, label="Seed 0"),
@@ -77,7 +79,7 @@ def main():
     ax.tick_params(length=0, pad=9)
     fig.text(.09, .125, "Circles: two-seed means. Small marks: individual seeds, not confidence intervals.",
              fontsize=10, color="#52616D")
-    fig.text(.09, .085, "* Open circles: checkpoints added retrospectively. No result is inferred across the gap.",
+    fig.text(.09, .085, "* Open circles: retrospective checkpoints. Dashed connector: no intermediate measurement.",
              fontsize=10, color="#52616D")
     fig.text(.09, .045, "Same 400 holdout patients at every point; one learning trajectory per condition.",
              fontsize=10, color="#52616D")

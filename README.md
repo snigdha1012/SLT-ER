@@ -153,8 +153,8 @@ have no reported mean.
 ![Holdout accuracy across training checkpoints for gold diagnosis feedback and correctness-only feedback.](figures/feedback-learning-curve.png)
 
 *Circles show two-seed means on the same 400 holdouts. Open circles mark the
-retrospectively added 50/150-case checkpoints; gold-feedback results at 150 cases
-are pending. [SVG](figures/feedback-learning-curve.svg) ·
+retrospectively added 50/150-case checkpoints. The dashed segment connects
+measured endpoints without an intermediate measurement. [SVG](figures/feedback-learning-curve.svg) ·
 [Plot script](scripts/evaluation/plot_feedback.py) ·
 [Source data](results/skills/checkpoints.json).*
 

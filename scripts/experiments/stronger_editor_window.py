@@ -48,6 +48,13 @@ def live(record):
     except FileNotFoundError:
         return False
     if argv != record['argv']:
+        # Exit may occur between reading stat and cmdline. Recheck before
+        # treating the now-empty command line as a different process.
+        try:
+            if (proc/'stat').read_text().rsplit(')', 1)[1].split()[0] in {'Z', 'X'}:
+                return False
+        except FileNotFoundError:
+            return False
         raise RuntimeError('PID identity changed; refusing to operate on another process')
     return True
 

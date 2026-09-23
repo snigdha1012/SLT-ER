@@ -490,7 +490,23 @@ remained resident on a third GPU and received no training requests during
 evaluation. Embeddings ran on CPU. Times exclude model startup and audits;
 training time sums case processing. Earlier skill-learning deployments are
 specified above, so these timings are not hardware-normalized speed comparisons.
-The next checkpoint is 200 cases; no later accuracy is reported yet.
+The 200-case checkpoint is also complete: 200 published experiences, no rejected
+summaries, and 42.1 minutes of cumulative training-case processing. Training and
+both evaluations passed artifact audits. Each seed completed all 400 sessions
+and took 43.5 minutes using one A6000, TP=1 and one case at a time; the two seeds
+ran concurrently as at case 100.
+
+| Training cases | Experiences | Seed 0 | Seed 1 | Mean accuracy |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | 100 | 91.00% (364/400) | 91.00% (364/400) | 91.000% |
+| 200 | 200 | 90.75% (363/400) | 90.75% (363/400) | 90.750% |
+
+Doubling the experience library did not improve mean accuracy at this checkpoint:
+the difference is -0.250 percentage points, or one fewer correct answer per seed.
+The next planned checkpoints remain 400 and 800, subject to the recorded time
+window. Further training waits while the priority stronger-editor case-250
+seed-1 evaluation finishes on two of the available GPUs. The experience training
+service remains resident, preserving its inference RNG stream.
 
 | Inspect or run | Entry point |
 | --- | --- |

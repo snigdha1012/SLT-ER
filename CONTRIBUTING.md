@@ -41,8 +41,9 @@ on Linux/Python 3.12; it does not launch a model or access clinical records.
 
 ## Sharing boundaries
 
-Commit source, synthetic fixtures, dependency manifests, and the root README and
-contribution guide. Keep `.plan/` and `docs/` local; do not force-add them.
+Commit source, synthetic fixtures, dependency manifests, the root README and
+contribution guide, and shareable aggregate result documentation in `results/`.
+Keep `.plan/` and `docs/` local; do not force-add them.
 Clinical records, patient identifiers, run traces, learned clinical skills, model
 weights, credentials, and local environments also stay outside Git.
 The ignored `data/`, `runs/`, `models/`, and `artifacts/` directories are not

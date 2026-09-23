@@ -431,8 +431,10 @@ hashes were verified. Cumulative processing times through case 250 are
 7,540.621 seconds for gold feedback and 7,739.486 seconds for correctness-only,
 excluding service startup, audits and holdout evaluation. Both arms restarted
 their seed-1 training service after the case-100 evaluation without replaying
-cases. The gold case-250 holdout evaluation is in progress; the correctness-only
-decline does not yet establish an effect of removing gold feedback. The fixed schedule
+cases. Gold case-250 seed 0 has completed and passed audit: **92.00% (368/400)**,
+with 394 completed sessions, five incomplete sessions and one error; failures
+remain in the denominator. Seed 1 is pending, so the matched two-seed case-250
+comparison is not yet complete. The fixed schedule
 and conditions are unchanged. Each distinct case-250 library is evaluated on the
 same 400 holdouts with seeds 0 and 1. The local work window is budgeted at 7–8
 hours, not a completion guarantee; safe checkpoints preserve incomplete work.

@@ -158,7 +158,8 @@ identify the evaluated skill versions; their [snapshot folders await upload](res
 
 Gold feedback rises
 5.750 percentage points; correctness-only falls 7.250 points. The case-250 gap is
-**12.500 points**, or 50 more correct answers per seed with gold feedback.
+**12.500 points**, or an average of 50 more correct answers per 400-case
+evaluation with gold feedback.
 
 Most of the improvement with gold diagnosis feedback comes from pancreatitis: correct answers rise
 from 57 / 59 to 85 / 81, out of 95 patients per seed. This contributes 50 net
@@ -305,6 +306,8 @@ python3.12 -m venv .venv-harness
 
 ### Run clinical experiments
 
+Install the Harness environment shown above before running experiments.
+
 1. Obtain an authorized MIMIC-CDM 1.1 ZIP. Validate it and use the
    [fixed experiment splits](splits/README.md) included in this repository:
 
@@ -331,8 +334,8 @@ python3.12 -m venv .venv-harness
    [independent update-model configuration](configs/README.md#independent-skill-update-model),
    or [experience-search commands](configs/experience/README.md), depending on the condition.
 
-Clinical source data, weights, case-level traces, planning notes, and detailed experiment reports
-are **not included in this repository**.
+Clinical source data, weights, case-level traces and local planning notes are
+**not included in this repository**. Published results are in [results/](results/).
 
 ## Code Structure
 

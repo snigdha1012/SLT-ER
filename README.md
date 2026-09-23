@@ -7,13 +7,17 @@ skills on subsequent cases. Its model weights stay fixed.
 **Diagnose a case → receive feedback → review the full trajectory → decide whether
 to update skills → carry those skills forward to the next patient → repeat.**
 
-A skill is a Markdown file containing instructions the agent can load, such as
-how to choose tests or interpret findings. The same clinical agent carries what
-it has learned in these skills from one patient to the next. Each patient has
-a separate conversation, while the learned skills remain available; the agent
-does not start learning from scratch each time. During reflection, it can also
-consult allowed logs from earlier training cases. Only changes to skill content
-create a new library version; a no-change decision keeps the existing version.
+**A skill is a reusable guide the agent develops from case experience and
+feedback.** It describes when it applies, what steps to take, and what mistakes
+to avoid—for example, which evidence to check before choosing between competing
+diagnoses. The agent can consult a relevant skill while treating the next case
+and revise it as it learns from further cases.
+
+Skills are how learning carries forward in this project. The same clinical agent
+approaches each new patient with its accumulated skills, while keeping patient
+conversations separate. During reflection, it can also review allowed logs from
+earlier training cases. A revision creates a new skill-library version; deciding
+not to revise keeps the existing version.
 
 The main experiments ask **which feedback helps the agent learn useful skills**
 and **whether a stronger model can write better skills for the same diagnosis

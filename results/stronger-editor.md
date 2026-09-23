@@ -5,7 +5,7 @@
 **The fixed 100-case comparison is complete; the 1,000-case comparison remains
 unfinished.** Does using Qwen3.8 instead of the MoE to update skills help the
 same MoE diagnosis agent? This tests direct skill editing by the update model,
-rather than the [critique-only feedback condition](../README.md#other-feedback-conditions). Both arms
+rather than the [critique-only feedback condition](../README.md#feedback-conditions). Both arms
 start with empty libraries and use 64K reflection context from case one.
 
 The first fixed checkpoint, v23 (created after case 98 and retained at case 100),

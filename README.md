@@ -5,13 +5,15 @@ cases, learns from feedback by writing and revising **skills**, and uses those
 skills on subsequent cases. Its model weights stay fixed.
 
 **Diagnose a case → receive feedback → review the full trajectory → decide whether
-to update skills → start a fresh session on the next case → repeat.**
+to update skills → carry those skills forward to the next patient → repeat.**
 
 A skill is a Markdown file containing instructions the agent can load, such as
-how to choose tests or interpret findings. Each diagnosis starts a fresh session
-with the current skill library. During reflection, the agent can also consult
-allowed logs from earlier training cases. Only changes to skill content create
-a new library version; a no-change decision keeps the existing version.
+how to choose tests or interpret findings. The same clinical agent carries what
+it has learned in these skills from one patient to the next. Each patient has
+a separate conversation, while the learned skills remain available; the agent
+does not start learning from scratch each time. During reflection, it can also
+consult allowed logs from earlier training cases. Only changes to skill content
+create a new library version; a no-change decision keeps the existing version.
 
 The main experiments ask **which feedback helps the agent learn useful skills**
 and **whether a stronger model can write better skills for the same diagnosis
@@ -69,8 +71,9 @@ and 0 otherwise**; treatment quality is not scored.
   and decide whether to update skills. Proposed edits must pass format, capacity
   and Harness-loading checks; the agent can repair and resubmit rejected proposals
   within its budget. These checks do not validate medical correctness. Save the
-  resulting library, then start the next diagnosis in a fresh session. Cases are
-  sequential, and unchanged skill content retains its existing version.
+  resulting library so the clinical agent can use what it has learned when
+  diagnosing the next patient. Cases are sequential, and unchanged skill content
+  retains its existing version.
 - **Evaluation:** freeze the skill library at a checkpoint and evaluate all 400 holdouts
   with inference seeds **0 and 1**. No skill updates occur during evaluation.
   Identical libraries reuse evaluations. Holdout errors never guide skill edits.
@@ -199,8 +202,9 @@ and summarizes the trajectory into a clinical pattern, test-ordering advice and
 diagnostic advice. The summaries are appended to a case knowledge base.
 
 On subsequent cases, a `search_experience` tool retrieves up to ten relevant
-training summaries. Each case starts a fresh DeepSeek Harness session with the
-same clinical tools and an empty skill library. The knowledge base is frozen for
+training summaries. The agent uses the accumulated case knowledge base for each
+new patient, with the same clinical tools and no learned skills. Patient
+conversations are separate. The knowledge base is frozen for
 holdout evaluation; holdout cases never enter it. The mechanism is adapted from
 [DxEvolve](https://github.com/yhao-wang/DxEvolve).
 

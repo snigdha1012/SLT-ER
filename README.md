@@ -84,7 +84,8 @@ archives passed audits. See [feedback results and provenance](results/feedback.m
 for skill versions, failures, token/budget settings, timings and audit scope.
 
 The gold arm's improvement is concentrated in **pancreatitis**: correct answers
-rise from 57 / 59 to 85 / 81 across the two seeds. This explains 50 net additional
+rise from 57 / 59 to 85 / 81 across the two seeds, **out of 95 patients per
+seed**. This contributes 50 net additional
 correct answers, while the overall gain is 46. A review rescored all 1,600 answers
 at the 100/250 checkpoints and reproduced the totals. The reported checks found
 no explicit gold-answer exposure to the diagnosis sessions. The
@@ -104,7 +105,8 @@ writes either reusable skills or searchable case summaries; holdout memory is fr
 | Skills / Qwen3.8-27B-FP8 | 100 | 89.25% | 91.25% | **90.250%** | 3 A100s |
 | Case experiences / MoE | 100 | 91.00% | 91.00% | **91.000%** | 1 A6000 |
 | Case experiences / MoE | 200 | 90.75% | 90.75% | **90.750%** | 1 A6000 |
-| Skills / Qwen3.8-27B-FP8 | 250 | 88.50% | Pending | — | 3 A6000s (seed 0) |
+| Skills / MoE (MoE + GT) | 250 | 92.00% | 91.25% | **91.625%** | 1 A100 |
+| Skills / Qwen3.8-27B-FP8 | 250 | 88.50% | Pending | Pending | 3 A6000s (seed 0) |
 
 Evaluation uses one complete model per GPU (TP=1); multi-GPU rows distribute
 cases across independent replicas. These are deployment counts, not a claim of
@@ -112,7 +114,9 @@ hardware-matched speed. Training allocations and timings are in the detailed rep
 
 At 100 cases, Qwen3.8 skill editing is **4.375 percentage points** above MoE
 skill editing. Experience search is **5.125 points** above MoE skills, but it
-changes memory capacity, prompts and retrieval together. Increasing experience
+changes memory capacity, prompts and retrieval together: skills are capped at
+12 files / 32,000 bytes, while retrieval searches all saved training experiences
+and returns up to ten per query. Increasing experience
 from 100 to 200 cases has not improved accuracy. The stronger-editor case-250
 result needs its second seed; it is not a completed comparison with the MoE's
 91.625% case-250 mean. The Qwen3.8 diagnosis-only baseline is a separate experiment.
@@ -122,16 +126,20 @@ holdout sessions in the four experience evaluations and stronger-editor case-250
 seed 0, experience runs retained empty skills and training-only retrieval;
 the skills run retained only its seven-skill v58 library, with no search tool.
 There were tool-use errors: 14 rejected attempts to load nonexistent skills in
-the experience runs, and 255 rejected unknown-tool calls in the skills run.
-These are recorded errors, not successful access to another condition's memory.
+the experience runs, and 255 rejected unknown-tool calls across 194 of the 400
+stronger-editor cases. These are **call counts, not failed-session counts**;
+a session can recover from a rejected call and still answer correctly. The
+rejections did not provide access to another condition's memory.
 
 - [Stronger-editor results and tool-call diagnosis](results/stronger-editor.md#case-250-tool-call-review):
   250 training cases complete; seed 0 is 354/400 with one incomplete session
   counted as incorrect. Seed 1 has not started successfully.
 - [Experience results and isolation checks](results/experience.md): 200 training
   cases and four holdout runs complete; 400/800 checkpoints have not started.
-  The original eight-hour window ended. Both local continuations await GPU
-  availability and must record new serving instances before resuming.
+  The original eight-hour window on the separate A6000 deployment ended. The
+  stronger-editor and experience continuations on that deployment await GPU
+  availability and must record new serving instances before resuming. The
+  single-A100 MoE feedback backfill below is still running.
 
 ### Retrospective checkpoints in progress
 

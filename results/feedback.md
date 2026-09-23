@@ -176,7 +176,7 @@ Audited retrospective evaluations so far (pending entries are not results):
 | --- | --- | --- | --- | --- |
 | Correctness-only | 50 | 86.50% (346/400) | 84.75% (339/400) | **85.625%** |
 | Gold diagnosis | 50 | 83.50% (334/400) | 84.00% (336/400) | **83.750%** |
-| Correctness-only | 150 | 81.00% (324/400) | Pending | Pending |
+| Correctness-only | 150 | 81.00% (324/400) | 82.00% (328/400) | **81.500%** |
 | Gold diagnosis | 150 | Pending | Pending | Pending |
 
 The correctness-only case-50 seed-0 run had 395 completed sessions, two errors
@@ -185,10 +185,13 @@ and one incomplete session. All failures count as incorrect. Both artifact
 audits and durable archive verifications passed. Both gold case-50 runs also passed
 both checks, with all 400 sessions completed in each seed. At this checkpoint,
 correctness-only leads by 1.875 percentage points; the direction differs from
-the case-250 comparison. The case-150 evaluations remain pending. No additional
+the case-250 comparison. The gold-feedback case-150 evaluations remain pending. No additional
 training is performed.
 
-The correctness-only case-150 seed-0 evaluation used the saved v48 library and
-passed artifact audit and durable archive verification: 398 completed sessions,
-one error and one incomplete session. The latter two count as incorrect. Seed 1
-is pending, so no case-150 mean is reported yet.
+Both correctness-only case-150 evaluations used the saved [v48 library](skills/self-update-correctness-only/v48)
+and passed artifact audit and durable archive verification. Seed 0 had 398
+completed sessions, one error and one incomplete session; seed 1 had 399 completed
+sessions and one incomplete session. All failures count as incorrect. The mean
+is 81.500%, down 4.875 percentage points from this arm's case-100 mean. Its decline
+is already visible at case 150, before the 79.125% case-250 result. These are
+retrospective measurements of one trajectory, not independent learning runs.

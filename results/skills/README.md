@@ -25,7 +25,7 @@ results from the originating machine. See [experiment provenance](../stronger-ed
 
 ## Self-updated skills
 
-These six snapshots come from the matched MoE feedback experiments, with 64K
+These snapshots come from the matched MoE feedback experiments, with 64K
 reflection context from the first training case. Each snapshot matches both
 seed-specific evaluation manifests, the saved training checkpoint and its original
 file/tree hashes. Both seeds evaluate the same 400 holdout patients.
@@ -36,6 +36,7 @@ file/tree hashes. Both seeds evaluate the same 400 holdout patients.
 | Gold diagnosis | 50 | [v19](self-update-gold/v19) | 49 | 10 | 83.750% |
 | Correctness-only | 100 | [v35](self-update-correctness-only/v35) | 99 | 12 | 86.375% |
 | Gold diagnosis | 100 | [v35](self-update-gold/v35) | 97 | 12 | 85.875% |
+| Correctness-only | 150 | [v48](self-update-correctness-only/v48) | 145 | 12 | 81.500% |
 | Correctness-only | 250 | [v85](self-update-correctness-only/v85) | 247 | 12 | 79.125% |
 | Gold diagnosis | 250 | [v67](self-update-gold/v67) | 246 | 12 | 91.625% |
 
@@ -44,5 +45,5 @@ These are not snapshots from the historical run whose first 100 reflections used
 16K. Each folder includes a skill-file index, the original manifest and complete
 `skills/` contents. The [checkpoint map](checkpoints.json) also records the two
 evaluation manifest hashes, audit hashes and scores for each self-update library.
-The 150-case evaluations are still in progress; their libraries and results will
-be added after the evaluations pass audit. See [feedback results](../feedback.md).
+The gold-feedback 150-case evaluations are still in progress; their library and
+results will be added after both evaluations pass audit. See [feedback results](../feedback.md).

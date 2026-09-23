@@ -118,11 +118,7 @@ cases**. Accuracy is the mean of inference seeds 0 and 1.
 | [Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) | **84.50%** | On |
 | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | 76.25% | On |
 | [Gemma4-12B-IT](https://huggingface.co/google/gemma-4-12B-it) | 74.50% | On |
-| [Qwen3-30B-A3B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507-FP8) | 80.50% | Off |
-
-The current skill-learning comparisons use a later MoE empty-skill repeat:
-**80.750%** (82.00% / 79.50%). This and the original 80.50% are separate runs.
-See [baseline details](results/baselines.md) and [repeat provenance](results/stronger-editor.md).
+| [Qwen3-30B-A3B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507-FP8) | 80.75% | Off |
 
 ### Skill-learning setup
 

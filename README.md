@@ -43,7 +43,7 @@ The checkboxes mark conditions with completed experiments, not just available co
 - [ ] **Solved examples or clinical guidelines** — supply reference material
   during reflection and record its provenance.
 - [ ] **Stronger-model critique** — a stronger model critiques the case while
-  the MoE edits skills. Direct Qwen3.8 skill editing above is a different condition.
+  the MoE edits skills. Direct Qwen3.8 skill editing is a different condition.
 - [ ] **Process and cost feedback** — assess tool use, unsupported claims,
   redundant actions, tokens or latency separately from diagnosis accuracy.
 
@@ -230,7 +230,7 @@ has passed artifact audit and durable archive verification.
 | Feedback | Training cases | Seed 0 | Seed 1 | Mean accuracy |
 | --- | ---: | ---: | ---: | ---: |
 | Correctness-only | 50 | 86.50% | 84.75% | **85.625%** |
-| MoE + GT | 50 | 83.50% | Pending | Pending |
+| MoE + GT | 50 | 83.50% | 84.00% | **83.750%** |
 | Correctness-only | 150 | Pending | Pending | Pending |
 | MoE + GT | 150 | Pending | Pending | Pending |
 

@@ -1,34 +1,56 @@
 # Clinical Agent Improvement Loop
 
-We study whether a clinical agent improves without changing its model weights:
+We study whether a clinical agent can learn from completed cases by writing and
+revising **skills**, without changing its model weights.
 
-**Solve a case → receive feedback → reflect and update memory → use that memory
-on the next case → repeat.**
+**Diagnose a case → receive feedback → review the full trajectory → decide whether
+to update skills → start a fresh session on the next case → repeat.**
 
-Each case starts a fresh session. The persistent memory is either a library of
-Markdown skills or, in a separate experiment, searchable summaries of earlier
-training cases. Previous conversations are not carried into the next diagnosis
-session; skill reflection can separately consult the allowed completed training
-logs through its evidence tools.
+A skill is a Markdown file containing instructions the agent can load, such as
+how to choose tests or interpret findings. Each diagnosis starts a fresh session
+with the current skill library. During reflection, the agent can also consult
+allowed logs from earlier training cases. Only changes to skill content create
+a new library version; a no-change decision keeps the existing version.
 
-We compare three questions:
+The main experiments ask **which feedback helps the agent learn useful skills**
+and **whether a stronger model can write better skills for the same diagnosis
+agent**. We also run two baselines: diagnosis without learned skills across
+several models, and a separate **case knowledge base** that accumulates training
+case summaries and retrieves them through a search tool. The latter does not
+create or update skills.
 
-- **Feedback:** does supplying the gold diagnosis help more than correctness alone?
-- **Updater:** does a stronger model write better skills for the same diagnosis agent?
-- **Memory:** do searchable case summaries help more than reusable skills?
+**Status:** skill-learning comparisons are complete at 100 cases, and the MoE
+feedback comparison also has both holdout seeds at 250 cases. The stronger-editor
+250-case result has one completed seed. The case-retrieval baseline has completed
+100/200-case evaluations. Additional 50/150-case feedback evaluations are in progress.
 
-These are separate comparisons; a change in memory format is not a test of
-feedback alone. Here, “training” means this memory-update loop, not weight updates.
+[Model baselines](#model-baselines-without-skill-learning) ·
+[Feedback conditions](#feedback-conditions) ·
+[Skill-learning results](#moe-feedback-comparison) ·
+[Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
+[Run experiments](#getting-started)
 
-**Status:** the MoE gold-feedback versus correctness-only comparison is complete
-and audited at 100 and 250 training cases. Retrospective evaluations at 50 and
-150 cases are underway. The 100-case stronger-editor comparison and the
-100/200-case experience-search evaluations are also complete. The stronger-editor
-case-250 evaluation has one completed seed; its second seed is pending.
+## Feedback Conditions
 
-[Feedback comparison](#moe-feedback-comparison) ·
-[Skills versus case experience](#update-model-and-memory-comparisons) ·
-[Run experiments](#getting-started) · [Inspect logs and prompts](results/artifacts.md)
+The checkboxes mark conditions with completed experiments, not just available code.
+
+- [x] **Score + gold diagnosis + full trajectory** — reveal the correct diagnosis
+  after the training answer; reflect on the trace and current skills.
+- [x] **Correct/incorrect only** — retain the trace and submitted answer, but
+  withhold the explicit gold label from reflection and its readable history.
+- [ ] **Gold diagnosis with explanation** — add a reliable explanation of the
+  decisive evidence and the error.
+- [ ] **Solved examples or clinical guidelines** — supply reference material
+  during reflection and record its provenance.
+- [ ] **Stronger-model critique** — a stronger model critiques the case while
+  the MoE edits skills. Direct Qwen3.8 skill editing above is a different condition.
+- [ ] **Process and cost feedback** — assess tool use, unsupported claims,
+  redundant actions, tokens or latency separately from diagnosis accuracy.
+
+The first condition supplies both a binary score and the correct diagnosis.
+Reflection can inspect the completed trajectory and current skills, and optionally
+review earlier training logs. The score is **1 for a correct primary diagnosis
+and 0 otherwise**; treatment quality is not scored.
 
 ## Experiment
 
@@ -39,18 +61,39 @@ case-250 evaluation has one completed seed; its second seed is pending.
 - **Task:** read history, request examinations, labs and imaging through tools,
   then submit a diagnosis and proposed treatment. Feedback is provided only
   after a training answer; holdout sessions receive no evaluator feedback.
-- **Learning:** start each condition with empty memory. Process training cases
-  sequentially. Skill edits must pass format, capacity and Harness-loading
+- **Learning:** start each skill-learning condition with an empty skill library.
+  Process training cases sequentially. Skill edits must pass format, capacity and Harness-loading
   checks before publication; these checks do not validate medical correctness.
   Unchanged content retains its version. Every intermediate library is saved.
-- **Evaluation:** freeze the memory at a checkpoint and evaluate all 400 holdouts
-  with inference seeds **0 and 1**. No memory updates occur during evaluation.
+- **Evaluation:** freeze the skill library at a checkpoint and evaluate all 400 holdouts
+  with inference seeds **0 and 1**. No skill updates occur during evaluation.
   Identical libraries reuse evaluations. Holdout errors never guide skill edits.
 - **Metric:** primary diagnosis accuracy under the [frozen scorer](src/clinical_skill_loop/evaluation/diagnosis.py).
   Failed or incomplete sessions count as incorrect. Treatment quality is not
   scored, and this is not the full upstream evaluator.
 
 ## Results
+
+### Model baselines without skill learning
+
+Each model diagnosed the same **400 holdout cases**, with an empty skill library
+and no case-retrieval tool. Accuracy is the mean of inference seeds 0 and 1.
+These results compare diagnosis models before any skill learning.
+
+| Diagnosis model | Mean accuracy | Thinking |
+| --- | ---: | --- |
+| [Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) | **84.50%** | On |
+| [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | 76.25% | On |
+| [Gemma4-12B-IT](https://huggingface.co/google/gemma-4-12B-it) | 74.50% | On |
+| [Qwen3-30B-A3B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507-FP8) | 80.50% | Off |
+
+The later MoE empty-skill repeat scored **80.750%** (82.00% / 79.50%); it is the
+reference in the current skill-learning tables below. The original 80.50% and
+this repeat are separate runs, not conflicting scores for the same evaluation.
+See [baseline details](results/baselines.md) and
+[repeat provenance](results/stronger-editor.md) for the evaluation context.
+
+### Skill-learning setup
 
 In the tables below, **MoE** means `Qwen3-30B-A3B-Instruct-2507-FP8`, which
 performs diagnosis in every learning condition. **GT** means the explicit gold
@@ -75,8 +118,8 @@ feedback. Correctness-only is still supervised: positive feedback confirms the
 submitted answer.
 
 **How to read the tables:** “Training cases” is the number of cases processed
-before freezing memory, not the evaluation sample size. Each seed evaluates
-that same frozen memory on all 400 holdout patients; seeds 0 and 1 are two
+before freezing the skill library, not the evaluation sample size. Each seed evaluates
+that same frozen library on all 400 holdout patients; seeds 0 and 1 are two
 inference runs, not two independently trained libraries. “Mean” is the average
 of those two accuracies. For example, 250-case MoE + GT means 368/400 and
 365/400, averaging 91.625%. Pending seeds have no reported mean.
@@ -112,53 +155,69 @@ no explicit gold-answer exposure to the diagnosis sessions. The
 explain the evidence and its limits; they do not establish that the generated
 clinical rules are sound or identify a single skill as the cause.
 
-### Update model and memory comparisons
+### Stronger model for skill updates
 
-The diagnosis model is the same MoE in every row. All these conditions receive
-score, gold diagnosis and the completed trajectory during training. The updater
-writes either reusable skills or searchable case summaries; holdout memory is frozen.
+The MoE diagnoses cases in both conditions. After each training answer, either
+the MoE itself or Qwen3.8-27B-FP8 reviews the score, gold diagnosis, full trajectory
+and current skills, then decides whether to revise the skill library.
 
-| Memory / updater | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
+| Skill-update model | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Skills / MoE | 100 | 85.75% | 86.00% | 85.875% | 1 A100 |
-| Skills / Qwen3.8-27B-FP8 | 100 | 89.25% | 91.25% | **90.250%** | 3 A100s |
-| Case experiences / MoE | 100 | 91.00% | 91.00% | **91.000%** | 1 A6000 |
-| Case experiences / MoE | 200 | 90.75% | 90.75% | **90.750%** | 1 A6000 |
-| Skills / MoE (MoE + GT) | 250 | 92.00% | 91.25% | **91.625%** | 1 A100 |
-| Skills / Qwen3.8-27B-FP8 | 250 | 88.50% | Pending | Pending | 3 A6000s (seed 0) |
+| MoE | 100 | 85.75% | 86.00% | 85.875% | 1 A100 |
+| Qwen3.8-27B-FP8 | 100 | 89.25% | 91.25% | **90.250%** | 3 A100s |
+| MoE | 250 | 92.00% | 91.25% | **91.625%** | 1 A100 |
+| Qwen3.8-27B-FP8 | 250 | 88.50% | Pending | Pending | 3 A6000s (seed 0) |
 
-Evaluation uses one complete model per GPU (TP=1); multi-GPU rows distribute
-cases across independent replicas. These are deployment counts, not a claim of
-hardware-matched speed. Training allocations and timings are in the detailed reports.
+At 100 cases, the stronger updater leads by **4.375 percentage points**. Its
+250-case evaluation still needs seed 1, so the longer-run comparison is incomplete.
+The Qwen3.8 diagnosis-only baseline above is a different experiment: here Qwen3.8
+only updates skills, and the MoE still answers the holdout cases.
 
-At 100 cases, Qwen3.8 skill editing is **4.375 percentage points** above MoE
-skill editing. Experience search is **5.125 points** above MoE skills, but it
-changes memory capacity, prompts and retrieval together: skills are capped at
-12 files / 32,000 bytes, while retrieval searches all saved training experiences
-and returns up to ten per query. Increasing experience
-from 100 to 200 cases has not improved accuracy. The stronger-editor case-250
-result needs its second seed; it is not a completed comparison with the MoE's
-91.625% case-250 mean. The Qwen3.8 diagnosis-only baseline is a separate experiment.
+Evaluation uses one complete model per GPU (TP=1); multi-GPU runs distribute cases
+across independent replicas. Hardware and request scheduling differ. Training
+allocations, timing, and the transfer after case 114 are documented in the
+[stronger-editor results](results/stronger-editor.md).
 
-**Log checks found no mixing between these memory conditions.** Across all 2,000
-holdout sessions in the four experience evaluations and stronger-editor case-250
-seed 0, experience runs retained empty skills and training-only retrieval;
-the skills run retained only its seven-skill v58 library, with no search tool.
-There were tool-use errors: 14 rejected attempts to load nonexistent skills in
-the experience runs, and 255 rejected unknown-tool calls across 194 of the 400
-stronger-editor cases. These are **call counts, not failed-session counts**;
-a session can recover from a rejected call and still answer correctly. The
-rejections did not provide access to another condition's memory.
+A log review confirmed that all 400 case-250 seed-0 sessions used only the frozen
+seven-skill v58 library and had no case-search tool. It also found **255 rejected
+unknown-tool calls across 194 cases**, mostly skill names mistakenly called as
+tools. These are call counts, not failed-session counts; the final score is
+354/400, including one incomplete session counted as incorrect. See the
+[tool-call diagnosis](results/stronger-editor.md#case-250-tool-call-review).
 
-- [Stronger-editor results and tool-call diagnosis](results/stronger-editor.md#case-250-tool-call-review):
-  250 training cases complete; seed 0 is 354/400 with one incomplete session
-  counted as incorrect. Seed 1 has not started successfully.
-- [Experience results and isolation checks](results/experience.md): 200 training
-  cases and four holdout runs complete; 400/800 checkpoints have not started.
-  The original eight-hour window on the separate A6000 deployment ended. The
-  stronger-editor and experience continuations on that deployment await GPU
-  availability and must record new serving instances before resuming. The
-  single-A100 MoE feedback backfill below is still running.
+### Case knowledge base: retrieval baseline
+
+This baseline accumulates knowledge from completed cases **without writing skills**.
+The same MoE diagnoses each training case, receives its score and gold diagnosis,
+and summarizes the trajectory into a clinical pattern, test-ordering advice and
+diagnostic advice. The summaries are appended to a case knowledge base.
+
+On subsequent cases, a `search_experience` tool retrieves up to ten relevant
+training summaries. Each case starts a fresh DeepSeek Harness session with the
+same clinical tools and an empty skill library. The knowledge base is frozen for
+holdout evaluation; holdout cases never enter it. The mechanism is adapted from
+[DxEvolve](https://github.com/yhao-wang/DxEvolve).
+
+| Training cases accumulated | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
+| ---: | ---: | ---: | ---: | --- |
+| 100 | 91.00% | 91.00% | **91.000%** | 1 A6000 |
+| 200 | 90.75% | 90.75% | **90.750%** | 1 A6000 |
+
+At 100 cases, this baseline is 5.125 points above MoE-updated skills and 0.750
+points above Qwen3.8-updated skills. It is a comparison of complete approaches:
+skills are capped at 12 files / 32,000 bytes, while retrieval searches all saved
+training summaries. Prompts, update procedures and capacity differ. Increasing
+the case collection from 100 to 200 did not improve measured accuracy.
+
+All 1,600 holdout sessions retained empty skills; all retrieved text matched the
+corresponding training-only snapshot. The inherited `skill` tool was still visible,
+but its 14 attempted calls all failed and returned no skill content. Together with
+the stronger-editor review, checks covered 2,000 distinct sessions and found no
+cross-use of skills or case collections. See [baseline protocol, timing and checks](results/experience.md).
+
+The planned 400/800-case checkpoints have not started. The original A6000 work
+window ended; this baseline and stronger-editor seed 1 await GPU availability.
+The separate MoE feedback backfill below is still in progress.
 
 ### Retrospective checkpoints in progress
 
@@ -187,23 +246,6 @@ checkpoints limits claims about the best checkpoint. Audits verify recorded
 execution and scoring; they do not guarantee clinical validity of learned
 rules. See [empty-library model baselines](results/baselines.md) for the separate
 model comparison and historical baseline provenance.
-
-## Other feedback conditions
-
-The checkboxes mark conditions with completed experiments, not just available code.
-
-- [x] **Score + gold diagnosis + full trajectory** — reveal the correct diagnosis
-  after the training answer; reflect on the trace and current skills.
-- [x] **Correct/incorrect only** — retain the trace and submitted answer, but
-  withhold the explicit gold label from reflection and its readable history.
-- [ ] **Gold diagnosis with explanation** — add a reliable explanation of the
-  decisive evidence and the error.
-- [ ] **Solved examples or clinical guidelines** — supply reference material
-  during reflection and record its provenance.
-- [ ] **Stronger-model critique** — a stronger model critiques the case while
-  the MoE edits skills. Direct Qwen3.8 skill editing above is a different condition.
-- [ ] **Process and cost feedback** — assess tool use, unsupported claims,
-  redundant actions, tokens or latency separately from diagnosis accuracy.
 
 ## Getting Started
 

@@ -404,9 +404,12 @@ its training artifact audit: 85 published updates, 158 validated no-change
 decisions and 7 rejected reflections, retaining library v85. Durable
 archives were verified against 36,229 audited file hashes. Recorded initial
 feedback for all 250 cases, 1,265 case-reading responses and 30 history responses
-passed the correctness-only feedback check. Its two-seed holdout evaluation is
-in progress; no 250-case accuracy result is reported yet. The gold continuation
-is queued behind that evaluation. At case 250, each distinct library is evaluated on the
+passed the correctness-only feedback check. At case 250, holdout seed 0 has
+completed and passed audit: **79.50% (318/400)**, with 398 completed sessions
+and two error sessions counted as incorrect. Seed 1 is pending, so no two-seed
+mean or completed 250-case condition comparison is reported yet. The gold
+continuation is queued behind that evaluation. This partial result does not
+change the fixed evaluation schedule or training conditions. At case 250, each distinct library is evaluated on the
 same 400 holdouts with seeds 0 and 1. The local work window is budgeted at 7–8
 hours, not a completion guarantee; safe checkpoints preserve incomplete work.
 No 500- or 1,000-case extension is scheduled within this window. Those remain

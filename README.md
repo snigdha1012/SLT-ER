@@ -14,20 +14,13 @@ scripts, reference materials, templates, and other resources the agent accesses
 as needed. See the [Agent Skills overview](https://agentskills.io/home) and
 [DeepSeek Harness skill support](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill).
 
-**In this project, we study learning through skill updates.** Starting with an
-empty library, the agent writes and revises clinical instructions based on
-completed cases and feedback. The same clinical agent carries these skills
-forward to each new patient, while keeping patient conversations separate.
-During reflection, it can also review allowed logs from earlier training cases.
-A revision creates a new skill-library version; deciding not to revise keeps
-the existing version.
+In this project, the agent starts with an empty skill library and revises it
+from completed cases and feedback. It carries those skills to each new patient,
+while keeping patient conversations separate.
 
-The main experiments ask **which feedback helps the agent learn useful skills**
-and **whether a stronger model can write better skills for the same diagnosis
-agent**. We also run two baselines: diagnosis without learned skills across
-several models, and a separate **case knowledge base** that accumulates training
-case summaries and retrieves them through a search tool. The latter does not
-create or update skills.
+We compare **different feedback** and **different skill-update models**, alongside
+two baselines: diagnosis without learned skills, and retrieval from a knowledge
+base of accumulated training cases.
 
 [Model baselines](#model-baselines-without-skill-learning) ·
 [Feedback conditions](#feedback-conditions) ·
@@ -35,49 +28,13 @@ create or update skills.
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
 [Run experiments](#getting-started)
 
-## Experiment
-
-The agent loop connects two activities: gathering evidence to diagnose the
-current patient, then learning from that completed case. Updated skills return
-to the diagnosis stage when the agent sees the next patient.
-
-- **Data:** MIMIC-CDM 1.1, covering appendicitis, cholecystitis, diverticulitis and
-  pancreatitis. All current arms use the [saved patient split](splits/README.md)
-  and training order, with **400 fixed holdout patients**, one admission per
-  patient and no overlap with training. The saved training pool has 1,000 patients.
-- **Diagnose:** read the history, consult relevant skills, choose a clinical
-  tool, and inspect its returned findings. The agent uses those findings to
-  decide which skill or tool to use next, repeating until it submits a diagnosis
-  and proposed treatment or reaches its budget.
-  DeepSeek Harness runs the loop and records the model messages and tool calls.
-  Holdout sessions receive no evaluator feedback.
-- **Learn and carry forward:** start with an empty skill library. After each training
-  diagnosis, score the answer and let the reflection agent review the trajectory
-  and decide whether to update skills. Proposed edits must pass format, capacity
-  and Harness-loading checks; the agent can repair and resubmit rejected proposals
-  within its budget. These checks do not validate medical correctness. Save the
-  resulting library so the clinical agent can use what it has learned when
-  diagnosing the next patient. Cases are sequential, and unchanged skill content
-  retains its existing version.
-- **Evaluate what the loop has learned:** freeze the skill library at a checkpoint
-  and run the diagnosis stage on all 400 holdouts with inference seeds **0 and 1**.
-  The agent still selects skills and calls clinical tools, but the learning stage
-  is disabled: no holdout feedback or skill updates are allowed.
-  Identical libraries reuse evaluations. Holdout errors never guide skill edits.
-- **Metric:** primary diagnosis accuracy under the [frozen scorer](src/clinical_skill_loop/evaluation/diagnosis.py).
-  Failed or incomplete sessions count as incorrect. Treatment quality is not
-  scored, and this is not the full upstream evaluator.
-
 ## Feedback Conditions
 
-We distinguish **what feedback the agent receives** from **which model updates
-its skills**. The top-level checklist lists feedback conditions; the sublists
-show the skill updater tested under each condition. In both updater settings,
-the same MoE clinical agent diagnoses patients and uses the resulting skills.
-
-A checked feedback condition has at least one completed experiment. A checked
-updater has a completed two-seed holdout evaluation at the stated checkpoint;
-this does not imply that all later checkpoints are complete.
+What feedback helps the agent learn useful skills from a completed case? We test
+the options below. The clinical agent can revise its own skills, or a stronger
+model, Qwen3.8-27B-FP8, can revise them on its behalf. In either case, the clinical
+agent uses the resulting skills to diagnose the next patient. Here the clinical
+agent is Qwen3-30B-A3B-Instruct-2507-FP8, abbreviated as **MoE**.
 
 - [x] **Score + gold diagnosis + full trajectory** — reveal the correct diagnosis
   after the training answer; reflect on the trace and current skills.
@@ -102,10 +59,32 @@ this does not imply that all later checkpoints are complete.
 - [ ] **Process and cost feedback** — assess tool use, unsupported claims,
   redundant actions, tokens or latency separately from diagnosis accuracy.
 
-The first condition supplies both a binary score and the correct diagnosis.
-Reflection can inspect the completed trajectory and current skills, and optionally
-review earlier training logs. The score is **1 for a correct primary diagnosis
-and 0 otherwise**; treatment quality is not scored.
+## Experiment
+
+- **Data:** MIMIC-CDM 1.1 covers appendicitis, cholecystitis, diverticulitis and
+  pancreatitis. The [fixed split](splits/README.md) contains an ordered pool of
+  1,000 training patients and **400 holdout patients**, with one admission per
+  patient and no patient overlap.
+- **Diagnose:** read the history, consult relevant skills, request clinical
+  observations through tools, and decide what to do next. DeepSeek Harness runs
+  this agent loop until the agent submits a diagnosis and proposed treatment or
+  reaches its budget, recording all model messages and tool calls.
+- **Learn:** after scoring each training answer, review the full trajectory,
+  feedback and current skills; earlier training logs are available for optional
+  review. Proposed edits must pass format, capacity and Harness-loading checks,
+  with opportunities to repair and resubmit within the budget. These checks do
+  not validate medical correctness.
+- **Carry forward:** the agent uses the resulting skills on the next patient.
+  Training is sequential: each case waits for the previous update decision.
+  Changed content creates a new library version; no change retains the old one.
+- **Evaluate:** freeze a library and run the diagnosis loop on all 400 holdouts
+  with inference seeds **0 and 1**. The agent can use skills and clinical tools,
+  but receives no feedback and cannot update skills. Identical libraries reuse
+  evaluations; holdout errors never guide skill edits.
+- **Score:** **1 for a correct primary diagnosis, 0 otherwise**, using the
+  [fixed scorer](src/clinical_skill_loop/evaluation/diagnosis.py). Failed or
+  incomplete sessions count as incorrect. Treatment quality is not scored;
+  this is not the full upstream evaluator.
 
 ## Results
 
@@ -123,11 +102,9 @@ cases**. Accuracy is the mean of inference seeds 0 and 1.
 | [Gemma4-12B-IT](https://huggingface.co/google/gemma-4-12B-it) | 74.50% | On |
 | [Qwen3-30B-A3B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507-FP8) | 80.50% | Off |
 
-The later MoE empty-skill repeat scored **80.750%** (82.00% / 79.50%); it is the
-reference in the current skill-learning tables below. The original 80.50% and
-this repeat are separate runs, not conflicting scores for the same evaluation.
-See [baseline details](results/baselines.md) and
-[repeat provenance](results/stronger-editor.md) for the evaluation context.
+The current skill-learning comparisons use a later MoE empty-skill repeat:
+**80.750%** (82.00% / 79.50%). This and the original 80.50% are separate runs.
+See [baseline details](results/baselines.md) and [repeat provenance](results/stronger-editor.md).
 
 ### Skill-learning setup
 
@@ -146,20 +123,15 @@ these comparisons.
 
 ### MoE feedback comparison
 
-This comparison changes the feedback in the learning stage of the loop. Both
-arms use MoE for diagnosis and skill updates, retaining the model's own answer
-and full clinical trajectory. **MoE + GT** additionally supplies the
-correct diagnosis; **correctness-only** supplies the binary correctness result
-without that explicit label. The reflection prompt describes the available
-feedback. Correctness-only is still supervised: positive feedback confirms the
-submitted answer.
+Both arms use MoE for diagnosis and skill updates. They receive their own answer,
+full trajectory and correctness score; **MoE + GT** also receives the correct
+diagnosis. Correctness-only still provides supervision: a positive score confirms
+the submitted answer.
 
-**How to read the tables:** “Training cases” is the number of cases processed
-before freezing the skill library, not the evaluation sample size. Each seed evaluates
-that same frozen library on all 400 holdout patients; seeds 0 and 1 are two
-inference runs, not two independently trained libraries. “Mean” is the average
-of those two accuracies. For example, 250-case MoE + GT means 368/400 and
-365/400, averaging 91.625%. Pending seeds have no reported mean.
+**Reading the tables:** training cases count how many cases the agent learned
+from before the library was frozen. Each seed evaluates that library on the
+same 400 holdout patients. Mean accuracy averages the two seeds; pending seeds
+have no reported mean.
 
 | Training cases | Feedback | Seed 0 | Seed 1 | Mean accuracy |
 | ---: | --- | ---: | ---: | ---: |
@@ -169,36 +141,26 @@ of those two accuracies. For example, 250-case MoE + GT means 368/400 and
 | 250 | MoE + GT | 92.00% | 91.25% | **91.625%** |
 | 250 | MoE + correctness-only | 79.50% | 78.75% | **79.125%** |
 
-**The conditions are close at 100 cases, but diverge by 250.** Gold feedback
-improves by 5.750 percentage points; correctness-only declines by 7.250 points.
-At case 250, GT leads by **12.500 points** (50 more correct answers per seed).
-This supports a benefit of explicit gold feedback in these trajectories; it
-does not establish a general effect across independent learning runs. A paired
-patient bootstrap gives a descriptive 95% interval of **+9.125 to +16.000 points**
-for the case-250 gap, conditional on the learned libraries.
+**The conditions are close at 100 cases but diverge by 250.** Gold feedback rises
+5.750 percentage points; correctness-only falls 7.250 points. The case-250 gap is
+**12.500 points**, or 50 more correct answers per seed with gold feedback.
 
-Both arms resumed their own case-100 library without replay, restarting a
-seed-1 model service. Training, all four case-250 evaluations and durable
-archives passed audits. See [feedback results and provenance](results/feedback.md)
-for skill versions, failures, token/budget settings, timings and audit scope.
+Most of the gold arm's improvement comes from pancreatitis: correct answers rise
+from 57 / 59 to 85 / 81, out of 95 patients per seed. This contributes 50 net
+additional correct answers across both seeds, while the overall gain is 46.
+The improvement is therefore not uniform across diagnoses.
 
-The gold arm's improvement is concentrated in **pancreatitis**: correct answers
-rise from 57 / 59 to 85 / 81 across the two seeds, **out of 95 patients per
-seed**. This contributes 50 net additional
-correct answers, while the overall gain is 46. A review rescored all 1,600 answers
-at the 100/250 checkpoints and reproduced the totals. The reported checks found
-no explicit gold-answer exposure to the diagnosis sessions. The
-[class breakdown and log review](results/feedback.md#matched-feedback-comparison-at-250-cases)
-explain the evidence and its limits; they do not establish that the generated
-clinical rules are sound or identify a single skill as the cause.
+Training and evaluations passed artifact audits. A review rescored all 1,600
+gold-arm answers at cases 100/250 and found no explicit gold-answer exposure in
+diagnosis inputs. These results describe one learning trajectory per condition;
+they do not establish general clinical improvement. See [feedback results](results/feedback.md)
+for class breakdowns, uncertainty estimates, failures, timing and audit scope.
 
 ### Stronger model for skill updates
 
-This comparison changes who updates skills in the learning stage of the loop.
-The MoE diagnoses cases in both conditions. After each training answer, either
-the MoE itself or Qwen3.8-27B-FP8 reviews the score, gold diagnosis, full trajectory
-and current skills, then decides whether to revise the skill library. The MoE
-uses the resulting skills when it diagnoses the next patient.
+This changes the skill-update stage of the loop: either the MoE itself or
+Qwen3.8-27B-FP8 reviews the same type of feedback and revises skills. The MoE
+continues to diagnose patients using the resulting skills in both conditions.
 
 | Skill-update model | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -217,27 +179,22 @@ across independent replicas. Hardware and request scheduling differ. Training
 allocations, timing, and the transfer after case 114 are documented in the
 [stronger-editor results](results/stronger-editor.md).
 
-A log review confirmed that all 400 case-250 seed-0 sessions used only the frozen
-seven-skill v58 library and had no case-search tool. It also found **255 rejected
-unknown-tool calls across 194 cases**, mostly skill names mistakenly called as
-tools. These are call counts, not failed-session counts; the final score is
-354/400, including one incomplete session counted as incorrect. See the
-[tool-call diagnosis](results/stronger-editor.md#case-250-tool-call-review).
+Case-250 seed 0 used only its frozen seven-skill library, with no case-search
+tool. It had **255 rejected unknown-tool calls across 194 cases**, mostly skill
+names called as tools. These are not failed-session counts; the one incomplete
+session is included as incorrect. See the [tool-call review](results/stronger-editor.md#case-250-tool-call-review).
 
 ### Case knowledge base: retrieval baseline
 
 This baseline keeps the diagnosis agent loop but replaces skill updates with
-**case accumulation and retrieval**. The same MoE diagnoses each training case,
-receives its score and gold diagnosis,
-and summarizes the trajectory into a clinical pattern, test-ordering advice and
-diagnostic advice. The summaries are appended to a case knowledge base.
+**case accumulation and retrieval**. After each training case, the MoE uses its
+score, gold diagnosis and trajectory to summarize a clinical pattern,
+test-ordering advice and diagnostic advice into a case knowledge base.
 
-On subsequent cases, a `search_experience` tool retrieves up to ten relevant
-training summaries. The agent uses the accumulated case knowledge base for each
-new patient, with the same clinical tools and no learned skills. Patient
-conversations are separate. The knowledge base is frozen for
-holdout evaluation; holdout cases never enter it. The mechanism is adapted from
-[DxEvolve](https://github.com/yhao-wang/DxEvolve).
+For later patients, `search_experience` retrieves up to ten relevant training
+summaries. The agent has the same clinical tools and no learned skills. The
+knowledge base is frozen for holdouts, which never enter it. This mechanism is
+adapted from [DxEvolve](https://github.com/yhao-wang/DxEvolve).
 
 | Training cases accumulated | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | ---: | ---: | ---: | ---: | --- |
@@ -250,22 +207,17 @@ skills are capped at 12 files / 32,000 bytes, while retrieval searches all saved
 training summaries. Prompts, update procedures and capacity differ. Increasing
 the case collection from 100 to 200 did not improve measured accuracy.
 
-All 1,600 holdout sessions retained empty skills; all retrieved text matched the
-corresponding training-only snapshot. The inherited `skill` tool was still visible,
-but its 14 attempted calls all failed and returned no skill content. Together with
-the stronger-editor review, checks covered 2,000 distinct sessions and found no
-cross-use of skills or case collections. See [baseline protocol, timing and checks](results/experience.md).
-
-The 100/200-case evaluations are complete; the planned 400/800-case checkpoints
-have not started. See the detailed report for continuation requirements.
+All 1,600 holdout sessions retained empty skills and used training-only retrieval.
+The inherited `skill` tool received 14 calls, all rejected without returning skill
+content. Checks found no cross-use of skills or case collections. Planned
+400/800-case checkpoints have not started. See [protocol, timing and checks](results/experience.md).
 
 ### Retrospective checkpoints in progress
 
-Both 250-case arms completed before these evaluations began. Saved libraries
-are evaluated directly; no training is repeated. The 50/150 cutoffs were added
-after the 100-case results were seen, so they describe learning curves rather
-than independently confirming a best checkpoint. Each completed entry below
-has passed artifact audit and durable archive verification.
+These evaluations use saved libraries without repeating training. The 50/150
+cutoffs were added after the 100-case results were seen; they describe learning
+curves, not independent confirmation of a best checkpoint. Completed entries
+passed artifact audits and archive verification.
 
 | Feedback | Training cases | Seed 0 | Seed 1 | Mean accuracy |
 | --- | ---: | ---: | ---: | ---: |
@@ -274,8 +226,7 @@ has passed artifact audit and durable archive verification.
 | Correctness-only | 150 | Pending | Pending | Pending |
 | MoE + GT | 150 | Pending | Pending | Pending |
 
-See [detailed feedback results](results/feedback.md) for denominators and failed
-session counts and the evaluation schedule.
+See [detailed feedback results](results/feedback.md) for failure counts and the schedule.
 
 ### Interpretation limits
 

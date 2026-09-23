@@ -177,7 +177,7 @@ Audited retrospective evaluations so far (pending entries are not results):
 | Correctness-only | 50 | 86.50% (346/400) | 84.75% (339/400) | **85.625%** |
 | Gold diagnosis | 50 | 83.50% (334/400) | 84.00% (336/400) | **83.750%** |
 | Correctness-only | 150 | 81.00% (324/400) | 82.00% (328/400) | **81.500%** |
-| Gold diagnosis | 150 | Pending | Pending | Pending |
+| Gold diagnosis | 150 | 91.00% (364/400) | Pending | Pending |
 
 The correctness-only case-50 seed-0 run had 395 completed sessions, two errors
 and three incomplete sessions; seed 1 had 396 completed sessions, three errors
@@ -195,3 +195,7 @@ sessions and one incomplete session. All failures count as incorrect. The mean
 is 81.500%, down 4.875 percentage points from this arm's case-100 mean. Its decline
 is already visible at case 150, before the 79.125% case-250 result. These are
 retrospective measurements of one trajectory, not independent learning runs.
+
+Gold-feedback case-150 seed 0 used the saved v44 library, scored 364/400
+(91.00%) with all 400 sessions completed, and passed artifact audit and durable
+archive verification. Seed 1 remains pending; no two-seed mean is reported yet.

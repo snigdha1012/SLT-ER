@@ -273,7 +273,7 @@ passed artifact audits and archive verification.
 | Training cases | Gold diagnosis feedback | Correctness-only |
 | ---: | ---: | ---: |
 | 50 | **[83.750%](results/skills/self-update-gold/v19)**<br>83.50% / 84.00% | **[85.625%](results/skills/self-update-correctness-only/v22)**<br>86.50% / 84.75% |
-| 150 | Pending | **[81.500%](results/skills/self-update-correctness-only/v48)**<br>81.00% / 82.00% |
+| 150 | Pending<br>[91.00%](results/feedback.md#additional-checkpoints-at-50-and-150-cases) / Pending | **[81.500%](results/skills/self-update-correctness-only/v48)**<br>81.00% / 82.00% |
 
 Cells show **mean accuracy**, then seed 0 / seed 1, as above. Completed means
 link to their evaluated skill libraries; Pending entries are not results.

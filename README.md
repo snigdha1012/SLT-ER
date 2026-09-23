@@ -7,7 +7,18 @@ on the next case → repeat.**
 
 Each case starts a fresh session. The persistent memory is either a library of
 Markdown skills or, in a separate experiment, searchable summaries of earlier
-training cases. Previous conversations are not carried into the next session.
+training cases. Previous conversations are not carried into the next diagnosis
+session; skill reflection can separately consult the allowed completed training
+logs through its evidence tools.
+
+We compare three questions:
+
+- **Feedback:** does supplying the gold diagnosis help more than correctness alone?
+- **Updater:** does a stronger model write better skills for the same diagnosis agent?
+- **Memory:** do searchable case summaries help more than reusable skills?
+
+These are separate comparisons; a change in memory format is not a test of
+feedback alone. Here, “training” means this memory-update loop, not weight updates.
 
 **Status:** the MoE gold-feedback versus correctness-only comparison is complete
 and audited at 100 and 250 training cases. Retrospective evaluations at 50 and
@@ -29,8 +40,9 @@ case-250 evaluation has one completed seed; its second seed is pending.
   then submit a diagnosis and proposed treatment. Feedback is provided only
   after a training answer; holdout sessions receive no evaluator feedback.
 - **Learning:** start each condition with empty memory. Process training cases
-  sequentially. Skill edits must pass validation before publication; unchanged
-  content retains its version. Every intermediate skill library is saved.
+  sequentially. Skill edits must pass format, capacity and Harness-loading
+  checks before publication; these checks do not validate medical correctness.
+  Unchanged content retains its version. Every intermediate library is saved.
 - **Evaluation:** freeze the memory at a checkpoint and evaluate all 400 holdouts
   with inference seeds **0 and 1**. No memory updates occur during evaluation.
   Identical libraries reuse evaluations. Holdout errors never guide skill edits.
@@ -61,6 +73,13 @@ correct diagnosis; **correctness-only** supplies the binary correctness result
 without that explicit label. The reflection prompt describes the available
 feedback. Correctness-only is still supervised: positive feedback confirms the
 submitted answer.
+
+**How to read the tables:** “Training cases” is the number of cases processed
+before freezing memory, not the evaluation sample size. Each seed evaluates
+that same frozen memory on all 400 holdout patients; seeds 0 and 1 are two
+inference runs, not two independently trained libraries. “Mean” is the average
+of those two accuracies. For example, 250-case MoE + GT means 368/400 and
+365/400, averaging 91.625%. Pending seeds have no reported mean.
 
 | Training cases | Feedback | Seed 0 | Seed 1 | Mean accuracy |
 | ---: | --- | ---: | ---: | ---: |
@@ -233,6 +252,10 @@ python3.12 -m venv .venv-harness
    [timer](scripts/experiments/time_run.py) while the run is live; afterward, use
    [audit script](scripts/evaluation/audit.py) and
    [report script](scripts/evaluation/report.py) to verify and summarize it.
+4. For sequential learning and checkpoint evaluation, follow the
+   [skill-learning commands](configs/README.md#sequential-skill-learning),
+   [independent update-model configuration](configs/README.md#independent-skill-update-model),
+   or [experience-search commands](configs/experience/README.md), depending on the condition.
 
 Clinical source data, weights, case-level traces, planning notes, and detailed experiment reports
 are **not included in this repository**.

@@ -386,10 +386,23 @@ python scripts/evaluation/verify_score_only_feedback.py /path/to/run --limit 100
 Use `--recorded-root /original/run/path` when checking a relocated copy. This
 feedback checker complements the full learning/evaluation artifact audits;
 it does not itself verify the split or holdout snapshots. Clinical traces,
-generated skills and detailed reports remain local. The continuation to 250
-cases resumes this trajectory without replaying cases; the 100-case library
-and evaluation records are preserved. Extension decisions use available time
-and operational checks, not holdout errors or accuracy.
+generated skills and detailed reports remain local. The next planned comparison extends **both the correctness-only and the
+64K-from-case-one gold-feedback MoE runs to 250 training cases**. Each arm resumes
+its own saved case-100 trajectory in the same case order; neither replays cases
+nor inherits the other arm's skills. Both restart a seed-1 training service after
+their case-100 evaluations. Contexts, output/step/time budgets, model revision,
+thinking mode and skill limits remain fixed. The gold arm uses its original
+frozen source checkout so that resume checks preserve its recorded behavior.
+
+The correctness-only continuation is running; the gold continuation is queued
+behind its evaluation. At case 250, each distinct library is evaluated on the
+same 400 holdouts with seeds 0 and 1. The local work window is budgeted at 7–8
+hours, not a completion guarantee; safe checkpoints preserve incomplete work.
+No 500- or 1,000-case extension is scheduled within this window. Those remain
+predefined evaluation cutoffs for future continuation. The 100-case libraries
+and evaluation records are preserved. Cutoffs and scheduling use runtime and
+operational checks, not holdout errors or accuracy. The historical gold run,
+whose first 100 reflections used 16K, is separate from this matched comparison.
 
 ## Getting Started
 

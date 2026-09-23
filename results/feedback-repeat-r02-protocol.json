@@ -1,0 +1,53 @@
+{
+  "replicate": 2,
+  "train_engine_seed": 2,
+  "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "model_revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+  "feedback_conditions": [
+    "score-gold-trajectory",
+    "score-only-trajectory"
+  ],
+  "initial_library": "empty independently for each arm; no parent run or imported skills",
+  "training_cases": 250,
+  "split": "splits/train1000-holdout400-seed42.json",
+  "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+  "training_order": "same saved first 250 as replicate 1; not shuffled",
+  "checkpoints": [
+    50,
+    100,
+    150,
+    250
+  ],
+  "evaluation_seeds": [
+    0,
+    1
+  ],
+  "evaluation_cases_per_seed": 400,
+  "evaluation_order": [
+    100,
+    250,
+    50,
+    150
+  ],
+  "diagnosis_context_tokens": 16384,
+  "reflection_context_tokens": 65536,
+  "max_output_tokens": 4096,
+  "max_steps": 20,
+  "timeout_seconds": 900,
+  "max_skills": 12,
+  "max_skill_bytes": 32000,
+  "thinking": "off",
+  "restart_boundary": "Fresh seed-2 engine before case 101 in each arm, matching replicate 1 restart boundary; completed cases never replayed",
+  "hardware": "one A100 40GB, TP1, one session at a time",
+  "storage": "runtime on node-local /tmp, incremental verified archives on /scratch",
+  "run_names": {
+    "gold": "moe-feedback-gold-r02-trainseed2-ctx64k",
+    "correctness-only": "moe-feedback-correctness-only-r02-trainseed2-ctx64k"
+  },
+  "limitations": [
+    "Two trajectories per condition after completion; inference seeds are not learning replications.",
+    "Fixed training order tests generation/update variability, not order sensitivity.",
+    "New allocation may be needed for all 16 holdout evaluations; never reduce budgets or denominator to meet deadline."
+  ]
+}

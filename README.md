@@ -293,7 +293,9 @@ Costs, prompts and knowledge capacity differ across methods.
 
 ### Interpretation limits
 
-Each condition has **one learning trajectory**. Two inference seeds use the
+The results above describe **one completed learning trajectory per condition (R01)**.
+A [second independent repetition (R02)](results/feedback-replications.md) has started
+from empty skills with training seed 2; its results are pending. Two inference seeds use the
 same 400 patients, not 800 independent patients or two learning replications.
 More training does not guarantee improvement. Reusing holdouts for multiple
 checkpoints limits claims about the best checkpoint. Audits verify recorded

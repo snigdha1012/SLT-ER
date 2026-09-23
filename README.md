@@ -5,8 +5,10 @@ diagnose a patient, learn from feedback, and apply what it learned to the next
 patient. DeepSeek Harness runs the agent; **skills** carry its learning forward
 while its model weights stay fixed.
 
-**Diagnose a case → receive feedback → review the full trajectory → decide whether
-to update skills → carry those skills forward to the next patient → repeat.**
+> **The agent loop**
+>
+> Diagnose → receive feedback → reflect → update skills when needed →
+> apply those skills to the next patient → repeat.
 
 **A skill is a reusable package that gives an agent specialized knowledge and
 procedures for carrying out a task.** It contains instructions and can include
@@ -30,32 +32,43 @@ base of accumulated training cases.
 
 ## Feedback Conditions
 
-What feedback helps the agent learn useful skills from a completed case? We test
-the options below. The clinical agent can revise its own skills, or a stronger
-model, Qwen3.8-27B-FP8, can revise them on its behalf. In either case, the clinical
-agent uses the resulting skills to diagnose the next patient. Here the clinical
-agent is Qwen3-30B-A3B-Instruct-2507-FP8, abbreviated as **MoE**.
+After each training case, the agent receives feedback and decides whether to revise
+its skills. We test two ways to make that update:
 
-- [x] **Score + gold diagnosis + full trajectory** — reveal the correct diagnosis
-  after the training answer; reflect on the trace and current skills.
-  - [x] **Self-update:** the MoE clinical agent reviews its own case and updates
-    its skills. Two-seed evaluations are complete at 100 and 250 training cases.
-  - [x] **Stronger-model update:** Qwen3.8-27B-FP8 reviews the case and directly
-    revises skills for the MoE clinical agent. Both seeds are complete at 100
-    training cases; the 250-case evaluation still needs seed 1.
-- [x] **Correct/incorrect only** — retain the trace and submitted answer, but
-  withhold the explicit gold label from reflection and its readable history.
-  - [x] **Self-update:** the MoE clinical agent updates its own skills. Two-seed
-    evaluations are complete at 100 and 250 training cases.
-  - [ ] **Stronger-model update:** Qwen3.8-27B-FP8 updates the skills using only
-    this feedback. This combination has not been tested.
-- [ ] **Gold diagnosis with explanation** — add a reliable explanation of the
-  decisive evidence and the error.
+| Who updates the skills? | What happens? |
+| --- | --- |
+| **Self-update** | The clinical agent, Qwen3-30B-A3B-Instruct-2507-FP8 (**MoE**), reviews its own case and revises its skills. |
+| **Stronger-model update** | Qwen3.8-27B-FP8 reviews the case and revises skills for the same MoE clinical agent. |
+
+### Feedback tested so far
+
+- [x] **Score + gold diagnosis + full trajectory**
+
+  After the answer is submitted, provide its score, the correct diagnosis and
+  all actions and observations. Reflection also has access to the current skills.
+
+  - [x] **Self-update:** both evaluation seeds complete at 100 and 250 training cases.
+  - [x] **Stronger-model update:** both seeds complete at 100 cases; seed 1 pending at 250.
+
+- [x] **Correct/incorrect only**
+
+  Keep the submitted answer and trajectory, but withhold the explicit gold
+  diagnosis from reflection and its readable history.
+
+  - [x] **Self-update:** both evaluation seeds complete at 100 and 250 training cases.
+  - [ ] **Stronger-model update:** not tested.
+
+### Additional feedback to test
+
+- [ ] **Gold diagnosis with explanation** — explain the decisive evidence and
+  the error, where a reliable explanation is available.
+
 - [ ] **Solved examples or clinical guidelines** — supply reference material
   during reflection and record its provenance.
-- [ ] **Stronger-model critique** — a stronger model supplies a critique as
-  additional feedback; the MoE still writes the skill changes. This differs
-  from the completed experiment where Qwen3.8 directly edits the skills.
+
+- [ ] **Stronger-model critique** — a stronger model supplies a critique;
+  the MoE writes the skill changes. This differs from direct stronger-model editing.
+
 - [ ] **Process and cost feedback** — assess tool use, unsupported claims,
   redundant actions, tokens or latency separately from diagnosis accuracy.
 
@@ -65,22 +78,27 @@ agent is Qwen3-30B-A3B-Instruct-2507-FP8, abbreviated as **MoE**.
   pancreatitis. The [fixed split](splits/README.md) contains an ordered pool of
   1,000 training patients and **400 holdout patients**, with one admission per
   patient and no patient overlap.
+
 - **Diagnose:** read the history, consult relevant skills, request clinical
   observations through tools, and decide what to do next. DeepSeek Harness runs
   this agent loop until the agent submits a diagnosis and proposed treatment or
   reaches its budget, recording all model messages and tool calls.
+
 - **Learn:** after scoring each training answer, review the full trajectory,
   feedback and current skills; earlier training logs are available for optional
   review. Proposed edits must pass format, capacity and Harness-loading checks,
   with opportunities to repair and resubmit within the budget. These checks do
   not validate medical correctness.
+
 - **Carry forward:** the agent uses the resulting skills on the next patient.
   Training is sequential: each case waits for the previous update decision.
   Changed content creates a new library version; no change retains the old one.
+
 - **Evaluate:** freeze a library and run the diagnosis loop on all 400 holdouts
   with inference seeds **0 and 1**. The agent can use skills and clinical tools,
   but receives no feedback and cannot update skills. Identical libraries reuse
   evaluations; holdout errors never guide skill edits.
+
 - **Score:** **1 for a correct primary diagnosis, 0 otherwise**, using the
   [fixed scorer](src/clinical_skill_loop/evaluation/diagnosis.py). Failed or
   incomplete sessions count as incorrect. Treatment quality is not scored;
@@ -108,13 +126,17 @@ See [baseline details](results/baselines.md) and [repeat provenance](results/str
 
 ### Skill-learning setup
 
-In the tables below, **MoE** means `Qwen3-30B-A3B-Instruct-2507-FP8`, which
-performs diagnosis in every learning condition. **GT** means the explicit gold
-diagnosis name supplied after a training answer. All current skill-learning
-arms use **64K reflection context from case one**, 16K diagnosis context,
-4,096 output tokens per call, 20 steps and 900 seconds per session, and at most
-12 skills / 32,000 UTF-8 bytes. MoE thinking is off; the Qwen3.8 editor uses its
-recorded `low` reasoning setting.
+**MoE** is the clinical diagnosis model defined above. **GT** means the gold
+(correct) diagnosis supplied after a training answer.
+
+| Setting | Current skill-learning experiments |
+| --- | --- |
+| Diagnosis context | 16K tokens |
+| Reflection context | 64K tokens from the first case |
+| Per-call output limit | 4,096 tokens |
+| Per-session limits | 20 steps; 900 seconds |
+| Skill-library capacity | 12 skills; 32,000 UTF-8 bytes |
+| Thinking | MoE: off; Qwen3.8 editor: recorded `low` reasoning setting |
 
 **“MoE + GT” below always means the new 64K-from-case-one trajectory.** The older
 run that used 16K for its first 100 reflections is retained only in
@@ -141,7 +163,9 @@ have no reported mean.
 | 250 | MoE + GT | 92.00% | 91.25% | **91.625%** |
 | 250 | MoE + correctness-only | 79.50% | 78.75% | **79.125%** |
 
-**The conditions are close at 100 cases but diverge by 250.** Gold feedback rises
+**Finding: the conditions are close at 100 cases but diverge by 250.**
+
+Gold feedback rises
 5.750 percentage points; correctness-only falls 7.250 points. The case-250 gap is
 **12.500 points**, or 50 more correct answers per seed with gold feedback.
 
@@ -150,11 +174,16 @@ from 57 / 59 to 85 / 81, out of 95 patients per seed. This contributes 50 net
 additional correct answers across both seeds, while the overall gain is 46.
 The improvement is therefore not uniform across diagnoses.
 
+<details>
+<summary>Audit and class-level analysis</summary>
+
 Training and evaluations passed artifact audits. A review rescored all 1,600
 gold-arm answers at cases 100/250 and found no explicit gold-answer exposure in
 diagnosis inputs. These results describe one learning trajectory per condition;
 they do not establish general clinical improvement. See [feedback results](results/feedback.md)
 for class breakdowns, uncertainty estimates, failures, timing and audit scope.
+
+</details>
 
 ### Stronger model for skill updates
 
@@ -169,8 +198,9 @@ continues to diagnose patients using the resulting skills in both conditions.
 | MoE | 250 | 92.00% | 91.25% | **91.625%** | 1 A100 |
 | Qwen3.8-27B-FP8 | 250 | 88.50% | Pending | Pending | 3 A6000s (seed 0) |
 
-At 100 cases, the stronger updater leads by **4.375 percentage points**. Its
-250-case evaluation still needs seed 1, so the longer-run comparison is incomplete.
+**Finding: the stronger updater leads by 4.375 percentage points at 100 cases.**
+
+Its 250-case evaluation still needs seed 1, so the longer-run comparison is incomplete.
 The Qwen3.8 diagnosis-only baseline above is a different experiment: here Qwen3.8
 only updates skills, and the MoE still answers the holdout cases.
 
@@ -179,10 +209,15 @@ across independent replicas. Hardware and request scheduling differ. Training
 allocations, timing, and the transfer after case 114 are documented in the
 [stronger-editor results](results/stronger-editor.md).
 
+<details>
+<summary>Skill isolation and tool-call errors</summary>
+
 Case-250 seed 0 used only its frozen seven-skill library, with no case-search
 tool. It had **255 rejected unknown-tool calls across 194 cases**, mostly skill
 names called as tools. These are not failed-session counts; the one incomplete
 session is included as incorrect. See the [tool-call review](results/stronger-editor.md#case-250-tool-call-review).
+
+</details>
 
 ### Case knowledge base: retrieval baseline
 
@@ -207,10 +242,15 @@ skills are capped at 12 files / 32,000 bytes, while retrieval searches all saved
 training summaries. Prompts, update procedures and capacity differ. Increasing
 the case collection from 100 to 200 did not improve measured accuracy.
 
+<details>
+<summary>Retrieval checks and remaining checkpoints</summary>
+
 All 1,600 holdout sessions retained empty skills and used training-only retrieval.
 The inherited `skill` tool received 14 calls, all rejected without returning skill
 content. Checks found no cross-use of skills or case collections. Planned
 400/800-case checkpoints have not started. See [protocol, timing and checks](results/experience.md).
+
+</details>
 
 ### Retrospective checkpoints in progress
 
@@ -253,6 +293,9 @@ python3 -m venv .venv
 .venv/bin/clinical-loop --help
 ```
 
+<details>
+<summary>Optional: test the Harness and MCP integration</summary>
+
 The core tests use synthetic data. For tests that exercise the actual Harness
 and MCP processes, install the baseline extra in a separate environment:
 
@@ -261,6 +304,8 @@ python3.12 -m venv .venv-harness
 .venv-harness/bin/python -m pip install -e '.[baseline]'
 .venv-harness/bin/python -m unittest discover -s tests -v
 ```
+
+</details>
 
 ### Run clinical experiments
 

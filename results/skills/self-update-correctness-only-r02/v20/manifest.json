@@ -1,0 +1,18 @@
+{
+  "files": {
+    "classic-imaging-interpretation/SKILL.md": "4c2cc090ae596c49d08760ce80ae1e94b13501f9d713bed80a8d1ef4b40abc4a",
+    "clinical-diagnosis-when-imaging-unavailable/SKILL.md": "c9665bb80284e7b00b82acb1df601ee8a285aad868217c34a636fe28bbaa7112",
+    "imaging-confirmation-over-clinical-suspicion/SKILL.md": "dfe85461fdd38066569817c04d1a73c22fbdb80d417ff95dbcd83dc0a44a360c",
+    "imaging-finding-interpretation/SKILL.md": "003a7c3c25a2c7b648da7fee5f88549cfa060d2f1eadb7caef57fec9eb194587",
+    "imaging-interpretation-abscess/SKILL.md": "3d8a08f257e9746f8f62309a8b74e86eb7e2075cbc47018fab9dfef5e35174af",
+    "imaging-interpretation-integration-validation/SKILL.md": "3cff920aa78117f490845200d53688776e1d280b5661f1bedab8c574b89f1c42",
+    "imaging-interpretation-integration/SKILL.md": "37352bf116a29a111b8f9907a1502079398e21ca360786c13e3439e53969b0f5",
+    "imaging-unavailable-diagnosis-prevention/SKILL.md": "802b0c4be90f0335e86d04de53e8ee8ba96a1328dfac27d69225b2736931dc58",
+    "lab-test-name-correction-improvement/SKILL.md": "660686225393b6bdf921fa7fdf81b6dd16935224c637373243dc9445c98d6d28",
+    "lab-test-name-correction/SKILL.md": "5c9d99b7ce4e5013dfa5b35c67e0e9aa3cba7818017a2f817f3af5f679ab9c1b",
+    "lab-value-validation-for-etiologic-diagnosis/SKILL.md": "daa4548fda97f289bf33032c6b2d954b93490b90bc531ae9b8efb00816d8200e",
+    "lesion-characterization-first/SKILL.md": "97dd3eedb9c6dc224d08f503fc6e6ec1184386d10bbda9ab586dec3ae2aa12ad"
+  },
+  "schema_version": 1,
+  "tree_sha256": "edd4c6830687b10c4218ddc941b530db063ffd40226b55955296b7972fd9c514"
+}

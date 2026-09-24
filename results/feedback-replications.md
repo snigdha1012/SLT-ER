@@ -2,59 +2,124 @@
 
 [Back to results](../README.md#feedback-comparison)
 
-## Purpose and status
+## Completed experiment
 
-R01 is complete: two feedback conditions, 250 sequential training cases per
-condition, and two-seed evaluations at 50/100/150/250 cases. R02 was launched
-on 2026-09-23 from two independent empty libraries. It is a new learning
-trajectory per condition, not another evaluation of R01 skills. R02 evaluation
-is in progress; the main result tables currently show R01 only.
+**R01 and R02 are complete.** Each repetition trained two independent,
+initially empty skill libraries through the same 250 cases: gold-diagnosis
+feedback and correctness-only feedback. Each saved 50/100/150/250-case library
+was evaluated on the same 400 holdout patients with inference seeds 0 and 1.
+R02 ran on 2026-09-23–24 with training engine seed 2; R01 used seed 1.
+These are two learning trajectories per condition, not additional inference
+seeds for the same learned library.
 
-## R02 progress
+All 16 R02 evaluations passed artifact and durable-archive verification.
+The [final audit record](feedback-repeat-r02-audit.json) covers both 250-case
+training runs, patient separation and order, empty starting libraries,
+model/context/budget settings, unchanged evaluated skills, and all 6,400
+holdout sessions. The [aggregate data](feedback-replications-data.json) contain
+all 32 R01/R02 evaluations, per-class counts, failures, timing and audit hashes.
+These repeated sessions do not represent 6,400 or 12,800 independent patients.
 
-Gold-feedback training is complete at 250 cases and passed the learning audit
-and durable archive verification (33,969 verified files). It produced 47 skill
-updates, 202 validated no-change decisions and one rejected reflection. Recorded
-case-processing time totals 7,565.117 seconds, excluding serving startup and audits.
-Correctness-only training is also complete at 250 cases and passed learning and
-durable archive audits. It produced 91 updates, 148 validated no-change decisions
-and 11 rejected reflections, with 7,483.082 seconds of recorded case processing.
-The feedback-isolation check covered all 250 initial reflection messages and
-all successful case/history tool responses. Eight of the 16 R02 holdout evaluations have passed artifact and durable-copy
-audits: the 100- and 250-case libraries from both conditions, each with inference
-seeds 0 and 1. The 50- and 150-case evaluations remain pending. Failed or
-incomplete sessions count as incorrect in every 400-case denominator.
+## R02 results
 
-At 100 cases, GT seed 1 had one transport failure; correctness-only seeds 0/1
-had three/six step-budget failures. Both GT 250-case evaluations completed all
-400 sessions. Correctness-only at 250 cases had 25 token-limit terminations and
-one step-budget failure in seed 0, and 12 token-limit terminations in seed 1.
-These were retained, not retried or excluded.
+Click a mean or library to inspect the exact evaluated skills. Failed or
+incomplete sessions remain in every 400-case denominator; no scored run was
+retried or selected for its accuracy.
 
-| Feedback | Training cases | Saved library | Seed 0 | Seed 1 | Mean accuracy |
+| Feedback | Training cases | Library | Seed 0 | Seed 1 | Mean accuracy |
 | --- | ---: | --- | ---: | ---: | ---: |
-| Gold diagnosis | 50 | v12 | Pending | Pending | Pending |
-| Gold diagnosis | 100 | [v21](skills/self-update-gold-r02/v21) | 90.00% | 89.00% | [89.500%](skills/self-update-gold-r02/v21) |
-| Gold diagnosis | 150 | v28 | Pending | Pending | Pending |
-| Gold diagnosis | 250 | [v47](skills/self-update-gold-r02/v47) | 86.50% | 87.50% | [87.000%](skills/self-update-gold-r02/v47) |
-| Correctness-only | 50 | v20 | Pending | Pending | Pending |
-| Correctness-only | 100 | [v40](skills/self-update-correctness-only-r02/v40) | 78.75% | 77.25% | [78.000%](skills/self-update-correctness-only-r02/v40) |
-| Correctness-only | 150 | v55 | Pending | Pending | Pending |
-| Correctness-only | 250 | [v91](skills/self-update-correctness-only-r02/v91) | 82.50% | 85.75% | [84.125%](skills/self-update-correctness-only-r02/v91) |
+| Gold diagnosis | 50 | [v12](skills/self-update-gold-r02/v12) | 344/400 (86.00%) | 347/400 (86.75%) | [86.375%](skills/self-update-gold-r02/v12) |
+| Gold diagnosis | 100 | [v21](skills/self-update-gold-r02/v21) | 360/400 (90.00%) | 356/400 (89.00%) | [89.500%](skills/self-update-gold-r02/v21) |
+| Gold diagnosis | 150 | [v28](skills/self-update-gold-r02/v28) | 359/400 (89.75%) | 358/400 (89.50%) | [89.625%](skills/self-update-gold-r02/v28) |
+| Gold diagnosis | 250 | [v47](skills/self-update-gold-r02/v47) | 346/400 (86.50%) | 350/400 (87.50%) | [87.000%](skills/self-update-gold-r02/v47) |
+| Correctness-only | 50 | [v20](skills/self-update-correctness-only-r02/v20) | 298/400 (74.50%) | 306/400 (76.50%) | [75.500%](skills/self-update-correctness-only-r02/v20) |
+| Correctness-only | 100 | [v40](skills/self-update-correctness-only-r02/v40) | 315/400 (78.75%) | 309/400 (77.25%) | [78.000%](skills/self-update-correctness-only-r02/v40) |
+| Correctness-only | 150 | [v55](skills/self-update-correctness-only-r02/v55) | 355/400 (88.75%) | 351/400 (87.75%) | [88.250%](skills/self-update-correctness-only-r02/v55) |
+| Correctness-only | 250 | [v91](skills/self-update-correctness-only-r02/v91) | 330/400 (82.50%) | 343/400 (85.75%) | [84.125%](skills/self-update-correctness-only-r02/v91) |
 
-The completed checkpoints already show variation between learning trajectories:
+## Comparison across learning trajectories
+
+![Two independent learning trajectories for each feedback condition.](../figures/feedback-repetitions.png)
+
+Points are two-inference-seed means, not confidence intervals. See the
+[SVG](../figures/feedback-repetitions.svg), [plot script](../scripts/evaluation/plot_feedback_repetitions.py)
+and [checkpoint records](skills/checkpoints.json).
 
 | Training cases | R01 GT | R02 GT | R01 correctness-only | R02 correctness-only |
 | ---: | ---: | ---: | ---: | ---: |
-| 100 | 85.875% | 89.500% | 86.375% | 78.000% |
-| 250 | 91.625% | 87.000% | 79.125% | 84.125% |
+| 50 | [83.750%](skills/self-update-gold/v19) | [86.375%](skills/self-update-gold-r02/v12) | [85.625%](skills/self-update-correctness-only/v22) | [75.500%](skills/self-update-correctness-only-r02/v20) |
+| 100 | [85.875%](skills/self-update-gold/v35) | [89.500%](skills/self-update-gold-r02/v21) | [86.375%](skills/self-update-correctness-only/v35) | [78.000%](skills/self-update-correctness-only-r02/v40) |
+| 150 | [91.500%](skills/self-update-gold/v44) | [89.625%](skills/self-update-gold-r02/v28) | [81.500%](skills/self-update-correctness-only/v48) | [88.250%](skills/self-update-correctness-only-r02/v55) |
+| 250 | [91.625%](skills/self-update-gold/v67) | [87.000%](skills/self-update-gold-r02/v47) | [79.125%](skills/self-update-correctness-only/v85) | [84.125%](skills/self-update-correctness-only-r02/v91) |
 
-GT exceeds correctness-only at 250 cases in both repetitions, but the gap is
-12.500 percentage points in R01 and 2.875 in R02. From 100 to 250 cases, the GT
-mean rises in R01 and falls in R02; correctness-only moves in the opposite
-direction in each run. Do not infer a stable learning-curve shape from either
-trajectory alone. The remaining checkpoints are still pending, and the
-evaluation deployment amendment below limits a deployment-identical comparison.
+GT exceeds correctness-only at 150 and 250 cases in both repetitions. The gap
+is smaller in R02: at 150 cases it is 1.375 points instead of 10.000, and at
+250 it is 2.875 instead of 12.500. At 50 and 100 cases, the ranking reverses
+between repetitions: correctness-only is higher in R01, while GT is higher
+in R02. Two trajectories therefore support a repeated late-checkpoint
+advantage for GT, but not a stable advantage size or universal ranking.
+
+Learning-curve shapes also vary. From 100 to 250 cases, R01 GT rises by 5.750
+points and R02 GT falls by 2.500; R01 correctness-only falls by 7.250 and R02
+rises by 6.125. Neither R02 condition improves monotonically across all four
+checkpoints. The 150-case means exceed the 250-case means in both R02 arms.
+
+## Where the changes occur
+
+The pancreatitis pattern from R01 does not repeat. With GT, R01 correct counts
+rise from 57/59 at 100 cases to 85/81 at 250, while R02 falls from 84/83 to
+66/68 (95 patients per seed). That is +50 net pancreatitis answers across the
+two R01 seeds versus −33 in R02; total correct-answer changes are +46 and −20.
+Other diagnoses partly offset these changes. This is descriptive evidence,
+not proof that a particular skill caused the difference.
+
+Cells below show **seed 0 / seed 1 correct counts**; class sizes are fixed.
+
+| Repetition / feedback | Training cases | Appendicitis (178) | Cholecystitis (81) | Diverticulitis (46) | Pancreatitis (95) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R01 GT | 100 | 169 / 168 | 77 / 77 | 40 / 40 | 57 / 59 |
+| R01 GT | 250 | 167 / 167 | 73 / 75 | 43 / 42 | 85 / 81 |
+| R01 correctness-only | 100 | 170 / 167 | 57 / 56 | 33 / 36 | 85 / 87 |
+| R01 correctness-only | 250 | 145 / 148 | 62 / 62 | 39 / 36 | 72 / 69 |
+| R02 GT | 100 | 173 / 173 | 68 / 64 | 35 / 36 | 84 / 83 |
+| R02 GT | 250 | 172 / 173 | 73 / 76 | 35 / 33 | 66 / 68 |
+| R02 correctness-only | 100 | 176 / 174 | 77 / 75 | 22 / 21 | 40 / 39 |
+| R02 correctness-only | 250 | 153 / 162 | 79 / 77 | 35 / 36 | 63 / 68 |
+
+## Training, failures and audit scope
+
+R02 GT published 47 updates, retained 202 validated no-change decisions and
+rejected one reflection. Correctness-only published 91 updates, retained 148
+validated no-change decisions and rejected 11 reflections. Recorded sequential
+case-processing times were 7,565.117 and 7,483.082 seconds respectively,
+excluding server startup and audits. All 140 skill versions, including both
+empty v0 libraries, remain in local storage and passed hash/capacity checks.
+The eight evaluated libraries are published unchanged.
+
+The correctness-only feedback-isolation check covered 250 initial reflection
+messages, 1,339 successful case-read responses and 44 history responses. It
+found no explicit gold-label feedback in those agent-visible channels.
+Diagnosis observations may naturally name diseases; that is distinct from
+exposing the dataset's answer field. Learning audits verified 33,969 GT and
+35,606 correctness-only files before durable archive checks.
+
+| R02 feedback | Training cases | Failed/incomplete seed 0 | Failed/incomplete seed 1 |
+| --- | ---: | ---: | ---: |
+| GT | 50 | 0 | 0 |
+| GT | 100 | 0 | 1 |
+| GT | 150 | 0 | 0 |
+| GT | 250 | 0 | 0 |
+| Correctness-only | 50 | 3 | 5 |
+| Correctness-only | 100 | 3 | 6 |
+| Correctness-only | 150 | 0 | 0 |
+| Correctness-only | 250 | 26 | 12 |
+
+The only GT failure was one transport error at 100 cases, seed 1.
+Correctness-only had 3/5 step-budget failures at 50 cases, 3/6 at 100 cases,
+and no failures at 150. At 250, seed 0 had 25 token-limit terminations and
+one step-budget failure; seed 1 had 12 token-limit terminations. All count as
+incorrect. Passing an artifact audit does not mean every agent session
+succeeded or every generated clinical rule is valid.
 
 ## Run naming and provenance
 
@@ -119,10 +184,10 @@ runner startup, data validation and case execution, but exclude model-server
 startup and artifact audits. This small throughput test is not a claim that
 all 400-case evaluations will achieve the same speedup.
 
-The remaining formal evaluations use four workers, `max_num_seqs=4`, and CUDA
+The following 15 formal evaluations used four workers, `max_num_seqs=4`, and CUDA
 graph capture sizes `[1,2,4]`. Model/revision, thinking, 16K diagnosis context,
 output/step/time budgets, skills, patients and evaluation seeds are unchanged;
-a fresh server starts for each evaluation. Training was already complete and
+a fresh server started for each evaluation. Training was already complete and
 is unaffected. Batching can change stochastic outputs, so R02 is not identical
 to R01 in evaluation deployment. The initial single-worker result is retained,
 not rerun or selected by score. Actual settings are recorded per run.
@@ -133,10 +198,14 @@ record this later throughput-based decision.
 
 ## Interpretation
 
-Compare R01 and R02 separately at each checkpoint before summarizing their
-variation. Two completed trajectories per condition provide evidence about
-learning-run variability; they do not establish broad robustness. Keeping the
-training order fixed tests variability in generation and skill updates, not
-sensitivity to case order. The two holdout seeds remain stochastic inference
-runs on the same 400 patients, not independent learning repetitions or 800
-independent patients.
+There are only two learning trajectories per condition, with fixed patient
+order. This tests generation and skill-update variability, not sensitivity to
+case order. The two inference seeds use the same 400 patients; they are not
+independent training replications or 800 independent patients. Repeated use of
+these holdouts also limits claims about the best checkpoint.
+
+R02's later evaluations changed batching as documented above, so differences
+between repetitions cannot be attributed exclusively to the training seed.
+Model weights, prompts and clinical budgets stayed fixed. Holdout errors
+were never used to revise the frozen skill libraries. The evidence supports
+reporting both trajectories, not replacing R01 with whichever result is better.

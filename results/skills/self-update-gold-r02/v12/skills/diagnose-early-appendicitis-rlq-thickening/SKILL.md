@@ -1,0 +1,6 @@
+---
+name: diagnose-early-appendicitis-rlq-thickening
+description: "Use when a patient has RLQ wall thickening with fat stranding on CT, normal-appearing appendix, leukocytosis, and a history of pain migration from epigastrium, even if no definitive diverticulum is seen. Prioritize early appendicitis over diverticulitis when clinical features are strongly suggestive."
+---
+
+When a CT scan of the abdomen and pelvis shows focal wall thickening with adjacent fat stranding in the right lower quadrant, a normal-appearing appendix (size < 6 mm, no wall thickening, no surrounding fluid), and the patient has a history of pain migration from epigastrium along with leukocytosis (WBC >10 K/uL, neutrophilia), consider early appendicitis as the primary diagnosis. Do not rule out appendicitis based on a normal appendix, especially in the presence of RLQ inflammatory changes. Apply this skill when no definitive findings of diverticulitis (e.g., a well-defined diverticulum or colonic wall thickening) are present. Prioritize early appendicitis over diverticulitis in this context, even if CT does not show classical signs. This is particularly relevant in patients with a history of pain migration and leukocytosis, even without definitive CT signs of appendicitis.

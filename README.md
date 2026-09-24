@@ -52,7 +52,7 @@ After each training case, it receives feedback. We test two ways to update its s
   After the answer is submitted, provide its score, the correct diagnosis and
   all actions and observations. Reflection also has access to the current skills.
 
-  - [x] **Self-update:** both evaluation seeds complete at 50, 100, 150 and 250 training cases.
+  - [x] **Self-update:** two independent learning repetitions, each evaluated with both seeds at 50, 100, 150 and 250 training cases.
   - [x] **Stronger-model update:** both seeds complete at 100 cases; seed 1 pending at 250.
 
 - [x] **Correct/incorrect only**
@@ -60,7 +60,7 @@ After each training case, it receives feedback. We test two ways to update its s
   Keep the submitted answer and trajectory, but withhold the explicit gold
   diagnosis from reflection and its readable history.
 
-  - [x] **Self-update:** both evaluation seeds complete at 50, 100, 150 and 250 training cases.
+  - [x] **Self-update:** two independent learning repetitions, each evaluated with both seeds at 50, 100, 150 and 250 training cases.
   - [ ] **Stronger-model update:** not tested.
 
 ### Additional feedback to test
@@ -139,7 +139,7 @@ cases**. Accuracy is the mean of inference seeds 0 and 1.
 ### Feedback comparison
 
 In both conditions, the clinical agent updates its own skills. It receives its
-answer, full trajectory and correctness score; **gold diagnosis feedback** also
+answer, full trajectory and correctness score; **gold diagnosis feedback (GT)** also
 provides the correct diagnosis. Correctness-only still provides supervision: a positive score confirms
 the submitted answer.
 
@@ -150,52 +150,43 @@ have no reported mean.
 
 **Empty-skill baseline:** [80.750%](results/baselines.md) (seed 0: 82.00%; seed 1: 79.50%).
 
-![Holdout accuracy across training checkpoints for gold diagnosis feedback and correctness-only feedback.](figures/feedback-learning-curve.png)
+**Two independent learning repetitions:** R01 and R02 start from empty skills
+and use training engine seeds 1 and 2 respectively, with the same ordered
+patients and clinical budgets. Each table cell is a two-inference-seed mean;
+click it for the exact skill library. [Per-seed results and audit records](results/feedback-replications.md).
 
-*Circles show two-seed means on the same 400 holdouts. Open circles mark the
-retrospectively added 50/150-case checkpoints. Lines connect measured means;
-individual seed marks are not confidence intervals. [SVG](figures/feedback-learning-curve.svg) ·
-[Plot script](scripts/evaluation/plot_feedback.py) ·
+![Two independent learning trajectories for gold diagnosis and correctness-only feedback.](figures/feedback-repetitions.png)
+
+*Lines connect measured means, not confidence intervals. All four checkpoints
+were fixed before R02; R01's 50/150 checkpoints were added retrospectively.
+R02 changed evaluation batching after its first run; see the
+[deployment amendment](results/feedback-replications.md#evaluation-deployment-amendment-2026-09-24).
+[SVG](figures/feedback-repetitions.svg) · [Plot script](scripts/evaluation/plot_feedback_repetitions.py) ·
 [Source data](results/skills/checkpoints.json).*
 
-| Training cases | Gold diagnosis feedback | Correctness-only |
-| ---: | ---: | ---: |
-| 50* | **[83.750%](results/skills/self-update-gold/v19)**<br>83.50% / 84.00% | **[85.625%](results/skills/self-update-correctness-only/v22)**<br>86.50% / 84.75% |
-| 100 | **[85.875%](results/skills/self-update-gold/v35)**<br>85.75% / 86.00% | **[86.375%](results/skills/self-update-correctness-only/v35)**<br>86.25% / 86.50% |
-| 150* | **[91.500%](results/skills/self-update-gold/v44)**<br>91.00% / 92.00% | **[81.500%](results/skills/self-update-correctness-only/v48)**<br>81.00% / 82.00% |
-| 250 | **[91.625%](results/skills/self-update-gold/v67)**<br>92.00% / 91.25% | **[79.125%](results/skills/self-update-correctness-only/v85)**<br>79.50% / 78.75% |
+| Training cases | R01: GT | R02: GT | R01: Correctness-only | R02: Correctness-only |
+| ---: | ---: | ---: | ---: | ---: |
+| 50 | [83.750%](results/skills/self-update-gold/v19) | [86.375%](results/skills/self-update-gold-r02/v12) | [85.625%](results/skills/self-update-correctness-only/v22) | [75.500%](results/skills/self-update-correctness-only-r02/v20) |
+| 100 | [85.875%](results/skills/self-update-gold/v35) | [89.500%](results/skills/self-update-gold-r02/v21) | [86.375%](results/skills/self-update-correctness-only/v35) | [78.000%](results/skills/self-update-correctness-only-r02/v40) |
+| 150 | [91.500%](results/skills/self-update-gold/v44) | [89.625%](results/skills/self-update-gold-r02/v28) | [81.500%](results/skills/self-update-correctness-only/v48) | [88.250%](results/skills/self-update-correctness-only-r02/v55) |
+| 250 | [91.625%](results/skills/self-update-gold/v67) | [87.000%](results/skills/self-update-gold-r02/v47) | [79.125%](results/skills/self-update-correctness-only/v85) | [84.125%](results/skills/self-update-correctness-only-r02/v91) |
 
-Each cell shows **mean accuracy**, then seed 0 / seed 1. Click a mean to inspect
-the exact evaluated skill library. The [snapshot index](results/skills/README.md)
-maps each training cutoff to its version, creation case and original hashes.
-Asterisks mark retrospective evaluations of saved libraries; no training was repeated.
+**Finding: GT is higher at 150 and 250 cases in both repetitions, but the
+advantage and learning-curve shape vary.** At 250 cases, the GT advantage is
+12.500 points in R01 and 2.875 in R02. At 50/100 cases, the ranking reverses
+between repetitions. More training does not consistently improve either arm.
 
-**Finding: the conditions are close at 100 cases, then diverge by 150.**
+The earlier pancreatitis improvement also reverses: from 100 to 250 cases,
+GT correct counts rise from **57/59 to 85/81** in R01, but fall from **84/83
+to 66/68** in R02 (95 patients per seed). These changes explain much of the
+overall movement; improvement is not uniform across diagnoses. See the
+[class breakdown and failure counts](results/feedback-replications.md#where-the-changes-occur).
 
-At 150 cases, gold feedback leads by **10.000 percentage points**. Its mean
-changes little from 150 to 250 (91.500% to 91.625%), while correctness-only
-continues declining (81.500% to 79.125%).
-
-From 100 to 250 cases, gold feedback rises
-5.750 percentage points; correctness-only falls 7.250 points. The case-250 gap is
-**12.500 points**, or an average of 50 more correct answers per 400-case
-evaluation with gold feedback.
-
-Most of the improvement with gold diagnosis feedback comes from pancreatitis: correct answers rise
-from 57 / 59 to 85 / 81, out of 95 patients per seed. This contributes 50 net
-additional correct answers across both seeds, while the overall gain is 46.
-The improvement is therefore not uniform across diagnoses.
-
-<details>
-<summary>Audit and class-level analysis</summary>
-
-Training and evaluations passed artifact audits. A review rescored all 1,600
-answers from the gold diagnosis feedback experiment at cases 100/250 and found no explicit gold-answer exposure in
-diagnosis inputs. These results describe one learning trajectory per condition;
-they do not establish general clinical improvement. See [feedback results](results/feedback.md)
-for class breakdowns, uncertainty estimates, failures, timing and audit scope.
-
-</details>
+All 32 R01/R02 evaluation runs passed artifact audits. Failed sessions remain
+in the 400-case denominator, and audits do not validate learned clinical rules.
+The [snapshot index](results/skills/README.md) records creation cases and hashes;
+[R01 details](results/feedback.md) and [R02 protocol/results](results/feedback-replications.md)
+preserve the separate trajectories.
 
 ### Stronger model for skill updates
 
@@ -205,15 +196,20 @@ Qwen3-30B-A3B for diagnosis in both conditions.
 
 | Skill-update method | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Self-update | 100 | 85.75% | 86.00% | [85.875%](results/skills/self-update-gold/v35) | 1 A100 |
+| Self-update (R01) | 100 | 85.75% | 86.00% | [85.875%](results/skills/self-update-gold/v35) | 1 A100 |
+| Self-update (R02) | 100 | 90.00% | 89.00% | [89.500%](results/skills/self-update-gold-r02/v21) | 1 A100 |
 | Qwen3.8-27B update | 100 | 89.25% | 91.25% | **[90.250%](results/skills/qwen38-editor/v23)** | 3 A100s |
-| Self-update | 250 | 92.00% | 91.25% | **[91.625%](results/skills/self-update-gold/v67)** | 1 A100 |
+| Self-update (R01) | 250 | 92.00% | 91.25% | **[91.625%](results/skills/self-update-gold/v67)** | 1 A100 |
+| Self-update (R02) | 250 | 86.50% | 87.50% | [87.000%](results/skills/self-update-gold-r02/v47) | 1 A100 |
 | Qwen3.8-27B update | 250 | [88.50%](results/skills/qwen38-editor/v58) | Pending | Pending | 3 A6000s (seed 0) |
 
 Accuracy links open the exact evaluated skill folders for each update model;
 see the [snapshot index](results/skills/README.md) for versions and provenance.
 
-**Finding: the stronger updater leads by 4.375 percentage points at 100 cases.**
+**Finding: the stronger updater reaches 90.250% at 100 cases, versus
+85.875% and 89.500% for the two self-update repetitions.** Its lead over
+self-update is therefore 4.375 or 0.750 points depending on the trajectory;
+the stronger-updater learning run itself has not been independently repeated.
 
 Its 250-case evaluation still needs seed 1, so the longer-run comparison is incomplete.
 The Qwen3.8-27B diagnosis-only baseline above is a different experiment: here it
@@ -254,8 +250,8 @@ adapted from [DxEvolve](https://github.com/yhao-wang/DxEvolve).
 Click either mean to see an [actual generated case experience](results/experience-example),
 including its case pattern, test-ordering advice and diagnostic advice.
 
-At 100 cases, this baseline is 5.125 points above self-updated skills and 0.750
-points above Qwen3.8-27B-updated skills. It is a comparison of complete approaches:
+At 100 cases, this baseline is 5.125 points above R01 self-updated skills,
+1.500 points above R02, and 0.750 points above Qwen3.8-27B-updated skills. It is a comparison of complete approaches:
 skills are capped at 12 files / 32,000 bytes, while retrieval searches all saved
 training summaries. Prompts, update procedures and capacity differ. Increasing
 the case collection from 100 to 200 did not improve measured accuracy.
@@ -270,22 +266,23 @@ content. Checks found no cross-use of skills or case collections. Planned
 
 </details>
 
-### Retrospective checkpoint evaluation
+### Checkpoint selection
 
-The 50/150-case evaluations are complete: eight additional runs of 400 holdouts,
-all audited and archived, using saved libraries without repeating training.
-These cutoffs were added after the 100-case results were seen; they describe
-learning curves, not independent confirmation of a best checkpoint. The full
-50/100/150/250 comparison above contains 16 evaluation runs in total.
-See [detailed feedback results](results/feedback.md#additional-checkpoints-at-50-and-150-cases)
-for failure counts and checkpoint provenance.
+R01's 50/150-case checkpoints were added after seeing its 100-case results,
+using saved libraries without further training. R02 fixed all four checkpoints
+in advance. Both repetitions evaluate all four with both inference seeds:
+**32 evaluation runs in total**. This does not independently confirm whichever
+checkpoint scores best on the repeatedly used holdouts.
+See [R01 checkpoint provenance](results/feedback.md#additional-checkpoints-at-50-and-150-cases)
+and [R02 protocol and audits](results/feedback-replications.md).
 
 ### Learning curves across methods
 
 ![Holdout accuracy versus training cases for self-updated skills, stronger-model skill updates, and case retrieval.](figures/method-learning-curves.png)
 
-All curves use the same diagnosis model and show the reported checkpoints from
-these experiments. Filled markers are two-seed means; the open diamond is the
+All curves use the same diagnosis model. **The self-update curves in this
+across-method figure use R01**; the independent-repetition comparison above
+shows R01 and R02 separately. Filled markers are two-seed means; the open diamond is the
 stronger updater's 250-case **seed-0-only** result. Dashed segments connect
 measured endpoints across a missing checkpoint or to that single-seed result.
 Costs, prompts and knowledge capacity differ across methods.
@@ -293,11 +290,12 @@ Costs, prompts and knowledge capacity differ across methods.
 
 ### Interpretation limits
 
-The results above describe **one completed learning trajectory per condition (R01)**.
-A [second independent repetition (R02)](results/feedback-replications.md) starts
-from empty skills with training seed 2. Its 100- and 250-case evaluations are complete;
-the remaining checkpoints are in progress and are not included in the tables above. Two inference seeds use the
-same 400 patients, not 800 independent patients or two learning replications.
+The feedback comparison contains **two learning trajectories per condition**,
+with fixed training order. The stronger-updater and retrieval results remain
+single learning trajectories. Two inference seeds use the same 400 patients,
+not 800 independent patients. R02's evaluation batching changed after its first
+run, so differences between repetitions cannot be assigned solely to the
+training seed. See [the deployment record](results/feedback-replications.md#evaluation-deployment-amendment-2026-09-24).
 More training does not guarantee improvement. Reusing holdouts for multiple
 checkpoints limits claims about the best checkpoint. Audits verify recorded
 execution and scoring; they do not guarantee clinical validity of learned

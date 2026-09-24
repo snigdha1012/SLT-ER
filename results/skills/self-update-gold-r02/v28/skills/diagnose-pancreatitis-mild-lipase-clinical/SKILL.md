@@ -1,0 +1,6 @@
+---
+name: diagnose-pancreatitis-mild-lipase-clinical
+description: "Use when a patient has mild lipase elevation (61\u20131000 IU/L) and clinical features of pancreatitis (epigastric pain, nausea, vomiting) with no evidence of biliary obstruction on CT. Confirm diagnosis based on clinical and biochemical findings when imaging is unremarkable."
+---
+
+When a patient presents with epigastric pain, nausea, vomiting, and a lipase level between 61 and 1000 IU/L, diagnose acute pancreatitis, especially if imaging (CT or ultrasound) shows no biliary obstruction (e.g., no dilated CBD >8 mm, no gallstones with ductal dilation). The combination of clinical symptoms and mild lipase elevation is sufficient for diagnosis in the absence of other obvious causes. Do not require elevated transaminases or ductal dilation to confirm pancreatitis. Initiate management with NPO, IV hydration, and pain control. Evaluate for secondary causes such as medication use (e.g., rifaximin), hypertriglyceridemia, or alcohol. Avoid diagnostic delay due to normal or only mildly elevated lipase when clinical features are strong. This skill should not be used if lipase is normal (≤60) or >1000 IU/L—use other skills for those cases.

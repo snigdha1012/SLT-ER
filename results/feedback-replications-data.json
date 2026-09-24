@@ -1,0 +1,1613 @@
+{
+  "scope": "Two independent empty-library learning trajectories per condition; fixed case order and 400 holdout patients. Aggregate metrics only. Failed sessions remain in denominator.",
+  "deployment_note": "R02 first evaluation single worker; remaining evaluations use four workers with CUDA graphs for batches 1/2/4. See feedback-repeat-r02-deployment.json.",
+  "r02_final_audit_sha256": "3adc8aebce2fb7ef1efdfba58b8c6845d3ae2f11bba0f9ae9a290b0a3dd52ddc",
+  "evaluations": [
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "gold",
+      "training_cases": 50,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 334,
+      "accuracy": 0.835,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 171,
+          "accuracy": 0.9606741573033708
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 80,
+          "accuracy": 0.9876543209876543
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 35,
+          "accuracy": 0.7608695652173914
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 48,
+          "accuracy": 0.5052631578947369
+        }
+      },
+      "mean_steps": 5.715,
+      "mean_case_seconds": 7.548590000000001,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790167516.5339892,
+        "finished_unix": 1790170545.163159,
+        "wall_seconds": 3028.629,
+        "summary_sha256": "410e064c1f789ccc6bf0ce1ff2e24d34598fb7c1e8ddb188e2cbe97a7232977f",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "4d35c24c5bac2c39ca5c537f5cb41265987bc25028f9a64781d9ee27de4f007d",
+      "audit_sha256": "86c5c5747ab510783402d842789c7a8c1eaac051d46443118ea3afd8ecfec192"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "gold",
+      "training_cases": 50,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 336,
+      "accuracy": 0.84,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 169,
+          "accuracy": 0.949438202247191
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 79,
+          "accuracy": 0.9753086419753086
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 37,
+          "accuracy": 0.8043478260869565
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 51,
+          "accuracy": 0.5368421052631579
+        }
+      },
+      "mean_steps": 5.7225,
+      "mean_case_seconds": 7.65408,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790170676.6145265,
+        "finished_unix": 1790173746.9294693,
+        "wall_seconds": 3070.315,
+        "summary_sha256": "e2faf2d374250a0cb8559272b1a192ed9a3ef79a8ecd4771bafdb187609ad36c",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "1cf168248e4be798fd3573da093de797344c54fd51cf6ea7d5d7a37a532ff5a1",
+      "audit_sha256": "0fc24fed9beddb7d4c19aec1552273f3021bb3a505e1dc0266a2d42953ec92f7"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "gold",
+      "training_cases": 100,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 343,
+      "accuracy": 0.8575,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 169,
+          "accuracy": 0.949438202247191
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 40,
+          "accuracy": 0.8695652173913043
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 57,
+          "accuracy": 0.6
+        }
+      },
+      "mean_steps": 7.28,
+      "mean_case_seconds": 8.1737275,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790116277.063288,
+        "finished_unix": 1790119554.6393096,
+        "wall_seconds": 3277.576,
+        "summary_sha256": "195a47f416168ae7a97081cc6cbf0e031c2e80981337d8b3a56f6061e51e8873",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "ad392c7c36bf90cdcddac979718830dc121060425f806bb10883f13f1e71362a",
+      "audit_sha256": "c020c92a5dc15ba43b63f0a3fe89caa6be081317cc32f3b6176ed64f683bbb82"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "gold",
+      "training_cases": 100,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 344,
+      "accuracy": 0.86,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 168,
+          "accuracy": 0.9438202247191011
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 40,
+          "accuracy": 0.8695652173913043
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 59,
+          "accuracy": 0.6210526315789474
+        }
+      },
+      "mean_steps": 7.0975,
+      "mean_case_seconds": 8.0254875,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790119690.4276004,
+        "finished_unix": 1790122909.0541427,
+        "wall_seconds": 3218.627,
+        "summary_sha256": "58c680e617453ef6122273035470e6fc3fcfc0a222e9b264f8df0a4d0a86bd68",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "00bccedb57bfed4f249f37c4c7e0472a9597eab535ea502af74a03c5e425fa46",
+      "audit_sha256": "dc8925db904e1878ace079bf956275e4fc74e704dbe539ef5641bb867b8e3a3b"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "gold",
+      "training_cases": 150,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 364,
+      "accuracy": 0.91,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 172,
+          "accuracy": 0.9662921348314607
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 74,
+          "accuracy": 0.9135802469135802
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 80,
+          "accuracy": 0.8421052631578947
+        }
+      },
+      "mean_steps": 8.6475,
+      "mean_case_seconds": 8.62593,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790181139.0820146,
+        "finished_unix": 1790184599.0046573,
+        "wall_seconds": 3459.923,
+        "summary_sha256": "714a8ebb5debf2dc2bfc943a24e8151947281228c416f28d7f3a7be1318cb768",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "8d5c1ad676458039f0911638c8c171097189c33aaf63b0029de02cd154e8c2ef",
+      "audit_sha256": "d1ad12cb2cda92b119666b5474b7140719e3086aef003f97b3c8680e9606e717"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "gold",
+      "training_cases": 150,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 368,
+      "accuracy": 0.92,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 171,
+          "accuracy": 0.9606741573033708
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 82,
+          "accuracy": 0.8631578947368421
+        }
+      },
+      "mean_steps": 8.755,
+      "mean_case_seconds": 8.3039775,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790184751.7806687,
+        "finished_unix": 1790188083.3743465,
+        "wall_seconds": 3331.594,
+        "summary_sha256": "fe1b5e372714e2207abbb5e68d96aecddf9378c25c04f350eb21a670c7848814",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "a7ea0d103e937c08af9afac538aa66d31ee0cbe84c4f19a6f401652858115dd0",
+      "audit_sha256": "d7a0ac30dab8acaaa37b2ccef1e12b2db2c17fe776380d81e3c6f60a89b9396d"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "gold",
+      "training_cases": 250,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 368,
+      "accuracy": 0.92,
+      "statuses": {
+        "completed": 394,
+        "incomplete": 5,
+        "error": 1
+      },
+      "failure_reasons": {
+        "TRANSPORT": 2,
+        "Model step budget exhausted": 1,
+        "max-tokens": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 167,
+          "accuracy": 0.9382022471910112
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 73,
+          "accuracy": 0.9012345679012346
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 43,
+          "accuracy": 0.9347826086956522
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 85,
+          "accuracy": 0.8947368421052632
+        }
+      },
+      "mean_steps": 8.055,
+      "mean_case_seconds": 9.2220125,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790152986.7886105,
+        "finished_unix": 1790156685.993485,
+        "wall_seconds": 3699.205,
+        "summary_sha256": "1dfab5473cc1a6c92bf21e9fa09adbe9adac855ea70af2ad362ef23a84efb2d0",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "2ef008d72881a7929000781b108f1e48249fddf529a342353d01d23f030a4aed",
+      "audit_sha256": "f8e0c2562549b4922e2d877897c06294d2499273238ff242049f3a58b07c8b79"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "gold",
+      "training_cases": 250,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 365,
+      "accuracy": 0.9125,
+      "statuses": {
+        "completed": 392,
+        "incomplete": 6,
+        "error": 2
+      },
+      "failure_reasons": {
+        "max-tokens": 6,
+        "Model step budget exhausted": 2
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 167,
+          "accuracy": 0.9382022471910112
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 75,
+          "accuracy": 0.9259259259259259
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 42,
+          "accuracy": 0.9130434782608695
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 81,
+          "accuracy": 0.8526315789473684
+        }
+      },
+      "mean_steps": 8.4175,
+      "mean_case_seconds": 8.954685,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790156818.6334708,
+        "finished_unix": 1790160409.929745,
+        "wall_seconds": 3591.296,
+        "summary_sha256": "676d133a65a1abfb45e19192000ffdb40e48495572858226b279778b1028ecba",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "a6a9cb8d201fa0e48f7e4148a006b69cb842721d5b39c38a19c11c32803ff84e",
+      "audit_sha256": "4bc0b23e5a57315e2f1c7520253edb8a157105d8aec195a1ef63e1c266dfeb33"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "correctness-only",
+      "training_cases": 50,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 346,
+      "accuracy": 0.865,
+      "statuses": {
+        "completed": 395,
+        "error": 2,
+        "incomplete": 3
+      },
+      "failure_reasons": {
+        "Model step budget exhausted": 2,
+        "max-tokens": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 168,
+          "accuracy": 0.9438202247191011
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 63,
+          "accuracy": 0.7777777777777778
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 36,
+          "accuracy": 0.782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 79,
+          "accuracy": 0.8315789473684211
+        }
+      },
+      "mean_steps": 7.6125,
+      "mean_case_seconds": 8.376555,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790160559.2691998,
+        "finished_unix": 1790163918.0356648,
+        "wall_seconds": 3358.766,
+        "summary_sha256": "de1babd6ace417061044126a69f739ca052da1ffa4f5f12b957e210ede1df2fd",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "8aa9180d8a55aca0e9c67be078dba716322788a5b96dc42e83d3239e0d4e369f",
+      "audit_sha256": "4224a99ff7fa2d93c5043462b352682aa5c900ab88cc8477003c626412281678"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "correctness-only",
+      "training_cases": 50,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 339,
+      "accuracy": 0.8475,
+      "statuses": {
+        "completed": 396,
+        "error": 3,
+        "incomplete": 1
+      },
+      "failure_reasons": {
+        "Model step budget exhausted": 3,
+        "max-tokens": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 166,
+          "accuracy": 0.9325842696629213
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 58,
+          "accuracy": 0.7160493827160493
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 77,
+          "accuracy": 0.8105263157894737
+        }
+      },
+      "mean_steps": 7.3025,
+      "mean_case_seconds": 8.3231425,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790164044.8337,
+        "finished_unix": 1790167382.1810377,
+        "wall_seconds": 3337.347,
+        "summary_sha256": "424ef3cc9bef4a394e16e127f2b218582ba4efa785c8321f002c8df5af96caff",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "ff8e8c8dc08562c94ea3296d31001498d5ab6f18855107f24c4f97f281eefaa8",
+      "audit_sha256": "36f1ffad5d69ef1008b166b973bf5ab99a34f05ee052a6546b2b565e3a4abeba"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "correctness-only",
+      "training_cases": 100,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 345,
+      "accuracy": 0.8625,
+      "statuses": {
+        "completed": 395,
+        "error": 4,
+        "incomplete": 1
+      },
+      "failure_reasons": {
+        "Model step budget exhausted": 4,
+        "max-tokens": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 170,
+          "accuracy": 0.9550561797752809
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 57,
+          "accuracy": 0.7037037037037037
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 33,
+          "accuracy": 0.717391304347826
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 85,
+          "accuracy": 0.8947368421052632
+        }
+      },
+      "mean_steps": 8.405,
+      "mean_case_seconds": 8.4169825,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790127392.792894,
+        "finished_unix": 1790130767.567521,
+        "wall_seconds": 3374.775,
+        "summary_sha256": "21d62be4de31e8f60702dd2f0611be73af4d67c99535129b9e542ca78b6ace43",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "39721388bcfc530894941fb26e76b08aaba75a76e88284e0ca90bd8c5e960564",
+      "audit_sha256": "144cf0983364703897f98effa34fbc99dff67a75135835ece46d9fa854c1ab61"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "correctness-only",
+      "training_cases": 100,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 346,
+      "accuracy": 0.865,
+      "statuses": {
+        "completed": 397,
+        "incomplete": 2,
+        "error": 1
+      },
+      "failure_reasons": {
+        "TRANSPORT": 2,
+        "Model step budget exhausted": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 167,
+          "accuracy": 0.9382022471910112
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 56,
+          "accuracy": 0.691358024691358
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 36,
+          "accuracy": 0.782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 87,
+          "accuracy": 0.9157894736842105
+        }
+      },
+      "mean_steps": 8.075,
+      "mean_case_seconds": 10.0071825,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790130895.1261973,
+        "finished_unix": 1790134906.3225532,
+        "wall_seconds": 4011.196,
+        "summary_sha256": "8e2f6f57b4f0a961df64c51ced2b0d6465eec04ffe2af5e4436fbb81b4784c10",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "c8210488e27b2fdc4fc8a16712d4148ebddec45790d107cbc67867816ae9e986",
+      "audit_sha256": "78ea37e53b154fe0088f96a708e79be59b8ff87b055665d1d9cf22b6abb934d4"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "correctness-only",
+      "training_cases": 150,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 324,
+      "accuracy": 0.81,
+      "statuses": {
+        "completed": 398,
+        "error": 1,
+        "incomplete": 1
+      },
+      "failure_reasons": {
+        "Model step budget exhausted": 1,
+        "max-tokens": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 170,
+          "accuracy": 0.9550561797752809
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 53,
+          "accuracy": 0.654320987654321
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 35,
+          "accuracy": 0.7608695652173914
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 66,
+          "accuracy": 0.6947368421052632
+        }
+      },
+      "mean_steps": 7.7225,
+      "mean_case_seconds": 8.7621475,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790173884.0505908,
+        "finished_unix": 1790177397.3166244,
+        "wall_seconds": 3513.266,
+        "summary_sha256": "00347be364d4e82886cb3e8035860de1e653f5f22e7c54c44622d85f625edcf8",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "29f26544f1e2a2221d69e8df4a0706a74f331d438731dbd540a96911da1934dd",
+      "audit_sha256": "8ccc37a98fb4f6bc8361c6040d68235a2f3b3ec97e07b9d8fd22cb9e507199dc"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "correctness-only",
+      "training_cases": 150,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 328,
+      "accuracy": 0.82,
+      "statuses": {
+        "completed": 399,
+        "incomplete": 1
+      },
+      "failure_reasons": {
+        "TRANSPORT": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 171,
+          "accuracy": 0.9606741573033708
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 53,
+          "accuracy": 0.654320987654321
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 37,
+          "accuracy": 0.8043478260869565
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 67,
+          "accuracy": 0.7052631578947368
+        }
+      },
+      "mean_steps": 7.4225,
+      "mean_case_seconds": 8.662815,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790177533.2874417,
+        "finished_unix": 1790181006.411805,
+        "wall_seconds": 3473.124,
+        "summary_sha256": "9dc388aae7ff391846f2302506274d90693b6c6579a4c5493103bd605973f883",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "caa77c2dd6315055b42512f1a890814bd8abf5a8622fed107d6b8952e30341d1",
+      "audit_sha256": "c6a2b430ec0e0b52125a55f97946e01092e987dd8b7b619160b34f2196706cb5"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "correctness-only",
+      "training_cases": 250,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 318,
+      "accuracy": 0.795,
+      "statuses": {
+        "completed": 398,
+        "error": 2
+      },
+      "failure_reasons": {
+        "Model step budget exhausted": 2
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 145,
+          "accuracy": 0.8146067415730337
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 62,
+          "accuracy": 0.7654320987654321
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 39,
+          "accuracy": 0.8478260869565217
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 72,
+          "accuracy": 0.7578947368421053
+        }
+      },
+      "mean_steps": 9.77,
+      "mean_case_seconds": 9.20459,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790140395.5654316,
+        "finished_unix": 1790144085.8903291,
+        "wall_seconds": 3690.325,
+        "summary_sha256": "310327272f591ae1593aa4412e2a75a6f3fef7772dc9c2f63ad0cc32b07e0a72",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "4db5f7518cbbf8854ecf04f442d44559f506495d3cc3f6da5095ff33933a0684",
+      "audit_sha256": "6800042c0c29d6088b8f45b78a53eeda69c61e13ba28a4c3b88b8cdda1b3cd95"
+    },
+    {
+      "replicate": 1,
+      "training_engine_seed": 1,
+      "feedback": "correctness-only",
+      "training_cases": 250,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 315,
+      "accuracy": 0.7875,
+      "statuses": {
+        "completed": 397,
+        "error": 2,
+        "incomplete": 1
+      },
+      "failure_reasons": {
+        "Model step budget exhausted": 2,
+        "TRANSPORT": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 148,
+          "accuracy": 0.8314606741573034
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 62,
+          "accuracy": 0.7654320987654321
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 36,
+          "accuracy": 0.782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 69,
+          "accuracy": 0.7263157894736842
+        }
+      },
+      "mean_steps": 10.115,
+      "mean_case_seconds": 9.2342775,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790144227.5377676,
+        "finished_unix": 1790147929.5937183,
+        "wall_seconds": 3702.056,
+        "summary_sha256": "dad8089357b4c1f5da18af7cd2ca6dc5539e96829cb3a5999db698779174b4d7",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "8a462d58bc0cf3fa648284a23c2c4120844e9b4884d12a0520d6a1e01b6d3b46",
+      "audit_sha256": "08edb34fc0ba79647bb347ecd09092be76e1bf79a092126ae51e7de24499ff25"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "gold",
+      "training_cases": 50,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 344,
+      "accuracy": 0.86,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 157,
+          "accuracy": 0.8820224719101124
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 78,
+          "accuracy": 0.9629629629629629
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 71,
+          "accuracy": 0.7473684210526316
+        }
+      },
+      "mean_steps": 5.6975,
+      "mean_case_seconds": 8.915165,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790234893.173923,
+        "finished_unix": 1790235800.6163037,
+        "wall_seconds": 907.442,
+        "summary_sha256": "1e82cf2a2fde7b1b8e69a69f97fe630124a1fcc449907a1a43ec13e4796f4743",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "c1617c200ce7248b87bd20736fdfc5d6b57fb15ac6f6d290ce06c3890c37721e",
+      "audit_sha256": "447e050ef1cb54f8f71df86f4966ede477f2d72473c97dc0c66ae35109c73e48"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "gold",
+      "training_cases": 50,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 347,
+      "accuracy": 0.8675,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 157,
+          "accuracy": 0.8820224719101124
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 76,
+          "accuracy": 0.9382716049382716
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 39,
+          "accuracy": 0.8478260869565217
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 75,
+          "accuracy": 0.7894736842105263
+        }
+      },
+      "mean_steps": 5.6025,
+      "mean_case_seconds": 8.8551675,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790235923.7868156,
+        "finished_unix": 1790236818.1039975,
+        "wall_seconds": 894.317,
+        "summary_sha256": "945bb14a9d5e272a16ec956c86eead10969c2b7d2f3cbb2cabef60003c343375",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "0993a60f7e91896563b0a58cb773298d9b281f4dfd72445bb272a8ed40338ecc",
+      "audit_sha256": "61b6772167d604d4918899f253a504cff7aff02befd90eac8391d65702f94fda"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "gold",
+      "training_cases": 100,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 360,
+      "accuracy": 0.9,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 173,
+          "accuracy": 0.9719101123595506
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 68,
+          "accuracy": 0.8395061728395061
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 35,
+          "accuracy": 0.7608695652173914
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 84,
+          "accuracy": 0.8842105263157894
+        }
+      },
+      "mean_steps": 6.025,
+      "mean_case_seconds": 8.338732499999999,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790222086.7937007,
+        "finished_unix": 1790225432.6078494,
+        "wall_seconds": 3345.814,
+        "summary_sha256": "daf4e1a0e6813f33c1020a950c4880edf02cf85f1cfd529a7789ee3282ab01e0",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "16a3b06987d397adc289a77bc3514ad21287413cd946eeff2b31e70588390110",
+      "audit_sha256": "11c62054f58c0cfaa77a9c489a329e43ae60e19ab296e530f2b203bc5f600cf5"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "gold",
+      "training_cases": 100,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 356,
+      "accuracy": 0.89,
+      "statuses": {
+        "completed": 399,
+        "incomplete": 1
+      },
+      "failure_reasons": {
+        "TRANSPORT": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 173,
+          "accuracy": 0.9719101123595506
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 64,
+          "accuracy": 0.7901234567901234
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 36,
+          "accuracy": 0.782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 83,
+          "accuracy": 0.8736842105263158
+        }
+      },
+      "mean_steps": 5.74,
+      "mean_case_seconds": 10.7775575,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790226690.0562341,
+        "finished_unix": 1790227776.0512605,
+        "wall_seconds": 1085.995,
+        "summary_sha256": "36e8898a7864bae15034ac6ab8544a1e49b14dc3e97fc8e8de60bc0cdec1353a",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "125c9a401ea035dd55d8228c642f1a29bc0bad81a2e7cb9662af514c83587aad",
+      "audit_sha256": "6cfc271147abdceb229177aa83af62f0e86ba570e4a9d40fd8c81106068f4044"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "gold",
+      "training_cases": 150,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 359,
+      "accuracy": 0.8975,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 174,
+          "accuracy": 0.9775280898876404
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 61,
+          "accuracy": 0.7530864197530864
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 36,
+          "accuracy": 0.782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 88,
+          "accuracy": 0.9263157894736842
+        }
+      },
+      "mean_steps": 6.1525,
+      "mean_case_seconds": 9.3495325,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790239448.8342853,
+        "finished_unix": 1790240403.6617405,
+        "wall_seconds": 954.827,
+        "summary_sha256": "472b9c33fe7b684b40f43b2d3425988f06b60678bd21b5ef71aa1358bfa613ed",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "84f0153420ea07e7d1a2847ec188e33450a393cb432a49b9db1cb4eb4404046d",
+      "audit_sha256": "0ff59ac161596eb18e80b94e341ad1b76a2c07c229e5afb417efe68987be97b1"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "gold",
+      "training_cases": 150,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 358,
+      "accuracy": 0.895,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 172,
+          "accuracy": 0.9662921348314607
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 65,
+          "accuracy": 0.8024691358024691
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 34,
+          "accuracy": 0.7391304347826086
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 87,
+          "accuracy": 0.9157894736842105
+        }
+      },
+      "mean_steps": 5.895,
+      "mean_case_seconds": 9.417340000000001,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790240524.6731246,
+        "finished_unix": 1790241481.4576044,
+        "wall_seconds": 956.785,
+        "summary_sha256": "e24c0ac85b3f557958361261d172e5995f1a291931fa8ee6e6b8d87b69f2feb1",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "9c89a20905af668d868ac721ab22676ac50fe69fb7a374154b1f76b672a3e41c",
+      "audit_sha256": "87ec705eb6540ba177d10e3a1d1e7d597834df091804f6b16c2d97a38eb88fc0"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "gold",
+      "training_cases": 250,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 346,
+      "accuracy": 0.865,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 172,
+          "accuracy": 0.9662921348314607
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 73,
+          "accuracy": 0.9012345679012346
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 35,
+          "accuracy": 0.7608695652173914
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 66,
+          "accuracy": 0.6947368421052632
+        }
+      },
+      "mean_steps": 7.09,
+      "mean_case_seconds": 9.4343975,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790230216.2981663,
+        "finished_unix": 1790231172.9928339,
+        "wall_seconds": 956.695,
+        "summary_sha256": "95f1e16b34144739fd3178b7b5bd9dee0b457a5406b65772d6526ff6caab9173",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "47ac21bdc065b10d763c5cf892cebc5eb6736a18410fef9e2428d156987660d7",
+      "audit_sha256": "133fd38d9edad1bfdef24627306bb129353e89b7d31af82169181a319c5a62b7"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "gold",
+      "training_cases": 250,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 350,
+      "accuracy": 0.875,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 173,
+          "accuracy": 0.9719101123595506
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 76,
+          "accuracy": 0.9382716049382716
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 33,
+          "accuracy": 0.717391304347826
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 68,
+          "accuracy": 0.7157894736842105
+        }
+      },
+      "mean_steps": 6.8925,
+      "mean_case_seconds": 9.243845,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790231290.0924737,
+        "finished_unix": 1790232238.6863573,
+        "wall_seconds": 948.594,
+        "summary_sha256": "3467aa6890ae07971a44e50eac596cd9eb7955f34e9f15ecd3f58010b4a0c7ee",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "870be7639d8c522acf7befee1cfbd399603b0dad6812baa5fc0b829778d39ff7",
+      "audit_sha256": "c8e831d453399396e4199d13ee64986898c0f7af7a63a1c6bc7ca6a0ca3a9653"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "correctness-only",
+      "training_cases": 50,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 298,
+      "accuracy": 0.745,
+      "statuses": {
+        "completed": 397,
+        "error": 3
+      },
+      "failure_reasons": {
+        "Model step budget exhausted": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 161,
+          "accuracy": 0.9044943820224719
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 62,
+          "accuracy": 0.7654320987654321
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 32,
+          "accuracy": 0.6956521739130435
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 43,
+          "accuracy": 0.45263157894736844
+        }
+      },
+      "mean_steps": 9.6425,
+      "mean_case_seconds": 11.2795225,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790236931.5047333,
+        "finished_unix": 1790238066.4498165,
+        "wall_seconds": 1134.945,
+        "summary_sha256": "cd061d5a651872c88cbc4aafb8471c570157b68b2f66a97d24010e90f2ea7740",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "d90755f7d3f18205ace73166cf6ad257fb73b186548112f05498592d4b1b3051",
+      "audit_sha256": "171a5cced63d8f8ef5e3f78c9aba2e64d092d240e0ad33202c33a179cab03372"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "correctness-only",
+      "training_cases": 50,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 306,
+      "accuracy": 0.765,
+      "statuses": {
+        "completed": 395,
+        "error": 5
+      },
+      "failure_reasons": {
+        "Model step budget exhausted": 5
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 164,
+          "accuracy": 0.9213483146067416
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 65,
+          "accuracy": 0.8024691358024691
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 33,
+          "accuracy": 0.717391304347826
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 44,
+          "accuracy": 0.4631578947368421
+        }
+      },
+      "mean_steps": 9.515,
+      "mean_case_seconds": 11.093387499999999,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790238201.2258198,
+        "finished_unix": 1790239326.593216,
+        "wall_seconds": 1125.367,
+        "summary_sha256": "34c9487c80e7ca90d395a2c585b276962bea7b2a62273b3260568da0b6511046",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "49ebbda374aa79eda4f6cc1e6b7965c3682dde56e2eaebf6a976c2e2fc20246a",
+      "audit_sha256": "320d4dd7c74acfaaff59333f7574fd8a0d118eb08e8ddedfdb996d4776acd5ab"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "correctness-only",
+      "training_cases": 100,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 315,
+      "accuracy": 0.7875,
+      "statuses": {
+        "completed": 397,
+        "error": 3
+      },
+      "failure_reasons": {
+        "Model step budget exhausted": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 176,
+          "accuracy": 0.9887640449438202
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 22,
+          "accuracy": 0.4782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 40,
+          "accuracy": 0.42105263157894735
+        }
+      },
+      "mean_steps": 8.43,
+      "mean_case_seconds": 10.12218,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790227894.9851964,
+        "finished_unix": 1790228934.2071352,
+        "wall_seconds": 1039.222,
+        "summary_sha256": "8a72254cea5005a20b96b6e5bf20a9795e2dac4adea2f93c751d93271686ce85",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "cb9a7ac3ba3baa35fe1c99d174b0e7f50caa64589dc134bb43c0b25af5d3210a",
+      "audit_sha256": "1df9c2fac2690ebdafd8612313d5b4ba09cf139a1a6a6d647447d86a5b563ee8"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "correctness-only",
+      "training_cases": 100,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 309,
+      "accuracy": 0.7725,
+      "statuses": {
+        "completed": 394,
+        "error": 6
+      },
+      "failure_reasons": {
+        "Model step budget exhausted": 6
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 174,
+          "accuracy": 0.9775280898876404
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 75,
+          "accuracy": 0.9259259259259259
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 21,
+          "accuracy": 0.45652173913043476
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 39,
+          "accuracy": 0.4105263157894737
+        }
+      },
+      "mean_steps": 8.74,
+      "mean_case_seconds": 10.10785,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790229053.998853,
+        "finished_unix": 1790230095.798132,
+        "wall_seconds": 1041.799,
+        "summary_sha256": "3de4fb6cb7bd747d15990257eb5dcfb0604b1961a005c437f365f0cd969f3619",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "febd1d387c7cae359c8c7eb7b6b8d7d4540597cb338917b55d1b1bccdffe95ca",
+      "audit_sha256": "2bb8154e60c1438ff4445c187fdb558d632227e64f9fa1a90ce5e5c3bbb18038"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "correctness-only",
+      "training_cases": 150,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 355,
+      "accuracy": 0.8875,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 173,
+          "accuracy": 0.9719101123595506
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 65,
+          "accuracy": 0.8024691358024691
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 33,
+          "accuracy": 0.717391304347826
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 84,
+          "accuracy": 0.8842105263157894
+        }
+      },
+      "mean_steps": 6.31,
+      "mean_case_seconds": 8.948830000000001,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790241608.0167234,
+        "finished_unix": 1790242512.3915744,
+        "wall_seconds": 904.375,
+        "summary_sha256": "9ecd95e0e5462ed8805b4f42a641f01d51944e71de936e6e16601f346e75967c",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "c5ce8e27b0ccc07d1c5a570dc307dbc0a0defbc772c47aeb4616b0c33318e5f7",
+      "audit_sha256": "32f8cc2768e9a4cf3c2eeebd28345880f8d759d72ec1f0af3dc6ddcb93622ed5"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "correctness-only",
+      "training_cases": 150,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 351,
+      "accuracy": 0.8775,
+      "statuses": {
+        "completed": 400
+      },
+      "failure_reasons": {},
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 169,
+          "accuracy": 0.949438202247191
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 57,
+          "accuracy": 0.7037037037037037
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 34,
+          "accuracy": 0.7391304347826086
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 91,
+          "accuracy": 0.9578947368421052
+        }
+      },
+      "mean_steps": 6.5275,
+      "mean_case_seconds": 9.358625,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790242633.364617,
+        "finished_unix": 1790243583.6264427,
+        "wall_seconds": 950.262,
+        "summary_sha256": "b94bf682d4eca242663b13fcd192646840262efcd800c942fc1fa246c65c06a3",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "b6bb07101683a120ec695583e1900ac6c7c8fc4b9437ebdbbd86c83fa21d3ea7",
+      "audit_sha256": "9343ccf33d32d5fbefd930c40566924cf1069ec3fd8c01b9c9b8ac753d04dee5"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "correctness-only",
+      "training_cases": 250,
+      "inference_seed": 0,
+      "cases": 400,
+      "correct": 330,
+      "accuracy": 0.825,
+      "statuses": {
+        "completed": 374,
+        "incomplete": 25,
+        "error": 1
+      },
+      "failure_reasons": {
+        "max-tokens": 25,
+        "Model step budget exhausted": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 153,
+          "accuracy": 0.8595505617977528
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 79,
+          "accuracy": 0.9753086419753086
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 35,
+          "accuracy": 0.7608695652173914
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 63,
+          "accuracy": 0.6631578947368421
+        }
+      },
+      "mean_steps": 7.9075,
+      "mean_case_seconds": 11.348465000000001,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790232359.8315513,
+        "finished_unix": 1790233514.1760075,
+        "wall_seconds": 1154.344,
+        "summary_sha256": "239c8bbbd07f48925d5e1375d1021853a44a18a383234c2a39e7ecadb91d67ee",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "554a5623c1b9338d42565df09f9cad7672d489e5b258ecd4f4c59c9493381345",
+      "audit_sha256": "c1e0835502eee7efc3529cd4c9a39fcb29bb94135df59494066737af15563412"
+    },
+    {
+      "replicate": 2,
+      "training_engine_seed": 2,
+      "feedback": "correctness-only",
+      "training_cases": 250,
+      "inference_seed": 1,
+      "cases": 400,
+      "correct": 343,
+      "accuracy": 0.8575,
+      "statuses": {
+        "completed": 388,
+        "incomplete": 12
+      },
+      "failure_reasons": {
+        "max-tokens": 12
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 162,
+          "accuracy": 0.9101123595505618
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 36,
+          "accuracy": 0.782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 68,
+          "accuracy": 0.7157894736842105
+        }
+      },
+      "mean_steps": 7.6125,
+      "mean_case_seconds": 11.205242499999999,
+      "runner_timing": {
+        "status": "completed",
+        "started_unix": 1790233633.7459476,
+        "finished_unix": 1790234770.1368139,
+        "wall_seconds": 1136.391,
+        "summary_sha256": "435a52bb4c201f71065b55e2f955a1255f90c3493d2c5315d431c53ac266cabb",
+        "scope": "runner startup, data validation, cases and summary; excludes model startup"
+      },
+      "manifest_sha256": "218e6e55e215c7708a9e1ceca02731c4489fb5ba3e006505f442f33933af6092",
+      "audit_sha256": "108b4b57b0a892b80b3b745cb408cdd4e9b06f1666debd04db7e9179c0ef33ee"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+---
+name: assess-pancreatitis-mild-lipase
+description: "Use when a patient has gallstones, epigastric pain, and either elevated transaminases (AST >200 or ALT >100) or a dilated common bile duct (\u22658 mm) on CT, even if lipase is normal (\u226460 IU/L). Do not require lipase >100 IU/L to diagnose pancreatitis; use elevated LFTs or ductal dilation as alternative criteria in biliary cases."
+---
+
+When a patient has gallstones on imaging, epigastric pain, and either markedly elevated transaminases (AST >200 IU/L or ALT >100 IU/L) or a dilated common bile duct (CBD) ≥8 mm on CT, consider acute pancreatitis as a primary diagnosis, even if lipase is normal (≤60 IU/L). The presence of cholestatic LFTs (elevated ALT, AST, bilirubin) or CBD dilation on CT strongly supports biliary obstruction and gallstone pancreatitis, independent of lipase level. Do not rely on lipase elevation alone to diagnose or exclude pancreatitis. In cases of biliary pancreatitis, lipase can be normal or only mildly elevated. Use this skill to avoid underdiagnosing pancreatitis when lipase is within normal limits but other features are strongly suggestive. Do not apply if pain is localized only to the RUQ without epigastric component or if there is no evidence of biliary obstruction.

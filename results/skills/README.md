@@ -23,7 +23,7 @@ frozen case-250 seed-0 evaluation snapshot. The v23 transfer matches the recorde
 case-100 checkpoint hash; its two evaluation scores are the previously published
 results from the originating machine. See [experiment provenance](../stronger-editor.md).
 
-## Self-updated skills
+## Self-updated skills: R01
 
 These snapshots come from the matched MoE feedback experiments, with 64K
 reflection context from the first training case. Each snapshot matches both
@@ -51,14 +51,18 @@ complete. See [feedback results](../feedback.md) for the full learning curves.
 
 ## Independent repetition R02
 
-These libraries start from empty skills with training engine seed 2; they are
-not continuations of R01. Each published library matches both audited inference
-seed evaluations. Version numbers are local to the named run. Other R02
-checkpoints are still pending; see [progress and protocol](../feedback-replications.md).
+All eight libraries and their two-seed evaluations are complete. These runs
+started empty with training engine seed 2; they are not continuations of R01.
+Every snapshot matches both audited evaluation manifests. Version numbers are
+local to each run. See [results, protocol and deployment](../feedback-replications.md).
 
-| Feedback | Training cases | Library | Mean accuracy |
-| --- | ---: | --- | ---: |
-| Gold diagnosis | 100 | [v21](self-update-gold-r02/v21) | 89.500% |
-| Correctness-only | 100 | [v40](self-update-correctness-only-r02/v40) | 78.000% |
-| Gold diagnosis | 250 | [v47](self-update-gold-r02/v47) | 87.000% |
-| Correctness-only | 250 | [v91](self-update-correctness-only-r02/v91) | 84.125% |
+| Feedback | Training cases | Library | Created after case | Skills | Mean accuracy |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Gold diagnosis | 50 | [v12](self-update-gold-r02/v12) | 48 | 7 | [86.375%](self-update-gold-r02/v12) |
+| Correctness-only | 50 | [v20](self-update-correctness-only-r02/v20) | 49 | 12 | [75.500%](self-update-correctness-only-r02/v20) |
+| Gold diagnosis | 100 | [v21](self-update-gold-r02/v21) | 99 | 11 | [89.500%](self-update-gold-r02/v21) |
+| Correctness-only | 100 | [v40](self-update-correctness-only-r02/v40) | 96 | 12 | [78.000%](self-update-correctness-only-r02/v40) |
+| Gold diagnosis | 150 | [v28](self-update-gold-r02/v28) | 141 | 12 | [89.625%](self-update-gold-r02/v28) |
+| Correctness-only | 150 | [v55](self-update-correctness-only-r02/v55) | 150 | 12 | [88.250%](self-update-correctness-only-r02/v55) |
+| Gold diagnosis | 250 | [v47](self-update-gold-r02/v47) | 250 | 12 | [87.000%](self-update-gold-r02/v47) |
+| Correctness-only | 250 | [v91](self-update-correctness-only-r02/v91) | 249 | 12 | [84.125%](self-update-correctness-only-r02/v91) |

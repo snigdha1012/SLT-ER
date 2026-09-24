@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendicitis-early-ct-interpretation/SKILL.md": "4593b31b7c35236c0a2d82294dc999fd8cf467bfcd985196610c553fa7e626e0",
+    "cholecystitis-ct-diagnosis/SKILL.md": "dca095774ea4eab1e97719270ec20e39ce35e6b42f785425a97e9bb1e65f5bd4",
+    "fistula-diagnosis-integration/SKILL.md": "53460663a4296b4fb9e987e31e93a403fdc097f6c4fc37be38bcee810f1115c1",
+    "imaging-confirmation-for-pancreatitis/SKILL.md": "22aa9a71da5c26b54c4d22e9065a8eaebbadb9dab07760dc28dcbf25859f1720",
+    "imaging-finding-interpretation/SKILL.md": "003a7c3c25a2c7b648da7fee5f88549cfa060d2f1eadb7caef57fec9eb194587",
+    "imaging-interpretation-abscess/SKILL.md": "3d8a08f257e9746f8f62309a8b74e86eb7e2075cbc47018fab9dfef5e35174af",
+    "lab-value-validation-for-etiologic-diagnosis/SKILL.md": "cd6262bb3e641553fe9e0ae4bc2615fe224bf3ad2dd3d9d1b530c5580f86ef5b",
+    "lesion-characterization-first/SKILL.md": "97dd3eedb9c6dc224d08f503fc6e6ec1184386d10bbda9ab586dec3ae2aa12ad",
+    "obstructive-pancreatitis-clinical-bridge/SKILL.md": "9fe7ad47ef3e41c9c8f1c56e64dbdc6f9bde0985704bfa21f1ba1938f1ae606a",
+    "obstructive-pancreatitis-first/SKILL.md": "e8d757540876a51529cd56c1ac468189c3a7e7c86d0473606e577689fa1ba13e",
+    "pancreatitis-clinical-diagnosis-pending-imaging/SKILL.md": "d2b450ee6cc8946937eac220356a4ac5cc2b2215616b4ef6c09ec56880cc455b",
+    "perforated-diverticulitis-diagnosis/SKILL.md": "e78b4da922bcbaa8529944f517a1d9b2a6f195bbb770c7789ef613f2b5799cf7"
+  },
+  "schema_version": 1,
+  "tree_sha256": "2d12e9c8068ed285f7e4b3d4e0f6d263dd6b594d30e638f368f6daad1c1c038c"
+}

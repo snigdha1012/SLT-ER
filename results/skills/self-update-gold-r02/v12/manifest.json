@@ -1,0 +1,13 @@
+{
+  "files": {
+    "diagnose-cholecystitis-with-stones/SKILL.md": "c4986c3783a07abde424e0ed088ba4d3a93cdc2124be2f9d4b9f71238b9c82b1",
+    "diagnose-cholecystitis-without-stones/SKILL.md": "8ec412bae89b5fb3cde0661ee224e26f3f0a22332d5ce2181de3f76f6471b2a0",
+    "diagnose-diverticulitis-ct/SKILL.md": "fe00bc6ff0417d8e18d7e79d378c33a36b2c44d9a0065fe57daec6262964c6bf",
+    "diagnose-duodenal-diverticulitis-ct/SKILL.md": "07b4cb4634c469e4836b8755aa618fd91cafbac741463573869d9a41951e7d3c",
+    "diagnose-early-appendicitis-ct/SKILL.md": "02f34cb6919b84b54ab36a8e284b317ef2717303a2732b9197c404ca790207ef",
+    "diagnose-early-appendicitis-rlq-thickening/SKILL.md": "d7e3938a38dd8f7de11c58afaae13f877753eda90a85b6a9ad76483bf704e35d",
+    "diagnose-pancreatitis-high-lipase/SKILL.md": "05c379b3d1a8b353eb31b80ee53b6aedf02a2bb235e54986b73b15582e1f90f1"
+  },
+  "schema_version": 1,
+  "tree_sha256": "38fafb5e6ab5d157cf6c7a68136a34f62b10704d574b1a36234df0c16ab702fe"
+}

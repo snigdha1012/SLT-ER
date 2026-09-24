@@ -3,6 +3,7 @@
 import json
 import tempfile
 import unittest
+from dataclasses import asdict
 from pathlib import Path
 
 from clinical_skill_loop.agent.settings import render_prompt
@@ -12,6 +13,23 @@ from clinical_skill_loop.evaluation.provenance import relocate_source
 
 
 class ConfigInspectionTests(unittest.TestCase):
+    def test_followup_conditions_preserve_unrelated_budgets_and_prompts(self):
+        root = Path(__file__).resolve().parents[1]
+        baseline = load_config(root / 'configs/learning.toml')
+        larger = load_config(root / 'configs/diagnosis-32k-probe.toml')
+        expected = asdict(baseline.agent)
+        expected['context_window'] = 32768
+        self.assertEqual(asdict(larger.agent), expected)
+        self.assertEqual(larger.prompt_template, baseline.prompt_template)
+        self.assertEqual(larger.model_revision, baseline.model_revision)
+        gold = load_config(root / 'configs/feedback-qwen38-64k.toml')
+        binary = load_config(root / 'configs/feedback-qwen38-score-only-64k.toml')
+        old_binary = load_config(root / 'configs/feedback-score-only-64k.toml')
+        self.assertEqual(binary.agent, gold.agent)
+        self.assertEqual(binary.model_revision, gold.model_revision)
+        self.assertEqual(binary.prompt_template, old_binary.prompt_template)
+        self.assertNotEqual(binary.prompt_template, gold.prompt_template)
+
     def test_config_relative_prompt_and_budgets(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

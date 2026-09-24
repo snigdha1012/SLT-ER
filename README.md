@@ -190,6 +190,8 @@ preserve the separate trajectories.
 
 For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
 
+The [predeclared follow-up](results/three-a100-followup-protocol.md) tests Qwen3.8 editing with correctness-only feedback and an independent frozen-library context-by-procedural-skill comparison. These are planned experiments, not completed results.
+
 ### Stronger model for skill updates
 
 Here we keep the diagnosis model and feedback fixed, and change who updates

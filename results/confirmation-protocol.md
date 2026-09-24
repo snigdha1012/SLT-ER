@@ -67,9 +67,22 @@ patients does not make checkpoint-by-checkpoint improvement monotonic.
 Run this extension after the currently scheduled original-holdout learning,
 evaluations, and mechanism grid, if measured remaining time supports it. It is
 not a reason to interrupt the active trajectory or reduce any model budget.
-Use separate result directories and separate serving manifests. Fix the
-concurrency and engine seeds before scored execution, record all restarts, and
-retain failed runs. Audit each run against this new split, then also verify its
+Use separate result directories and separate serving manifests. Deploy one
+MoE replica per GPU, with four workers per endpoint, 32K server capacity and
+the original 16K agent budget. Restart the server before every library/seed run.
+The fixed condition order is empty, MoE GT R01/R02, MoE correctness-only R01/R02,
+Qwen3.8 GT R01, Qwen3.8 correctness-only R01, Qwen3.8 GT R02, and Qwen3.8
+correctness-only R02. Skip unavailable or hash-identical cells as specified
+above. Enumerate seeds 0 then 1 within each unique library and assign tasks
+round-robin to GPUs 0/1/2; retain neutral runtime aliases and all failed runs.
+
+Before execution, save the exact task list and budget decision. Require enough
+remaining time for `1.25 × ceil(unique runs / 3) × (p90 + 120 seconds) + 2 hours`,
+where `p90` is the 90th-percentile wall time of completed primary evaluations on
+the original holdout. The two-hour reserve also respects the controller's
+cutoff for beginning another evaluation. This rule uses timing and checkpoint
+availability, never accuracy. If the complete available comparison does not
+fit, defer the confirmation experiment. Audit each run against this new split, then also verify its
 patient disjointness from the parent split. Publish the complete comparison;
 label any unrun cells as pending or unavailable.
 

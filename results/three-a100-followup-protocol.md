@@ -1,6 +1,6 @@
 # Follow-up: feedback information, editor capability, and execution budget
 
-**Status: preparation and deployment validation; no new results yet.**
+**Status: deployment validated; formal experiments are next. No new holdout results yet.**
 This plan was fixed before the new outcomes. It follows the
 [two learning repetitions](feedback-replications.md) and
 [skill-mechanism report](skill-mechanisms.md). The experiments below answer
@@ -140,3 +140,33 @@ patient isolation, frozen-library hashes and durable archive contents. Publish
 aggregate results and provenance after completion; retain raw clinical runs
 locally. Extra available time goes first to the predeclared seed-2 learning pair
 and missing secondary checkpoint evaluations, not unplanned holdout-guided edits.
+
+## Deployment amendment — 2026-09-24
+
+The [recorded validation](three-a100-deployment.json) selects **TP=2 for the
+Qwen3.8 editor during learning**, with MoE diagnosis on GPU 0. On three fixed,
+training-only generation workloads, aggregate completion throughput was about
+34.5 tokens/s with TP=1 and 52.2 tokens/s with TP=2. Output lengths differed;
+this is an engineering measurement, not a promised full-training speedup.
+Both layouts completed a request with more than 60,000 input tokens. Three
+TP=1 learning cases and one TP=2 case completed with validated skill publication
+and no explicit gold fields in the checked feedback. The TP=1 pilot also passed
+committed-step recovery and restoration from its compressed archives. Pilots
+remain separate; formal runs restart from empty skills and declared engine seeds.
+
+Use phases to retain the two-GPU editing advantage: after each completed
+trajectory, run separate MoE services on all three GPUs. GPUs 0 and 1 evaluate
+seeds 0 and 1, prioritizing checkpoints 100/250 and then using the mechanism
+phase for 50/150. GPU 2 first fills the pending stronger-editor GT evaluation,
+then runs the four mechanism conditions for seed 0. Mechanism seeds 1 and 2
+occupy the evaluation phases after the optional matched learning pair. If the
+pair cannot fit the measured time budget, finish the remaining mechanism seeds
+without starting that pair. This scheduling decision does not use accuracy.
+
+Evaluation concurrency is fixed at four workers per endpoint, with 32K server
+capacity for every condition and the original 16K agent budget for primary
+comparisons. Four distinct 28K synthetic inputs completed with queueing and no
+OOM; the measured cache fits about 2.16 full-32K sequences, so four workers do
+not mean four full-length requests execute simultaneously. Keep this scheduling
+limit visible when interpreting latency and seed sensitivity. No scientific
+context, output, step, skill-capacity or feedback budget was reduced.

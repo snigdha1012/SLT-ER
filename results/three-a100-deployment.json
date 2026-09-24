@@ -1,0 +1,285 @@
+{
+  "recorded_at_utc": "2026-09-24T17:55:36.407248+00:00",
+  "status": "Deployment validated before formal learning; no holdout results in this record.",
+  "hardware": "3 x NVIDIA A100-PCIE-40GB; no NVLink links in the reported topology",
+  "layout": "1+2",
+  "learning": {
+    "solver_gpu": "0",
+    "editor_gpus": "1,2",
+    "solver_context": 16384,
+    "editor_context": 65536,
+    "max_num_seqs": 1,
+    "output_tokens_per_call": 4096,
+    "steps_per_session": 20,
+    "timeout_seconds_per_session": 900
+  },
+  "evaluation": {
+    "layout": "one MoE replica per GPU",
+    "workers_per_endpoint": 4,
+    "server_context": 32768,
+    "agent_context": "16K primary; 16K/32K fixed mechanism conditions",
+    "memory_fraction": 0.92
+  },
+  "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.17.0",
+    "vllm": "0.29.0+cu129",
+    "vllm_module": "0.29.0",
+    "cuda": "12.9"
+  },
+  "benchmark": {
+    "request_sha256": "6a674e997362ee3c532384655e619184e3ea0412454296c209304616b865dee1",
+    "requests_per_layout": 3,
+    "purpose": "Engineering throughput only; fixed training-only standalone reflection inputs, not full Harness sessions",
+    "results": {
+      "tp1": [
+        {
+          "index": 0,
+          "wall_seconds": 118.40163901896449,
+          "usage": {
+            "prompt_tokens": 4847,
+            "total_tokens": 8943,
+            "completion_tokens": 4096,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 3230
+            }
+          },
+          "finish_reason": "length",
+          "completion_tokens_per_second": 34.59411570598225
+        },
+        {
+          "index": 1,
+          "wall_seconds": 118.6225755000487,
+          "usage": {
+            "prompt_tokens": 4782,
+            "total_tokens": 8878,
+            "completion_tokens": 4096,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 3242
+            }
+          },
+          "finish_reason": "length",
+          "completion_tokens_per_second": 34.52968360140114
+        },
+        {
+          "index": 2,
+          "wall_seconds": 118.66144703899045,
+          "usage": {
+            "prompt_tokens": 4935,
+            "total_tokens": 9031,
+            "completion_tokens": 4096,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 4096
+            }
+          },
+          "finish_reason": "length",
+          "completion_tokens_per_second": 34.5183722448127
+        }
+      ],
+      "tp2": [
+        {
+          "index": 0,
+          "wall_seconds": 56.02082848601276,
+          "usage": {
+            "prompt_tokens": 4847,
+            "total_tokens": 7762,
+            "completion_tokens": 2915,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 2065
+            }
+          },
+          "finish_reason": "stop",
+          "completion_tokens_per_second": 52.034217964623906
+        },
+        {
+          "index": 1,
+          "wall_seconds": 78.18987458501942,
+          "usage": {
+            "prompt_tokens": 4782,
+            "total_tokens": 8878,
+            "completion_tokens": 4096,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 4096
+            }
+          },
+          "finish_reason": "length",
+          "completion_tokens_per_second": 52.385299525531686
+        },
+        {
+          "index": 2,
+          "wall_seconds": 70.45364819199312,
+          "usage": {
+            "prompt_tokens": 4935,
+            "total_tokens": 8616,
+            "completion_tokens": 3681,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 2485
+            }
+          },
+          "finish_reason": "stop",
+          "completion_tokens_per_second": 52.2471169976736
+        }
+      ]
+    },
+    "aggregate_completion_tokens_per_second": {
+      "tp1": 34.54735832244429,
+      "tp2": 52.24163335733602
+    },
+    "tp2_over_tp1_ratio": 1.5121744727844022,
+    "limitation": "Output lengths and finish reasons differ. These are three engineering probes, not an estimate of full-trajectory speedup or diagnostic quality."
+  },
+  "validation": {
+    "tp1_learning_cases": 3,
+    "tp1_case_seconds": [
+      90.598,
+      109.009,
+      116.869
+    ],
+    "tp1_published_updates": 3,
+    "tp1_recovery": "Paused after committed step 1 and resumed to 3; seven compressed archives restored under a new root and re-audited.",
+    "tp2_learning_cases": 1,
+    "tp2_case_seconds": 48.007,
+    "tp2_published_updates": 1,
+    "no_gold_tp1": {
+      "training_cases": 3,
+      "initial_messages": 3,
+      "read_case_results": 9,
+      "history_results": 0
+    },
+    "no_gold_tp2": {
+      "training_cases": 1,
+      "initial_messages": 1,
+      "read_case_results": 3,
+      "history_results": 0
+    },
+    "long_editor_requests": {
+      "tp1": {
+        "endpoint": "http://127.0.0.1:8001/v1",
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "workers": 1,
+        "long": true,
+        "passed": true,
+        "wall_seconds": 35.07616026897449,
+        "requests": [
+          {
+            "index": 0,
+            "wall_seconds": 35.07476591801969,
+            "usage": {
+              "prompt_tokens": 60066,
+              "total_tokens": 60138,
+              "completion_tokens": 72,
+              "prompt_tokens_details": null,
+              "completion_tokens_details": {
+                "reasoning_tokens": 62
+              }
+            },
+            "finish_reason": "stop",
+            "nonempty": true
+          }
+        ]
+      },
+      "tp2": {
+        "endpoint": "http://127.0.0.1:8001/v1",
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "workers": 1,
+        "long": true,
+        "repeats": null,
+        "distinct_request_prefixes": true,
+        "passed": true,
+        "wall_seconds": 23.76182080100989,
+        "requests": [
+          {
+            "index": 0,
+            "wall_seconds": 23.760542337957304,
+            "usage": {
+              "prompt_tokens": 60073,
+              "total_tokens": 60178,
+              "completion_tokens": 105,
+              "prompt_tokens_details": null,
+              "completion_tokens_details": {
+                "reasoning_tokens": 95
+              }
+            },
+            "finish_reason": "stop",
+            "nonempty": true
+          }
+        ]
+      }
+    },
+    "distinct_long_moe_batch": {
+      "endpoint": "http://127.0.0.1:8000/v1",
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+      "workers": 4,
+      "long": false,
+      "repeats": 28000,
+      "distinct_request_prefixes": true,
+      "passed": true,
+      "wall_seconds": 28.709414606972132,
+      "requests": [
+        {
+          "index": 0,
+          "wall_seconds": 13.905643371981569,
+          "usage": {
+            "prompt_tokens": 28028,
+            "total_tokens": 28540,
+            "completion_tokens": 512,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          },
+          "finish_reason": "length",
+          "nonempty": true
+        },
+        {
+          "index": 1,
+          "wall_seconds": 28.42822741100099,
+          "usage": {
+            "prompt_tokens": 28028,
+            "total_tokens": 28540,
+            "completion_tokens": 512,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          },
+          "finish_reason": "length",
+          "nonempty": true
+        },
+        {
+          "index": 2,
+          "wall_seconds": 18.020767725014593,
+          "usage": {
+            "prompt_tokens": 28028,
+            "total_tokens": 28540,
+            "completion_tokens": 512,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          },
+          "finish_reason": "length",
+          "nonempty": true
+        },
+        {
+          "index": 3,
+          "wall_seconds": 28.702085980970878,
+          "usage": {
+            "prompt_tokens": 28028,
+            "total_tokens": 28540,
+            "completion_tokens": 512,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          },
+          "finish_reason": "length",
+          "nonempty": true
+        }
+      ]
+    },
+    "moe_full_32k_concurrency_capacity": 2.16,
+    "moe_kv_cache_tokens": 70688,
+    "concurrency_note": "Four 28K requests completed with queueing; four workers do not imply four simultaneous full-32K sequences. No OOM or preemption error was observed."
+  },
+  "schedule": "Each completed trajectory is followed by an evaluation phase: GPUs 0/1 prioritize checkpoint 100/250 seeds 0/1, then 50/150; GPU 2 completes one four-condition mechanism seed. The first evaluation phase also completes the pending stronger-editor GT case-250 seed 1. Restart declared engine seeds before each formal run.",
+  "budget_rule": "Start the optional matched seed-2 learning pair only if remaining allocation time exceeds 2 x observed first-trajectory case time x 1.25 plus six hours for evaluations, switching and audits."
+}

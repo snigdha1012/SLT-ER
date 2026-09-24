@@ -16,7 +16,12 @@ Gold-feedback training is complete at 250 cases and passed the learning audit
 and durable archive verification (33,969 verified files). It produced 47 skill
 updates, 202 validated no-change decisions and one rejected reflection. Recorded
 case-processing time totals 7,565.117 seconds, excluding serving startup and audits.
-Correctness-only training is in progress. No R02 holdout evaluation is complete yet.
+Correctness-only training is also complete at 250 cases and passed learning and
+durable archive audits. It produced 91 updates, 148 validated no-change decisions
+and 11 rejected reflections, with 7,483.082 seconds of recorded case processing.
+The feedback-isolation check covered all 250 initial reflection messages and
+all successful case/history tool responses. Both arms now enter holdout evaluation;
+no R02 holdout evaluation is complete yet.
 
 | Feedback | Training cases | Saved library | Seed 0 | Seed 1 | Mean accuracy |
 | --- | ---: | --- | ---: | ---: | ---: |
@@ -24,10 +29,10 @@ Correctness-only training is in progress. No R02 holdout evaluation is complete 
 | Gold diagnosis | 100 | v21 | Pending | Pending | Pending |
 | Gold diagnosis | 150 | v28 | Pending | Pending | Pending |
 | Gold diagnosis | 250 | v47 | Pending | Pending | Pending |
-| Correctness-only | 50 | Pending | Pending | Pending | Pending |
-| Correctness-only | 100 | Pending | Pending | Pending | Pending |
-| Correctness-only | 150 | Pending | Pending | Pending | Pending |
-| Correctness-only | 250 | Pending | Pending | Pending | Pending |
+| Correctness-only | 50 | v20 | Pending | Pending | Pending |
+| Correctness-only | 100 | v40 | Pending | Pending | Pending |
+| Correctness-only | 150 | v55 | Pending | Pending | Pending |
+| Correctness-only | 250 | v91 | Pending | Pending | Pending |
 
 ## Run naming and provenance
 

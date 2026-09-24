@@ -359,6 +359,34 @@ def main():
     )
     style(axs[1])
     save(fig, "transitions")
+
+    # Absolute deficits versus empty skills, not changes from the previous checkpoint.
+    fig, axs = plt.subplots(1, 3, figsize=(13, 4.8), layout="constrained")
+    classes = ["appendicitis", "cholecystitis", "diverticulitis", "pancreatitis"]
+    baseline = sum(r["correct"] for r in payload["baseline"])
+    for ax, (arm, n) in zip(axs, [("R01-binary", 250), ("R02-binary", 50), ("R02-binary", 100)]):
+        summaries = [d[arm]["evaluations"][f"{n}-{s}"]["summary"] for s in [0, 1]]
+        correct = sum(s["correct"] for s in summaries)
+        failed = sum(s["failed"] for s in summaries)
+        delta = [sum(s["class_correct"][c] for s in summaries) -
+                 sum(s["class_correct"][c] for s in payload["baseline"]) for c in classes]
+        assert sum(delta) == correct - baseline
+        ax.barh(range(4), delta, color="#C45A21")
+        ax.axvline(0, color="#52616D", lw=1)
+        for i, v in enumerate(delta):
+            ax.text(v + (1.5 if v >= 0 else -1.5), i, f"{v:+d}",
+                    va="center", ha="right" if v < 0 else "left")
+        ax.set(yticks=range(4), yticklabels=[c.capitalize() for c in classes],
+               xlim=(-65, 48), xlabel="Net correct answers versus empty skills",
+               title=f"{RUN_LABELS[arm.split('-')[0]]} · {n} cases\n"
+                     f"{correct / 8:.3f}% accuracy; deficit {(correct-baseline)/8:.3f} pp")
+        ax.invert_yaxis()
+        ax.text(0, -0.32, f"Unfinished: {failed}/800\nIf all were fixed: {(correct+failed)/8:.3f}% < 80.750%",
+                transform=ax.transAxes, fontsize=10, color="#354A5F")
+    fig.suptitle("Below-baseline correctness-only libraries: losses differ by disease\n"
+                 "800 attempts on the same 400 patients · orange bars show signed changes", fontsize=13)
+    save(fig, "below-baseline")
+
     if a.probes.exists():
         groups = [
             g for g in json.loads(a.probes.read_text())["groups"] if "conditions" in g

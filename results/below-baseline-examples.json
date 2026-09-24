@@ -1,0 +1,66 @@
+{
+  "source_run": "moe-feedback-correctness-only-r02-trainseed2-ctx64k",
+  "scope": "Selected completed errors in both seeds, with correct empty-library answers in both seeds. Positions are zero-based; excerpts retain upstream masking. Skill exposure is not causal attribution.",
+  "records": [
+    {
+      "training_cases": 50,
+      "library": "v20",
+      "position": 16,
+      "seed": 0,
+      "gold": "pancreatitis",
+      "baseline_correct": true,
+      "diagnosis": "Epiploic appendagitis",
+      "status": "completed",
+      "skill": "classic-imaging-interpretation",
+      "successful_skill_read": true,
+      "imaging_excerpt": "There is mild heterogeneous enhancement of the pancreatic\nhead, though without suggestion of mass lesion.",
+      "archive_sha256": "a4f46fe584293ada8c4c24c0d05b2b934d38571ec30a4682516a55892765d360",
+      "events_sha256": "ed870c4486e51f2e0e05d6a576f863e774d05bcb39e5e4242d10a34d5dacd53c"
+    },
+    {
+      "training_cases": 50,
+      "library": "v20",
+      "position": 16,
+      "seed": 1,
+      "gold": "pancreatitis",
+      "baseline_correct": true,
+      "diagnosis": "epiploic appendagitis",
+      "status": "completed",
+      "skill": "classic-imaging-interpretation",
+      "successful_skill_read": true,
+      "imaging_excerpt": "There is mild heterogeneous enhancement of the pancreatic\nhead, though without suggestion of mass lesion.",
+      "archive_sha256": "8b0d01b585f3a454a4efcb094eaa05b6857b50dd75391e502d5969c3c5581ea6",
+      "events_sha256": "7ad476eac38b1180e1531adcb0934ec8f1d866e6523b7e9af35498ebbaa280c9"
+    },
+    {
+      "training_cases": 100,
+      "library": "v40",
+      "position": 166,
+      "seed": 0,
+      "gold": "diverticulitis",
+      "baseline_correct": true,
+      "diagnosis": "Acute appendicitis",
+      "status": "completed",
+      "skill": "appendicitis-early-ct-interpretation",
+      "successful_skill_read": true,
+      "imaging_excerpt": "There is moderate thickening of the wall of the distal descending colon, with\nadjacent pericolonic fat stranding and fascial thickening, likely representing\ncolitis versus ____.",
+      "archive_sha256": "f899a90cd26e9741643f114f4b9d6f5938b87dc4acbe5ce62013f5df54259c00",
+      "events_sha256": "d7f3858f5865b95d0b759d375317356887686617de3796d3614f76c85fe89a66"
+    },
+    {
+      "training_cases": 100,
+      "library": "v40",
+      "position": 166,
+      "seed": 1,
+      "gold": "diverticulitis",
+      "baseline_correct": true,
+      "diagnosis": "Acute appendicitis",
+      "status": "completed",
+      "skill": "appendicitis-early-ct-interpretation",
+      "successful_skill_read": true,
+      "imaging_excerpt": "There is moderate thickening of the wall of the distal descending colon, with\nadjacent pericolonic fat stranding and fascial thickening, likely representing\ncolitis versus ____.",
+      "archive_sha256": "9ccdf7ef1ad22306194d32159a3c366c69ca23b069ed4ad6a12d245b67bb3bf2",
+      "events_sha256": "5756b5f3ced4570e1f07c502f389afc65705e828033f93c19136ff6b9a7c9a25"
+    }
+  ]
+}

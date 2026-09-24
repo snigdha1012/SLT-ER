@@ -1,0 +1,224 @@
+{
+  "scope": "Post-hoc selected verbatim excerpts from accepted proposals. These are agent claims, not independently verified clinical explanations.",
+  "records": [
+    {
+      "source_run": "moe-feedback-correctness-only-r02-trainseed2-ctx64k",
+      "training_case": 27,
+      "version_before": 10,
+      "version_after": 11,
+      "solve_status": "completed",
+      "correct": false,
+      "archive_sha256": "da422c9f189d2ceec7b812500c420e8efb9fc4665399707b48185af68589cbd9",
+      "proposal_sha256": "98933df4f6f5880ece62fb694e39ad7294c3dd83ba9a4efbb0d8c32208363f23",
+      "rationale_excerpt": "This suggests a possible misalignment between the system's diagnostic criteria and the radiology report.",
+      "changes": [
+        {
+          "action": "upsert",
+          "name": "classic-imaging-interpretation"
+        }
+      ],
+      "selected_skill_content": [
+        {
+          "action": "upsert",
+          "name": "classic-imaging-interpretation",
+          "description": "When a CT report describes a lesion with a classic radiographic appearance (e.g., encapsulated fat with stranding) and no other pathology is identified, diagnose the condition based on that appearance, even if not explicitly named. Use imaging criteria to confirm the diagnosis without requiring explicit terminology.",
+          "body": "When a CT abdomen/pelvis report describes a lesion with a classic radiographic appearance\u2014such as focal encapsulated fat with surrounding stranding in the left lower quadrant, without evidence of appendicitis, abscess, or other pathology\u2014diagnose the condition based on that appearance. The presence of a classic pattern (e.g., epiploic appendagitis, ovarian torsion, mesenteric lipomatosis) supports the diagnosis, even if the report does not explicitly name the condition. Always ensure no other abnormal findings are present that could explain the symptoms. This rule applies only to well-established, self-limited conditions with distinct imaging signatures. Do not apply to vague or nonspecific findings. The diagnosis should be made when the imaging description matches the known pattern, even if the report uses descriptive language instead of a formal diagnosis."
+        }
+      ]
+    },
+    {
+      "source_run": "moe-feedback-correctness-only-r02-trainseed2-ctx64k",
+      "training_case": 29,
+      "version_before": 12,
+      "version_after": 13,
+      "solve_status": "completed",
+      "correct": false,
+      "archive_sha256": "9d1edacaa22870be4212514e8d8071f38259cacd8d8cf2a545ed4c9f98d68ea5",
+      "proposal_sha256": "cdbdf7d26515010571d781e41ea94466a7e3d565ab47ddcde6faf8d73d717be1",
+      "rationale_excerpt": "The current skill lacks specificity about location and definitive signs, leading to a false positive diagnosis.",
+      "changes": [
+        {
+          "action": "upsert",
+          "name": "classic-imaging-interpretation"
+        }
+      ],
+      "selected_skill_content": [
+        {
+          "action": "upsert",
+          "name": "classic-imaging-interpretation",
+          "description": "When a CT report describes a focal encapsulated fat lesion with surrounding stranding in the right or left lower quadrant, and no other pathology is present, diagnose epiploic appendagitis. Do not diagnose if the lesion is in the upper abdomen, pelvis, or without stranding, or if imaging is negative.",
+          "body": "When a CT abdomen/pelvis report describes a focal lesion with encapsulated fat and surrounding stranding localized to the right lower quadrant (RLQ) or left lower quadrant (LLQ), and no other abnormal findings (e.g., no appendicitis, abscess, or masses) are present, diagnose epiploic appendagitis. The lesion must be in the lower quadrant and exhibit both fat encapsulation and perilesional stranding. Do not diagnose epiploic appendagitis if the lesion is in the upper abdomen (e.g., right upper pole), pelvis, or if there is no stranding. If imaging shows no such lesion, do not make the diagnosis. This rule applies only to lesions with the full characteristic imaging triad: encapsulated fat, perilesional stranding, and correct location. Avoid overgeneralizing 'fat-containing' descriptions to conditions without stranding."
+        }
+      ]
+    },
+    {
+      "source_run": "moe-self-64k-seed1",
+      "training_case": 101,
+      "version_before": 35,
+      "version_after": 36,
+      "solve_status": "completed",
+      "correct": false,
+      "archive_sha256": "99620128c735da8cb100fee40b4f7d79fab102657c3a82d77d9ce54372c6ad76",
+      "proposal_sha256": "3774f86328f7d9d17a016e67e9f6c51cb947d80dfff16de003e9d5b497192e9a",
+      "rationale_excerpt": "The case demonstrates that the skill exists but was not invoked.",
+      "changes": [
+        {
+          "action": "upsert",
+          "name": "rule-out-pancreatitis-with-lipase"
+        }
+      ]
+    },
+    {
+      "source_run": "moe-self-64k-seed1",
+      "training_case": 124,
+      "version_before": 42,
+      "version_after": 43,
+      "solve_status": "completed",
+      "correct": true,
+      "archive_sha256": "9d9a654d19f75316f06666b62ac68f741ba4411b3bf7f229933fd61cb1f39e0d",
+      "proposal_sha256": "f08984ff8e771c693cc71ffc2564832e7c51c5da4e604380fe31849dd4e938a6",
+      "rationale_excerpt": "The key evidence is the documented lipase level of 147 IU/L, which is >8\u00d7 ULN (ULN = 60 IU/L), satisfying the biochemical criteria for acute pancreatitis.",
+      "changes": [
+        {
+          "action": "upsert",
+          "name": "rule-out-pancreatitis-with-lipase"
+        }
+      ]
+    },
+    {
+      "source_run": "moe-score-only-seed1",
+      "training_case": 130,
+      "version_before": 42,
+      "version_after": 43,
+      "solve_status": "completed",
+      "correct": false,
+      "archive_sha256": "4d7fcb84c67ee79b3836197b89f4fb506bdeb6b5b9e8d4d8d5780886f2e30144",
+      "proposal_sha256": "56a53c58e4ddc56d0182ba01dff5248a44ae74a369e6dc6d8e67b66cb9d57bc1",
+      "rationale_excerpt": "The skill should be revised to emphasize that lipase elevation must be confirmed, and the absence of such elevation precludes the diagnosis regardless of symptoms.",
+      "changes": [
+        {
+          "action": "upsert",
+          "name": "diagnose-pancreatitis"
+        }
+      ]
+    },
+    {
+      "source_run": "moe-score-only-seed1",
+      "training_case": 154,
+      "version_before": 48,
+      "version_after": 49,
+      "solve_status": "completed",
+      "correct": false,
+      "archive_sha256": "f24a9f25d20b5ff829b3ea578b1cb50e39a5d78739d33a4a83d691bfe0926f69",
+      "proposal_sha256": "1d4fb1a67039949132217ab84178b68cb90cfc85c2106b12a6ca68f68410c562",
+      "rationale_excerpt": "Its retention does not provide unique value beyond what is already available.",
+      "changes": [
+        {
+          "action": "delete",
+          "name": "interpret-negative-appendix-ct"
+        },
+        {
+          "action": "upsert",
+          "name": "differentiate-perforation-abscess"
+        }
+      ]
+    },
+    {
+      "source_run": "moe-feedback-correctness-only-r02-trainseed2-ctx64k",
+      "training_case": 72,
+      "version_before": 32,
+      "version_after": 33,
+      "solve_status": "incomplete",
+      "correct": false,
+      "archive_sha256": "09dd70f75e6c3616b20982bfe96fe631f76ec4b07ca560b90c598b325c26b0ae",
+      "proposal_sha256": "b293464770bb09bf490903eb8cdfa231f24c037a4432de9c973064a5fcf2a9df",
+      "rationale_excerpt": "The correct diagnosis is cholestatic liver disease, likely drug-induced (Ciprofloxacin).",
+      "changes": [
+        {
+          "action": "delete",
+          "name": "imaging-confirmation-over-clinical-suspicion"
+        },
+        {
+          "action": "upsert",
+          "name": "cholestatic-liver-pattern-interpretation"
+        }
+      ]
+    },
+    {
+      "source_run": "moe-feedback-correctness-only-r02-trainseed2-ctx64k",
+      "training_case": 135,
+      "version_before": 50,
+      "version_after": 51,
+      "solve_status": "completed",
+      "correct": true,
+      "archive_sha256": "69040d67249ed767ce16c85e33d0e5e58c6e07006159eb54e811ff34959a4818",
+      "proposal_sha256": "5369e2d52382a82e41c99644cf27f204dd3b979698df809251ebff083b1c6d7e",
+      "rationale_excerpt": "To maintain the library size, the least directly applicable skill must be replaced.",
+      "changes": [
+        {
+          "action": "delete",
+          "name": "cholestatic-liver-pattern-interpretation"
+        },
+        {
+          "action": "upsert",
+          "name": "cholecystitis-ct-diagnosis"
+        }
+      ]
+    },
+    {
+      "source_run": "moe-feedback-correctness-only-r02-trainseed2-ctx64k",
+      "training_case": 242,
+      "version_before": 87,
+      "version_after": 88,
+      "solve_status": "completed",
+      "correct": true,
+      "archive_sha256": "ea9388033cb45d28ed3228092f53fd4b03f9078999002ea5ab21a23234c18636",
+      "proposal_sha256": "b50faaf6e55920694879c3b452ff375c9f72d15eb9395f5234b21769fb9f8e18",
+      "rationale_excerpt": "This highlights a need to clarify the distinction between skill-based guidance and tool calls.",
+      "changes": [
+        {
+          "action": "delete",
+          "name": "skill-dependency-execution-protocol"
+        },
+        {
+          "action": "upsert",
+          "name": "skill-usage-protocol"
+        }
+      ]
+    },
+    {
+      "source_run": "moe-feedback-correctness-only-r02-trainseed2-ctx64k",
+      "training_case": 249,
+      "version_before": 90,
+      "version_after": 91,
+      "solve_status": "completed",
+      "correct": true,
+      "archive_sha256": "8350a80ed7eb0ed9288f6e8ba78849620e33451d9adb8401ebaedfda815c6345",
+      "proposal_sha256": "8ec338d44d7708016907c75d02ba3de5d28e02fd62e20a4c28a51d5773e105c0",
+      "rationale_excerpt": "A reusable skill should mandate explicit validation of abnormal CBC values when diagnosing inflammatory conditions, even if the values are clearly abnormal.",
+      "changes": [
+        {
+          "action": "upsert",
+          "name": "lab-value-validation-for-etiologic-diagnosis"
+        }
+      ]
+    },
+    {
+      "source_run": "moe-feedback-gold-r02-trainseed2-ctx64k",
+      "training_case": 211,
+      "version_before": 38,
+      "version_after": 39,
+      "solve_status": "completed",
+      "correct": false,
+      "archive_sha256": "a826566cdd859479e20a32df60b9db814c42b4309ec920e558060fd7cd58041f",
+      "proposal_sha256": "77c8b84a108447a88a82b99180b40a67c86b6c87177171f6477356dd45f72d12",
+      "rationale_excerpt": "Instead, the existing `diagnose-cholecystitis-with-impacted-stone` should be improved to explicitly state that neck obstruction overrides pancreatitis diagnoses, even with elevated LFTs.",
+      "changes": [
+        {
+          "action": "upsert",
+          "name": "diagnose-cholecystitis-with-impacted-stone"
+        }
+      ]
+    }
+  ]
+}

@@ -10,6 +10,25 @@ on 2026-09-23 from two independent empty libraries. It is a new learning
 trajectory per condition, not another evaluation of R01 skills. R02 results
 are pending; the main result tables currently show R01 only.
 
+## R02 progress
+
+Gold-feedback training is complete at 250 cases and passed the learning audit
+and durable archive verification (33,969 verified files). It produced 47 skill
+updates, 202 validated no-change decisions and one rejected reflection. Recorded
+case-processing time totals 7,565.117 seconds, excluding serving startup and audits.
+Correctness-only training is in progress. No R02 holdout evaluation is complete yet.
+
+| Feedback | Training cases | Saved library | Seed 0 | Seed 1 | Mean accuracy |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Gold diagnosis | 50 | v12 | Pending | Pending | Pending |
+| Gold diagnosis | 100 | v21 | Pending | Pending | Pending |
+| Gold diagnosis | 150 | v28 | Pending | Pending | Pending |
+| Gold diagnosis | 250 | v47 | Pending | Pending | Pending |
+| Correctness-only | 50 | Pending | Pending | Pending | Pending |
+| Correctness-only | 100 | Pending | Pending | Pending | Pending |
+| Correctness-only | 150 | Pending | Pending | Pending | Pending |
+| Correctness-only | 250 | Pending | Pending | Pending | Pending |
+
 ## Run naming and provenance
 
 Run directories live under the local `runs/` storage, not in the Git clone.

@@ -1,0 +1,174 @@
+{
+  "workers": 4,
+  "max_num_seqs": 4,
+  "cudagraph_capture_sizes": [
+    1,
+    2,
+    4
+  ],
+  "unix": 1790226632.1191332,
+  "graph_benchmark_exit_code": 0,
+  "benchmark_results": [
+    {
+      "workers": 1,
+      "max_num_seqs": 1,
+      "cases": 24,
+      "runner_wall_seconds": 182.657,
+      "observed_seconds": 191.8895182609558,
+      "cases_per_hour": 473.0177326902336,
+      "statuses": {
+        "completed": 24
+      },
+      "tokens": {
+        "inputTokens": 520438,
+        "outputTokens": 7279,
+        "totalTokens": 527717
+      },
+      "mean_steps": 5.666666666666667,
+      "skill_changes": 0,
+      "manifest_sha256": "bf3512f9d1b7fb7ad94f28d3229ff53ceab527a20f6766561577b4b30d3d2406",
+      "audit": {
+        "verified_cases": 24,
+        "verified_files": 120,
+        "audit_sha256": "c5e7cf613a6659fbdeae26714eb3387833ce33bdd611cca396303543cf4d434b",
+        "verified_unix": 1790225768.956193
+      },
+      "benchmark_stage": "/scratch/11164/jiaweixu98/skillLearningLoop/artifacts/moe-feedback-r02-trainseed2/concurrency-check/workers-1",
+      "cudagraph_capture_sizes": [
+        1
+      ],
+      "speedup_vs_single": 1.0
+    },
+    {
+      "workers": 2,
+      "max_num_seqs": 2,
+      "cases": 24,
+      "runner_wall_seconds": 216.989,
+      "observed_seconds": 221.56459736824036,
+      "cases_per_hour": 398.17686610842026,
+      "statuses": {
+        "completed": 24
+      },
+      "tokens": {
+        "inputTokens": 461713,
+        "outputTokens": 7204,
+        "totalTokens": 468917
+      },
+      "mean_steps": 5.125,
+      "skill_changes": 0,
+      "manifest_sha256": "20bbffb481bb70e04d8c5b62692aa66a14a69d6dcaa9dc1c289637a660751903",
+      "audit": {
+        "verified_cases": 24,
+        "verified_files": 120,
+        "audit_sha256": "c80a7a5780f5fa5d169ae9f35d44d951e7dab31042420486c4fb83e21e5e1c92",
+        "verified_unix": 1790226062.2758722
+      },
+      "benchmark_stage": "/scratch/11164/jiaweixu98/skillLearningLoop/artifacts/moe-feedback-r02-trainseed2/concurrency-check/workers-2",
+      "cudagraph_capture_sizes": [
+        1
+      ],
+      "speedup_vs_single": 0.8417799980644181
+    },
+    {
+      "workers": 4,
+      "max_num_seqs": 4,
+      "cases": 24,
+      "runner_wall_seconds": 153.79,
+      "observed_seconds": 161.99943208694458,
+      "cases_per_hour": 561.805058846479,
+      "statuses": {
+        "completed": 24
+      },
+      "tokens": {
+        "inputTokens": 489357,
+        "outputTokens": 7410,
+        "totalTokens": 496767
+      },
+      "mean_steps": 5.416666666666667,
+      "skill_changes": 0,
+      "manifest_sha256": "4e8ff34a5fe491daa8c436b45f60b1bba7b2fac146020a9947324ac09904e738",
+      "audit": {
+        "verified_cases": 24,
+        "verified_files": 120,
+        "audit_sha256": "2dfcdba315e41414d5deed9b23962d4e09ad1ca72155d3600b4f2c30b4d8f936",
+        "verified_unix": 1790226297.3005915
+      },
+      "benchmark_stage": "/scratch/11164/jiaweixu98/skillLearningLoop/artifacts/moe-feedback-r02-trainseed2/concurrency-check/workers-4",
+      "cudagraph_capture_sizes": [
+        1
+      ],
+      "speedup_vs_single": 1.1877040119643671
+    },
+    {
+      "workers": 2,
+      "cudagraph_capture_sizes": [
+        1,
+        2
+      ],
+      "max_num_seqs": 2,
+      "cases": 24,
+      "runner_wall_seconds": 99.373,
+      "observed_seconds": 108.24609422683716,
+      "cases_per_hour": 869.4514606583276,
+      "statuses": {
+        "completed": 24
+      },
+      "tokens": {
+        "inputTokens": 479003,
+        "outputTokens": 7933,
+        "totalTokens": 486936
+      },
+      "mean_steps": 4.875,
+      "skill_changes": 0,
+      "manifest_sha256": "cc108a5f5535028e753ea19ab40b3b525ca2fdc28f712ebe0a22c5282f3a7c7f",
+      "audit": {
+        "verified_cases": 24,
+        "verified_files": 120,
+        "audit_sha256": "ba5d58575de49296b397877daa9c09a878557d9555484f09590071c852287de9",
+        "verified_unix": 1790226488.118775
+      },
+      "benchmark_stage": "/scratch/11164/jiaweixu98/skillLearningLoop/artifacts/moe-feedback-r02-trainseed2/concurrency-check/batched-graphs/workers-2",
+      "speedup_vs_single": 1.8380948547392149
+    },
+    {
+      "workers": 4,
+      "cudagraph_capture_sizes": [
+        1,
+        2,
+        4
+      ],
+      "max_num_seqs": 4,
+      "cases": 24,
+      "runner_wall_seconds": 63.601,
+      "observed_seconds": 65.87736821174622,
+      "cases_per_hour": 1358.4692064590179,
+      "statuses": {
+        "completed": 24
+      },
+      "tokens": {
+        "inputTokens": 479677,
+        "outputTokens": 7089,
+        "totalTokens": 486766
+      },
+      "mean_steps": 5.375,
+      "skill_changes": 0,
+      "manifest_sha256": "a0a145b68979d8be6b5f3847b5fe9ac2fd03623e0bb3d711dd2504f901daa788",
+      "audit": {
+        "verified_cases": 24,
+        "verified_files": 120,
+        "audit_sha256": "4d624822d08fb5e0b96e948ccc1cdb932b07efff1baf3be2ce6c400037abcb6a",
+        "verified_unix": 1790226624.7900448
+      },
+      "benchmark_stage": "/scratch/11164/jiaweixu98/skillLearningLoop/artifacts/moe-feedback-r02-trainseed2/concurrency-check/batched-graphs/workers-4",
+      "speedup_vs_single": 2.8719202528262135
+    }
+  ],
+  "selection": "Throughput only; 24/24 completed, artifact audit passed, no OOM, at least 1.15x faster than single concurrency; otherwise retain single",
+  "applies_after": {
+    "arm": "gold",
+    "training_cases": 100,
+    "seed": 0
+  },
+  "preserved": "Model/revision, thinking, context, output/step/time budgets, data, skills and seeds. Fresh server for every formal evaluation.",
+  "note": "Batching may change stochastic outputs; actual deployment is recorded for each evaluation."
+}

@@ -20,13 +20,14 @@ Correctness-only training is also complete at 250 cases and passed learning and
 durable archive audits. It produced 91 updates, 148 validated no-change decisions
 and 11 rejected reflections, with 7,483.082 seconds of recorded case processing.
 The feedback-isolation check covered all 250 initial reflection messages and
-all successful case/history tool responses. Both arms now enter holdout evaluation;
-no R02 holdout evaluation is complete yet.
+all successful case/history tool responses. Both arms have entered holdout evaluation. The first audited run, gold feedback
+at 100 training cases with inference seed 0, completed all 400 sessions and
+scored 360/400 (90.00%). Other evaluations remain pending.
 
 | Feedback | Training cases | Saved library | Seed 0 | Seed 1 | Mean accuracy |
 | --- | ---: | --- | ---: | ---: | ---: |
 | Gold diagnosis | 50 | v12 | Pending | Pending | Pending |
-| Gold diagnosis | 100 | v21 | Pending | Pending | Pending |
+| Gold diagnosis | 100 | v21 | 90.00% (360/400) | Pending | Pending |
 | Gold diagnosis | 150 | v28 | Pending | Pending | Pending |
 | Gold diagnosis | 250 | v47 | Pending | Pending | Pending |
 | Correctness-only | 50 | v20 | Pending | Pending | Pending |
@@ -74,6 +75,40 @@ Runtime artifacts are mirrored from node-local storage to scratch. If the
 allocation ends before all evaluations finish, preserve the audited work and
 continue the remaining stages without restarting completed training. Do not
 reduce context, budgets or the 400-case denominator to fit the allocation.
+
+## Evaluation deployment amendment (2026-09-24)
+
+The first formal evaluation (gold, 100 training cases, seed 0) used one worker
+and server `max_num_seqs=1`. At its audited, archived boundary, we tested
+throughput on the first 24 **training** cases, using frozen R02 gold v21 and
+no reflection. Each configuration started a fresh seed-0 server. Neither
+holdout cases nor diagnosis accuracy were used to select the configuration.
+
+| Concurrent cases | CUDA graph capture sizes | 24-case wall time | Speedup vs single |
+| ---: | --- | ---: | ---: |
+| 1 | 1 | 182.657 s | 1.00× |
+| 2 | 1 | 216.989 s | 0.84× |
+| 4 | 1 | 153.790 s | 1.19× |
+| 2 | 1, 2 | 99.373 s | 1.84× |
+| **4** | **1, 2, 4** | **63.601 s** | **2.87×** |
+
+All five pilots completed 24/24 sessions and passed artifact and durable-copy
+audits. The selected configuration had no out-of-memory error. Times include
+runner startup, data validation and case execution, but exclude model-server
+startup and artifact audits. This small throughput test is not a claim that
+all 400-case evaluations will achieve the same speedup.
+
+The remaining formal evaluations use four workers, `max_num_seqs=4`, and CUDA
+graph capture sizes `[1,2,4]`. Model/revision, thinking, 16K diagnosis context,
+output/step/time budgets, skills, patients and evaluation seeds are unchanged;
+a fresh server starts for each evaluation. Training was already complete and
+is unaffected. Batching can change stochastic outputs, so R02 is not identical
+to R01 in evaluation deployment. The initial single-worker result is retained,
+not rerun or selected by score. Actual settings are recorded per run.
+
+The [original protocol](feedback-repeat-r02-protocol.json) remains unchanged;
+the [deployment amendment and pilot audit hashes](feedback-repeat-r02-deployment.json)
+record this later throughput-based decision.
 
 ## Interpretation
 

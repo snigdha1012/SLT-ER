@@ -170,3 +170,21 @@ OOM; the measured cache fits about 2.16 full-32K sequences, so four workers do
 not mean four full-length requests execute simultaneously. Keep this scheduling
 limit visible when interpreting latency and seed sensitivity. No scientific
 context, output, step, skill-capacity or feedback budget was reduced.
+
+## Collect the completed mechanism grid
+
+The [archive collector](../scripts/evaluation/collect_context_factorial.py) requires
+all twelve audited evaluations. It rechecks the compressed bytes and the audited
+prediction/event files without expanding case directories, verifies the declared
+libraries and budgets, and reports all four cells and within-seed paired changes.
+It refuses an incomplete grid or a changed intervention. Its output contains
+aggregates and provenance, without patient identifiers or clinical text.
+
+```bash
+PYTHONPATH=src .venv-harness/bin/python -m scripts.evaluation.collect_context_factorial \
+  --durable-root /path/to/context-procedural-factorial \
+  --output /path/to/new-context-factorial-report.json
+```
+
+The output file must be new. These results remain separate from the primary
+feedback comparison and the later new-patient confirmation test.

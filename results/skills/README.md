@@ -23,6 +23,8 @@ frozen case-250 seed-0 evaluation snapshot. The v23 transfer matches the recorde
 case-100 checkpoint hash; its two evaluation scores are the previously published
 results from the originating machine. See [experiment provenance](../stronger-editor.md).
 
+<a id="self-updated-skills"></a>
+
 ## Self-updated skills: R01
 
 These snapshots come from the matched MoE feedback experiments, with 64K

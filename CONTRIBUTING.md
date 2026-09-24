@@ -44,8 +44,10 @@ on Linux/Python 3.12; it does not launch a model or access clinical records.
 Commit source, synthetic fixtures, dependency manifests, the root README and
 contribution guide, and shareable aggregate result documentation in `results/`.
 Keep `.plan/` and `docs/` local; do not force-add them.
-Clinical records, patient identifiers, run traces, model weights, credentials,
-and local environments stay outside Git. Selected skill snapshots and generated
+Clinical records, run traces, model weights, credentials, and local environments
+stay outside Git. The tracked manifests described in [splits/README](splits/README.md)
+retain deidentified benchmark keys to reproduce patient-disjoint selection; they
+contain no clinical narratives. Other patient-level collections stay local. Selected skill snapshots and generated
 case-experience examples may be shared under `results/` after content review,
 with their provenance and hashes preserved. Do not publish full case collections
 or silently edit an evaluated snapshot.

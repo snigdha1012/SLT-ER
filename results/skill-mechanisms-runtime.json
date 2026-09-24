@@ -1,0 +1,17 @@
+{
+  "runtime_distribution": "deepseek-harness-runtime-bin",
+  "recorded_original_run_version": "0.1.5rc1",
+  "binary_sha256": "6f68ce88d98307533ee8fa58a8125de4dc019ab16fac8b512cec141a2d1961f8",
+  "embedded_signature_byte_offsets": {
+    "context_safety_tokens": 200445830,
+    "minimum_output_tokens": 200445866,
+    "clamp": 200445899,
+    "context_allowance": 200446069,
+    "clamp_return": 200446158,
+    "adapter_uses_simple_stream": 187032202
+  },
+  "clamp_formula": "min(configured_max_tokens, max(1, context_window - estimated_context_tokens - 4096))",
+  "configured_context_window": 16384,
+  "configured_max_tokens": 4096,
+  "interpretation": "The adapter can reduce the effective generation allowance as input grows. Original traces do not retain the per-request HTTP max_tokens field. The formula and final seven-output-token length stop are consistent with a reduced allowance, but do not directly measure that request parameter."
+}

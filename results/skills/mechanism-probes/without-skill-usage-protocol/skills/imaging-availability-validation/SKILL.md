@@ -1,0 +1,6 @@
+---
+name: imaging-availability-validation
+description: "Before using any imaging report for diagnosis, confirm its availability via a valid tool call. If the report status is 'No further report available', explicitly re-request imaging or use alternative tools. Do not proceed with diagnosis until a valid, accessible report is confirmed. Use this skill to prevent diagnostic errors due to inaccessible or missing imaging."
+---
+
+Before using any imaging report for diagnosis, confirm its availability via a valid tool call. If the report status is 'No further report available', explicitly re-request imaging or use alternative tools. Do not proceed with diagnosis until a valid, accessible report is confirmed. Use this skill to prevent diagnostic errors due to inaccessible or missing imaging. This applies to all imaging modalities (e.g., CT, MRI, ultrasound). Validate that the tool call returns a non-null, non-error response with a complete report. If a tool call fails or returns no data, do not assume the imaging exists or is relevant. Instead, re-initiate the tool call or escalate to clinical assessment. Only after confirming a valid report should you proceed with diagnostic reasoning based on imaging findings. This skill ensures workflow integrity and prevents reliance on phantom or non-existent data.

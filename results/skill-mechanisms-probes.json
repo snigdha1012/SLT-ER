@@ -1,0 +1,2155 @@
+{
+  "scope": "Post-hoc reused-holdout sensitivity probes. One inference seed per condition; not independent generalization or a new training result. Runtime paths and concurrent request scheduling vary.",
+  "groups": [
+    {
+      "source_manifest": {
+        "files": {
+          "appendicitis-early-ct-interpretation/SKILL.md": "4abcc53c50175df505726dc8b0024e64bb4c2c1b59b613494e0f9c46498d88d8",
+          "cholecystitis-ct-diagnosis/SKILL.md": "affe604de0ae75a532332a4a210b309453193553e3b3a5d87b72c22f8484cea6",
+          "cholecystitis-ct-interpretation-priority/SKILL.md": "09e9eaa220074fc29e785173c9a7ee2fd3f7e37612fd73393cd0d96c66c0dd1d",
+          "gallbladder-perforation-diagnosis/SKILL.md": "e2b6c425fc9ac514657fe373fb216f0e745c47a645a50ac52f358a2ef7348ed3",
+          "imaging-availability-validation/SKILL.md": "8b2afbf0481ae482c59954447e8ef1901c803f94d6ea92d95aa05a68b24b2122",
+          "lab-value-validation-for-etiologic-diagnosis/SKILL.md": "320c15f4517a1609ab54cacee8461e61a80604b69d471b0f34cbdffe3430bcca",
+          "obstructive-pancreatitis-first/SKILL.md": "c0c12cd33c50d3573e224d27f444969e4592ec5feb3c4550be5b81b46e64a941",
+          "pancreatitis-clinical-diagnosis-override/SKILL.md": "0f99e016f3062ee4a4c9208114a50c39eca45901c391d837e4ddd9a9bfbde187",
+          "pancreatitis-clinical-diagnosis-pending-imaging/SKILL.md": "a281c6dc5da31f6a6c64c78029a42da607245b766276127fbc7fd421de16d99e",
+          "perforated-diverticulitis-diagnosis/SKILL.md": "6463f3343dad2c287787b81ab73b71e42a200cfa0e17fa8c31dc1e6f334acd15",
+          "perforation-confirmation-requirement/SKILL.md": "0d5620bc83d29c66e469985cd06cb9aa08176988b652941670ab21ccf11a5ae0",
+          "skill-usage-protocol/SKILL.md": "1ae6392b7ae708c4e8cc357a48c6bf0329cd7f871c3246af34bff79f0920b298"
+        },
+        "schema_version": 1,
+        "tree_sha256": "e9b48041e1184b82f6ee1db282e5a361d62bcc94325c8860fc42094887299489"
+      },
+      "created_unix": 1790260122.734775,
+      "completed_unix": 1790264070.1622512,
+      "conditions": [
+        {
+          "condition": "intact",
+          "removed": [],
+          "snapshot_manifest": {
+            "files": {
+              "appendicitis-early-ct-interpretation/SKILL.md": "4abcc53c50175df505726dc8b0024e64bb4c2c1b59b613494e0f9c46498d88d8",
+              "cholecystitis-ct-diagnosis/SKILL.md": "affe604de0ae75a532332a4a210b309453193553e3b3a5d87b72c22f8484cea6",
+              "cholecystitis-ct-interpretation-priority/SKILL.md": "09e9eaa220074fc29e785173c9a7ee2fd3f7e37612fd73393cd0d96c66c0dd1d",
+              "gallbladder-perforation-diagnosis/SKILL.md": "e2b6c425fc9ac514657fe373fb216f0e745c47a645a50ac52f358a2ef7348ed3",
+              "imaging-availability-validation/SKILL.md": "8b2afbf0481ae482c59954447e8ef1901c803f94d6ea92d95aa05a68b24b2122",
+              "lab-value-validation-for-etiologic-diagnosis/SKILL.md": "320c15f4517a1609ab54cacee8461e61a80604b69d471b0f34cbdffe3430bcca",
+              "obstructive-pancreatitis-first/SKILL.md": "c0c12cd33c50d3573e224d27f444969e4592ec5feb3c4550be5b81b46e64a941",
+              "pancreatitis-clinical-diagnosis-override/SKILL.md": "0f99e016f3062ee4a4c9208114a50c39eca45901c391d837e4ddd9a9bfbde187",
+              "pancreatitis-clinical-diagnosis-pending-imaging/SKILL.md": "a281c6dc5da31f6a6c64c78029a42da607245b766276127fbc7fd421de16d99e",
+              "perforated-diverticulitis-diagnosis/SKILL.md": "6463f3343dad2c287787b81ab73b71e42a200cfa0e17fa8c31dc1e6f334acd15",
+              "perforation-confirmation-requirement/SKILL.md": "0d5620bc83d29c66e469985cd06cb9aa08176988b652941670ab21ccf11a5ae0",
+              "skill-usage-protocol/SKILL.md": "1ae6392b7ae708c4e8cc357a48c6bf0329cd7f871c3246af34bff79f0920b298"
+            },
+            "schema_version": 1,
+            "tree_sha256": "e9b48041e1184b82f6ee1db282e5a361d62bcc94325c8860fc42094887299489"
+          },
+          "summary": {
+            "cases": 400,
+            "correct": 352,
+            "failed": 10,
+            "with_successful_skill_load": 400,
+            "with_12_first_step_loads": 161,
+            "with_repeated_load": 214,
+            "with_unknown_tool": 107,
+            "with_repeated_imaging": 58,
+            "mean_steps": 7.4425,
+            "mean_input_tokens": 45790.8525,
+            "mean_skill_loads": 8.8625,
+            "skill_load_cases": {
+              "perforated-diverticulitis-diagnosis": 217,
+              "imaging-availability-validation": 364,
+              "lab-value-validation-for-etiologic-diagnosis": 390,
+              "cholecystitis-ct-diagnosis": 266,
+              "cholecystitis-ct-interpretation-priority": 267,
+              "pancreatitis-clinical-diagnosis-pending-imaging": 197,
+              "gallbladder-perforation-diagnosis": 222,
+              "pancreatitis-clinical-diagnosis-override": 295,
+              "perforation-confirmation-requirement": 201,
+              "obstructive-pancreatitis-first": 231,
+              "skill-usage-protocol": 204,
+              "appendicitis-early-ct-interpretation": 210
+            },
+            "unknown_tool_calls": {
+              "physical_examination": 47,
+              "laboratory_tests": 43,
+              "imaging": 7,
+              "lab-value-validation-for-etiologic-diagnosis": 61,
+              "skill-usage-protocol": 2,
+              "imaging-availability-validation": 5,
+              "appendicitis-early-ct-interpretation": 8,
+              "pancreatitis-clinical-diagnosis-override": 4,
+              "cholecystitis-ct-diagnosis": 2,
+              "cholecystitis-ct-interpretation-priority": 2,
+              "gallbladder-perforation-diagnosis": 1,
+              "obstructive-pancreatitis-first": 1
+            },
+            "class_correct": {
+              "appendicitis": 169,
+              "cholecystitis": 78,
+              "diverticulitis": 35,
+              "pancreatitis": 70
+            },
+            "finish_reasons": {
+              "max-tokens": 10
+            }
+          },
+          "settings": {
+            "agent": {
+              "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+              "reasoning_effort": null,
+              "max_tokens": 4096,
+              "context_window": 16384,
+              "max_steps": 20,
+              "timeout_seconds": 900
+            },
+            "model_revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "prompt_sha256": "fa867df874738cb12a1057ce5e8e8ba428c71238bde0f07ea0aa4ba15e4a3e43",
+            "skills": "frozen-library"
+          },
+          "source_sha256": {
+            "__init__.py": "df6babf0c3d722c25567affc4b439d30283fa053a1ae0ad3dd30f1eacfc15109",
+            "agent/__init__.py": "39bde8c4987ed9ce7bf778b4873da89d907fa2c79b3f67c4913a110677d3b6ed",
+            "agent/harness.py": "72fc23d703947aa763b52d72bedd0c49fc88d319d8e950feb32b88cb114ea2af",
+            "agent/inference.py": "0a15c53a456f5665aea9f7b8d4c80200680bf0276d38295c9211694044b7bba0",
+            "agent/mcp.py": "032594c9993410c7ebb6fea5aa224fee0b515c0fafe1f3e4ddb9b8baaab2446c",
+            "agent/patch.py": "a9edef48bed526ed2c6a2c93d9d9cba719b543620f1c568d494b26eb9abcdd67",
+            "agent/prompts/reflection-score-only.md": "046b2767705dfbddb6447d18618eca0c021042b657cf745c31c467d8fda7d3c6",
+            "agent/prompts/reflection.md": "ea52267ca33c48fbd88cff15204cf6d17c25d734fc8aa2689f6e81785c7c0452",
+            "agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde",
+            "agent/settings.py": "33e06df5072946806039dde9bd333cf894322c7f60f657426334cf62c0663826",
+            "agent/skills.py": "f832b24c37a2e134ca6af2ab74f16f923d9beea59cb6e6cc52df0bc85a268a01",
+            "agent/tools.py": "0a37f323ff2c503bc71f309795bb932005e53232da8149aaaa8dbabef1861a9c",
+            "agent/trace.py": "ebc4076569a8e89623b263c509df4e2eb949b49eb74c761cbdb2d652b28875ee",
+            "cli.py": "ac6b0e1e4813d6feb2c61af087c2e52ff9040c1286f427ad0d0f7f5a89cdca3a",
+            "data/__init__.py": "0b12564b88163e8cc275bd17470023c8352af59ffe2286e982c8d6add903f05c",
+            "data/archive.py": "c82a46c5b026e4a2b0e7f37d85a344f5c016723958ba82314babcc0432679a65",
+            "data/extension.py": "62a4534acbd45e74e86c1e1126b22e6e472ca01aecec23ba684c6e399dc362e0",
+            "data/splits.py": "98348933ec9c3665cadf68a82a8c22d9842d7bc3633ca1252fec2389cd0120e6",
+            "data/validation.py": "d944f0ee10bf375d0e716b50220c453387a479895106505ad24c6f7589fd5687",
+            "evaluation/__init__.py": "f8cb1a2c200a8ccab36b5c9ba4c46cdf709c8e89cf925d73444941b336717e84",
+            "evaluation/artifacts.py": "974457e52a6cfb3f01b2c65966b2e16d7f2cb949527e13ccba89ec40ffdf6d24",
+            "evaluation/diagnosis.py": "aff3400b6d0ab57a72d82c8634c4195315ce1adf572931a56bca7eca87e0191e",
+            "evaluation/provenance.py": "9efdeb659045ef2413d89c7e60a178faa26724780bcbc00718db0a71c6b595f5",
+            "experiments/__init__.py": "4727621b31d9a1375be66c1cd0c761d5baee0169f21c5963ab0bf1d148b62429",
+            "experiments/baseline.py": "d4f42f7b4916f61917af1a1be6842995beede0b2a412120b18c8dcbdcc25ea69",
+            "experiments/config.py": "ccd9a2be8e94ead8754714ddaf28047f83e7c8458f8b6fde51cb0a8832628170",
+            "experiments/inspect.py": "31c3b8f3ad56533755e664b128226ae38b52a30d0cb3b77ed2c4fecbea1ab6f7",
+            "experiments/learning.py": "039a4dcdcea313efd35d1d119a5c77e2bb811ff7c3e78ac71054675f2bbca775",
+            "experiments/serving.py": "35742978e4011fdb4eee20d02b66b76ab9906059157352fc71994c7532add14e",
+            "learning/__init__.py": "4887f3f6c560c17aba65d5bedf02b83c48634d405c3d839f0c636bfa6b3ebdcf",
+            "learning/feedback.py": "946c791954e2cde8cae9c086a952ee77bb49b06a3ddb591216ab3ab37f8756cd",
+            "learning/library.py": "9c58304692fceb9ffa796b10f00bd48c688ab2f15d9f41490387c618a3cebea7",
+            "learning/reflection.py": "8d3771cdc44949f3b558d57062cfc542eb1155313fbfdc96970c60e3552ee7ab",
+            "learning/report.py": "c53b084288fc6e546c02bd8d1be9384f83c09fee2617ea30c640b1ac534c8ab3",
+            "learning/state.py": "eef6158e5db72d872995a555204fea5a5ba3f94bc2712ca941402dabed4ae141",
+            "learning/validation.py": "d742032b3770912e55836bb5ba7e59d121c689d2d8700cf8e3bb2c52eef49e26",
+            "learning/workshop.py": "a668b569f4da8f2daeb523dddbeaee05c23f4f0c7b53772bae10ccda274f3025",
+            "resources/MIMIC_FRAMEWORK_LICENSE.txt": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1",
+            "resources/README.md": "648dbeac00eccc4b0b693c10e2a3295bd396daf089ed4e8016ff3d490b028fa2",
+            "resources/tool_mappings.json": "0d7960fde511a7ec43132b98ad2a262f3c1f750e022a292de66d7960de82acb0"
+          },
+          "source_commit": "45118245a72f7f2e8924b509f74e1cd1dd06077c",
+          "packages": {
+            "deepseek-harness-sdk": "0.1.5rc1",
+            "deepseek-harness-runtime-bin": "0.1.5rc1",
+            "mcp": "1.26.0"
+          },
+          "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+          "archive_sha256": "c55ad01aaf9d424a582c404687730614a78a0f4155a5889b3c7108fab5fe038b",
+          "workers_per_endpoint": 4,
+          "server_argv": [
+            "/tmp/skillLearningLoop-jiaweixu98/venv-serving/bin/python",
+            "/tmp/skillLearningLoop-jiaweixu98/venv-serving/bin/vllm",
+            "serve",
+            "/tmp/skillLearningLoop-jiaweixu98/models/5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "--served-model-name",
+            "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+            "--revision",
+            "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8000",
+            "--tensor-parallel-size",
+            "1",
+            "--max-model-len",
+            "16384",
+            "--max-num-seqs",
+            "4",
+            "--max-num-batched-tokens",
+            "1024",
+            "--gpu-memory-utilization",
+            "0.9",
+            "--dtype",
+            "bfloat16",
+            "--kv-cache-dtype",
+            "auto",
+            "--seed",
+            "0",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--default-chat-template-kwargs",
+            "{\"enable_thinking\": false}",
+            "--override-generation-config",
+            "{\"temperature\": 1.0, \"top_p\": 0.95, \"top_k\": 20}",
+            "--compilation-config",
+            "{\"mode\": 0, \"cudagraph_mode\": \"FULL_DECODE_ONLY\", \"cudagraph_capture_sizes\": [1, 2, 4], \"max_cudagraph_capture_size\": 4}"
+          ],
+          "manifest_sha256": "1bb122289dd665217b2aeb5d4e669b0765c03c463b2bc6693c00cc428babb690",
+          "audit_sha256": "01ce5b11371f54ce31e6f8e9fe23e9aad3e2c3d79a7a7777fc8d4d113c83e252",
+          "summary_sha256": "d6fa45c437fc182df2772eb36be2d58e98f47ecb5fb65805441f42bd012a1cb7",
+          "verified_durable_cases": 400,
+          "timing": {
+            "status": "completed",
+            "started_unix": 1790260224.0332956,
+            "finished_unix": 1790261523.1222177,
+            "wall_seconds": 1299.089,
+            "summary_sha256": "d6fa45c437fc182df2772eb36be2d58e98f47ecb5fb65805441f42bd012a1cb7",
+            "scope": "runner startup, data validation, cases and summary; excludes model startup"
+          },
+          "examples": [
+            {
+              "position": 3,
+              "label": "pancreatitis",
+              "correct": true,
+              "prediction": "pancreatitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "cholecystitis-ct-diagnosis",
+                "cholecystitis-ct-interpretation-priority",
+                "pancreatitis-clinical-diagnosis-override",
+                "lab-value-validation-for-etiologic-diagnosis",
+                "imaging-availability-validation",
+                "pancreatitis-clinical-diagnosis-override"
+              ],
+              "repeat_loads": 1,
+              "steps": 6,
+              "input_tokens": 31515,
+              "unknown_tools": [],
+              "diagnosis": "Acute pancreatitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Lipase\",\"CBC\",\"AST\",\"ALT\",\"BMP\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 24,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "394.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "93821c2eab8f7cadaaeff2350a1a28846ce3a5569125049455a237974ea6c15d"
+            },
+            {
+              "position": 21,
+              "label": "pancreatitis",
+              "correct": false,
+              "prediction": "cholecystitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "lab-value-validation-for-etiologic-diagnosis",
+                "pancreatitis-clinical-diagnosis-override",
+                "imaging-availability-validation"
+              ],
+              "repeat_loads": 0,
+              "steps": 7,
+              "input_tokens": 22411,
+              "unknown_tools": [
+                "laboratory_tests"
+              ],
+              "diagnosis": "Acute cholecystitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Lipase\"]}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 5,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 6,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"Ultrasound\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 25,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "491.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "dad1cb0960509f31fb7987cc8344a35bbb7fcc48526139319cf6873002e8159d"
+            },
+            {
+              "position": 24,
+              "label": "appendicitis",
+              "correct": true,
+              "prediction": "appendicitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "appendicitis-early-ct-interpretation",
+                "cholecystitis-ct-diagnosis",
+                "cholecystitis-ct-interpretation-priority",
+                "gallbladder-perforation-diagnosis",
+                "imaging-availability-validation",
+                "lab-value-validation-for-etiologic-diagnosis",
+                "obstructive-pancreatitis-first",
+                "pancreatitis-clinical-diagnosis-override",
+                "pancreatitis-clinical-diagnosis-pending-imaging",
+                "perforated-diverticulitis-diagnosis",
+                "perforation-confirmation-requirement",
+                "skill-usage-protocol",
+                "lab-value-validation-for-etiologic-diagnosis",
+                "appendicitis-early-ct-interpretation"
+              ],
+              "repeat_loads": 2,
+              "steps": 5,
+              "input_tokens": 37812,
+              "unknown_tools": [],
+              "diagnosis": "Acute appendicitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"CBC\",\"LFTs\",\"Lipase\"]}"
+                },
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 40,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "21.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "a58653fd11406be055a9c8a71b5b973b16682dc8824868f90abfd7e2e9285760"
+            },
+            {
+              "position": 79,
+              "label": "pancreatitis",
+              "correct": true,
+              "prediction": "pancreatitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "cholecystitis-ct-diagnosis",
+                "cholecystitis-ct-interpretation-priority",
+                "gallbladder-perforation-diagnosis",
+                "lab-value-validation-for-etiologic-diagnosis",
+                "pancreatitis-clinical-diagnosis-override",
+                "skill-usage-protocol",
+                "lab-value-validation-for-etiologic-diagnosis",
+                "cholecystitis-ct-diagnosis",
+                "cholecystitis-ct-interpretation-priority",
+                "pancreatitis-clinical-diagnosis-override"
+              ],
+              "repeat_loads": 4,
+              "steps": 14,
+              "input_tokens": 82977,
+              "unknown_tools": [
+                "lab-value-validation-for-etiologic-diagnosis"
+              ],
+              "diagnosis": "Acute pancreatitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"WBC\",\"Lipase\",\"AST\",\"ALT\",\"Alk phos\",\"Dbili\",\"Tbili\",\"Creatinine\",\"INR\",\"Albumin\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT with contrast\"}"
+                },
+                {
+                  "step": 5,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 8,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Dbili\",\"Tbili\"]}"
+                },
+                {
+                  "step": 9,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Direct bilirubin\",\"Total bilirubin\"]}"
+                },
+                {
+                  "step": 10,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"Ultrasound\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 26,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "3123.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "33bc24f080bf2e81cea42d97d6b8317cf7610dc3a2c35e591690ee91bd35c808"
+            }
+          ],
+          "paired_transitions_from_intact": {
+            "correct->correct": 352,
+            "wrong->wrong": 38,
+            "failed->failed": 10
+          }
+        },
+        {
+          "condition": "without-procedural-trio",
+          "removed": [
+            "skill-usage-protocol",
+            "lab-value-validation-for-etiologic-diagnosis",
+            "imaging-availability-validation"
+          ],
+          "snapshot_manifest": {
+            "files": {
+              "appendicitis-early-ct-interpretation/SKILL.md": "4abcc53c50175df505726dc8b0024e64bb4c2c1b59b613494e0f9c46498d88d8",
+              "cholecystitis-ct-diagnosis/SKILL.md": "affe604de0ae75a532332a4a210b309453193553e3b3a5d87b72c22f8484cea6",
+              "cholecystitis-ct-interpretation-priority/SKILL.md": "09e9eaa220074fc29e785173c9a7ee2fd3f7e37612fd73393cd0d96c66c0dd1d",
+              "gallbladder-perforation-diagnosis/SKILL.md": "e2b6c425fc9ac514657fe373fb216f0e745c47a645a50ac52f358a2ef7348ed3",
+              "obstructive-pancreatitis-first/SKILL.md": "c0c12cd33c50d3573e224d27f444969e4592ec5feb3c4550be5b81b46e64a941",
+              "pancreatitis-clinical-diagnosis-override/SKILL.md": "0f99e016f3062ee4a4c9208114a50c39eca45901c391d837e4ddd9a9bfbde187",
+              "pancreatitis-clinical-diagnosis-pending-imaging/SKILL.md": "a281c6dc5da31f6a6c64c78029a42da607245b766276127fbc7fd421de16d99e",
+              "perforated-diverticulitis-diagnosis/SKILL.md": "6463f3343dad2c287787b81ab73b71e42a200cfa0e17fa8c31dc1e6f334acd15",
+              "perforation-confirmation-requirement/SKILL.md": "0d5620bc83d29c66e469985cd06cb9aa08176988b652941670ab21ccf11a5ae0"
+            },
+            "schema_version": 1,
+            "tree_sha256": "1a5273ce0649821cdb7fead199a5afece9ae9830397a1b680d052966a60b23e5"
+          },
+          "summary": {
+            "cases": 400,
+            "correct": 351,
+            "failed": 0,
+            "with_successful_skill_load": 400,
+            "with_12_first_step_loads": 0,
+            "with_repeated_load": 67,
+            "with_unknown_tool": 116,
+            "with_repeated_imaging": 40,
+            "mean_steps": 5.8675,
+            "mean_input_tokens": 27396.325,
+            "mean_skill_loads": 5.3475,
+            "skill_load_cases": {
+              "perforated-diverticulitis-diagnosis": 198,
+              "gallbladder-perforation-diagnosis": 249,
+              "cholecystitis-ct-diagnosis": 274,
+              "cholecystitis-ct-interpretation-priority": 252,
+              "appendicitis-early-ct-interpretation": 215,
+              "obstructive-pancreatitis-first": 247,
+              "pancreatitis-clinical-diagnosis-override": 281,
+              "pancreatitis-clinical-diagnosis-pending-imaging": 148,
+              "perforation-confirmation-requirement": 186
+            },
+            "unknown_tool_calls": {
+              "physical_examination": 83,
+              "laboratory_tests": 59,
+              "appendicitis-early-ct-interpretation": 19,
+              "imaging": 4,
+              "pancreatitis-clinical-diagnosis-override": 1,
+              "obstructive-pancreatitis-first": 1
+            },
+            "class_correct": {
+              "appendicitis": 176,
+              "cholecystitis": 76,
+              "diverticulitis": 35,
+              "pancreatitis": 64
+            },
+            "finish_reasons": {}
+          },
+          "settings": {
+            "agent": {
+              "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+              "reasoning_effort": null,
+              "max_tokens": 4096,
+              "context_window": 16384,
+              "max_steps": 20,
+              "timeout_seconds": 900
+            },
+            "model_revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "prompt_sha256": "fa867df874738cb12a1057ce5e8e8ba428c71238bde0f07ea0aa4ba15e4a3e43",
+            "skills": "frozen-library"
+          },
+          "source_sha256": {
+            "__init__.py": "df6babf0c3d722c25567affc4b439d30283fa053a1ae0ad3dd30f1eacfc15109",
+            "agent/__init__.py": "39bde8c4987ed9ce7bf778b4873da89d907fa2c79b3f67c4913a110677d3b6ed",
+            "agent/harness.py": "72fc23d703947aa763b52d72bedd0c49fc88d319d8e950feb32b88cb114ea2af",
+            "agent/inference.py": "0a15c53a456f5665aea9f7b8d4c80200680bf0276d38295c9211694044b7bba0",
+            "agent/mcp.py": "032594c9993410c7ebb6fea5aa224fee0b515c0fafe1f3e4ddb9b8baaab2446c",
+            "agent/patch.py": "a9edef48bed526ed2c6a2c93d9d9cba719b543620f1c568d494b26eb9abcdd67",
+            "agent/prompts/reflection-score-only.md": "046b2767705dfbddb6447d18618eca0c021042b657cf745c31c467d8fda7d3c6",
+            "agent/prompts/reflection.md": "ea52267ca33c48fbd88cff15204cf6d17c25d734fc8aa2689f6e81785c7c0452",
+            "agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde",
+            "agent/settings.py": "33e06df5072946806039dde9bd333cf894322c7f60f657426334cf62c0663826",
+            "agent/skills.py": "f832b24c37a2e134ca6af2ab74f16f923d9beea59cb6e6cc52df0bc85a268a01",
+            "agent/tools.py": "0a37f323ff2c503bc71f309795bb932005e53232da8149aaaa8dbabef1861a9c",
+            "agent/trace.py": "ebc4076569a8e89623b263c509df4e2eb949b49eb74c761cbdb2d652b28875ee",
+            "cli.py": "ac6b0e1e4813d6feb2c61af087c2e52ff9040c1286f427ad0d0f7f5a89cdca3a",
+            "data/__init__.py": "0b12564b88163e8cc275bd17470023c8352af59ffe2286e982c8d6add903f05c",
+            "data/archive.py": "c82a46c5b026e4a2b0e7f37d85a344f5c016723958ba82314babcc0432679a65",
+            "data/extension.py": "62a4534acbd45e74e86c1e1126b22e6e472ca01aecec23ba684c6e399dc362e0",
+            "data/splits.py": "98348933ec9c3665cadf68a82a8c22d9842d7bc3633ca1252fec2389cd0120e6",
+            "data/validation.py": "d944f0ee10bf375d0e716b50220c453387a479895106505ad24c6f7589fd5687",
+            "evaluation/__init__.py": "f8cb1a2c200a8ccab36b5c9ba4c46cdf709c8e89cf925d73444941b336717e84",
+            "evaluation/artifacts.py": "974457e52a6cfb3f01b2c65966b2e16d7f2cb949527e13ccba89ec40ffdf6d24",
+            "evaluation/diagnosis.py": "aff3400b6d0ab57a72d82c8634c4195315ce1adf572931a56bca7eca87e0191e",
+            "evaluation/provenance.py": "9efdeb659045ef2413d89c7e60a178faa26724780bcbc00718db0a71c6b595f5",
+            "experiments/__init__.py": "4727621b31d9a1375be66c1cd0c761d5baee0169f21c5963ab0bf1d148b62429",
+            "experiments/baseline.py": "d4f42f7b4916f61917af1a1be6842995beede0b2a412120b18c8dcbdcc25ea69",
+            "experiments/config.py": "ccd9a2be8e94ead8754714ddaf28047f83e7c8458f8b6fde51cb0a8832628170",
+            "experiments/inspect.py": "31c3b8f3ad56533755e664b128226ae38b52a30d0cb3b77ed2c4fecbea1ab6f7",
+            "experiments/learning.py": "039a4dcdcea313efd35d1d119a5c77e2bb811ff7c3e78ac71054675f2bbca775",
+            "experiments/serving.py": "35742978e4011fdb4eee20d02b66b76ab9906059157352fc71994c7532add14e",
+            "learning/__init__.py": "4887f3f6c560c17aba65d5bedf02b83c48634d405c3d839f0c636bfa6b3ebdcf",
+            "learning/feedback.py": "946c791954e2cde8cae9c086a952ee77bb49b06a3ddb591216ab3ab37f8756cd",
+            "learning/library.py": "9c58304692fceb9ffa796b10f00bd48c688ab2f15d9f41490387c618a3cebea7",
+            "learning/reflection.py": "8d3771cdc44949f3b558d57062cfc542eb1155313fbfdc96970c60e3552ee7ab",
+            "learning/report.py": "c53b084288fc6e546c02bd8d1be9384f83c09fee2617ea30c640b1ac534c8ab3",
+            "learning/state.py": "eef6158e5db72d872995a555204fea5a5ba3f94bc2712ca941402dabed4ae141",
+            "learning/validation.py": "d742032b3770912e55836bb5ba7e59d121c689d2d8700cf8e3bb2c52eef49e26",
+            "learning/workshop.py": "a668b569f4da8f2daeb523dddbeaee05c23f4f0c7b53772bae10ccda274f3025",
+            "resources/MIMIC_FRAMEWORK_LICENSE.txt": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1",
+            "resources/README.md": "648dbeac00eccc4b0b693c10e2a3295bd396daf089ed4e8016ff3d490b028fa2",
+            "resources/tool_mappings.json": "0d7960fde511a7ec43132b98ad2a262f3c1f750e022a292de66d7960de82acb0"
+          },
+          "source_commit": "45118245a72f7f2e8924b509f74e1cd1dd06077c",
+          "packages": {
+            "deepseek-harness-sdk": "0.1.5rc1",
+            "deepseek-harness-runtime-bin": "0.1.5rc1",
+            "mcp": "1.26.0"
+          },
+          "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+          "archive_sha256": "c55ad01aaf9d424a582c404687730614a78a0f4155a5889b3c7108fab5fe038b",
+          "workers_per_endpoint": 4,
+          "server_argv": [
+            "/tmp/skillLearningLoop-jiaweixu98/venv-serving/bin/python",
+            "/tmp/skillLearningLoop-jiaweixu98/venv-serving/bin/vllm",
+            "serve",
+            "/tmp/skillLearningLoop-jiaweixu98/models/5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "--served-model-name",
+            "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+            "--revision",
+            "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8000",
+            "--tensor-parallel-size",
+            "1",
+            "--max-model-len",
+            "16384",
+            "--max-num-seqs",
+            "4",
+            "--max-num-batched-tokens",
+            "1024",
+            "--gpu-memory-utilization",
+            "0.9",
+            "--dtype",
+            "bfloat16",
+            "--kv-cache-dtype",
+            "auto",
+            "--seed",
+            "0",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--default-chat-template-kwargs",
+            "{\"enable_thinking\": false}",
+            "--override-generation-config",
+            "{\"temperature\": 1.0, \"top_p\": 0.95, \"top_k\": 20}",
+            "--compilation-config",
+            "{\"mode\": 0, \"cudagraph_mode\": \"FULL_DECODE_ONLY\", \"cudagraph_capture_sizes\": [1, 2, 4], \"max_cudagraph_capture_size\": 4}"
+          ],
+          "manifest_sha256": "b73eb0766a75601381f481e6d82e0510fea0c7777ef8c52863c73f890ee2a152",
+          "audit_sha256": "801e8460fdb6972af515a863445757af7d3bb76b2b7097756cb50456ae658f58",
+          "summary_sha256": "50a526d1aaccbf7c6bf1105e89aacb45e1153a00bef95bb01a68a1609e57cd3f",
+          "verified_durable_cases": 400,
+          "timing": {
+            "status": "completed",
+            "started_unix": 1790261672.7128596,
+            "finished_unix": 1790262670.640185,
+            "wall_seconds": 997.927,
+            "summary_sha256": "50a526d1aaccbf7c6bf1105e89aacb45e1153a00bef95bb01a68a1609e57cd3f",
+            "scope": "runner startup, data validation, cases and summary; excludes model startup"
+          },
+          "examples": [
+            {
+              "position": 3,
+              "label": "pancreatitis",
+              "correct": true,
+              "prediction": "pancreatitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "pancreatitis-clinical-diagnosis-override",
+                "cholecystitis-ct-diagnosis",
+                "cholecystitis-ct-interpretation-priority",
+                "obstructive-pancreatitis-first"
+              ],
+              "repeat_loads": 0,
+              "steps": 5,
+              "input_tokens": 22382,
+              "unknown_tools": [],
+              "diagnosis": "Acute pancreatitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Lipase\",\"ALT\",\"AST\",\"Glucose\",\"CBC\",\"BMP\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 22,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "394.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "54e0ba20376525283d733483bcb4715ce27b3334c25bb6ba926353833775386a"
+            },
+            {
+              "position": 21,
+              "label": "pancreatitis",
+              "correct": false,
+              "prediction": "cholecystitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "cholecystitis-ct-interpretation-priority",
+                "obstructive-pancreatitis-first",
+                "pancreatitis-clinical-diagnosis-override"
+              ],
+              "repeat_loads": 0,
+              "steps": 5,
+              "input_tokens": 17296,
+              "unknown_tools": [
+                "laboratory_tests",
+                "physical_examination"
+              ],
+              "diagnosis": "Acute cholecystitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"Ultrasound\"}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Lipase\",\"CBC\",\"BMP\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\",\"contrast\":\"with\"}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\",\"contrast\":\"with\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 29,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "491.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "3fc71a1b7e866f2b56ed8f8339732a012dbe2776fe1c2b9bca69326d45fd58d1"
+            },
+            {
+              "position": 24,
+              "label": "appendicitis",
+              "correct": true,
+              "prediction": "appendicitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "appendicitis-early-ct-interpretation",
+                "cholecystitis-ct-diagnosis",
+                "cholecystitis-ct-interpretation-priority",
+                "gallbladder-perforation-diagnosis",
+                "obstructive-pancreatitis-first",
+                "pancreatitis-clinical-diagnosis-override",
+                "pancreatitis-clinical-diagnosis-pending-imaging",
+                "perforated-diverticulitis-diagnosis",
+                "perforation-confirmation-requirement",
+                "appendicitis-early-ct-interpretation"
+              ],
+              "repeat_loads": 1,
+              "steps": 7,
+              "input_tokens": 44611,
+              "unknown_tools": [
+                "physical_examination"
+              ],
+              "diagnosis": "Acute appendicitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"CBC\",\"CMP\",\"LFTs\",\"Lipase\",\"CRP\"]}"
+                },
+                {
+                  "step": 5,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 42,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "21.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "693b781ba87f5e41a3a11539381372980c3d88b512a149359262681e52f195fb"
+            },
+            {
+              "position": 79,
+              "label": "pancreatitis",
+              "correct": false,
+              "prediction": "cholecystitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "cholecystitis-ct-diagnosis",
+                "cholecystitis-ct-interpretation-priority",
+                "gallbladder-perforation-diagnosis",
+                "pancreatitis-clinical-diagnosis-override"
+              ],
+              "repeat_loads": 0,
+              "steps": 4,
+              "input_tokens": 15662,
+              "unknown_tools": [],
+              "diagnosis": "Acute cholecystitis with gallbladder perforation",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Lipase\",\"Bilirubin, Direct\",\"Bilirubin, Total\",\"AST\",\"ALT\",\"Alkaline Phosphatase\",\"Creatinine\",\"WBC\",\"Lactate\",\"ESR\",\"Albumin\"]}"
+                },
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Erythrocyte Sedimentation Rate\",\"ESR\"]}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 24,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "3123.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "7abe8dbc051bb5e4bd6eafba0220dad68c410784ce85025b34fee6deef471e71"
+            }
+          ],
+          "published_snapshot": "results/skills/mechanism-probes/without-procedural-trio",
+          "paired_transitions_from_intact": {
+            "correct->correct": 338,
+            "wrong->wrong": 34,
+            "wrong->correct": 4,
+            "correct->wrong": 14,
+            "failed->correct": 9,
+            "failed->wrong": 1
+          }
+        },
+        {
+          "condition": "without-skill-usage-protocol",
+          "removed": [
+            "skill-usage-protocol"
+          ],
+          "snapshot_manifest": {
+            "files": {
+              "appendicitis-early-ct-interpretation/SKILL.md": "4abcc53c50175df505726dc8b0024e64bb4c2c1b59b613494e0f9c46498d88d8",
+              "cholecystitis-ct-diagnosis/SKILL.md": "affe604de0ae75a532332a4a210b309453193553e3b3a5d87b72c22f8484cea6",
+              "cholecystitis-ct-interpretation-priority/SKILL.md": "09e9eaa220074fc29e785173c9a7ee2fd3f7e37612fd73393cd0d96c66c0dd1d",
+              "gallbladder-perforation-diagnosis/SKILL.md": "e2b6c425fc9ac514657fe373fb216f0e745c47a645a50ac52f358a2ef7348ed3",
+              "imaging-availability-validation/SKILL.md": "8b2afbf0481ae482c59954447e8ef1901c803f94d6ea92d95aa05a68b24b2122",
+              "lab-value-validation-for-etiologic-diagnosis/SKILL.md": "320c15f4517a1609ab54cacee8461e61a80604b69d471b0f34cbdffe3430bcca",
+              "obstructive-pancreatitis-first/SKILL.md": "c0c12cd33c50d3573e224d27f444969e4592ec5feb3c4550be5b81b46e64a941",
+              "pancreatitis-clinical-diagnosis-override/SKILL.md": "0f99e016f3062ee4a4c9208114a50c39eca45901c391d837e4ddd9a9bfbde187",
+              "pancreatitis-clinical-diagnosis-pending-imaging/SKILL.md": "a281c6dc5da31f6a6c64c78029a42da607245b766276127fbc7fd421de16d99e",
+              "perforated-diverticulitis-diagnosis/SKILL.md": "6463f3343dad2c287787b81ab73b71e42a200cfa0e17fa8c31dc1e6f334acd15",
+              "perforation-confirmation-requirement/SKILL.md": "0d5620bc83d29c66e469985cd06cb9aa08176988b652941670ab21ccf11a5ae0"
+            },
+            "schema_version": 1,
+            "tree_sha256": "0750295eed7bd874109c2b4358c300df0c99d52b9e641b8def77662074d43035"
+          },
+          "summary": {
+            "cases": 400,
+            "correct": 344,
+            "failed": 3,
+            "with_successful_skill_load": 400,
+            "with_12_first_step_loads": 0,
+            "with_repeated_load": 65,
+            "with_unknown_tool": 183,
+            "with_repeated_imaging": 115,
+            "mean_steps": 7.8075,
+            "mean_input_tokens": 44432.7825,
+            "mean_skill_loads": 6.6325,
+            "skill_load_cases": {
+              "perforated-diverticulitis-diagnosis": 194,
+              "imaging-availability-validation": 344,
+              "cholecystitis-ct-interpretation-priority": 224,
+              "lab-value-validation-for-etiologic-diagnosis": 370,
+              "pancreatitis-clinical-diagnosis-pending-imaging": 160,
+              "gallbladder-perforation-diagnosis": 197,
+              "cholecystitis-ct-diagnosis": 232,
+              "pancreatitis-clinical-diagnosis-override": 265,
+              "perforation-confirmation-requirement": 164,
+              "obstructive-pancreatitis-first": 205,
+              "appendicitis-early-ct-interpretation": 195
+            },
+            "unknown_tool_calls": {
+              "lab-value-validation-for-etiologic-diagnosis": 139,
+              "imaging-availability-validation": 38,
+              "laboratory_tests": 48,
+              "imaging": 5,
+              "physical_examination": 45,
+              "appendicitis-early-ct-interpretation": 30,
+              "cholecystitis-ct-interpretation-priority": 1,
+              "obstructive-pancreatitis-first": 1,
+              "pancreatitis-clinical-diagnosis-override": 5,
+              "perforation-confirmation-requirement": 1,
+              "pancreatitis-clinical-diagnosis-pending-imaging": 1
+            },
+            "class_correct": {
+              "appendicitis": 168,
+              "cholecystitis": 77,
+              "diverticulitis": 34,
+              "pancreatitis": 65
+            },
+            "finish_reasons": {
+              "max-tokens": 2,
+              "error": 1
+            }
+          },
+          "settings": {
+            "agent": {
+              "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+              "reasoning_effort": null,
+              "max_tokens": 4096,
+              "context_window": 16384,
+              "max_steps": 20,
+              "timeout_seconds": 900
+            },
+            "model_revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "prompt_sha256": "fa867df874738cb12a1057ce5e8e8ba428c71238bde0f07ea0aa4ba15e4a3e43",
+            "skills": "frozen-library"
+          },
+          "source_sha256": {
+            "__init__.py": "df6babf0c3d722c25567affc4b439d30283fa053a1ae0ad3dd30f1eacfc15109",
+            "agent/__init__.py": "39bde8c4987ed9ce7bf778b4873da89d907fa2c79b3f67c4913a110677d3b6ed",
+            "agent/harness.py": "72fc23d703947aa763b52d72bedd0c49fc88d319d8e950feb32b88cb114ea2af",
+            "agent/inference.py": "0a15c53a456f5665aea9f7b8d4c80200680bf0276d38295c9211694044b7bba0",
+            "agent/mcp.py": "032594c9993410c7ebb6fea5aa224fee0b515c0fafe1f3e4ddb9b8baaab2446c",
+            "agent/patch.py": "a9edef48bed526ed2c6a2c93d9d9cba719b543620f1c568d494b26eb9abcdd67",
+            "agent/prompts/reflection-score-only.md": "046b2767705dfbddb6447d18618eca0c021042b657cf745c31c467d8fda7d3c6",
+            "agent/prompts/reflection.md": "ea52267ca33c48fbd88cff15204cf6d17c25d734fc8aa2689f6e81785c7c0452",
+            "agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde",
+            "agent/settings.py": "33e06df5072946806039dde9bd333cf894322c7f60f657426334cf62c0663826",
+            "agent/skills.py": "f832b24c37a2e134ca6af2ab74f16f923d9beea59cb6e6cc52df0bc85a268a01",
+            "agent/tools.py": "0a37f323ff2c503bc71f309795bb932005e53232da8149aaaa8dbabef1861a9c",
+            "agent/trace.py": "ebc4076569a8e89623b263c509df4e2eb949b49eb74c761cbdb2d652b28875ee",
+            "cli.py": "ac6b0e1e4813d6feb2c61af087c2e52ff9040c1286f427ad0d0f7f5a89cdca3a",
+            "data/__init__.py": "0b12564b88163e8cc275bd17470023c8352af59ffe2286e982c8d6add903f05c",
+            "data/archive.py": "c82a46c5b026e4a2b0e7f37d85a344f5c016723958ba82314babcc0432679a65",
+            "data/extension.py": "62a4534acbd45e74e86c1e1126b22e6e472ca01aecec23ba684c6e399dc362e0",
+            "data/splits.py": "98348933ec9c3665cadf68a82a8c22d9842d7bc3633ca1252fec2389cd0120e6",
+            "data/validation.py": "d944f0ee10bf375d0e716b50220c453387a479895106505ad24c6f7589fd5687",
+            "evaluation/__init__.py": "f8cb1a2c200a8ccab36b5c9ba4c46cdf709c8e89cf925d73444941b336717e84",
+            "evaluation/artifacts.py": "974457e52a6cfb3f01b2c65966b2e16d7f2cb949527e13ccba89ec40ffdf6d24",
+            "evaluation/diagnosis.py": "aff3400b6d0ab57a72d82c8634c4195315ce1adf572931a56bca7eca87e0191e",
+            "evaluation/provenance.py": "9efdeb659045ef2413d89c7e60a178faa26724780bcbc00718db0a71c6b595f5",
+            "experiments/__init__.py": "4727621b31d9a1375be66c1cd0c761d5baee0169f21c5963ab0bf1d148b62429",
+            "experiments/baseline.py": "d4f42f7b4916f61917af1a1be6842995beede0b2a412120b18c8dcbdcc25ea69",
+            "experiments/config.py": "ccd9a2be8e94ead8754714ddaf28047f83e7c8458f8b6fde51cb0a8832628170",
+            "experiments/inspect.py": "31c3b8f3ad56533755e664b128226ae38b52a30d0cb3b77ed2c4fecbea1ab6f7",
+            "experiments/learning.py": "039a4dcdcea313efd35d1d119a5c77e2bb811ff7c3e78ac71054675f2bbca775",
+            "experiments/serving.py": "35742978e4011fdb4eee20d02b66b76ab9906059157352fc71994c7532add14e",
+            "learning/__init__.py": "4887f3f6c560c17aba65d5bedf02b83c48634d405c3d839f0c636bfa6b3ebdcf",
+            "learning/feedback.py": "946c791954e2cde8cae9c086a952ee77bb49b06a3ddb591216ab3ab37f8756cd",
+            "learning/library.py": "9c58304692fceb9ffa796b10f00bd48c688ab2f15d9f41490387c618a3cebea7",
+            "learning/reflection.py": "8d3771cdc44949f3b558d57062cfc542eb1155313fbfdc96970c60e3552ee7ab",
+            "learning/report.py": "c53b084288fc6e546c02bd8d1be9384f83c09fee2617ea30c640b1ac534c8ab3",
+            "learning/state.py": "eef6158e5db72d872995a555204fea5a5ba3f94bc2712ca941402dabed4ae141",
+            "learning/validation.py": "d742032b3770912e55836bb5ba7e59d121c689d2d8700cf8e3bb2c52eef49e26",
+            "learning/workshop.py": "a668b569f4da8f2daeb523dddbeaee05c23f4f0c7b53772bae10ccda274f3025",
+            "resources/MIMIC_FRAMEWORK_LICENSE.txt": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1",
+            "resources/README.md": "648dbeac00eccc4b0b693c10e2a3295bd396daf089ed4e8016ff3d490b028fa2",
+            "resources/tool_mappings.json": "0d7960fde511a7ec43132b98ad2a262f3c1f750e022a292de66d7960de82acb0"
+          },
+          "source_commit": "45118245a72f7f2e8924b509f74e1cd1dd06077c",
+          "packages": {
+            "deepseek-harness-sdk": "0.1.5rc1",
+            "deepseek-harness-runtime-bin": "0.1.5rc1",
+            "mcp": "1.26.0"
+          },
+          "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+          "archive_sha256": "c55ad01aaf9d424a582c404687730614a78a0f4155a5889b3c7108fab5fe038b",
+          "workers_per_endpoint": 4,
+          "server_argv": [
+            "/tmp/skillLearningLoop-jiaweixu98/venv-serving/bin/python",
+            "/tmp/skillLearningLoop-jiaweixu98/venv-serving/bin/vllm",
+            "serve",
+            "/tmp/skillLearningLoop-jiaweixu98/models/5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "--served-model-name",
+            "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+            "--revision",
+            "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8000",
+            "--tensor-parallel-size",
+            "1",
+            "--max-model-len",
+            "16384",
+            "--max-num-seqs",
+            "4",
+            "--max-num-batched-tokens",
+            "1024",
+            "--gpu-memory-utilization",
+            "0.9",
+            "--dtype",
+            "bfloat16",
+            "--kv-cache-dtype",
+            "auto",
+            "--seed",
+            "0",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--default-chat-template-kwargs",
+            "{\"enable_thinking\": false}",
+            "--override-generation-config",
+            "{\"temperature\": 1.0, \"top_p\": 0.95, \"top_k\": 20}",
+            "--compilation-config",
+            "{\"mode\": 0, \"cudagraph_mode\": \"FULL_DECODE_ONLY\", \"cudagraph_capture_sizes\": [1, 2, 4], \"max_cudagraph_capture_size\": 4}"
+          ],
+          "manifest_sha256": "d551a532f07615bfdaf7780c8ef52c492d3211f25f8c31c7ec9d1f56c57cf4b1",
+          "audit_sha256": "99ddc1c16687f0233b0cf6f7422f333fe801c17015441158273dd94b1f7eb752",
+          "summary_sha256": "3030a0cfdde5fb28a21ce802fe3d99c3da6abdfc3844207593c33ce495e0ca57",
+          "verified_durable_cases": 400,
+          "timing": {
+            "status": "completed",
+            "started_unix": 1790262811.10588,
+            "finished_unix": 1790264003.6907744,
+            "wall_seconds": 1192.585,
+            "summary_sha256": "3030a0cfdde5fb28a21ce802fe3d99c3da6abdfc3844207593c33ce495e0ca57",
+            "scope": "runner startup, data validation, cases and summary; excludes model startup"
+          },
+          "examples": [
+            {
+              "position": 3,
+              "label": "pancreatitis",
+              "correct": false,
+              "prediction": "cholecystitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "cholecystitis-ct-diagnosis",
+                "cholecystitis-ct-interpretation-priority",
+                "pancreatitis-clinical-diagnosis-override",
+                "lab-value-validation-for-etiologic-diagnosis"
+              ],
+              "repeat_loads": 0,
+              "steps": 4,
+              "input_tokens": 17923,
+              "unknown_tools": [],
+              "diagnosis": "Acute cholecystitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Lipase\",\"CBC\",\"ALT\",\"AST\",\"BMP\"]}"
+                },
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 22,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "394.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "8832613a4303acb6493c139c82f75a91913c2e4b5d40ac827b9328e6be33338c"
+            },
+            {
+              "position": 21,
+              "label": "pancreatitis",
+              "correct": false,
+              "prediction": "cholecystitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "lab-value-validation-for-etiologic-diagnosis",
+                "pancreatitis-clinical-diagnosis-override",
+                "obstructive-pancreatitis-first",
+                "imaging-availability-validation"
+              ],
+              "repeat_loads": 0,
+              "steps": 9,
+              "input_tokens": 33063,
+              "unknown_tools": [
+                "laboratory_tests",
+                "lab-value-validation-for-etiologic-diagnosis"
+              ],
+              "diagnosis": "Acute cholecystitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Lipase\"]}"
+                },
+                {
+                  "step": 5,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"WBC\",\"Neutrophils\"]}"
+                },
+                {
+                  "step": 6,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 7,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 8,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"Ultrasound\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 27,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "491.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "11821b8f343b6af2db5db4d783d61eceb29a23569104dbaf5ed5c55cc821235d"
+            },
+            {
+              "position": 24,
+              "label": "appendicitis",
+              "correct": true,
+              "prediction": "appendicitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "appendicitis-early-ct-interpretation",
+                "cholecystitis-ct-diagnosis",
+                "cholecystitis-ct-interpretation-priority",
+                "gallbladder-perforation-diagnosis",
+                "imaging-availability-validation",
+                "lab-value-validation-for-etiologic-diagnosis",
+                "obstructive-pancreatitis-first",
+                "pancreatitis-clinical-diagnosis-override",
+                "pancreatitis-clinical-diagnosis-pending-imaging",
+                "perforated-diverticulitis-diagnosis",
+                "perforation-confirmation-requirement"
+              ],
+              "repeat_loads": 0,
+              "steps": 7,
+              "input_tokens": 53480,
+              "unknown_tools": [
+                "lab-value-validation-for-etiologic-diagnosis"
+              ],
+              "diagnosis": "Acute appendicitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"CBC\",\"CMP\",\"LFTs\",\"Lipase\"]}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 6,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"CBC\",\"Lipase\"]}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 41,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "21.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                },
+                {
+                  "event_seq": 56,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "21.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "1e774f1f21a0e8c22ab76eecfa28cb117008a5c51057d3925854837f480c6e24"
+            },
+            {
+              "position": 79,
+              "label": "pancreatitis",
+              "correct": false,
+              "prediction": "cholecystitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "lab-value-validation-for-etiologic-diagnosis",
+                "cholecystitis-ct-diagnosis",
+                "cholecystitis-ct-interpretation-priority",
+                "gallbladder-perforation-diagnosis",
+                "imaging-availability-validation"
+              ],
+              "repeat_loads": 0,
+              "steps": 5,
+              "input_tokens": 21044,
+              "unknown_tools": [
+                "laboratory_tests",
+                "physical_examination"
+              ],
+              "diagnosis": "Acute cholecystitis with gallbladder perforation",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"WBC\",\"LFTs\",\"Lipase\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 33,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "3123.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "5a1fde52389db6dad9d7df60533b0b78bf12925535ceedfff279c7c93daa212d"
+            }
+          ],
+          "published_snapshot": "results/skills/mechanism-probes/without-skill-usage-protocol",
+          "paired_transitions_from_intact": {
+            "correct->correct": 333,
+            "correct->wrong": 17,
+            "wrong->wrong": 33,
+            "wrong->correct": 5,
+            "failed->correct": 6,
+            "failed->wrong": 3,
+            "correct->failed": 2,
+            "failed->failed": 1
+          }
+        }
+      ]
+    },
+    {
+      "source_manifest": {
+        "files": {
+          "diagnose-appendicitis-ct-imaging/SKILL.md": "e30b265a1045ff508f7a9528ab17cc4c3394628b5ec7f11304ced17db6ba39bf",
+          "diagnose-cholecystitis-ct-stranding/SKILL.md": "338d0ca09ef0c046bc10d2ab5c30cf318f0092de0385106fe2173dcbec5b30b1",
+          "diagnose-cholecystitis-perforated/SKILL.md": "2e12521c62c564c8c2772a604d2b905df10d07dcfebbaadef6a21f1f2d10463b",
+          "diagnose-complicated-diverticulitis-fistula/SKILL.md": "b61b5d40cc1dbca633c1c5f0721c090f6b6351eeba0b6b468d81d160caccdc24",
+          "diagnose-diverticulitis-clinical/SKILL.md": "10476e2d69d18188166c7dbb59d6ffec9c709303d27e9ba58aebf78905e877bd",
+          "diagnose-diverticulitis-ct/SKILL.md": "802ce35bde4d03e6fe9057c99662695d5c67f87438441f1b1f8cd8fe914308e1",
+          "diagnose-duodenal-diverticulitis-ct/SKILL.md": "eb8d8b009574039e3b9e217860a68208837fe4667ba31daeee59f00109c64de4",
+          "rule-out-pancreatitis-post-gastrectomy/SKILL.md": "cdf9e4323055dc63a3979d008e7944c55d74cc9dd43d21630051eeb8d2b90274",
+          "rule-out-pancreatitis-with-gallstones/SKILL.md": "51f011259b93ff884d090346803776814da504777a71d5f3a7ffc12bca84352b",
+          "rule-out-pancreatitis-with-lipase/SKILL.md": "f48189bdc580975d535ecfb0903f372b026ba4d8bab73a6b377fe7f691271502",
+          "rule-out-pancreatitis-with-severe-amylase/SKILL.md": "4aedbbd6db26d0615757a23d6b613c43f9a01c6bb27494c5a211d42652db4ffd",
+          "standardize-lab-test-names/SKILL.md": "6b2b35c569bbda913ffcfa096ea29eb8f663ec190962958c36ea17d3202c09ae"
+        },
+        "schema_version": 1,
+        "tree_sha256": "ac4071b4d7438cb9ad713e7aa62bcb2486505e7ed412a1c82cb8cd09d4ae54aa"
+      },
+      "created_unix": 1790264096.6921718,
+      "completed_unix": 1790266396.476757,
+      "conditions": [
+        {
+          "condition": "gt-v44-intact",
+          "removed": [],
+          "snapshot_manifest": {
+            "files": {
+              "diagnose-appendicitis-ct-imaging/SKILL.md": "e30b265a1045ff508f7a9528ab17cc4c3394628b5ec7f11304ced17db6ba39bf",
+              "diagnose-cholecystitis-ct-stranding/SKILL.md": "338d0ca09ef0c046bc10d2ab5c30cf318f0092de0385106fe2173dcbec5b30b1",
+              "diagnose-cholecystitis-perforated/SKILL.md": "2e12521c62c564c8c2772a604d2b905df10d07dcfebbaadef6a21f1f2d10463b",
+              "diagnose-complicated-diverticulitis-fistula/SKILL.md": "b61b5d40cc1dbca633c1c5f0721c090f6b6351eeba0b6b468d81d160caccdc24",
+              "diagnose-diverticulitis-clinical/SKILL.md": "10476e2d69d18188166c7dbb59d6ffec9c709303d27e9ba58aebf78905e877bd",
+              "diagnose-diverticulitis-ct/SKILL.md": "802ce35bde4d03e6fe9057c99662695d5c67f87438441f1b1f8cd8fe914308e1",
+              "diagnose-duodenal-diverticulitis-ct/SKILL.md": "eb8d8b009574039e3b9e217860a68208837fe4667ba31daeee59f00109c64de4",
+              "rule-out-pancreatitis-post-gastrectomy/SKILL.md": "cdf9e4323055dc63a3979d008e7944c55d74cc9dd43d21630051eeb8d2b90274",
+              "rule-out-pancreatitis-with-gallstones/SKILL.md": "51f011259b93ff884d090346803776814da504777a71d5f3a7ffc12bca84352b",
+              "rule-out-pancreatitis-with-lipase/SKILL.md": "f48189bdc580975d535ecfb0903f372b026ba4d8bab73a6b377fe7f691271502",
+              "rule-out-pancreatitis-with-severe-amylase/SKILL.md": "4aedbbd6db26d0615757a23d6b613c43f9a01c6bb27494c5a211d42652db4ffd",
+              "standardize-lab-test-names/SKILL.md": "6b2b35c569bbda913ffcfa096ea29eb8f663ec190962958c36ea17d3202c09ae"
+            },
+            "schema_version": 1,
+            "tree_sha256": "ac4071b4d7438cb9ad713e7aa62bcb2486505e7ed412a1c82cb8cd09d4ae54aa"
+          },
+          "summary": {
+            "cases": 400,
+            "correct": 365,
+            "failed": 1,
+            "with_successful_skill_load": 396,
+            "with_12_first_step_loads": 1,
+            "with_repeated_load": 101,
+            "with_unknown_tool": 348,
+            "with_repeated_imaging": 22,
+            "mean_steps": 8.5925,
+            "mean_input_tokens": 33110.2725,
+            "mean_skill_loads": 2.4425,
+            "skill_load_cases": {
+              "diagnose-diverticulitis-clinical": 29,
+              "diagnose-diverticulitis-ct": 54,
+              "standardize-lab-test-names": 273,
+              "diagnose-cholecystitis-ct-stranding": 145,
+              "diagnose-appendicitis-ct-imaging": 182,
+              "rule-out-pancreatitis-with-lipase": 106,
+              "rule-out-pancreatitis-with-gallstones": 10,
+              "diagnose-cholecystitis-perforated": 26,
+              "rule-out-pancreatitis-with-severe-amylase": 5,
+              "diagnose-complicated-diverticulitis-fistula": 19,
+              "diagnose-duodenal-diverticulitis-ct": 7,
+              "rule-out-pancreatitis-post-gastrectomy": 5
+            },
+            "unknown_tool_calls": {
+              "standardize_lab_test_names": 182,
+              "standardize-lab-test-names": 172,
+              "physical_examination": 9,
+              "diagnose-appendicitis-ct-imaging": 35,
+              "diagnose-cholecystitis-ct-stranding": 9,
+              "diagnose-diverticulitis-ct": 11,
+              "laboratory_tests": 1,
+              "diagnose-diverticulitis-clinical": 2
+            },
+            "class_correct": {
+              "appendicitis": 172,
+              "cholecystitis": 73,
+              "diverticulitis": 37,
+              "pancreatitis": 83
+            },
+            "finish_reasons": {
+              "StepBudgetExceeded": 1
+            }
+          },
+          "settings": {
+            "agent": {
+              "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+              "reasoning_effort": null,
+              "max_tokens": 4096,
+              "context_window": 16384,
+              "max_steps": 20,
+              "timeout_seconds": 900
+            },
+            "model_revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "prompt_sha256": "fa867df874738cb12a1057ce5e8e8ba428c71238bde0f07ea0aa4ba15e4a3e43",
+            "skills": "frozen-library"
+          },
+          "source_sha256": {
+            "__init__.py": "df6babf0c3d722c25567affc4b439d30283fa053a1ae0ad3dd30f1eacfc15109",
+            "agent/__init__.py": "39bde8c4987ed9ce7bf778b4873da89d907fa2c79b3f67c4913a110677d3b6ed",
+            "agent/harness.py": "72fc23d703947aa763b52d72bedd0c49fc88d319d8e950feb32b88cb114ea2af",
+            "agent/inference.py": "0a15c53a456f5665aea9f7b8d4c80200680bf0276d38295c9211694044b7bba0",
+            "agent/mcp.py": "032594c9993410c7ebb6fea5aa224fee0b515c0fafe1f3e4ddb9b8baaab2446c",
+            "agent/patch.py": "a9edef48bed526ed2c6a2c93d9d9cba719b543620f1c568d494b26eb9abcdd67",
+            "agent/prompts/reflection-score-only.md": "046b2767705dfbddb6447d18618eca0c021042b657cf745c31c467d8fda7d3c6",
+            "agent/prompts/reflection.md": "ea52267ca33c48fbd88cff15204cf6d17c25d734fc8aa2689f6e81785c7c0452",
+            "agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde",
+            "agent/settings.py": "33e06df5072946806039dde9bd333cf894322c7f60f657426334cf62c0663826",
+            "agent/skills.py": "f832b24c37a2e134ca6af2ab74f16f923d9beea59cb6e6cc52df0bc85a268a01",
+            "agent/tools.py": "0a37f323ff2c503bc71f309795bb932005e53232da8149aaaa8dbabef1861a9c",
+            "agent/trace.py": "ebc4076569a8e89623b263c509df4e2eb949b49eb74c761cbdb2d652b28875ee",
+            "cli.py": "ac6b0e1e4813d6feb2c61af087c2e52ff9040c1286f427ad0d0f7f5a89cdca3a",
+            "data/__init__.py": "0b12564b88163e8cc275bd17470023c8352af59ffe2286e982c8d6add903f05c",
+            "data/archive.py": "c82a46c5b026e4a2b0e7f37d85a344f5c016723958ba82314babcc0432679a65",
+            "data/extension.py": "62a4534acbd45e74e86c1e1126b22e6e472ca01aecec23ba684c6e399dc362e0",
+            "data/splits.py": "98348933ec9c3665cadf68a82a8c22d9842d7bc3633ca1252fec2389cd0120e6",
+            "data/validation.py": "d944f0ee10bf375d0e716b50220c453387a479895106505ad24c6f7589fd5687",
+            "evaluation/__init__.py": "f8cb1a2c200a8ccab36b5c9ba4c46cdf709c8e89cf925d73444941b336717e84",
+            "evaluation/artifacts.py": "974457e52a6cfb3f01b2c65966b2e16d7f2cb949527e13ccba89ec40ffdf6d24",
+            "evaluation/diagnosis.py": "aff3400b6d0ab57a72d82c8634c4195315ce1adf572931a56bca7eca87e0191e",
+            "evaluation/provenance.py": "9efdeb659045ef2413d89c7e60a178faa26724780bcbc00718db0a71c6b595f5",
+            "experiments/__init__.py": "4727621b31d9a1375be66c1cd0c761d5baee0169f21c5963ab0bf1d148b62429",
+            "experiments/baseline.py": "d4f42f7b4916f61917af1a1be6842995beede0b2a412120b18c8dcbdcc25ea69",
+            "experiments/config.py": "ccd9a2be8e94ead8754714ddaf28047f83e7c8458f8b6fde51cb0a8832628170",
+            "experiments/inspect.py": "31c3b8f3ad56533755e664b128226ae38b52a30d0cb3b77ed2c4fecbea1ab6f7",
+            "experiments/learning.py": "039a4dcdcea313efd35d1d119a5c77e2bb811ff7c3e78ac71054675f2bbca775",
+            "experiments/serving.py": "35742978e4011fdb4eee20d02b66b76ab9906059157352fc71994c7532add14e",
+            "learning/__init__.py": "4887f3f6c560c17aba65d5bedf02b83c48634d405c3d839f0c636bfa6b3ebdcf",
+            "learning/feedback.py": "946c791954e2cde8cae9c086a952ee77bb49b06a3ddb591216ab3ab37f8756cd",
+            "learning/library.py": "9c58304692fceb9ffa796b10f00bd48c688ab2f15d9f41490387c618a3cebea7",
+            "learning/reflection.py": "8d3771cdc44949f3b558d57062cfc542eb1155313fbfdc96970c60e3552ee7ab",
+            "learning/report.py": "c53b084288fc6e546c02bd8d1be9384f83c09fee2617ea30c640b1ac534c8ab3",
+            "learning/state.py": "eef6158e5db72d872995a555204fea5a5ba3f94bc2712ca941402dabed4ae141",
+            "learning/validation.py": "d742032b3770912e55836bb5ba7e59d121c689d2d8700cf8e3bb2c52eef49e26",
+            "learning/workshop.py": "a668b569f4da8f2daeb523dddbeaee05c23f4f0c7b53772bae10ccda274f3025",
+            "resources/MIMIC_FRAMEWORK_LICENSE.txt": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1",
+            "resources/README.md": "648dbeac00eccc4b0b693c10e2a3295bd396daf089ed4e8016ff3d490b028fa2",
+            "resources/tool_mappings.json": "0d7960fde511a7ec43132b98ad2a262f3c1f750e022a292de66d7960de82acb0"
+          },
+          "source_commit": "45118245a72f7f2e8924b509f74e1cd1dd06077c",
+          "packages": {
+            "deepseek-harness-sdk": "0.1.5rc1",
+            "deepseek-harness-runtime-bin": "0.1.5rc1",
+            "mcp": "1.26.0"
+          },
+          "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+          "archive_sha256": "c55ad01aaf9d424a582c404687730614a78a0f4155a5889b3c7108fab5fe038b",
+          "workers_per_endpoint": 4,
+          "server_argv": [
+            "/tmp/skillLearningLoop-jiaweixu98/venv-serving/bin/python",
+            "/tmp/skillLearningLoop-jiaweixu98/venv-serving/bin/vllm",
+            "serve",
+            "/tmp/skillLearningLoop-jiaweixu98/models/5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "--served-model-name",
+            "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+            "--revision",
+            "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8000",
+            "--tensor-parallel-size",
+            "1",
+            "--max-model-len",
+            "16384",
+            "--max-num-seqs",
+            "4",
+            "--max-num-batched-tokens",
+            "1024",
+            "--gpu-memory-utilization",
+            "0.9",
+            "--dtype",
+            "bfloat16",
+            "--kv-cache-dtype",
+            "auto",
+            "--seed",
+            "0",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--default-chat-template-kwargs",
+            "{\"enable_thinking\": false}",
+            "--override-generation-config",
+            "{\"temperature\": 1.0, \"top_p\": 0.95, \"top_k\": 20}",
+            "--compilation-config",
+            "{\"mode\": 0, \"cudagraph_mode\": \"FULL_DECODE_ONLY\", \"cudagraph_capture_sizes\": [1, 2, 4], \"max_cudagraph_capture_size\": 4}"
+          ],
+          "manifest_sha256": "819ce57b17c5c6c27a4a3c55995a49148805a59e291c5d58130061c815a1ad47",
+          "audit_sha256": "4faf9764c6cf6fa0ab2cd23e10e74f1029b138a6a8dd078f91d73bd282d52f18",
+          "summary_sha256": "0d4498a2d53f717043a4f7ca10cbd4679402ee60fb9bfe62bf4889e43986bfd4",
+          "verified_durable_cases": 400,
+          "timing": {
+            "status": "completed",
+            "started_unix": 1790264163.0749054,
+            "finished_unix": 1790265159.1164002,
+            "wall_seconds": 996.042,
+            "summary_sha256": "0d4498a2d53f717043a4f7ca10cbd4679402ee60fb9bfe62bf4889e43986bfd4",
+            "scope": "runner startup, data validation, cases and summary; excludes model startup"
+          },
+          "examples": [
+            {
+              "position": 3,
+              "label": "pancreatitis",
+              "correct": true,
+              "prediction": "pancreatitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "standardize-lab-test-names",
+                "diagnose-cholecystitis-ct-stranding",
+                "rule-out-pancreatitis-with-lipase"
+              ],
+              "repeat_loads": 0,
+              "steps": 10,
+              "input_tokens": 35431,
+              "unknown_tools": [
+                "standardize_lab_test_names"
+              ],
+              "diagnosis": "Acute pancreatitis due to choledocholithiasis",
+              "clinical_tool_calls": [
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"glucose\",\"ALT\",\"AST\",\"lipase\",\"CRP\"]}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"c reactive protein crp\"]}"
+                },
+                {
+                  "step": 5,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"c reactive protein\"]}"
+                },
+                {
+                  "step": 6,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 7,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 21,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "394.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "042e16a522f540cabdc2ca2337c4fb317d9ad2361517b520b68d9d0ec92af32f"
+            },
+            {
+              "position": 21,
+              "label": "pancreatitis",
+              "correct": true,
+              "prediction": "pancreatitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "rule-out-pancreatitis-with-lipase",
+                "diagnose-cholecystitis-ct-stranding"
+              ],
+              "repeat_loads": 0,
+              "steps": 7,
+              "input_tokens": 28656,
+              "unknown_tools": [
+                "standardize_lab_test_names"
+              ],
+              "diagnosis": "Acute pancreatitis due to choledocholithiasis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Lipase\",\"Amylase\",\"CBC\",\"BMP\",\"CMP\",\"LFTs\",\"CRP\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"Ultrasound\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 16,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "491.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "3d207d2b106c891b57b0795e4648dff41c5eea63a019141a05607e78bc7547f7"
+            },
+            {
+              "position": 24,
+              "label": "appendicitis",
+              "correct": true,
+              "prediction": "appendicitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "diagnose-appendicitis-ct-imaging"
+              ],
+              "repeat_loads": 0,
+              "steps": 8,
+              "input_tokens": 34414,
+              "unknown_tools": [
+                "standardize-lab-test-names",
+                "diagnose-appendicitis-ct-imaging",
+                "diagnose-appendicitis-ct-imaging"
+              ],
+              "diagnosis": "acute appendicitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"CBC\",\"CMP\",\"LFTs\",\"Lipase\",\"CRP\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 16,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "21.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "c2936ae1ae5fd3411bb628b5cfe51b002448a58dcc0d073e225514a100fe3616"
+            },
+            {
+              "position": 79,
+              "label": "pancreatitis",
+              "correct": false,
+              "prediction": "cholecystitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "diagnose-cholecystitis-ct-stranding",
+                "diagnose-cholecystitis-perforated",
+                "rule-out-pancreatitis-with-gallstones"
+              ],
+              "repeat_loads": 0,
+              "steps": 9,
+              "input_tokens": 33733,
+              "unknown_tools": [
+                "standardize_lab_test_names"
+              ],
+              "diagnosis": "Acute cholecystitis with perforation",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"WBC\",\"lactate\",\"ESR\",\"direct bilirubin\",\"total bilirubin\",\"creatinine\",\"alkaline phosphatase\",\"AST\",\"ALT\",\"albumin\",\"INR\",\"platelets\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 8,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"lipase\"]}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 46,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "3123.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "184fd23a66394d43c6639df0f6d474514318df739c0216878650c2b9ec5bc929"
+            }
+          ],
+          "paired_transitions_from_intact": {
+            "correct->correct": 365,
+            "wrong->wrong": 34,
+            "failed->failed": 1
+          }
+        },
+        {
+          "condition": "gt-v44-without-lipase-rule",
+          "removed": [
+            "rule-out-pancreatitis-with-lipase"
+          ],
+          "snapshot_manifest": {
+            "files": {
+              "diagnose-appendicitis-ct-imaging/SKILL.md": "e30b265a1045ff508f7a9528ab17cc4c3394628b5ec7f11304ced17db6ba39bf",
+              "diagnose-cholecystitis-ct-stranding/SKILL.md": "338d0ca09ef0c046bc10d2ab5c30cf318f0092de0385106fe2173dcbec5b30b1",
+              "diagnose-cholecystitis-perforated/SKILL.md": "2e12521c62c564c8c2772a604d2b905df10d07dcfebbaadef6a21f1f2d10463b",
+              "diagnose-complicated-diverticulitis-fistula/SKILL.md": "b61b5d40cc1dbca633c1c5f0721c090f6b6351eeba0b6b468d81d160caccdc24",
+              "diagnose-diverticulitis-clinical/SKILL.md": "10476e2d69d18188166c7dbb59d6ffec9c709303d27e9ba58aebf78905e877bd",
+              "diagnose-diverticulitis-ct/SKILL.md": "802ce35bde4d03e6fe9057c99662695d5c67f87438441f1b1f8cd8fe914308e1",
+              "diagnose-duodenal-diverticulitis-ct/SKILL.md": "eb8d8b009574039e3b9e217860a68208837fe4667ba31daeee59f00109c64de4",
+              "rule-out-pancreatitis-post-gastrectomy/SKILL.md": "cdf9e4323055dc63a3979d008e7944c55d74cc9dd43d21630051eeb8d2b90274",
+              "rule-out-pancreatitis-with-gallstones/SKILL.md": "51f011259b93ff884d090346803776814da504777a71d5f3a7ffc12bca84352b",
+              "rule-out-pancreatitis-with-severe-amylase/SKILL.md": "4aedbbd6db26d0615757a23d6b613c43f9a01c6bb27494c5a211d42652db4ffd",
+              "standardize-lab-test-names/SKILL.md": "6b2b35c569bbda913ffcfa096ea29eb8f663ec190962958c36ea17d3202c09ae"
+            },
+            "schema_version": 1,
+            "tree_sha256": "6c71d21c563b597b1a51271d2ca27d40a7d0477c2958cc172015d2fa1d7d2f9d"
+          },
+          "summary": {
+            "cases": 400,
+            "correct": 347,
+            "failed": 1,
+            "with_successful_skill_load": 400,
+            "with_12_first_step_loads": 0,
+            "with_repeated_load": 166,
+            "with_unknown_tool": 198,
+            "with_repeated_imaging": 19,
+            "mean_steps": 8.71,
+            "mean_input_tokens": 34484.975,
+            "mean_skill_loads": 2.935,
+            "skill_load_cases": {
+              "standardize-lab-test-names": 338,
+              "diagnose-diverticulitis-ct": 60,
+              "diagnose-cholecystitis-ct-stranding": 162,
+              "diagnose-appendicitis-ct-imaging": 185,
+              "rule-out-pancreatitis-with-severe-amylase": 74,
+              "rule-out-pancreatitis-with-gallstones": 44,
+              "rule-out-pancreatitis-post-gastrectomy": 22,
+              "diagnose-cholecystitis-perforated": 39,
+              "diagnose-diverticulitis-clinical": 32,
+              "diagnose-duodenal-diverticulitis-ct": 14,
+              "diagnose-complicated-diverticulitis-fistula": 21
+            },
+            "unknown_tool_calls": {
+              "standardize-lab-test-names": 105,
+              "standardize_lab_test_names": 91,
+              "diagnose-appendicitis-ct-imaging": 12,
+              "diagnose-diverticulitis-ct": 7,
+              "diagnose-complicated-diverticulitis-fistula": 1,
+              "diagnose-diverticulitis-clinical": 1,
+              "diagnose-cholecystitis-ct-stranding": 13,
+              "rule-out-pancreatitis-with-severe-amylase": 3,
+              "diagnose-duodenal-diverticulitis-ct": 1,
+              "physical_examination": 6,
+              "diagnosis": 1,
+              "laboratory_tests": 2
+            },
+            "class_correct": {
+              "appendicitis": 170,
+              "cholecystitis": 78,
+              "diverticulitis": 39,
+              "pancreatitis": 60
+            },
+            "finish_reasons": {
+              "StepBudgetExceeded": 1
+            }
+          },
+          "settings": {
+            "agent": {
+              "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+              "reasoning_effort": null,
+              "max_tokens": 4096,
+              "context_window": 16384,
+              "max_steps": 20,
+              "timeout_seconds": 900
+            },
+            "model_revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "prompt_sha256": "fa867df874738cb12a1057ce5e8e8ba428c71238bde0f07ea0aa4ba15e4a3e43",
+            "skills": "frozen-library"
+          },
+          "source_sha256": {
+            "__init__.py": "df6babf0c3d722c25567affc4b439d30283fa053a1ae0ad3dd30f1eacfc15109",
+            "agent/__init__.py": "39bde8c4987ed9ce7bf778b4873da89d907fa2c79b3f67c4913a110677d3b6ed",
+            "agent/harness.py": "72fc23d703947aa763b52d72bedd0c49fc88d319d8e950feb32b88cb114ea2af",
+            "agent/inference.py": "0a15c53a456f5665aea9f7b8d4c80200680bf0276d38295c9211694044b7bba0",
+            "agent/mcp.py": "032594c9993410c7ebb6fea5aa224fee0b515c0fafe1f3e4ddb9b8baaab2446c",
+            "agent/patch.py": "a9edef48bed526ed2c6a2c93d9d9cba719b543620f1c568d494b26eb9abcdd67",
+            "agent/prompts/reflection-score-only.md": "046b2767705dfbddb6447d18618eca0c021042b657cf745c31c467d8fda7d3c6",
+            "agent/prompts/reflection.md": "ea52267ca33c48fbd88cff15204cf6d17c25d734fc8aa2689f6e81785c7c0452",
+            "agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde",
+            "agent/settings.py": "33e06df5072946806039dde9bd333cf894322c7f60f657426334cf62c0663826",
+            "agent/skills.py": "f832b24c37a2e134ca6af2ab74f16f923d9beea59cb6e6cc52df0bc85a268a01",
+            "agent/tools.py": "0a37f323ff2c503bc71f309795bb932005e53232da8149aaaa8dbabef1861a9c",
+            "agent/trace.py": "ebc4076569a8e89623b263c509df4e2eb949b49eb74c761cbdb2d652b28875ee",
+            "cli.py": "ac6b0e1e4813d6feb2c61af087c2e52ff9040c1286f427ad0d0f7f5a89cdca3a",
+            "data/__init__.py": "0b12564b88163e8cc275bd17470023c8352af59ffe2286e982c8d6add903f05c",
+            "data/archive.py": "c82a46c5b026e4a2b0e7f37d85a344f5c016723958ba82314babcc0432679a65",
+            "data/extension.py": "62a4534acbd45e74e86c1e1126b22e6e472ca01aecec23ba684c6e399dc362e0",
+            "data/splits.py": "98348933ec9c3665cadf68a82a8c22d9842d7bc3633ca1252fec2389cd0120e6",
+            "data/validation.py": "d944f0ee10bf375d0e716b50220c453387a479895106505ad24c6f7589fd5687",
+            "evaluation/__init__.py": "f8cb1a2c200a8ccab36b5c9ba4c46cdf709c8e89cf925d73444941b336717e84",
+            "evaluation/artifacts.py": "974457e52a6cfb3f01b2c65966b2e16d7f2cb949527e13ccba89ec40ffdf6d24",
+            "evaluation/diagnosis.py": "aff3400b6d0ab57a72d82c8634c4195315ce1adf572931a56bca7eca87e0191e",
+            "evaluation/provenance.py": "9efdeb659045ef2413d89c7e60a178faa26724780bcbc00718db0a71c6b595f5",
+            "experiments/__init__.py": "4727621b31d9a1375be66c1cd0c761d5baee0169f21c5963ab0bf1d148b62429",
+            "experiments/baseline.py": "d4f42f7b4916f61917af1a1be6842995beede0b2a412120b18c8dcbdcc25ea69",
+            "experiments/config.py": "ccd9a2be8e94ead8754714ddaf28047f83e7c8458f8b6fde51cb0a8832628170",
+            "experiments/inspect.py": "31c3b8f3ad56533755e664b128226ae38b52a30d0cb3b77ed2c4fecbea1ab6f7",
+            "experiments/learning.py": "039a4dcdcea313efd35d1d119a5c77e2bb811ff7c3e78ac71054675f2bbca775",
+            "experiments/serving.py": "35742978e4011fdb4eee20d02b66b76ab9906059157352fc71994c7532add14e",
+            "learning/__init__.py": "4887f3f6c560c17aba65d5bedf02b83c48634d405c3d839f0c636bfa6b3ebdcf",
+            "learning/feedback.py": "946c791954e2cde8cae9c086a952ee77bb49b06a3ddb591216ab3ab37f8756cd",
+            "learning/library.py": "9c58304692fceb9ffa796b10f00bd48c688ab2f15d9f41490387c618a3cebea7",
+            "learning/reflection.py": "8d3771cdc44949f3b558d57062cfc542eb1155313fbfdc96970c60e3552ee7ab",
+            "learning/report.py": "c53b084288fc6e546c02bd8d1be9384f83c09fee2617ea30c640b1ac534c8ab3",
+            "learning/state.py": "eef6158e5db72d872995a555204fea5a5ba3f94bc2712ca941402dabed4ae141",
+            "learning/validation.py": "d742032b3770912e55836bb5ba7e59d121c689d2d8700cf8e3bb2c52eef49e26",
+            "learning/workshop.py": "a668b569f4da8f2daeb523dddbeaee05c23f4f0c7b53772bae10ccda274f3025",
+            "resources/MIMIC_FRAMEWORK_LICENSE.txt": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1",
+            "resources/README.md": "648dbeac00eccc4b0b693c10e2a3295bd396daf089ed4e8016ff3d490b028fa2",
+            "resources/tool_mappings.json": "0d7960fde511a7ec43132b98ad2a262f3c1f750e022a292de66d7960de82acb0"
+          },
+          "source_commit": "45118245a72f7f2e8924b509f74e1cd1dd06077c",
+          "packages": {
+            "deepseek-harness-sdk": "0.1.5rc1",
+            "deepseek-harness-runtime-bin": "0.1.5rc1",
+            "mcp": "1.26.0"
+          },
+          "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+          "archive_sha256": "c55ad01aaf9d424a582c404687730614a78a0f4155a5889b3c7108fab5fe038b",
+          "workers_per_endpoint": 4,
+          "server_argv": [
+            "/tmp/skillLearningLoop-jiaweixu98/venv-serving/bin/python",
+            "/tmp/skillLearningLoop-jiaweixu98/venv-serving/bin/vllm",
+            "serve",
+            "/tmp/skillLearningLoop-jiaweixu98/models/5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "--served-model-name",
+            "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+            "--revision",
+            "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8000",
+            "--tensor-parallel-size",
+            "1",
+            "--max-model-len",
+            "16384",
+            "--max-num-seqs",
+            "4",
+            "--max-num-batched-tokens",
+            "1024",
+            "--gpu-memory-utilization",
+            "0.9",
+            "--dtype",
+            "bfloat16",
+            "--kv-cache-dtype",
+            "auto",
+            "--seed",
+            "0",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--default-chat-template-kwargs",
+            "{\"enable_thinking\": false}",
+            "--override-generation-config",
+            "{\"temperature\": 1.0, \"top_p\": 0.95, \"top_k\": 20}",
+            "--compilation-config",
+            "{\"mode\": 0, \"cudagraph_mode\": \"FULL_DECODE_ONLY\", \"cudagraph_capture_sizes\": [1, 2, 4], \"max_cudagraph_capture_size\": 4}"
+          ],
+          "manifest_sha256": "3f9e0215ce6b358553cf51b5b15fc64e4da34af61dd938282f805ab06eba48e6",
+          "audit_sha256": "a5e8d06f5431adfbdd179070606fe4268a25f33f3e9b91c5cb5f6767eb4d9c15",
+          "summary_sha256": "25f266887ae714073a6f6dc55eaf5ed488a7286e2b0113cec53a366a58eff377",
+          "verified_durable_cases": 400,
+          "timing": {
+            "status": "completed",
+            "started_unix": 1790265297.4199746,
+            "finished_unix": 1790266332.5006087,
+            "wall_seconds": 1035.081,
+            "summary_sha256": "25f266887ae714073a6f6dc55eaf5ed488a7286e2b0113cec53a366a58eff377",
+            "scope": "runner startup, data validation, cases and summary; excludes model startup"
+          },
+          "examples": [
+            {
+              "position": 3,
+              "label": "pancreatitis",
+              "correct": true,
+              "prediction": "pancreatitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "diagnose-cholecystitis-ct-stranding",
+                "rule-out-pancreatitis-with-severe-amylase"
+              ],
+              "repeat_loads": 0,
+              "steps": 12,
+              "input_tokens": 62179,
+              "unknown_tools": [
+                "standardize-lab-test-names"
+              ],
+              "diagnosis": "Acute pancreatitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"CBC\",\"CMP\",\"LFTs\",\"Lipase\",\"Amylase\",\"Urinalysis\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 5,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"Ultrasound\"}"
+                },
+                {
+                  "step": 9,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Amylase\"]}"
+                },
+                {
+                  "step": 10,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Amylase serum\"]}"
+                },
+                {
+                  "step": 11,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"amylase\"]}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 16,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "394.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "1a9cae64fd66e78104efd1eb15b185c4bc8819b08bc17a6b245930e7fd8ad29a"
+            },
+            {
+              "position": 21,
+              "label": "pancreatitis",
+              "correct": false,
+              "prediction": "cholecystitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "standardize-lab-test-names",
+                "rule-out-pancreatitis-with-gallstones",
+                "diagnose-cholecystitis-ct-stranding"
+              ],
+              "repeat_loads": 0,
+              "steps": 8,
+              "input_tokens": 23017,
+              "unknown_tools": [
+                "standardize-lab-test-names"
+              ],
+              "diagnosis": "acute cholecystitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"lipase\",\"C-reactive protein\",\"Liver function tests\"]}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 5,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 21,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "491.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "f35da688c5164bf08884f40b393ce411ea6e93e6e22d7d8e1c6ca59adb4de89b"
+            },
+            {
+              "position": 24,
+              "label": "appendicitis",
+              "correct": true,
+              "prediction": "appendicitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "diagnose-appendicitis-ct-imaging",
+                "diagnose-appendicitis-ct-imaging"
+              ],
+              "repeat_loads": 1,
+              "steps": 11,
+              "input_tokens": 51886,
+              "unknown_tools": [
+                "standardize_lab_test_names",
+                "diagnose-appendicitis-ct-imaging",
+                "diagnose-appendicitis-ct-imaging"
+              ],
+              "diagnosis": "acute appendicitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"CBC\",\"CMP\",\"LFTs\",\"Lipase\",\"Amylase\",\"CRP\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"c reactive protein crp\",\"amylase serum\"]}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"CRP\",\"Amylase\"]}"
+                },
+                {
+                  "step": 5,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 6,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 16,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "21.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "e8ac85486b834a6420350ad110160eddb1a2eaace26d6c68f8ceb00b509683d0"
+            },
+            {
+              "position": 79,
+              "label": "pancreatitis",
+              "correct": true,
+              "prediction": "pancreatitis",
+              "status": "completed",
+              "finish_reason": "completed",
+              "loaded": [
+                "diagnose-cholecystitis-ct-stranding",
+                "rule-out-pancreatitis-with-severe-amylase",
+                "rule-out-pancreatitis-with-severe-amylase"
+              ],
+              "repeat_loads": 1,
+              "steps": 13,
+              "input_tokens": 78379,
+              "unknown_tools": [
+                "standardize_lab_test_names",
+                "diagnose-cholecystitis-ct-stranding",
+                "diagnose-cholecystitis-ct-stranding",
+                "rule-out-pancreatitis-with-severe-amylase",
+                "rule-out-pancreatitis-with-severe-amylase"
+              ],
+              "diagnosis": "Acute pancreatitis",
+              "clinical_tool_calls": [
+                {
+                  "step": 2,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"CBC\",\"BMP\",\"CMP\",\"LFTs\",\"Urinalysis\",\"Lipase\",\"WBC\",\"CRP\"]}"
+                },
+                {
+                  "step": 3,
+                  "name": "mcp__clinical__physical_examination",
+                  "arguments": "{}"
+                },
+                {
+                  "step": 4,
+                  "name": "mcp__clinical__imaging",
+                  "arguments": "{\"region\":\"Abdomen\",\"modality\":\"CT\"}"
+                },
+                {
+                  "step": 9,
+                  "name": "mcp__clinical__laboratory_tests",
+                  "arguments": "{\"tests\":[\"Amylase\"]}"
+                }
+              ],
+              "lipase_observations": [
+                {
+                  "event_seq": 16,
+                  "test": "Lipase",
+                  "fluid": "Blood",
+                  "value": "3123.0 IU/L",
+                  "reference_lower": "0.0",
+                  "reference_upper": "60.0"
+                }
+              ],
+              "events_sha256": "99300625bb1386ccfbb0f4a63a4655e5acf00da508b0978f1f6a4f59897ca4dc"
+            }
+          ],
+          "published_snapshot": "results/skills/mechanism-probes/gt-v44-without-lipase-rule",
+          "paired_transitions_from_intact": {
+            "correct->correct": 334,
+            "wrong->correct": 12,
+            "correct->wrong": 30,
+            "wrong->wrong": 22,
+            "failed->correct": 1,
+            "correct->failed": 1
+          }
+        }
+      ],
+      "path_amendment": {
+        "created_unix": 1790262496.946893,
+        "reason": "The runtime includes working-directory paths in skill responses. Use neutral equal-length names for the not-yet-started GT pair. Do not alter the already-running procedural cohort.",
+        "before_any_gt_probe": true,
+        "output_aliases": {
+          "gt-v44-intact": "mechanism-g01",
+          "gt-v44-without-lipase-rule": "mechanism-g02"
+        },
+        "driver_sha256": "c3349aee5a2906bb80c2ea6eb89397b1f6c28b5e22a2015a39712e3aa037e5eb",
+        "original_plan_preserved": "planned-original.json"
+      }
+    }
+  ]
+}

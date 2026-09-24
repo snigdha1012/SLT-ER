@@ -1,0 +1,17 @@
+{
+  "files": {
+    "diagnose-appendicitis-ct-imaging/SKILL.md": "e30b265a1045ff508f7a9528ab17cc4c3394628b5ec7f11304ced17db6ba39bf",
+    "diagnose-cholecystitis-ct-stranding/SKILL.md": "338d0ca09ef0c046bc10d2ab5c30cf318f0092de0385106fe2173dcbec5b30b1",
+    "diagnose-cholecystitis-perforated/SKILL.md": "2e12521c62c564c8c2772a604d2b905df10d07dcfebbaadef6a21f1f2d10463b",
+    "diagnose-complicated-diverticulitis-fistula/SKILL.md": "b61b5d40cc1dbca633c1c5f0721c090f6b6351eeba0b6b468d81d160caccdc24",
+    "diagnose-diverticulitis-clinical/SKILL.md": "10476e2d69d18188166c7dbb59d6ffec9c709303d27e9ba58aebf78905e877bd",
+    "diagnose-diverticulitis-ct/SKILL.md": "802ce35bde4d03e6fe9057c99662695d5c67f87438441f1b1f8cd8fe914308e1",
+    "diagnose-duodenal-diverticulitis-ct/SKILL.md": "eb8d8b009574039e3b9e217860a68208837fe4667ba31daeee59f00109c64de4",
+    "rule-out-pancreatitis-post-gastrectomy/SKILL.md": "cdf9e4323055dc63a3979d008e7944c55d74cc9dd43d21630051eeb8d2b90274",
+    "rule-out-pancreatitis-with-gallstones/SKILL.md": "51f011259b93ff884d090346803776814da504777a71d5f3a7ffc12bca84352b",
+    "rule-out-pancreatitis-with-severe-amylase/SKILL.md": "4aedbbd6db26d0615757a23d6b613c43f9a01c6bb27494c5a211d42652db4ffd",
+    "standardize-lab-test-names/SKILL.md": "6b2b35c569bbda913ffcfa096ea29eb8f663ec190962958c36ea17d3202c09ae"
+  },
+  "schema_version": 1,
+  "tree_sha256": "6c71d21c563b597b1a51271d2ca27d40a7d0477c2958cc172015d2fa1d7d2f9d"
+}

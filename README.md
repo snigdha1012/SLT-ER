@@ -188,6 +188,8 @@ The [snapshot index](results/skills/README.md) records creation cases and hashes
 [R01 details](results/feedback.md) and [R02 protocol/results](results/feedback-replications.md)
 preserve the separate trajectories.
 
+For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
+
 ### Stronger model for skill updates
 
 Here we keep the diagnosis model and feedback fixed, and change who updates

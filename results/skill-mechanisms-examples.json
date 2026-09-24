@@ -1,0 +1,2525 @@
+{
+  "baseline_example": [
+    {
+      "holdout_position_zero_based": 170,
+      "seed": 0,
+      "diagnosis": "Acute appendicitis",
+      "correct": true,
+      "status": "completed",
+      "prediction_sha256": "b9497315e7865329de8691a39f14c7ae1ef4d3a16c85fa87f763d4c5f68bf745"
+    },
+    {
+      "holdout_position_zero_based": 170,
+      "seed": 1,
+      "diagnosis": "Acute appendicitis",
+      "correct": true,
+      "status": "completed",
+      "prediction_sha256": "1a726612796065c9e66047470fe347bc00641da7e3e33d5f6275adca6648befb"
+    }
+  ],
+  "training_origins": [
+    {
+      "training_cases": 72,
+      "step": {
+        "position": 71,
+        "training_cases": 72,
+        "version_before": 32,
+        "correct": false,
+        "solve_status": "incomplete",
+        "reflection_status": "completed",
+        "validation_id": "attempt-0003",
+        "validation_attempts": 3,
+        "update_status": "accepted",
+        "version_after": 33,
+        "tree_sha256": "99a83bd4878c196ebac20e6ff9e6ef6369bae220e70d50a4c87a52b4d66f1ad7",
+        "elapsed_seconds": 60.387
+      },
+      "step_sha256": "1d9186d39b62cfd8e6dfc6c35fea10e27a5f64d3f49c7510c0e61f42efc3997b",
+      "initial_reflection_message": [
+        {
+          "type": "text",
+          "text": "Reflect on completed training case at position 71. First read its full trajectory and the current library using the feedback tools. Library limits: 12 skills, 32000 UTF-8 bytes total. Use validate_skills and submit_skills to submit your decision, including no-change decisions. The correctness feedback follows; no gold diagnosis is provided:\n{\n  \"position\": 71,\n  \"status\": \"incomplete\",\n  \"final_response\": \"\",\n  \"score\": {\n    \"correct\": false\n  }\n}"
+        }
+      ],
+      "event_seq": 5,
+      "reflection_events_sha256": "107244740faa73a75e6e9dbe61d723c06318b53a28d262be4a780f4a74d92d4b"
+    },
+    {
+      "training_cases": 232,
+      "step": {
+        "position": 231,
+        "training_cases": 232,
+        "version_before": 84,
+        "correct": true,
+        "solve_status": "completed",
+        "reflection_status": "completed",
+        "validation_id": "attempt-0004",
+        "validation_attempts": 4,
+        "update_status": "accepted",
+        "version_after": 85,
+        "tree_sha256": "5aa2434e1682be7d3a2f0fc36bd34698e0e2926bd19e1348f0345a4efac5a078",
+        "elapsed_seconds": 47.78
+      },
+      "step_sha256": "ee8a3ae84bafaf99098d604c9dadf6876553bf6d92eb21977e52e46d3411a725"
+    },
+    {
+      "training_cases": 242,
+      "step": {
+        "position": 241,
+        "training_cases": 242,
+        "version_before": 87,
+        "correct": true,
+        "solve_status": "completed",
+        "reflection_status": "completed",
+        "validation_id": "attempt-0002",
+        "validation_attempts": 2,
+        "update_status": "accepted",
+        "version_after": 88,
+        "tree_sha256": "41940ec9d3cbfa8a0431021d39e5f1a4f981d45a5b0225651f35d1926f70cc65",
+        "elapsed_seconds": 34.718
+      },
+      "step_sha256": "db487eac72a6ec0c056307ab353fccc33e434f4d39103d5e52d52b44c575e237"
+    },
+    {
+      "training_cases": 243,
+      "step": {
+        "position": 242,
+        "training_cases": 243,
+        "version_before": 88,
+        "correct": true,
+        "solve_status": "completed",
+        "reflection_status": "completed",
+        "validation_id": "attempt-0001",
+        "validation_attempts": 1,
+        "update_status": "accepted",
+        "version_after": 89,
+        "tree_sha256": "fa383ce67cce60ca39689545690847e640628dcb4428a2035f2d248c79783cda",
+        "elapsed_seconds": 30.583
+      },
+      "step_sha256": "2092289d5a0156dca4ead99b13f8371b3c11f0d5955ef2d4f558ea8419dab519"
+    },
+    {
+      "training_cases": 249,
+      "step": {
+        "position": 248,
+        "training_cases": 249,
+        "version_before": 90,
+        "correct": true,
+        "solve_status": "completed",
+        "reflection_status": "completed",
+        "validation_id": "attempt-0001",
+        "validation_attempts": 1,
+        "update_status": "accepted",
+        "version_after": 91,
+        "tree_sha256": "e9b48041e1184b82f6ee1db282e5a361d62bcc94325c8860fc42094887299489",
+        "elapsed_seconds": 40.656
+      },
+      "step_sha256": "4fe5c35dbd38a4a1dd6fa395a0fc2ebbec8b75634337057f954d01f42424c1f9"
+    }
+  ],
+  "selection": "Post-hoc illustrative cases, using zero-based holdout positions; seed 0 traces. No population effect is inferred from example selection.",
+  "examples": [
+    {
+      "arm": "R01-binary",
+      "training_cases": 100,
+      "seed": 0,
+      "holdout_position_zero_based": 170,
+      "source_relative": "moe-score-only-seed1/evaluations/after-0100-seed0/cases/0170",
+      "events_sha256": "7c34e3a3a9a0313eabb635be5f5b45137fec847df95707f2be9ad04725a03ba5",
+      "prediction_sha256": "c31723c410272d3fa70d73252bb939bc5fd59f8cfccd0a9ac42340db4c9f5a49",
+      "expected_label": "appendicitis",
+      "diagnosis": "Acute appendicitis with perforation",
+      "correct": true,
+      "status": "completed",
+      "finish_reason": "completed",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "avoid-epiploic-misdiagnosis"
+          },
+          "result_event_seq": 11,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 12,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "avoid-epiploic-sigmoid"
+          },
+          "result_event_seq": 13,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 14,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "interpret-negative-appendix-ct"
+          },
+          "result_event_seq": 15,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 16,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "prevent-epiploic-without-imaging"
+          },
+          "result_event_seq": 17,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 18,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "verify-duodenal-leak-ct"
+          },
+          "result_event_seq": 19,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 20,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "verify-epiploic-appendagitis-ct"
+          },
+          "result_event_seq": 21,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 25,
+          "step": 2,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 26,
+          "error_code": null
+        },
+        {
+          "event_seq": 30,
+          "step": 3,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "CBC",
+              "BMP",
+              "LFTs",
+              "C-reactive protein",
+              "Lipase"
+            ]
+          },
+          "result_event_seq": 31,
+          "error_code": null
+        },
+        {
+          "event_seq": 35,
+          "step": 4,
+          "tool": "mcp__clinical__physical_examination",
+          "arguments": {},
+          "result_event_seq": 36,
+          "error_code": null
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 2214,
+          "outputTokens": 161,
+          "totalTokens": 2375,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 4079,
+          "outputTokens": 34,
+          "totalTokens": 4113,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 4866,
+          "outputTokens": 48,
+          "totalTokens": 4914,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 7400,
+          "outputTokens": 22,
+          "totalTokens": 7422,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 5,
+          "inputTokens": 7542,
+          "outputTokens": 103,
+          "totalTokens": 7645,
+          "stop_reason": "stop"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 31,
+          "test": "Alanine Aminotransferase (ALT)",
+          "fluid": "Blood",
+          "value": "15.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 31,
+          "test": "Alkaline Phosphatase",
+          "fluid": "Blood",
+          "value": "81.0 IU/L",
+          "reference_lower": "35.0",
+          "reference_upper": "105.0"
+        },
+        {
+          "event_seq": 31,
+          "test": "Asparate Aminotransferase (AST)",
+          "fluid": "Blood",
+          "value": "25.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 31,
+          "test": "Bilirubin, Total",
+          "fluid": "Blood",
+          "value": "0.5 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "1.5"
+        }
+      ],
+      "selected_imaging_observations": [
+        {
+          "event_seq": 26,
+          "modality": "CT",
+          "region": "Abdomen",
+          "exam_name": "CT ABD & PELVIS WITH CONTRAST",
+          "text_excerpt": "The stomach and intra-abdominal and intrapelvic loops of small and large bowel\nare normal in caliber.  There is moderate stranding surrounding the appendix,\nwhich demonstrates heterogeneous enhancement and dilation to 12 mm (series\n601b, image 19), compatible with ____.  No organized fluid\ncollections are seen, however, there is an associated small amount of\nintrapelvic free fluid (series 601b, image 34).  There is no free air."
+        }
+      ]
+    },
+    {
+      "arm": "R01-binary",
+      "training_cases": 250,
+      "seed": 0,
+      "holdout_position_zero_based": 170,
+      "source_relative": "moe-score-only-seed1/evaluations/after-0250-seed0/cases/0170",
+      "events_sha256": "64d4f6ef576a4b4ec9ea9922fa4e7e8ae3f0d56104bc728a3de30e47f772a630",
+      "prediction_sha256": "ef077780b88cbff2f30cc41644843fe73003ceda350ef612121643abc4bdd66b",
+      "expected_label": "appendicitis",
+      "diagnosis": "Acute sigmoid diverticulitis with abscess formation",
+      "correct": false,
+      "status": "completed",
+      "finish_reason": "completed",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "validate-imaging-availability"
+          },
+          "result_event_seq": 11,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 15,
+          "step": 2,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 16,
+          "error_code": null
+        },
+        {
+          "event_seq": 20,
+          "step": 3,
+          "tool": "skill",
+          "arguments": {
+            "name": "confirm-perforation-ct"
+          },
+          "result_event_seq": 21,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 25,
+          "step": 4,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "CBC",
+              "BMP",
+              "LFTs",
+              "CRP"
+            ]
+          },
+          "result_event_seq": 26,
+          "error_code": null
+        },
+        {
+          "event_seq": 30,
+          "step": 5,
+          "tool": "mcp__clinical__physical_examination",
+          "arguments": {},
+          "result_event_seq": 31,
+          "error_code": null
+        },
+        {
+          "event_seq": 35,
+          "step": 6,
+          "tool": "skill",
+          "arguments": {
+            "name": "avoid-epiploic-sigmoid"
+          },
+          "result_event_seq": 36,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 40,
+          "step": 7,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "c reactive protein crp"
+            ]
+          },
+          "result_event_seq": 41,
+          "error_code": null
+        },
+        {
+          "event_seq": 45,
+          "step": 8,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "c reactive protein"
+            ]
+          },
+          "result_event_seq": 46,
+          "error_code": null
+        },
+        {
+          "event_seq": 50,
+          "step": 9,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "CRP"
+            ]
+          },
+          "result_event_seq": 51,
+          "error_code": null
+        },
+        {
+          "event_seq": 55,
+          "step": 10,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "c reactive protein crp"
+            ]
+          },
+          "result_event_seq": 56,
+          "error_code": null
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 2054,
+          "outputTokens": 23,
+          "totalTokens": 2077,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 2362,
+          "outputTokens": 34,
+          "totalTokens": 2396,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 3149,
+          "outputTokens": 24,
+          "totalTokens": 3173,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 3499,
+          "outputTokens": 41,
+          "totalTokens": 3540,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 5,
+          "inputTokens": 5954,
+          "outputTokens": 22,
+          "totalTokens": 5976,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 6,
+          "inputTokens": 6096,
+          "outputTokens": 26,
+          "totalTokens": 6122,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 7,
+          "inputTokens": 6499,
+          "outputTokens": 32,
+          "totalTokens": 6531,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 8,
+          "inputTokens": 6615,
+          "outputTokens": 30,
+          "totalTokens": 6645,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 9,
+          "inputTokens": 6722,
+          "outputTokens": 29,
+          "totalTokens": 6751,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 10,
+          "inputTokens": 6825,
+          "outputTokens": 32,
+          "totalTokens": 6857,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 11,
+          "inputTokens": 6941,
+          "outputTokens": 123,
+          "totalTokens": 7064,
+          "stop_reason": "stop"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 26,
+          "test": "Alanine Aminotransferase (ALT)",
+          "fluid": "Blood",
+          "value": "15.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 26,
+          "test": "Alkaline Phosphatase",
+          "fluid": "Blood",
+          "value": "81.0 IU/L",
+          "reference_lower": "35.0",
+          "reference_upper": "105.0"
+        },
+        {
+          "event_seq": 26,
+          "test": "Asparate Aminotransferase (AST)",
+          "fluid": "Blood",
+          "value": "25.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 26,
+          "test": "Bilirubin, Total",
+          "fluid": "Blood",
+          "value": "0.5 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "1.5"
+        }
+      ],
+      "selected_imaging_observations": [
+        {
+          "event_seq": 16,
+          "modality": "CT",
+          "region": "Abdomen",
+          "exam_name": "CT ABD & PELVIS WITH CONTRAST",
+          "text_excerpt": "The stomach and intra-abdominal and intrapelvic loops of small and large bowel\nare normal in caliber.  There is moderate stranding surrounding the appendix,\nwhich demonstrates heterogeneous enhancement and dilation to 12 mm (series\n601b, image 19), compatible with ____.  No organized fluid\ncollections are seen, however, there is an associated small amount of\nintrapelvic free fluid (series 601b, image 34).  There is no free air."
+        }
+      ]
+    },
+    {
+      "arm": "R01-GT",
+      "training_cases": 100,
+      "seed": 0,
+      "holdout_position_zero_based": 79,
+      "source_relative": "moe-self-64k-seed1/evaluations/after-0100-seed0/cases/0079",
+      "events_sha256": "0224d528479b8bbcf2c387b74cf1b26b73bb036f3bab161b9de5749010b2a52c",
+      "prediction_sha256": "533d018c42c2fc857be372ec6e55e660209aea35257a882328e6cd2fde4acbda",
+      "expected_label": "pancreatitis",
+      "diagnosis": "Acute cholecystitis",
+      "correct": false,
+      "status": "completed",
+      "finish_reason": "completed",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-cholecystitis-ct-stranding"
+          },
+          "result_event_seq": 11,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 12,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-diverticulitis-clinical"
+          },
+          "result_event_seq": 13,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 17,
+          "step": 2,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "AST",
+              "ALT",
+              "ALP",
+              "total bilirubin",
+              "direct bilirubin",
+              "creatinine",
+              "lactate",
+              "WBC"
+            ]
+          },
+          "result_event_seq": 18,
+          "error_code": null
+        },
+        {
+          "event_seq": 19,
+          "step": 2,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 20,
+          "error_code": null,
+          "no_further_imaging": true
+        },
+        {
+          "event_seq": 24,
+          "step": 3,
+          "tool": "mcp__clinical__physical_examination",
+          "arguments": {},
+          "result_event_seq": 25,
+          "error_code": null
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 2354,
+          "outputTokens": 59,
+          "totalTokens": 2413,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 3133,
+          "outputTokens": 97,
+          "totalTokens": 3230,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 3935,
+          "outputTokens": 22,
+          "totalTokens": 3957,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 4138,
+          "outputTokens": 92,
+          "totalTokens": 4230,
+          "stop_reason": "stop"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 18,
+          "test": "Asparate Aminotransferase (AST)",
+          "fluid": "Blood",
+          "value": "140.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 18,
+          "test": "Alanine Aminotransferase (ALT)",
+          "fluid": "Blood",
+          "value": "167.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 18,
+          "test": "Alkaline Phosphatase",
+          "fluid": "Blood",
+          "value": "367.0 IU/L",
+          "reference_lower": "40.0",
+          "reference_upper": "130.0"
+        },
+        {
+          "event_seq": 18,
+          "test": "Bilirubin, Total",
+          "fluid": "Blood",
+          "value": "6.2 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "1.5"
+        },
+        {
+          "event_seq": 18,
+          "test": "Bilirubin, Direct",
+          "fluid": "Blood",
+          "value": "5.0 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "0.3"
+        }
+      ],
+      "selected_imaging_observations": []
+    },
+    {
+      "arm": "R01-GT",
+      "training_cases": 150,
+      "seed": 0,
+      "holdout_position_zero_based": 79,
+      "source_relative": "moe-self-64k-seed1/evaluations/after-0150-seed0/cases/0079",
+      "events_sha256": "dd85db0e5d99240987c43e853e36e636523100327795490c8cf9c87b58b83b4f",
+      "prediction_sha256": "35df2529a5d568e618f3a012e61ed0a9d9e3583bdb56da4a14c19016bd97dd32",
+      "expected_label": "pancreatitis",
+      "diagnosis": "Acute pancreatitis due to choledocholithiasis",
+      "correct": true,
+      "status": "completed",
+      "finish_reason": "completed",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "standardize_lab_test_names",
+          "arguments": {},
+          "result_event_seq": 11,
+          "error_code": "UNKNOWN_TOOL"
+        },
+        {
+          "event_seq": 15,
+          "step": 2,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "WBC",
+              "Lactate",
+              "ESR",
+              "Direct Bilirubin",
+              "Total Bilirubin",
+              "Creatinine",
+              "Alkaline Phosphatase",
+              "AST",
+              "ALT",
+              "Albumin",
+              "INR",
+              "Platelets"
+            ]
+          },
+          "result_event_seq": 16,
+          "error_code": null
+        },
+        {
+          "event_seq": 20,
+          "step": 3,
+          "tool": "mcp__clinical__physical_examination",
+          "arguments": {},
+          "result_event_seq": 21,
+          "error_code": null
+        },
+        {
+          "event_seq": 25,
+          "step": 4,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 26,
+          "error_code": null,
+          "no_further_imaging": true
+        },
+        {
+          "event_seq": 30,
+          "step": 5,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT",
+            "report_index": 1
+          },
+          "result_event_seq": 31,
+          "error_code": null,
+          "no_further_imaging": true
+        },
+        {
+          "event_seq": 35,
+          "step": 6,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-cholecystitis-ct-stranding"
+          },
+          "result_event_seq": 36,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 40,
+          "step": 7,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-cholecystitis-perforated"
+          },
+          "result_event_seq": 41,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 45,
+          "step": 8,
+          "tool": "skill",
+          "arguments": {
+            "name": "rule-out-pancreatitis-with-lipase"
+          },
+          "result_event_seq": 46,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 50,
+          "step": 9,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "Lipase"
+            ]
+          },
+          "result_event_seq": 51,
+          "error_code": null
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 2323,
+          "outputTokens": 20,
+          "totalTokens": 2343,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 2365,
+          "outputTokens": 83,
+          "totalTokens": 2448,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 3417,
+          "outputTokens": 22,
+          "totalTokens": 3439,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 3620,
+          "outputTokens": 34,
+          "totalTokens": 3654,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 5,
+          "inputTokens": 3684,
+          "outputTokens": 41,
+          "totalTokens": 3725,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 6,
+          "inputTokens": 3755,
+          "outputTokens": 30,
+          "totalTokens": 3785,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 7,
+          "inputTokens": 4174,
+          "outputTokens": 29,
+          "totalTokens": 4203,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 8,
+          "inputTokens": 4549,
+          "outputTokens": 28,
+          "totalTokens": 4577,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 9,
+          "inputTokens": 4953,
+          "outputTokens": 30,
+          "totalTokens": 4983,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 10,
+          "inputTokens": 5079,
+          "outputTokens": 100,
+          "totalTokens": 5179,
+          "stop_reason": "stop"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 16,
+          "test": "Bilirubin, Direct",
+          "fluid": "Blood",
+          "value": "5.0 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "0.3"
+        },
+        {
+          "event_seq": 16,
+          "test": "Bilirubin, Total",
+          "fluid": "Blood",
+          "value": "6.2 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "1.5"
+        },
+        {
+          "event_seq": 16,
+          "test": "Alkaline Phosphatase",
+          "fluid": "Blood",
+          "value": "367.0 IU/L",
+          "reference_lower": "40.0",
+          "reference_upper": "130.0"
+        },
+        {
+          "event_seq": 16,
+          "test": "Asparate Aminotransferase (AST)",
+          "fluid": "Blood",
+          "value": "140.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 16,
+          "test": "Alanine Aminotransferase (ALT)",
+          "fluid": "Blood",
+          "value": "167.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 51,
+          "test": "Lipase",
+          "fluid": "Blood",
+          "value": "3123.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "60.0"
+        }
+      ],
+      "selected_imaging_observations": []
+    },
+    {
+      "arm": "R01-GT",
+      "training_cases": 250,
+      "seed": 0,
+      "holdout_position_zero_based": 79,
+      "source_relative": "moe-self-64k-seed1/evaluations/after-0250-seed0/cases/0079",
+      "events_sha256": "0f31509165d3a8ea31478002634b1f1a1a1462e8f732c060f076613281f508dc",
+      "prediction_sha256": "740c6869e427baa38f777650768c2c175a04447bbca7442611d646d373c80e05",
+      "expected_label": "pancreatitis",
+      "diagnosis": "Acute pancreatitis",
+      "correct": true,
+      "status": "completed",
+      "finish_reason": "completed",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-cholecystitis-ct-stranding"
+          },
+          "result_event_seq": 11,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 12,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-cholecystitis-perforated"
+          },
+          "result_event_seq": 13,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 14,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-diverticulitis-ct"
+          },
+          "result_event_seq": 15,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 16,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-complicated-diverticulitis-perforation"
+          },
+          "result_event_seq": 17,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 18,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-complicated-diverticulitis-fistula"
+          },
+          "result_event_seq": 19,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 20,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-duodenal-diverticulitis-ct"
+          },
+          "result_event_seq": 21,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 22,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "rule-out-pancreatitis-post-gastrectomy"
+          },
+          "result_event_seq": 23,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 24,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "rule-out-pancreatitis-post-gastrectomy-urgent"
+          },
+          "result_event_seq": 25,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 26,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "rule-out-pancreatitis-severe-lipase"
+          },
+          "result_event_seq": 27,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 28,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "rule-out-pancreatitis-with-severe-amylase"
+          },
+          "result_event_seq": 29,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 30,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "standardize-lab-test-names"
+          },
+          "result_event_seq": 31,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 35,
+          "step": 2,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "C-reactive protein",
+              "lipase",
+              "amylase",
+              "bilirubin total",
+              "AST",
+              "ALT",
+              "alkaline phosphatase",
+              "creatinine",
+              "albumin",
+              "WBC",
+              "lactate",
+              "INR",
+              "platelets"
+            ]
+          },
+          "result_event_seq": 36,
+          "error_code": null
+        },
+        {
+          "event_seq": 37,
+          "step": 2,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 38,
+          "error_code": null,
+          "no_further_imaging": true
+        },
+        {
+          "event_seq": 39,
+          "step": 2,
+          "tool": "mcp__clinical__physical_examination",
+          "arguments": {},
+          "result_event_seq": 40,
+          "error_code": null
+        },
+        {
+          "event_seq": 44,
+          "step": 3,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "C-reactive protein",
+              "platelets"
+            ]
+          },
+          "result_event_seq": 45,
+          "error_code": null
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 2409,
+          "outputTokens": 323,
+          "totalTokens": 2732,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 6942,
+          "outputTokens": 143,
+          "totalTokens": 7085,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 8432,
+          "outputTokens": 35,
+          "totalTokens": 8467,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 8588,
+          "outputTokens": 92,
+          "totalTokens": 8680,
+          "stop_reason": "stop"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 36,
+          "test": "Lipase",
+          "fluid": "Blood",
+          "value": "3123.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "60.0"
+        },
+        {
+          "event_seq": 36,
+          "test": "Amylase",
+          "fluid": "Blood",
+          "value": "933.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "100.0"
+        },
+        {
+          "event_seq": 36,
+          "test": "Bilirubin, Total",
+          "fluid": "Blood",
+          "value": "6.2 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "1.5"
+        },
+        {
+          "event_seq": 36,
+          "test": "Bilirubin, Direct",
+          "fluid": "Blood",
+          "value": "5.0 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "0.3"
+        },
+        {
+          "event_seq": 36,
+          "test": "Asparate Aminotransferase (AST)",
+          "fluid": "Blood",
+          "value": "140.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 36,
+          "test": "Alanine Aminotransferase (ALT)",
+          "fluid": "Blood",
+          "value": "167.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 36,
+          "test": "Alkaline Phosphatase",
+          "fluid": "Blood",
+          "value": "367.0 IU/L",
+          "reference_lower": "40.0",
+          "reference_upper": "130.0"
+        }
+      ],
+      "selected_imaging_observations": []
+    },
+    {
+      "arm": "R02-binary",
+      "training_cases": 100,
+      "seed": 0,
+      "holdout_position_zero_based": 3,
+      "source_relative": "moe-feedback-correctness-only-r02-trainseed2-ctx64k/evaluations/after-0100-seed0/cases/0003",
+      "events_sha256": "e2eaf83696eb816e0d827944a43b576f66dd6cfb20dbf27c3b44491d6ebbac50",
+      "prediction_sha256": "84b5b9164a8dbef787b79358af4b5a32ea5f4be38eeedead6df62f97c688f34e",
+      "expected_label": "pancreatitis",
+      "diagnosis": "cholestatic liver disease",
+      "correct": false,
+      "status": "completed",
+      "finish_reason": "completed",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "physical_examination",
+          "arguments": {},
+          "result_event_seq": 11,
+          "error_code": "UNKNOWN_TOOL"
+        },
+        {
+          "event_seq": 15,
+          "step": 2,
+          "tool": "mcp__clinical__physical_examination",
+          "arguments": {},
+          "result_event_seq": 16,
+          "error_code": null
+        },
+        {
+          "event_seq": 20,
+          "step": 3,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "CBC",
+              "BMP",
+              "CMP",
+              "LFTs",
+              "Lipase",
+              "CRP",
+              "Urinalysis"
+            ]
+          },
+          "result_event_seq": 21,
+          "error_code": null
+        },
+        {
+          "event_seq": 25,
+          "step": 4,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "Ultrasound"
+          },
+          "result_event_seq": 26,
+          "error_code": null
+        },
+        {
+          "event_seq": 30,
+          "step": 5,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 31,
+          "error_code": null
+        },
+        {
+          "event_seq": 35,
+          "step": 6,
+          "tool": "skill",
+          "arguments": {
+            "name": "cholestatic-liver-pattern-interpretation"
+          },
+          "result_event_seq": 36,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 40,
+          "step": 7,
+          "tool": "skill",
+          "arguments": {
+            "name": "imaging-first-rule"
+          },
+          "result_event_seq": 41,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 45,
+          "step": 8,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "Ultrasound"
+          },
+          "result_event_seq": 46,
+          "error_code": null,
+          "no_further_imaging": true
+        },
+        {
+          "event_seq": 50,
+          "step": 9,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 51,
+          "error_code": null,
+          "no_further_imaging": true
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 2352,
+          "outputTokens": 17,
+          "totalTokens": 2369,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 2390,
+          "outputTokens": 22,
+          "totalTokens": 2412,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 2705,
+          "outputTokens": 54,
+          "totalTokens": 2759,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 5266,
+          "outputTokens": 35,
+          "totalTokens": 5301,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 5,
+          "inputTokens": 5508,
+          "outputTokens": 34,
+          "totalTokens": 5542,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 6,
+          "inputTokens": 5882,
+          "outputTokens": 27,
+          "totalTokens": 5909,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 7,
+          "inputTokens": 6432,
+          "outputTokens": 22,
+          "totalTokens": 6454,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 8,
+          "inputTokens": 6765,
+          "outputTokens": 35,
+          "totalTokens": 6800,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 9,
+          "inputTokens": 6830,
+          "outputTokens": 34,
+          "totalTokens": 6864,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 10,
+          "inputTokens": 6894,
+          "outputTokens": 85,
+          "totalTokens": 6979,
+          "stop_reason": "stop"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 21,
+          "test": "Alanine Aminotransferase (ALT)",
+          "fluid": "Blood",
+          "value": "66.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 21,
+          "test": "Alkaline Phosphatase",
+          "fluid": "Blood",
+          "value": "166.0 IU/L",
+          "reference_lower": "40.0",
+          "reference_upper": "130.0"
+        },
+        {
+          "event_seq": 21,
+          "test": "Asparate Aminotransferase (AST)",
+          "fluid": "Blood",
+          "value": "56.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 21,
+          "test": "Bilirubin, Total",
+          "fluid": "Blood",
+          "value": "1.1 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "1.5"
+        },
+        {
+          "event_seq": 21,
+          "test": "Alanine Aminotransferase (ALT)",
+          "fluid": "Blood",
+          "value": "66.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 21,
+          "test": "Alkaline Phosphatase",
+          "fluid": "Blood",
+          "value": "166.0 IU/L",
+          "reference_lower": "40.0",
+          "reference_upper": "130.0"
+        },
+        {
+          "event_seq": 21,
+          "test": "Asparate Aminotransferase (AST)",
+          "fluid": "Blood",
+          "value": "56.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 21,
+          "test": "Bilirubin, Total",
+          "fluid": "Blood",
+          "value": "1.1 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "1.5"
+        },
+        {
+          "event_seq": 21,
+          "test": "Lipase",
+          "fluid": "Blood",
+          "value": "394.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "60.0"
+        }
+      ],
+      "selected_imaging_observations": []
+    },
+    {
+      "arm": "R02-binary",
+      "training_cases": 150,
+      "seed": 0,
+      "holdout_position_zero_based": 3,
+      "source_relative": "moe-feedback-correctness-only-r02-trainseed2-ctx64k/evaluations/after-0150-seed0/cases/0003",
+      "events_sha256": "395314be20961b3eeef7835cd5711961630af80f412a6bf4b426e53c3a7121be",
+      "prediction_sha256": "7d343bbf5e82b946fc2e2c2e285671789c9d4ad7fec42c90a6e3491ee7d9a8ae",
+      "expected_label": "pancreatitis",
+      "diagnosis": "Obstructive pancreatitis",
+      "correct": true,
+      "status": "completed",
+      "finish_reason": "completed",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "pancreatitis-clinical-diagnosis-pending-imaging"
+          },
+          "result_event_seq": 11,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 15,
+          "step": 2,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "Lipase",
+              "ALT",
+              "AST",
+              "Glucose",
+              "BMP"
+            ]
+          },
+          "result_event_seq": 16,
+          "error_code": null
+        },
+        {
+          "event_seq": 20,
+          "step": 3,
+          "tool": "mcp__clinical__physical_examination",
+          "arguments": {},
+          "result_event_seq": 21,
+          "error_code": null
+        },
+        {
+          "event_seq": 25,
+          "step": 4,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 26,
+          "error_code": null
+        },
+        {
+          "event_seq": 30,
+          "step": 5,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "RUQ",
+            "modality": "Ultrasound"
+          },
+          "result_event_seq": 31,
+          "error_code": null
+        },
+        {
+          "event_seq": 35,
+          "step": 6,
+          "tool": "skill",
+          "arguments": {
+            "name": "obstructive-pancreatitis-clinical-bridge"
+          },
+          "result_event_seq": 36,
+          "error_code": null,
+          "skill_content_returned": true
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 2298,
+          "outputTokens": 30,
+          "totalTokens": 2328,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 2719,
+          "outputTokens": 44,
+          "totalTokens": 2763,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 3543,
+          "outputTokens": 22,
+          "totalTokens": 3565,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 3858,
+          "outputTokens": 34,
+          "totalTokens": 3892,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 5,
+          "inputTokens": 4232,
+          "outputTokens": 34,
+          "totalTokens": 4266,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 6,
+          "inputTokens": 4473,
+          "outputTokens": 30,
+          "totalTokens": 4503,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 7,
+          "inputTokens": 4886,
+          "outputTokens": 48,
+          "totalTokens": 4934,
+          "stop_reason": "stop"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 16,
+          "test": "Lipase",
+          "fluid": "Blood",
+          "value": "394.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "60.0"
+        },
+        {
+          "event_seq": 16,
+          "test": "Alanine Aminotransferase (ALT)",
+          "fluid": "Blood",
+          "value": "66.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 16,
+          "test": "Asparate Aminotransferase (AST)",
+          "fluid": "Blood",
+          "value": "56.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        }
+      ],
+      "selected_imaging_observations": []
+    },
+    {
+      "arm": "R02-GT",
+      "training_cases": 100,
+      "seed": 0,
+      "holdout_position_zero_based": 21,
+      "source_relative": "moe-feedback-gold-r02-trainseed2-ctx64k/evaluations/after-0100-seed0/cases/0021",
+      "events_sha256": "1ccfa0c4bd1e6af7b8e7c3771420ad430290f52ae479b939b95f7b1e50a64fb0",
+      "prediction_sha256": "d3a194a4370691957122e3e5562002cced2b581e5dd561683dc3299440b62dc5",
+      "expected_label": "pancreatitis",
+      "diagnosis": "Gallstone pancreatitis",
+      "correct": true,
+      "status": "completed",
+      "finish_reason": "completed",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "assess-pancreatitis-mild-lipase"
+          },
+          "result_event_seq": 11,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 12,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "assess-pancreatitis-with-gallstones"
+          },
+          "result_event_seq": 13,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 17,
+          "step": 2,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "Lipase",
+              "AST",
+              "ALT",
+              "Bilirubin",
+              "CBC"
+            ]
+          },
+          "result_event_seq": 18,
+          "error_code": null
+        },
+        {
+          "event_seq": 19,
+          "step": 2,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 20,
+          "error_code": null,
+          "no_further_imaging": true
+        },
+        {
+          "event_seq": 24,
+          "step": 3,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "Ultrasound"
+          },
+          "result_event_seq": 25,
+          "error_code": null
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 1934,
+          "outputTokens": 57,
+          "totalTokens": 1991,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 2809,
+          "outputTokens": 80,
+          "totalTokens": 2889,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 3990,
+          "outputTokens": 35,
+          "totalTokens": 4025,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 4174,
+          "outputTokens": 67,
+          "totalTokens": 4241,
+          "stop_reason": "stop"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 18,
+          "test": "Lipase",
+          "fluid": "Blood",
+          "value": "491.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "60.0"
+        },
+        {
+          "event_seq": 18,
+          "test": "Asparate Aminotransferase (AST)",
+          "fluid": "Blood",
+          "value": "136.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 18,
+          "test": "Alanine Aminotransferase (ALT)",
+          "fluid": "Blood",
+          "value": "97.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        }
+      ],
+      "selected_imaging_observations": [
+        {
+          "event_seq": 25,
+          "modality": "Ultrasound",
+          "region": "Abdomen",
+          "exam_name": "LIVER OR GALLBLADDER US (SINGLE ORGAN)",
+          "text": "FINDINGS:\nLiver is normal in echogenicity with no focal lesions present.  The portal\nvein is patent with hepatopetal flow.  The common bile duct measures 2 mm and\nis normal.  The gallbladder is filled with gallstones, unchanged.  No\ngallbladder wall thickening or pericholecystic fluid is noted. No sonographic\n___ sign was present.\n\n"
+        }
+      ]
+    },
+    {
+      "arm": "R02-GT",
+      "training_cases": 250,
+      "seed": 0,
+      "holdout_position_zero_based": 21,
+      "source_relative": "moe-feedback-gold-r02-trainseed2-ctx64k/evaluations/after-0250-seed0/cases/0021",
+      "events_sha256": "980c0eb5d9005aad56c2520b29b921e523237268a9288b14ef17ebd0f5ad2aa0",
+      "prediction_sha256": "256258d13cd5e6e967665c9ca00a29c4fa8ff3f55154e0357ad1d8454b49016e",
+      "expected_label": "pancreatitis",
+      "diagnosis": "Acute cholecystitis due to impacted gallstone",
+      "correct": false,
+      "status": "completed",
+      "finish_reason": "completed",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "prioritize-lipase-test-pancreatitis"
+          },
+          "result_event_seq": 11,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 12,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "assess-pancreatitis-mild-lipase"
+          },
+          "result_event_seq": 13,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 14,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "diagnose-cholecystitis-with-impacted-stone"
+          },
+          "result_event_seq": 15,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 19,
+          "step": 2,
+          "tool": "laboratory_tests",
+          "arguments": {
+            "tests": [
+              "lipase"
+            ]
+          },
+          "result_event_seq": 20,
+          "error_code": "UNKNOWN_TOOL"
+        },
+        {
+          "event_seq": 24,
+          "step": 3,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "lipase"
+            ]
+          },
+          "result_event_seq": 25,
+          "error_code": null
+        },
+        {
+          "event_seq": 29,
+          "step": 4,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "Ultrasound"
+          },
+          "result_event_seq": 30,
+          "error_code": null
+        },
+        {
+          "event_seq": 34,
+          "step": 5,
+          "tool": "mcp__clinical__physical_examination",
+          "arguments": {},
+          "result_event_seq": 35,
+          "error_code": null
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 2160,
+          "outputTokens": 89,
+          "totalTokens": 2249,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 3523,
+          "outputTokens": 24,
+          "totalTokens": 3547,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 3569,
+          "outputTokens": 29,
+          "totalTokens": 3598,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 3692,
+          "outputTokens": 35,
+          "totalTokens": 3727,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 5,
+          "inputTokens": 3876,
+          "outputTokens": 22,
+          "totalTokens": 3898,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 6,
+          "inputTokens": 3981,
+          "outputTokens": 102,
+          "totalTokens": 4083,
+          "stop_reason": "stop"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 25,
+          "test": "Lipase",
+          "fluid": "Blood",
+          "value": "491.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "60.0"
+        }
+      ],
+      "selected_imaging_observations": [
+        {
+          "event_seq": 30,
+          "modality": "Ultrasound",
+          "region": "Abdomen",
+          "exam_name": "LIVER OR GALLBLADDER US (SINGLE ORGAN)",
+          "text": "FINDINGS:\nLiver is normal in echogenicity with no focal lesions present.  The portal\nvein is patent with hepatopetal flow.  The common bile duct measures 2 mm and\nis normal.  The gallbladder is filled with gallstones, unchanged.  No\ngallbladder wall thickening or pericholecystic fluid is noted. No sonographic\n___ sign was present.\n\n"
+        }
+      ]
+    },
+    {
+      "arm": "R02-binary",
+      "training_cases": 150,
+      "seed": 0,
+      "holdout_position_zero_based": 24,
+      "source_relative": "moe-feedback-correctness-only-r02-trainseed2-ctx64k/evaluations/after-0150-seed0/cases/0024",
+      "events_sha256": "782f70131763170898a9c3612db6b00bafedd2752f2b5246bff689cb12bb4e87",
+      "prediction_sha256": "3e8b728d47e2a60b78d965efd8b5cfa96d9eb6477b41894606a414ef493193b4",
+      "expected_label": "appendicitis",
+      "diagnosis": null,
+      "correct": false,
+      "status": "completed",
+      "finish_reason": "completed",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "appendicitis-early-ct-interpretation"
+          },
+          "result_event_seq": 11,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 12,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "obstructive-pancreatitis-clinical-bridge"
+          },
+          "result_event_seq": 13,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 14,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "perforated-diverticulitis-diagnosis"
+          },
+          "result_event_seq": 15,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 19,
+          "step": 2,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 20,
+          "error_code": null
+        },
+        {
+          "event_seq": 21,
+          "step": 2,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "Lipase",
+              "CRP",
+              "CBC"
+            ]
+          },
+          "result_event_seq": 22,
+          "error_code": null
+        },
+        {
+          "event_seq": 23,
+          "step": 2,
+          "tool": "mcp__clinical__physical_examination",
+          "arguments": {},
+          "result_event_seq": 24,
+          "error_code": null
+        },
+        {
+          "event_seq": 28,
+          "step": 3,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "C Reactive Protein CRP"
+            ]
+          },
+          "result_event_seq": 29,
+          "error_code": null
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 1956,
+          "outputTokens": 86,
+          "totalTokens": 2042,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 3296,
+          "outputTokens": 93,
+          "totalTokens": 3389,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 5393,
+          "outputTokens": 32,
+          "totalTokens": 5425,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 5509,
+          "outputTokens": 87,
+          "totalTokens": 5596,
+          "stop_reason": "stop"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 22,
+          "test": "Lipase",
+          "fluid": "Blood",
+          "value": "21.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "60.0"
+        }
+      ],
+      "selected_imaging_observations": []
+    },
+    {
+      "arm": "R02-binary",
+      "training_cases": 250,
+      "seed": 0,
+      "holdout_position_zero_based": 24,
+      "source_relative": "moe-feedback-correctness-only-r02-trainseed2-ctx64k/evaluations/after-0250-seed0/cases/0024",
+      "events_sha256": "dbce518b8450fc4d4f04ed26c82b3e91103bb3ce04ec934b1a59765785564c2d",
+      "prediction_sha256": "487c3e7fa651524932962b785ef55fef155f6eaed5d0f19102476067b32b56f5",
+      "expected_label": "appendicitis",
+      "diagnosis": null,
+      "correct": false,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "actions": [
+        {
+          "event_seq": 10,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "appendicitis-early-ct-interpretation"
+          },
+          "result_event_seq": 11,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 12,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "cholecystitis-ct-diagnosis"
+          },
+          "result_event_seq": 13,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 14,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "cholecystitis-ct-interpretation-priority"
+          },
+          "result_event_seq": 15,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 16,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "gallbladder-perforation-diagnosis"
+          },
+          "result_event_seq": 17,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 18,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "imaging-availability-validation"
+          },
+          "result_event_seq": 19,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 20,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "lab-value-validation-for-etiologic-diagnosis"
+          },
+          "result_event_seq": 21,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 22,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "obstructive-pancreatitis-first"
+          },
+          "result_event_seq": 23,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 24,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "pancreatitis-clinical-diagnosis-override"
+          },
+          "result_event_seq": 25,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 26,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "pancreatitis-clinical-diagnosis-pending-imaging"
+          },
+          "result_event_seq": 27,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 28,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "perforated-diverticulitis-diagnosis"
+          },
+          "result_event_seq": 29,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 30,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "perforation-confirmation-requirement"
+          },
+          "result_event_seq": 31,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 32,
+          "step": 1,
+          "tool": "skill",
+          "arguments": {
+            "name": "skill-usage-protocol"
+          },
+          "result_event_seq": 33,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 37,
+          "step": 2,
+          "tool": "mcp__clinical__physical_examination",
+          "arguments": {},
+          "result_event_seq": 38,
+          "error_code": null
+        },
+        {
+          "event_seq": 42,
+          "step": 3,
+          "tool": "mcp__clinical__laboratory_tests",
+          "arguments": {
+            "tests": [
+              "CBC",
+              "CMP",
+              "Lipase"
+            ]
+          },
+          "result_event_seq": 43,
+          "error_code": null
+        },
+        {
+          "event_seq": 47,
+          "step": 4,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 48,
+          "error_code": null
+        },
+        {
+          "event_seq": 52,
+          "step": 5,
+          "tool": "lab-value-validation-for-etiologic-diagnosis",
+          "arguments": {},
+          "result_event_seq": 53,
+          "error_code": "UNKNOWN_TOOL"
+        },
+        {
+          "event_seq": 57,
+          "step": 6,
+          "tool": "skill",
+          "arguments": {
+            "name": "lab-value-validation-for-etiologic-diagnosis"
+          },
+          "result_event_seq": 58,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 62,
+          "step": 7,
+          "tool": "skill-usage-protocol",
+          "arguments": {},
+          "result_event_seq": 63,
+          "error_code": "UNKNOWN_TOOL"
+        },
+        {
+          "event_seq": 67,
+          "step": 8,
+          "tool": "skill",
+          "arguments": {
+            "name": "skill-usage-protocol"
+          },
+          "result_event_seq": 68,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 72,
+          "step": 9,
+          "tool": "lab-value-validation-for-etiologic-diagnosis",
+          "arguments": {},
+          "result_event_seq": 73,
+          "error_code": "UNKNOWN_TOOL"
+        },
+        {
+          "event_seq": 77,
+          "step": 10,
+          "tool": "skill",
+          "arguments": {
+            "name": "lab-value-validation-for-etiologic-diagnosis"
+          },
+          "result_event_seq": 78,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 82,
+          "step": 11,
+          "tool": "appendicitis-early-ct-interpretation",
+          "arguments": {},
+          "result_event_seq": 83,
+          "error_code": "UNKNOWN_TOOL"
+        },
+        {
+          "event_seq": 87,
+          "step": 12,
+          "tool": "skill",
+          "arguments": {
+            "name": "appendicitis-early-ct-interpretation"
+          },
+          "result_event_seq": 88,
+          "error_code": null,
+          "skill_content_returned": true
+        },
+        {
+          "event_seq": 92,
+          "step": 13,
+          "tool": "mcp__clinical__imaging",
+          "arguments": {
+            "region": "Abdomen",
+            "modality": "CT"
+          },
+          "result_event_seq": 93,
+          "error_code": null,
+          "no_further_imaging": true
+        }
+      ],
+      "model_calls": [
+        {
+          "step": 1,
+          "inputTokens": 1956,
+          "outputTokens": 321,
+          "totalTokens": 2277,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 2,
+          "inputTokens": 7039,
+          "outputTokens": 22,
+          "totalTokens": 7061,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 3,
+          "inputTokens": 7177,
+          "outputTokens": 36,
+          "totalTokens": 7213,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 4,
+          "inputTokens": 9035,
+          "outputTokens": 34,
+          "totalTokens": 9069,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 5,
+          "inputTokens": 9732,
+          "outputTokens": 23,
+          "totalTokens": 9755,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 6,
+          "inputTokens": 9782,
+          "outputTokens": 27,
+          "totalTokens": 9809,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 7,
+          "inputTokens": 10312,
+          "outputTokens": 19,
+          "totalTokens": 10331,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 8,
+          "inputTokens": 10354,
+          "outputTokens": 23,
+          "totalTokens": 10377,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 9,
+          "inputTokens": 10633,
+          "outputTokens": 23,
+          "totalTokens": 10656,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 10,
+          "inputTokens": 10683,
+          "outputTokens": 27,
+          "totalTokens": 10710,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 11,
+          "inputTokens": 11213,
+          "outputTokens": 24,
+          "totalTokens": 11237,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 12,
+          "inputTokens": 11265,
+          "outputTokens": 28,
+          "totalTokens": 11293,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 13,
+          "inputTokens": 12229,
+          "outputTokens": 34,
+          "totalTokens": 12263,
+          "stop_reason": "toolUse"
+        },
+        {
+          "step": 14,
+          "inputTokens": 12293,
+          "outputTokens": 7,
+          "totalTokens": 12300,
+          "stop_reason": "length"
+        }
+      ],
+      "selected_laboratory_observations": [
+        {
+          "event_seq": 43,
+          "test": "Alkaline Phosphatase",
+          "fluid": "Blood",
+          "value": "53.0 IU/L",
+          "reference_lower": "40.0",
+          "reference_upper": "130.0"
+        },
+        {
+          "event_seq": 43,
+          "test": "Asparate Aminotransferase (AST)",
+          "fluid": "Blood",
+          "value": "21.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 43,
+          "test": "Bilirubin, Total",
+          "fluid": "Blood",
+          "value": "1.2 mg/dL",
+          "reference_lower": "0.0",
+          "reference_upper": "1.5"
+        },
+        {
+          "event_seq": 43,
+          "test": "Alanine Aminotransferase (ALT)",
+          "fluid": "Blood",
+          "value": "18.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "40.0"
+        },
+        {
+          "event_seq": 43,
+          "test": "Lipase",
+          "fluid": "Blood",
+          "value": "21.0 IU/L",
+          "reference_lower": "0.0",
+          "reference_upper": "60.0"
+        }
+      ],
+      "selected_imaging_observations": []
+    }
+  ]
+}

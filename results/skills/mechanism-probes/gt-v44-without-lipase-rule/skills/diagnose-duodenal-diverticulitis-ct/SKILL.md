@@ -1,0 +1,6 @@
+---
+name: diagnose-duodenal-diverticulitis-ct
+description: "When a CT scan shows a fluid collection adjacent to the duodenum with air within, peripheral enhancement suggesting abscess, and a visible diverticulum arising from the duodenum, diagnose duodenal diverticulitis with associated abscess. This applies regardless of appendix appearance or initial differential. Leukocytosis and abdominal tenderness support the diagnosis but are not required."
+---
+
+If a patient presents with abdominal pain and CT imaging reveals a fluid collection adjacent to the duodenum with internal air and peripheral enhancement suggestive of abscess formation, and a diverticulum is identified arising from the duodenum (particularly the proximal or second portion), diagnose duodenal diverticulitis with associated abscess. Do not rely solely on the appendix being normal to rule out diverticulitis; this is a separate entity. The presence of air in the fluid collection and ring-enhancing margins is highly suggestive of infection and abscess. The diagnosis should be made even if the patient lacks fever or only has mild leukocytosis. Use this skill when the imaging features match this pattern, particularly in the setting of recurrent or persistent abdominal pain with nausea/vomiting. Adjust the differential to prioritize duodenal diverticulitis over appendicitis in such cases.

@@ -1,0 +1,15 @@
+{
+  "files": {
+    "appendicitis-early-ct-interpretation/SKILL.md": "4abcc53c50175df505726dc8b0024e64bb4c2c1b59b613494e0f9c46498d88d8",
+    "cholecystitis-ct-diagnosis/SKILL.md": "affe604de0ae75a532332a4a210b309453193553e3b3a5d87b72c22f8484cea6",
+    "cholecystitis-ct-interpretation-priority/SKILL.md": "09e9eaa220074fc29e785173c9a7ee2fd3f7e37612fd73393cd0d96c66c0dd1d",
+    "gallbladder-perforation-diagnosis/SKILL.md": "e2b6c425fc9ac514657fe373fb216f0e745c47a645a50ac52f358a2ef7348ed3",
+    "obstructive-pancreatitis-first/SKILL.md": "c0c12cd33c50d3573e224d27f444969e4592ec5feb3c4550be5b81b46e64a941",
+    "pancreatitis-clinical-diagnosis-override/SKILL.md": "0f99e016f3062ee4a4c9208114a50c39eca45901c391d837e4ddd9a9bfbde187",
+    "pancreatitis-clinical-diagnosis-pending-imaging/SKILL.md": "a281c6dc5da31f6a6c64c78029a42da607245b766276127fbc7fd421de16d99e",
+    "perforated-diverticulitis-diagnosis/SKILL.md": "6463f3343dad2c287787b81ab73b71e42a200cfa0e17fa8c31dc1e6f334acd15",
+    "perforation-confirmation-requirement/SKILL.md": "0d5620bc83d29c66e469985cd06cb9aa08176988b652941670ab21ccf11a5ae0"
+  },
+  "schema_version": 1,
+  "tree_sha256": "1a5273ce0649821cdb7fead199a5afece9ae9830397a1b680d052966a60b23e5"
+}

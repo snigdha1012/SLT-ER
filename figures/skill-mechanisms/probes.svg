@@ -559,7 +559,7 @@ L 908.39952 79.719744
      </g>
     </g>
     <g id="text_39">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="624.119271" y="162.476073" transform="rotate(-90 624.119271 162.476073)">Cumulative input tokens / session (k)</text>
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="624.119271" y="162.476073" transform="rotate(-90 624.119271 162.476073)">Total input tokens per case (thousands)</text>
     </g>
    </g>
    <g id="patch_15">
@@ -607,7 +607,7 @@ L 908.39952 263.414604
    </g>
    <g id="text_43">
     <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(665.983927 42.100167)">Learning run 2 · Correctness-only v91</text>
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(667.662052 55.537542)">Cumulative input tokens / session (k)</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(660.671114 55.537542)">Total input tokens per case (thousands)</text>
    </g>
   </g>
   <g id="axes_4">
@@ -1047,7 +1047,7 @@ L 908.39952 332.588299
      </g>
     </g>
     <g id="text_75">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="624.119271" y="426.785052" transform="rotate(-90 624.119271 426.785052)">Cumulative input tokens / session (k)</text>
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="624.119271" y="426.785052" transform="rotate(-90 624.119271 426.785052)">Total input tokens per case (thousands)</text>
     </g>
    </g>
    <g id="patch_31">
@@ -1084,7 +1084,7 @@ L 908.39952 527.723582
    </g>
    <g id="text_78">
     <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(708.499552 306.409146)">Learning run 1 · GT v44</text>
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(667.662052 319.846521)">Cumulative input tokens / session (k)</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(660.671114 319.846521)">Total input tokens per case (thousands)</text>
    </g>
   </g>
   <g id="text_79">

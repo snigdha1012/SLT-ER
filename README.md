@@ -21,9 +21,7 @@ as needed. See the [Agent Skills overview](https://agentskills.io/home) and
 [DeepSeek Harness skill support](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill).
 
 In this project, the agent starts with an empty skill library and revises it
-from completed cases and feedback. The experiments below learn Markdown
-instructions; they do not add executable clinical tools. The agent carries
-those skills to each new patient, while keeping patient conversations separate.
+from completed cases and feedback.
 
 We compare **different feedback** and **different skill-update models**, alongside
 two baselines: diagnosis without learned skills, and retrieval from a knowledge
@@ -35,12 +33,6 @@ base of accumulated training cases.
 [Skill mechanisms](results/skill-mechanisms.md) ·
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
 [Run experiments](#getting-started)
-
-**Current work:** Qwen3.8 is learning skills from correctness-only feedback,
-starting empty and targeting 250 cases. Holdout results are pending. The
-[fixed follow-up plan](results/three-a100-followup-protocol.md) also schedules
-a frozen-library context × procedural-skill comparison; a separate
-[new-patient confirmation](results/confirmation-protocol.md) is planned if time permits.
 
 ## Feedback Conditions
 

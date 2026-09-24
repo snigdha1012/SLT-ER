@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
+from matplotlib.lines import Line2D
 import numpy as np
 
 COLORS = {"GT": "#177E89", "binary": "#C55A35"}
@@ -152,14 +153,14 @@ def main():
     fig.legend(handles, labels, loc="outside lower center", ncol=4, fontsize=9)
     save(fig, "outcomes")
     metrics = [
-        ("with_successful_skill_load", "Sessions loading a skill (%)", 0.25),
-        ("mean_skill_loads", "Successful skill loads / session", 1),
-        ("with_repeated_load", "Sessions reloading a skill (%)", 0.25),
-        ("mean_steps", "Model steps / session", 1),
-        ("mean_input_tokens", "Cumulative input tokens / session (k)", 0.001),
-        ("with_unknown_tool", "Sessions with unknown-tool errors (%)", 0.25),
+        ("with_successful_skill_load", "Cases that read at least one skill (%)", 0.25),
+        ("mean_skill_loads", "Skill-file reads per case", 1),
+        ("with_repeated_load", "Cases reading the same skill repeatedly (%)", 0.25),
+        ("mean_steps", "Model turns per case", 1),
+        ("mean_input_tokens", "Total input tokens per case (thousands)", 0.001),
+        ("with_unknown_tool", "Cases with invalid tool-name calls (%)", 0.25),
     ]
-    fig, axs = plt.subplots(2, 3, figsize=(13, 7), layout="constrained")
+    fig, axs = plt.subplots(2, 3, figsize=(15, 8), layout="constrained")
     for ax, (key, title, factor) in zip(axs.flat, metrics):
         for arm in ARMS:
             rep, cond = arm.split("-")
@@ -175,8 +176,16 @@ def main():
             )
         ax.set(title=title, xlabel="Training cases", xticks=ns)
         style(ax)
-    handles, labels = axs[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncol=4, fontsize=9)
+    legend = [
+        Line2D([], [], color=COLORS["GT"], lw=3, label="Teal: gold diagnosis feedback"),
+        Line2D([], [], color=COLORS["binary"], lw=3, label="Orange: correctness-only feedback"),
+        Line2D([], [], color="#52616D", lw=2, ls="-", marker="o",
+               label="Solid + circles: learning run 1"),
+        Line2D([], [], color="#52616D", lw=2, ls="--", marker="s",
+               label="Dashed + squares: learning run 2"),
+    ]
+    fig.legend(handles=legend, loc="outside lower center", ncol=2,
+               fontsize=9, handlelength=3.5, columnspacing=3)
     save(fig, "usage")
     fig, axs = plt.subplots(1, 2, figsize=(12, 4.8), layout="constrained")
     classes = ["appendicitis", "cholecystitis", "diverticulitis", "pancreatitis"]
@@ -381,7 +390,7 @@ def main():
                 [
                     "Accuracy (%)",
                     "Failed / incomplete (of 400)",
-                    "Cumulative input tokens / session (k)",
+                    "Total input tokens per case (thousands)",
                 ],
             ):
                 vals = [c["summary"][key] * factor for c in cs]

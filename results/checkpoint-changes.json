@@ -1,0 +1,793 @@
+{
+  "source_sha256": "43f0f645cd45c3c35aaa835860b810c3ca72270993129aac48f9541357f42d94",
+  "scope": "All 12 adjacent intervals; 800 paired sessions on 400 repeated patients per interval. No new evaluations or individual-rule causal estimates.",
+  "intervals": [
+    {
+      "learning_run": 1,
+      "feedback": "gold",
+      "before_cases": 50,
+      "after_cases": 100,
+      "before_snapshot": "self-update-gold/v19",
+      "after_snapshot": "self-update-gold/v35",
+      "totals": {
+        "50": {
+          "correct": 670,
+          "completed_wrong": 130,
+          "failed": 0
+        },
+        "100": {
+          "correct": 687,
+          "completed_wrong": 113,
+          "failed": 0
+        }
+      },
+      "change_percentage_points": 2.125,
+      "per_seed_correct": {
+        "50": [
+          334,
+          336
+        ],
+        "100": [
+          343,
+          344
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 629,
+        "wrong->wrong": 72,
+        "correct->wrong": 41,
+        "wrong->correct": 58
+      },
+      "class_correct_changes": {
+        "appendicitis": -3,
+        "cholecystitis": -5,
+        "diverticulitis": 8,
+        "pancreatitis": 17
+      },
+      "skills_added": [
+        "diagnose-appendicitis-ct-imaging/SKILL.md",
+        "diagnose-cholecystitis-ct-stranding/SKILL.md",
+        "diagnose-cholecystitis-perforated/SKILL.md",
+        "diagnose-complicated-diverticulitis-fistula/SKILL.md",
+        "rule-out-pancreatitis-with-gallstones/SKILL.md",
+        "rule-out-pancreatitis-with-severe-amylase/SKILL.md",
+        "standardize-lab-test-names/SKILL.md"
+      ],
+      "skills_removed": [
+        "diagnose-appendicitis-ct/SKILL.md",
+        "diagnose-cholecystitis-clinical-extended/SKILL.md",
+        "diagnose-cholecystitis-clinical/SKILL.md",
+        "diagnose-diverticulitis-general/SKILL.md",
+        "diagnose-epiploic-appendagitis-ct/SKILL.md"
+      ],
+      "skills_edited": [],
+      "mean_input_tokens": {
+        "50": 20412.81625,
+        "100": 27773.48125
+      }
+    },
+    {
+      "learning_run": 1,
+      "feedback": "gold",
+      "before_cases": 100,
+      "after_cases": 150,
+      "before_snapshot": "self-update-gold/v35",
+      "after_snapshot": "self-update-gold/v44",
+      "totals": {
+        "100": {
+          "correct": 687,
+          "completed_wrong": 113,
+          "failed": 0
+        },
+        "150": {
+          "correct": 732,
+          "completed_wrong": 68,
+          "failed": 0
+        }
+      },
+      "change_percentage_points": 5.625,
+      "per_seed_correct": {
+        "100": [
+          343,
+          344
+        ],
+        "150": [
+          364,
+          368
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 673,
+        "wrong->wrong": 54,
+        "wrong->correct": 59,
+        "correct->wrong": 14
+      },
+      "class_correct_changes": {
+        "appendicitis": 6,
+        "cholecystitis": -3,
+        "diverticulitis": -4,
+        "pancreatitis": 46
+      },
+      "skills_added": [],
+      "skills_removed": [],
+      "skills_edited": [
+        "diagnose-cholecystitis-ct-stranding/SKILL.md",
+        "rule-out-pancreatitis-with-lipase/SKILL.md",
+        "standardize-lab-test-names/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "100": 27773.48125,
+        "150": 33623.67875000001
+      }
+    },
+    {
+      "learning_run": 1,
+      "feedback": "gold",
+      "before_cases": 150,
+      "after_cases": 250,
+      "before_snapshot": "self-update-gold/v44",
+      "after_snapshot": "self-update-gold/v67",
+      "totals": {
+        "150": {
+          "correct": 732,
+          "completed_wrong": 68,
+          "failed": 0
+        },
+        "250": {
+          "correct": 733,
+          "completed_wrong": 53,
+          "failed": 14
+        }
+      },
+      "change_percentage_points": 0.125,
+      "per_seed_correct": {
+        "150": [
+          364,
+          368
+        ],
+        "250": [
+          368,
+          365
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 696,
+        "wrong->correct": 37,
+        "correct->wrong": 24,
+        "correct->failed": 12,
+        "wrong->wrong": 29,
+        "wrong->failed": 2
+      },
+      "class_correct_changes": {
+        "appendicitis": -9,
+        "cholecystitis": -3,
+        "diverticulitis": 9,
+        "pancreatitis": 4
+      },
+      "skills_added": [
+        "diagnose-complicated-diverticulitis-perforation/SKILL.md",
+        "rule-out-pancreatitis-post-gastrectomy-urgent/SKILL.md",
+        "rule-out-pancreatitis-severe-lipase/SKILL.md"
+      ],
+      "skills_removed": [
+        "diagnose-diverticulitis-clinical/SKILL.md",
+        "rule-out-pancreatitis-with-gallstones/SKILL.md",
+        "rule-out-pancreatitis-with-lipase/SKILL.md"
+      ],
+      "skills_edited": [
+        "diagnose-appendicitis-ct-imaging/SKILL.md",
+        "diagnose-cholecystitis-ct-stranding/SKILL.md",
+        "standardize-lab-test-names/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "150": 33623.67875000001,
+        "250": 49127.54125
+      }
+    },
+    {
+      "learning_run": 1,
+      "feedback": "correctness-only",
+      "before_cases": 50,
+      "after_cases": 100,
+      "before_snapshot": "self-update-correctness-only/v22",
+      "after_snapshot": "self-update-correctness-only/v35",
+      "totals": {
+        "50": {
+          "correct": 685,
+          "completed_wrong": 106,
+          "failed": 9
+        },
+        "100": {
+          "correct": 691,
+          "completed_wrong": 101,
+          "failed": 8
+        }
+      },
+      "change_percentage_points": 0.75,
+      "per_seed_correct": {
+        "50": [
+          346,
+          339
+        ],
+        "100": [
+          345,
+          346
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 633,
+        "wrong->correct": 53,
+        "correct->wrong": 45,
+        "wrong->wrong": 52,
+        "failed->wrong": 4,
+        "correct->failed": 7,
+        "failed->correct": 5,
+        "wrong->failed": 1
+      },
+      "class_correct_changes": {
+        "appendicitis": 3,
+        "cholecystitis": -8,
+        "diverticulitis": -5,
+        "pancreatitis": 16
+      },
+      "skills_added": [
+        "avoid-epiploic-sigmoid/SKILL.md",
+        "diagnose-biliary-adenocarcinoma/SKILL.md",
+        "diagnose-pancreatitis/SKILL.md",
+        "prevent-epiploic-without-imaging/SKILL.md"
+      ],
+      "skills_removed": [
+        "apply-interpret-negative-appendix-ct/SKILL.md",
+        "confirm-epiploic-appendagitis-ct/SKILL.md",
+        "confirm-pancreatitis-lab/SKILL.md",
+        "enforce-epiploic-ct-verification/SKILL.md"
+      ],
+      "skills_edited": [
+        "avoid-epiploic-misdiagnosis/SKILL.md",
+        "confirm-cholecystitis-ct/SKILL.md",
+        "evaluate-cholecystitis-risk/SKILL.md",
+        "interpret-negative-appendix-ct/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "50": 36732.5,
+        "100": 38457.24625
+      }
+    },
+    {
+      "learning_run": 1,
+      "feedback": "correctness-only",
+      "before_cases": 100,
+      "after_cases": 150,
+      "before_snapshot": "self-update-correctness-only/v35",
+      "after_snapshot": "self-update-correctness-only/v48",
+      "totals": {
+        "100": {
+          "correct": 691,
+          "completed_wrong": 101,
+          "failed": 8
+        },
+        "150": {
+          "correct": 652,
+          "completed_wrong": 145,
+          "failed": 3
+        }
+      },
+      "change_percentage_points": -4.875,
+      "per_seed_correct": {
+        "100": [
+          345,
+          346
+        ],
+        "150": [
+          324,
+          328
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 613,
+        "correct->wrong": 76,
+        "wrong->correct": 31,
+        "wrong->wrong": 69,
+        "failed->correct": 8,
+        "correct->failed": 2,
+        "wrong->failed": 1
+      },
+      "class_correct_changes": {
+        "appendicitis": 4,
+        "cholecystitis": -7,
+        "diverticulitis": 3,
+        "pancreatitis": -39
+      },
+      "skills_added": [
+        "request-lab-for-pancreatitis/SKILL.md",
+        "verify-bile-leak-ct/SKILL.md"
+      ],
+      "skills_removed": [
+        "verify-duodenal-leak-ct/SKILL.md",
+        "verify-epiploic-appendagitis-ct/SKILL.md"
+      ],
+      "skills_edited": [
+        "avoid-epiploic-sigmoid/SKILL.md",
+        "confirm-cholecystitis-ct/SKILL.md",
+        "diagnose-pancreatitis/SKILL.md",
+        "evaluate-cholecystitis-risk/SKILL.md",
+        "interpret-duodenal-perforation/SKILL.md",
+        "interpret-negative-appendix-ct/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "100": 38457.24625,
+        "150": 30329.28
+      }
+    },
+    {
+      "learning_run": 1,
+      "feedback": "correctness-only",
+      "before_cases": 150,
+      "after_cases": 250,
+      "before_snapshot": "self-update-correctness-only/v48",
+      "after_snapshot": "self-update-correctness-only/v85",
+      "totals": {
+        "150": {
+          "correct": 652,
+          "completed_wrong": 145,
+          "failed": 3
+        },
+        "250": {
+          "correct": 633,
+          "completed_wrong": 162,
+          "failed": 5
+        }
+      },
+      "change_percentage_points": -2.375,
+      "per_seed_correct": {
+        "150": [
+          324,
+          328
+        ],
+        "250": [
+          318,
+          315
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 572,
+        "wrong->correct": 59,
+        "wrong->wrong": 85,
+        "correct->wrong": 76,
+        "wrong->failed": 1,
+        "failed->correct": 2,
+        "failed->wrong": 1,
+        "correct->failed": 4
+      },
+      "class_correct_changes": {
+        "appendicitis": -48,
+        "cholecystitis": 18,
+        "diverticulitis": 3,
+        "pancreatitis": 8
+      },
+      "skills_added": [
+        "confirm-obstruction-ct/SKILL.md",
+        "confirm-perforation-ct/SKILL.md",
+        "diagnose-mirizzi-syndrome/SKILL.md",
+        "diagnose-pancreatitis-contrast/SKILL.md",
+        "differentiate-perforation-abscess/SKILL.md",
+        "require-imaging-for-cholecystitis/SKILL.md",
+        "validate-imaging-availability/SKILL.md"
+      ],
+      "skills_removed": [
+        "confirm-cholecystitis-ct/SKILL.md",
+        "diagnose-biliary-adenocarcinoma/SKILL.md",
+        "diagnose-pancreatitis/SKILL.md",
+        "interpret-duodenal-perforation/SKILL.md",
+        "interpret-negative-appendix-ct/SKILL.md",
+        "prevent-epiploic-without-imaging/SKILL.md",
+        "request-lab-for-pancreatitis/SKILL.md"
+      ],
+      "skills_edited": [
+        "avoid-epiploic-misdiagnosis/SKILL.md",
+        "evaluate-cholecystitis-risk/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "150": 30329.28,
+        "250": 44776.045
+      }
+    },
+    {
+      "learning_run": 2,
+      "feedback": "gold",
+      "before_cases": 50,
+      "after_cases": 100,
+      "before_snapshot": "self-update-gold-r02/v12",
+      "after_snapshot": "self-update-gold-r02/v21",
+      "totals": {
+        "50": {
+          "correct": 691,
+          "completed_wrong": 109,
+          "failed": 0
+        },
+        "100": {
+          "correct": 716,
+          "completed_wrong": 83,
+          "failed": 1
+        }
+      },
+      "change_percentage_points": 3.125,
+      "per_seed_correct": {
+        "50": [
+          344,
+          347
+        ],
+        "100": [
+          360,
+          356
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 647,
+        "wrong->wrong": 40,
+        "wrong->correct": 69,
+        "correct->wrong": 43,
+        "correct->failed": 1
+      },
+      "class_correct_changes": {
+        "appendicitis": 32,
+        "cholecystitis": -22,
+        "diverticulitis": -6,
+        "pancreatitis": 21
+      },
+      "skills_added": [
+        "assess-pancreatitis-mild-lipase/SKILL.md",
+        "assess-pancreatitis-with-gallstones/SKILL.md",
+        "diagnose-appendicitis-abscess-ct/SKILL.md",
+        "diagnose-early-appendicitis-ultrasound/SKILL.md"
+      ],
+      "skills_removed": [],
+      "skills_edited": [
+        "diagnose-early-appendicitis-ct/SKILL.md",
+        "diagnose-pancreatitis-high-lipase/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "50": 18953.95375,
+        "100": 24141.6625
+      }
+    },
+    {
+      "learning_run": 2,
+      "feedback": "gold",
+      "before_cases": 100,
+      "after_cases": 150,
+      "before_snapshot": "self-update-gold-r02/v21",
+      "after_snapshot": "self-update-gold-r02/v28",
+      "totals": {
+        "100": {
+          "correct": 716,
+          "completed_wrong": 83,
+          "failed": 1
+        },
+        "150": {
+          "correct": 717,
+          "completed_wrong": 83,
+          "failed": 0
+        }
+      },
+      "change_percentage_points": 0.125,
+      "per_seed_correct": {
+        "100": [
+          360,
+          356
+        ],
+        "150": [
+          359,
+          358
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 679,
+        "correct->wrong": 37,
+        "wrong->correct": 37,
+        "wrong->wrong": 46,
+        "failed->correct": 1
+      },
+      "class_correct_changes": {
+        "appendicitis": 0,
+        "cholecystitis": -6,
+        "diverticulitis": -1,
+        "pancreatitis": 8
+      },
+      "skills_added": [
+        "diagnose-appendicitis-phlegmon-ct/SKILL.md",
+        "diagnose-pancreatitis-mild-lipase-clinical/SKILL.md"
+      ],
+      "skills_removed": [
+        "diagnose-early-appendicitis-ct/SKILL.md"
+      ],
+      "skills_edited": [
+        "assess-pancreatitis-mild-lipase/SKILL.md",
+        "assess-pancreatitis-with-gallstones/SKILL.md",
+        "diagnose-early-appendicitis-rlq-thickening/SKILL.md",
+        "diagnose-pancreatitis-high-lipase/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "100": 24141.6625,
+        "150": 24515.22
+      }
+    },
+    {
+      "learning_run": 2,
+      "feedback": "gold",
+      "before_cases": 150,
+      "after_cases": 250,
+      "before_snapshot": "self-update-gold-r02/v28",
+      "after_snapshot": "self-update-gold-r02/v47",
+      "totals": {
+        "150": {
+          "correct": 717,
+          "completed_wrong": 83,
+          "failed": 0
+        },
+        "250": {
+          "correct": 696,
+          "completed_wrong": 104,
+          "failed": 0
+        }
+      },
+      "change_percentage_points": -2.625,
+      "per_seed_correct": {
+        "150": [
+          359,
+          358
+        ],
+        "250": [
+          346,
+          350
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 653,
+        "wrong->correct": 43,
+        "correct->wrong": 64,
+        "wrong->wrong": 40
+      },
+      "class_correct_changes": {
+        "appendicitis": -1,
+        "cholecystitis": 23,
+        "diverticulitis": -2,
+        "pancreatitis": -41
+      },
+      "skills_added": [
+        "avoid-redundant-labs-when-ct-diagnostic/SKILL.md",
+        "diagnose-cholecystitis-with-impacted-stone/SKILL.md",
+        "diagnose-perforated-viscus-free-air/SKILL.md",
+        "prioritize-lipase-test-pancreatitis/SKILL.md"
+      ],
+      "skills_removed": [
+        "assess-pancreatitis-with-gallstones/SKILL.md",
+        "diagnose-cholecystitis-with-stones/SKILL.md",
+        "diagnose-duodenal-diverticulitis-ct/SKILL.md",
+        "diagnose-pancreatitis-mild-lipase-clinical/SKILL.md"
+      ],
+      "skills_edited": [
+        "assess-pancreatitis-mild-lipase/SKILL.md",
+        "diagnose-appendicitis-phlegmon-ct/SKILL.md",
+        "diagnose-cholecystitis-without-stones/SKILL.md",
+        "diagnose-early-appendicitis-rlq-thickening/SKILL.md",
+        "diagnose-pancreatitis-high-lipase/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "150": 24515.22,
+        "250": 25362.715
+      }
+    },
+    {
+      "learning_run": 2,
+      "feedback": "correctness-only",
+      "before_cases": 50,
+      "after_cases": 100,
+      "before_snapshot": "self-update-correctness-only-r02/v20",
+      "after_snapshot": "self-update-correctness-only-r02/v40",
+      "totals": {
+        "50": {
+          "correct": 604,
+          "completed_wrong": 188,
+          "failed": 8
+        },
+        "100": {
+          "correct": 624,
+          "completed_wrong": 167,
+          "failed": 9
+        }
+      },
+      "change_percentage_points": 2.5,
+      "per_seed_correct": {
+        "50": [
+          298,
+          306
+        ],
+        "100": [
+          315,
+          309
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 538,
+        "correct->wrong": 60,
+        "wrong->wrong": 105,
+        "wrong->correct": 81,
+        "failed->correct": 5,
+        "correct->failed": 6,
+        "failed->wrong": 2,
+        "failed->failed": 1,
+        "wrong->failed": 2
+      },
+      "class_correct_changes": {
+        "appendicitis": 25,
+        "cholecystitis": 25,
+        "diverticulitis": -22,
+        "pancreatitis": -8
+      },
+      "skills_added": [
+        "appendicitis-early-ct-interpretation/SKILL.md",
+        "cholestatic-liver-pattern-interpretation/SKILL.md",
+        "fistula-diagnosis-integration/SKILL.md",
+        "imaging-confirmation-for-pancreatitis/SKILL.md",
+        "imaging-first-rule/SKILL.md",
+        "obstructive-pancreatitis-first/SKILL.md"
+      ],
+      "skills_removed": [
+        "classic-imaging-interpretation/SKILL.md",
+        "imaging-confirmation-over-clinical-suspicion/SKILL.md",
+        "imaging-interpretation-integration/SKILL.md",
+        "imaging-unavailable-diagnosis-prevention/SKILL.md",
+        "lab-test-name-correction-improvement/SKILL.md",
+        "lab-test-name-correction/SKILL.md"
+      ],
+      "skills_edited": [
+        "imaging-interpretation-integration-validation/SKILL.md",
+        "lab-value-validation-for-etiologic-diagnosis/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "50": 51995.49375,
+        "100": 38941.52375
+      }
+    },
+    {
+      "learning_run": 2,
+      "feedback": "correctness-only",
+      "before_cases": 100,
+      "after_cases": 150,
+      "before_snapshot": "self-update-correctness-only-r02/v40",
+      "after_snapshot": "self-update-correctness-only-r02/v55",
+      "totals": {
+        "100": {
+          "correct": 624,
+          "completed_wrong": 167,
+          "failed": 9
+        },
+        "150": {
+          "correct": 706,
+          "completed_wrong": 94,
+          "failed": 0
+        }
+      },
+      "change_percentage_points": 10.25,
+      "per_seed_correct": {
+        "100": [
+          315,
+          309
+        ],
+        "150": [
+          355,
+          351
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 577,
+        "wrong->correct": 122,
+        "correct->wrong": 47,
+        "wrong->wrong": 45,
+        "failed->correct": 7,
+        "failed->wrong": 2
+      },
+      "class_correct_changes": {
+        "appendicitis": -8,
+        "cholecystitis": -30,
+        "diverticulitis": 24,
+        "pancreatitis": 96
+      },
+      "skills_added": [
+        "cholecystitis-ct-diagnosis/SKILL.md",
+        "obstructive-pancreatitis-clinical-bridge/SKILL.md",
+        "pancreatitis-clinical-diagnosis-pending-imaging/SKILL.md",
+        "perforated-diverticulitis-diagnosis/SKILL.md"
+      ],
+      "skills_removed": [
+        "cholestatic-liver-pattern-interpretation/SKILL.md",
+        "clinical-diagnosis-when-imaging-unavailable/SKILL.md",
+        "imaging-first-rule/SKILL.md",
+        "imaging-interpretation-integration-validation/SKILL.md"
+      ],
+      "skills_edited": [
+        "appendicitis-early-ct-interpretation/SKILL.md",
+        "lab-value-validation-for-etiologic-diagnosis/SKILL.md",
+        "obstructive-pancreatitis-first/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "100": 38941.52375,
+        "150": 25583.835
+      }
+    },
+    {
+      "learning_run": 2,
+      "feedback": "correctness-only",
+      "before_cases": 150,
+      "after_cases": 250,
+      "before_snapshot": "self-update-correctness-only-r02/v55",
+      "after_snapshot": "self-update-correctness-only-r02/v91",
+      "totals": {
+        "150": {
+          "correct": 706,
+          "completed_wrong": 94,
+          "failed": 0
+        },
+        "250": {
+          "correct": 673,
+          "completed_wrong": 89,
+          "failed": 38
+        }
+      },
+      "change_percentage_points": -4.125,
+      "per_seed_correct": {
+        "150": [
+          355,
+          351
+        ],
+        "250": [
+          330,
+          343
+        ]
+      },
+      "paired_transitions": {
+        "correct->correct": 619,
+        "correct->wrong": 51,
+        "wrong->correct": 54,
+        "wrong->failed": 2,
+        "correct->failed": 36,
+        "wrong->wrong": 38
+      },
+      "class_correct_changes": {
+        "appendicitis": -27,
+        "cholecystitis": 34,
+        "diverticulitis": 4,
+        "pancreatitis": -44
+      },
+      "skills_added": [
+        "cholecystitis-ct-interpretation-priority/SKILL.md",
+        "gallbladder-perforation-diagnosis/SKILL.md",
+        "imaging-availability-validation/SKILL.md",
+        "pancreatitis-clinical-diagnosis-override/SKILL.md",
+        "perforation-confirmation-requirement/SKILL.md",
+        "skill-usage-protocol/SKILL.md"
+      ],
+      "skills_removed": [
+        "fistula-diagnosis-integration/SKILL.md",
+        "imaging-confirmation-for-pancreatitis/SKILL.md",
+        "imaging-finding-interpretation/SKILL.md",
+        "imaging-interpretation-abscess/SKILL.md",
+        "lesion-characterization-first/SKILL.md",
+        "obstructive-pancreatitis-clinical-bridge/SKILL.md"
+      ],
+      "skills_edited": [
+        "appendicitis-early-ct-interpretation/SKILL.md",
+        "cholecystitis-ct-diagnosis/SKILL.md",
+        "lab-value-validation-for-etiologic-diagnosis/SKILL.md",
+        "obstructive-pancreatitis-first/SKILL.md",
+        "pancreatitis-clinical-diagnosis-pending-imaging/SKILL.md",
+        "perforated-diverticulitis-diagnosis/SKILL.md"
+      ],
+      "mean_input_tokens": {
+        "150": 25583.835,
+        "250": 50003.83125
+      }
+    }
+  ]
+}

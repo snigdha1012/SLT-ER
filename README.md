@@ -61,7 +61,7 @@ After each training case, it receives feedback. We test two ways to update its s
   diagnosis from reflection and its readable history.
 
   - [x] **Self-update:** two independent learning repetitions, each evaluated with both seeds at 50, 100, 150 and 250 training cases.
-  - [ ] **Stronger-model update:** not tested.
+  - [ ] **Stronger-model update:** training is running from empty skills toward 250 cases; holdout evaluations are pending. See the [fixed follow-up protocol](results/three-a100-followup-protocol.md).
 
 ### Additional feedback to test
 

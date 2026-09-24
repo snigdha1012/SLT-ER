@@ -13,7 +13,7 @@ The current comparison is missing one cell:
 | Skill editor | Score + gold diagnosis + trajectory | Score + trajectory, no explicit gold |
 | --- | --- | --- |
 | MoE | Two completed learning repetitions | Two completed learning repetitions |
-| Qwen3.8 | One trajectory; case-250 seed 1 pending in the published record | Not yet tested |
+| Qwen3.8 | One trajectory; case-250 seed 1 pending in the published record | First trajectory running; holdout evaluations pending |
 
 The new condition asks whether a stronger editor can extract more useful
 instructions from the agent's observations and correctness feedback, without

@@ -42,6 +42,14 @@ for secondary evaluation if the allocation allows. Training decisions never use
 holdout feedback. Finish the continuous 250-case trajectory before its holdout
 evaluations unless an operational stop requires recovery; record every restart.
 
+Before comparing the new condition with the stronger-editor GT result, complete
+the still-pending seed-1 holdout evaluation of the already published GT
+[case-250 v58 snapshot](skills/qwen38-editor/v58), if it remains pending when
+execution begins. This requires no new learning. Preserve the original seed-0
+record and identify the new evaluation deployment explicitly; do not relabel
+it as another learning repetition. Schedule this missing comparator on the
+independent evaluation GPU before the mechanism grid.
+
 After the first trajectory and its priority evaluations, the next learning
 priority is a matched seed-2 pair: fresh Qwen3.8 editors with GT and with
 correctness-only feedback, each to 250 cases. This would give two trajectories

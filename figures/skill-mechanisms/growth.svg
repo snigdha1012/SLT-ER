@@ -373,61 +373,61 @@ L 321.723882 244.44327
    </g>
    <g id="legend_1">
     <g id="patch_5">
-     <path d="M 200.168882 240.44327
+     <path d="M 157.571382 240.44327
 L 316.123882 240.44327
 Q 317.723882 240.44327 317.723882 238.84327
 L 317.723882 192.67327
 Q 317.723882 191.07327 316.123882 191.07327
-L 200.168882 191.07327
-Q 198.568882 191.07327 198.568882 192.67327
-L 198.568882 238.84327
-Q 198.568882 240.44327 200.168882 240.44327
+L 157.571382 191.07327
+Q 155.971382 191.07327 155.971382 192.67327
+L 155.971382 238.84327
+Q 155.971382 240.44327 157.571382 240.44327
 z
 " style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
     </g>
     <g id="line2d_26">
-     <path d="M 201.768882 197.55202
-L 209.768882 197.55202
-L 209.768882 197.55202
-L 217.768882 197.55202
-L 217.768882 197.55202
+     <path d="M 159.171382 197.55202
+L 167.171382 197.55202
+L 167.171382 197.55202
+L 175.171382 197.55202
+L 175.171382 197.55202
 " style="fill: none; stroke: #177e89; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_17">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="224.168882" y="200.35202" transform="rotate(-0 224.168882 200.35202)">R01 · Gold diagnosis</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="181.571382" y="200.35202" transform="rotate(-0 181.571382 200.35202)">Learning run 1 · Gold diagnosis</text>
     </g>
     <g id="line2d_27">
-     <path d="M 201.768882 209.29452
-L 209.768882 209.29452
-L 209.768882 209.29452
-L 217.768882 209.29452
-L 217.768882 209.29452
+     <path d="M 159.171382 209.29452
+L 167.171382 209.29452
+L 167.171382 209.29452
+L 175.171382 209.29452
+L 175.171382 209.29452
 " style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #177e89; stroke-width: 2"/>
     </g>
     <g id="text_18">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="224.168882" y="212.09452" transform="rotate(-0 224.168882 212.09452)">R02 · Gold diagnosis</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="181.571382" y="212.09452" transform="rotate(-0 181.571382 212.09452)">Learning run 2 · Gold diagnosis</text>
     </g>
     <g id="line2d_28">
-     <path d="M 201.768882 221.03702
-L 209.768882 221.03702
-L 209.768882 221.03702
-L 217.768882 221.03702
-L 217.768882 221.03702
+     <path d="M 159.171382 221.03702
+L 167.171382 221.03702
+L 167.171382 221.03702
+L 175.171382 221.03702
+L 175.171382 221.03702
 " style="fill: none; stroke: #c55a35; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_19">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="224.168882" y="223.83702" transform="rotate(-0 224.168882 223.83702)">R01 · Correctness only</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="181.571382" y="223.83702" transform="rotate(-0 181.571382 223.83702)">Learning run 1 · Correctness only</text>
     </g>
     <g id="line2d_29">
-     <path d="M 201.768882 232.77952
-L 209.768882 232.77952
-L 209.768882 232.77952
-L 217.768882 232.77952
-L 217.768882 232.77952
+     <path d="M 159.171382 232.77952
+L 167.171382 232.77952
+L 167.171382 232.77952
+L 175.171382 232.77952
+L 175.171382 232.77952
 " style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #c55a35; stroke-width: 2"/>
     </g>
     <g id="text_20">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="224.168882" y="235.57952" transform="rotate(-0 224.168882 235.57952)">R02 · Correctness only</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="181.571382" y="235.57952" transform="rotate(-0 181.571382 235.57952)">Learning run 2 · Correctness only</text>
     </g>
    </g>
   </g>

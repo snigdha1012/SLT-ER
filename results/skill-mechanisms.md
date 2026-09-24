@@ -17,10 +17,10 @@ of better learning.
 
 The clearest repeated result is that gold-diagnosis feedback outperforms
 correctness-only feedback at 150 and 250 training cases in both repetitions.
-At 250, the GT advantage is **12.500 percentage points in R01**
-(91.625% versus 79.125%) and **2.875 points in R02** (87.000% versus 84.125%).
+At 250, the GT advantage is **12.500 percentage points in Learning run 1**
+(91.625% versus 79.125%) and **2.875 points in Learning run 2** (87.000% versus 84.125%).
 The direction repeats; its magnitude does not. Both GT trajectories exceed the
-empty-library baseline at every measured checkpoint, but R02 GT also regresses
+empty-library baseline at every measured checkpoint, but Learning run 2 GT also regresses
 from 150 to 250. More training is therefore not a guarantee even with labels.
 The mechanisms are less uniform: one weak library steers completed answers toward
 incorrect diagnoses; another induces repeated skill loading and unfinished
@@ -46,8 +46,8 @@ correctly scored answer.
 
 Here “MoE” is Qwen3-30B-A3B-Instruct-2507-FP8, with thinking off. Its weights
 never change; only the Markdown library carries information between fresh case
-sessions. Four learning runs start with empty libraries. In R01 the training engine seed
-is 1; in R02 it is 2. Each run processes the same ordered 250 training patients.
+sessions. Four learning runs start with empty libraries. In Learning run 1 the training engine seed
+is 1; in Learning run 2 it is 2. Each run processes the same ordered 250 training patients.
 GT receives score, correct diagnosis and trajectory; correctness-only receives
 score and trajectory, without the explicit answer label. A correct score can
 still confirm the agent's proposed diagnosis. Both conditions use the same MoE
@@ -59,8 +59,8 @@ patients with inference seeds 0 and 1. A checkpoint therefore has **800 sessions
 not 800 independent patients**. The primary checkpoint analysis covers 1,000
 training steps and 12,800 holdout sessions across four training trajectories.
 The five probes in Section 7 add 2,000 sessions on the same holdouts; all these
-evaluations use only 400 distinct holdout patients. R01's 50/150 checkpoints were added retrospectively; all four
-were specified before R02. R02 changed evaluation batching after its first run;
+evaluations use only 400 distinct holdout patients. Learning run 1's 50/150 checkpoints were added retrospectively; all four
+were specified before Learning run 2. Learning run 2 changed evaluation batching after its first run;
 [the recorded amendment](feedback-replications.md#evaluation-deployment-amendment-2026-09-24)
 prevents attributing all between-repetition variation exclusively to training seed.
 
@@ -85,10 +85,10 @@ any content. Use the run name and manifest hash to identify a library.
 
 | Learning run | Skills at 50 / 100 / 150 / 250 | First reaches 12 | Published updates through 250 | Text bytes at 250 |
 | --- | --- | ---: | ---: | ---: |
-| R01 GT | 10 / 12 / 12 / 12 | Case 55 | 67 | 19,740 |
-| R02 GT | 7 / 11 / 12 / 12 | Case 124 | 47 | 19,108 |
-| R01 correctness-only | 12 / 12 / 12 / 12 | Case 45 | 85 | 16,292 |
-| R02 correctness-only | 12 / 12 / 12 / 12 | Case 49 | 91 | 19,426 |
+| Learning run 1 GT | 10 / 12 / 12 / 12 | Case 55 | 67 | 19,740 |
+| Learning run 2 GT | 7 / 11 / 12 / 12 | Case 124 | 47 | 19,108 |
+| Learning run 1 correctness-only | 12 / 12 / 12 / 12 | Case 45 | 85 | 16,292 |
+| Learning run 2 correctness-only | 12 / 12 / 12 / 12 | Case 49 | 91 | 19,426 |
 
 Across the 1,000 training steps there are **290 published changes, 689 validated
 no-change decisions, and 21 rejected updates**. GT accounts for three rejections
@@ -101,10 +101,10 @@ libraries already contain 12 skills, yet their accuracies range widely. The
 important changes are **what a rule says, when it applies, what it overrides,
 and whether it can cause a loop**.
 
-For example, R01 GT's 100→150 improvement occurred with **the same 12 skill
+For example, Learning run 1 GT's 100→150 improvement occurred with **the same 12 skill
 names**. Only three files differed: `rule-out-pancreatitis-with-lipase`,
 `diagnose-cholecystitis-ct-stranding`, and `standardize-lab-test-names`.
-Conversely, between R02 correctness-only v55 and v91, six skill names were
+Conversely, between Learning run 2 correctness-only v55 and v91, six skill names were
 replaced and all six retained files were edited. Calling that change simply
 “six additional skills” would be incorrect: the total remained 12.
 
@@ -116,14 +116,14 @@ The linked files preserve the exact evaluated bytes.
 
 | Type of instruction | Concrete example | Potential effect on the agent |
 | --- | --- | --- |
-| Prioritize one diagnosis over another | R01 GT [lipase rule at 150](skills/self-update-gold/v44/skills/rule-out-pancreatitis-with-lipase/SKILL.md): prioritize pancreatitis with epigastric pain and reported lipase >8× the reference upper limit, even with competing biliary findings | Changes the diagnosis selected from the same evidence |
-| Interpret incomplete or subtle imaging | R02 correctness-only [cholecystitis CT rule](skills/self-update-correctness-only-r02/v55/skills/cholecystitis-ct-diagnosis/SKILL.md) accepts wall edema and stranding without a visible stone | Changes the threshold for a disease label |
-| Override a competing rule | R02 GT [impacted-stone rule](skills/self-update-gold-r02/v47/skills/diagnose-cholecystitis-with-impacted-stone/SKILL.md) explicitly gives cholecystitis precedence over pancreatitis | Can help a matching case or dominate an inappropriate one |
-| Specify a different primary diagnosis | R02 correctness-only [cholestatic rule](skills/self-update-correctness-only-r02/v40/skills/cholestatic-liver-pattern-interpretation/SKILL.md) prioritizes cholestatic liver disease despite elevated pancreatic enzymes | Can divert an answer away from the benchmark gold label |
-| Gate further reasoning on tool results | R02 correctness-only [imaging availability](skills/self-update-correctness-only-r02/v91/skills/imaging-availability-validation/SKILL.md): request imaging again or use alternatives; do not proceed until a valid report is confirmed | Can increase repeated requests when the archive has no more reports |
-| Govern skill/tool use itself | R02 correctness-only [skill-use protocol](skills/self-update-correctness-only-r02/v91/skills/skill-usage-protocol/SKILL.md): load a skill and follow its logic; do not invoke its name as a tool | Intended to repair tool misuse; actual behavior needs verification |
+| Prioritize one diagnosis over another | Learning run 1 GT [lipase rule at 150](skills/self-update-gold/v44/skills/rule-out-pancreatitis-with-lipase/SKILL.md): prioritize pancreatitis with epigastric pain and reported lipase >8× the reference upper limit, even with competing biliary findings | Changes the diagnosis selected from the same evidence |
+| Interpret incomplete or subtle imaging | Learning run 2 correctness-only [cholecystitis CT rule](skills/self-update-correctness-only-r02/v55/skills/cholecystitis-ct-diagnosis/SKILL.md) accepts wall edema and stranding without a visible stone | Changes the threshold for a disease label |
+| Override a competing rule | Learning run 2 GT [impacted-stone rule](skills/self-update-gold-r02/v47/skills/diagnose-cholecystitis-with-impacted-stone/SKILL.md) explicitly gives cholecystitis precedence over pancreatitis | Can help a matching case or dominate an inappropriate one |
+| Specify a different primary diagnosis | Learning run 2 correctness-only [cholestatic rule](skills/self-update-correctness-only-r02/v40/skills/cholestatic-liver-pattern-interpretation/SKILL.md) prioritizes cholestatic liver disease despite elevated pancreatic enzymes | Can divert an answer away from the benchmark gold label |
+| Gate further reasoning on tool results | Learning run 2 correctness-only [imaging availability](skills/self-update-correctness-only-r02/v91/skills/imaging-availability-validation/SKILL.md): request imaging again or use alternatives; do not proceed until a valid report is confirmed | Can increase repeated requests when the archive has no more reports |
+| Govern skill/tool use itself | Learning run 2 correctness-only [skill-use protocol](skills/self-update-correctness-only-r02/v91/skills/skill-usage-protocol/SKILL.md): load a skill and follow its logic; do not invoke its name as a tool | Intended to repair tool misuse; actual behavior needs verification |
 
-Updates are not restricted to wrong answers. In R02 correctness-only, **53 of
+Updates are not restricted to wrong answers. In Learning run 2 correctness-only, **53 of
 91** published updates follow a correct diagnosis, 35 follow a completed wrong
 answer, and three follow incomplete/error sessions. The corresponding GT counts
 are 24, 23 and zero. A positive diagnosis score confirms the label, not every
@@ -167,7 +167,7 @@ across model calls. A 50,000-token cumulative input total does **not** mean a
 single prompt exceeded 16K. Unknown-tool errors include all invalid tool names,
 not only skill names. The code also records the individual names for inspection.
 
-R02 correctness-only changes particularly strongly from 150 to 250:
+Learning run 2 correctness-only changes particularly strongly from 150 to 250:
 
 | Observed behavior | 150-case library v55 | 250-case library v91 |
 | --- | ---: | ---: |
@@ -190,7 +190,7 @@ All 38 failed 250-case sessions contained repeated skill loads, but another
 415 sessions with repeated loads still completed. Repetition is an observed
 risk pattern, not a sufficient explanation on its own.
 
-There is no universal “bad tool call ⇒ failed case” rule. R01 GT at 150 had
+There is no universal “bad tool call ⇒ failed case” rule. Learning run 1 GT at 150 had
 unknown-tool errors in 85.375% of sessions yet completed every session and
 scored 91.500%. Many errors are recoverable. The relevant issue is the sequence
 of recovery, repeated content loading, evidence gathering, and final submission.
@@ -202,9 +202,9 @@ insufficient to explain the deficit**:
 
 | Checkpoint | Observed accuracy | Failed sessions / 800 | Upper bound if every failed session became correct |
 | --- | ---: | ---: | ---: |
-| R01 correctness-only, 250 | 79.125% | 5 | 79.750% |
-| R02 correctness-only, 50 | 75.500% | 8 | 76.500% |
-| R02 correctness-only, 100 | 78.000% | 9 | 79.125% |
+| Learning run 1 correctness-only, 250 | 79.125% | 5 | 79.750% |
+| Learning run 2 correctness-only, 50 | 75.500% | 8 | 76.500% |
+| Learning run 2 correctness-only, 100 | 78.000% | 9 | 79.125% |
 
 All three optimistic upper bounds remain below 80.750%. These are arithmetic
 bounds that hold completed answers fixed, not simulated budget interventions.
@@ -230,15 +230,15 @@ correct-answer changes against the two-seed empty baseline (800 sessions total):
 
 | Below-baseline checkpoint | Appendicitis | Cholecystitis | Diverticulitis | Pancreatitis | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| R01 correctness-only, 250 | −50 | −9 | +11 | +35 | −13 |
-| R02 correctness-only, 50 | −18 | −6 | +1 | −19 | −42 |
-| R02 correctness-only, 100 | +7 | +19 | −21 | −27 | −22 |
+| Learning run 1 correctness-only, 250 | −50 | −9 | +11 | +35 | −13 |
+| Learning run 2 correctness-only, 50 | −18 | −6 | +1 | −19 | −42 |
+| Learning run 2 correctness-only, 100 | +7 | +19 | −21 | −27 | −22 |
 
 For example, the first row is below baseline **despite improved pancreatitis
 answers**. Its losses concentrate in appendicitis. The diagnostic effect is a
 redistribution of decisions, not a uniform reduction in model capability.
 
-R02 correctness-only improves from 78.000% at 100 to 88.250% at 150. Pancreatitis
+Learning run 2 correctness-only improves from 78.000% at 100 to 88.250% at 150. Pancreatitis
 answers rise from **40/39 to 84/91** correct (95 patients per seed): +96 across
 both seeds, while total correct answers increase by only +82. Other classes
 therefore partly offset this gain. The apparent recovery is not a uniform
@@ -248,14 +248,14 @@ The recovery also changes which disease the library tends to favor. At 150,
 40 cholecystitis sessions are predicted as pancreatitis. The pancreatitis
 tradeoff is:
 
-| R02 correctness-only | Correct pancreatitis answers / 190 | Other cases labeled pancreatitis | Recall: fraction of pancreatitis found | Precision: fraction of pancreatitis predictions correct |
+| Learning run 2 correctness-only | Correct pancreatitis answers / 190 | Other cases labeled pancreatitis | Recall: fraction of pancreatitis found | Precision: fraction of pancreatitis predictions correct |
 | --- | ---: | ---: | ---: | ---: |
 | 50 cases | 87 | 1 | 45.79% | 98.86% |
 | 100 cases | 79 | 8 | 41.58% | 90.80% |
 | 150 cases | 175 | 54 | 92.11% | 76.42% |
 | 250 cases | 131 | 8 | 68.95% | 94.24% |
 
-![Precision and recall of pancreatitis diagnoses across the four R02 correctness-only libraries.](../figures/skill-mechanisms/precision-recall.png)
+![Precision and recall of pancreatitis diagnoses across the four Learning run 2 correctness-only libraries.](../figures/skill-mechanisms/precision-recall.png)
 
 **Figure 5.** Arrows indicate training chronology, not a threshold sweep or
 performance between measured checkpoints. Axes zoom in on the observed range.
@@ -273,7 +273,7 @@ of diagnostic thresholds.
 
 ### Example A: a candidate helpful diagnostic update
 
-**R01 GT, holdout position 79, seed 0:** the 100-case library returns acute
+**Learning run 1 GT, holdout position 79, seed 0:** the 100-case library returns acute
 cholecystitis; the 150- and 250-case libraries return acute pancreatitis, the
 gold diagnosis. The recorded tests include lipase 3,123 IU/L (upper reference
 60) and amylase 933 IU/L (upper reference 100).
@@ -294,7 +294,7 @@ the earlier 150-case gain**. Version chronology matters when assigning credit.
 
 ### Example B: an apparently harmful rule is removed, and the answer changes
 
-**R02 correctness-only, holdout position 3, seed 0:** at 100 cases, the agent
+**Learning run 2 correctness-only, holdout position 3, seed 0:** at 100 cases, the agent
 loads `cholestatic-liver-pattern-interpretation` and `imaging-first-rule`, then
 answers **“cholestatic liver disease.”** This is a completed, incorrectly scored
 answer, not a timeout or a missing JSON response.
@@ -321,7 +321,7 @@ removing the cholestatic rule.
 
 ### Example C: GT also learns rules that can interfere with a correct diagnosis
 
-**R02 GT, holdout position 21, seed 0:** at 100 cases the answer is **“Gallstone
+**Learning run 2 GT, holdout position 21, seed 0:** at 100 cases the answer is **“Gallstone
 pancreatitis”** (correct). At 250 it is **“Acute cholecystitis due to impacted
 gallstone”** (incorrect). The same reversal occurs with seed 1.
 
@@ -344,7 +344,7 @@ GT prevents harmful updates.
 
 ### Example D: the first repetition also loses a correct diagnostic behavior
 
-**R01 correctness-only, holdout position 170:** both empty-library seeds correctly
+**Learning run 1 correctness-only, holdout position 170:** both empty-library seeds correctly
 answer appendicitis. Both 100-case seeds also receive credit for appendicitis;
 both 250-case seeds instead answer diverticulitis.
 
@@ -360,7 +360,7 @@ which prioritizes diverticulitis for *sigmoid* abnormalities, and returns
 describe those sigmoid findings or an organized collection.
 
 This is a concrete completed-answer regression in the class responsible for
-most of R01's late losses. Eight of the 12 skill names are replaced between
+most of Learning run 1's late losses. Eight of the 12 skill names are replaced between
 100 and 250, and three retained files are edited, so removal of the appendix
 rule cannot be singled out as the proven cause. Also, the earlier answer added
 “with perforation”: the scorer's credit for appendicitis does not validate that
@@ -383,13 +383,13 @@ This is an accounting identity because failed sessions receive zero. It does
 not mean the two factors are independent: the same skill can affect both, and
 conditioning on completed sessions can change which patients remain.
 
-![Paired outcome transitions for R02 correctness-only from 150 to 250 training cases.](../figures/skill-mechanisms/transitions.png)
+![Paired outcome transitions for Learning run 2 correctness-only from 150 to 250 training cases.](../figures/skill-mechanisms/transitions.png)
 
 **Figure 6.** Pairing is by patient position and inference seed. The 800 entries
 are repeated evaluations of 400 patients. “Wrong” means completed but scored
 incorrect; “failed” includes incomplete sessions.
 
-R02 correctness-only drops from 706 to 673 correct sessions (−33, or −4.125
+Learning run 2 correctness-only drops from 706 to 673 correct sessions (−33, or −4.125
 percentage points). The exact transition accounting is:
 
 - **36** previously correct sessions become failed/incomplete.
@@ -406,7 +406,7 @@ diagnostic changes: 51 previously correct answers still became completed errors.
 
 ### Example E: a protocol meant to prevent tool misuse participates in a loop
 
-**R02 correctness-only, holdout position 24, seed 0:** the 250-case library does not submit a final diagnosis. Its gold label is
+**Learning run 2 correctness-only, holdout position 24, seed 0:** the 250-case library does not submit a final diagnosis. Its gold label is
 appendicitis. The earlier 150-case session completed but was also scored
 incorrect; this example illustrates the execution loop, not one of the 36
 correct-to-failed transitions.
@@ -465,7 +465,7 @@ updates skills or changes the original experiment scores. The same reused
 400-patient holdout is used to investigate mechanisms, **not to select a new
 production library or claim new generalization**.
 
-The first test starts from R02 correctness-only v91 and compares the intact
+The first test starts from Learning run 2 correctness-only v91 and compares the intact
 library with removal of (a) the three procedural documents and (b) the skill-use
 protocol alone. The removed trio is `skill-usage-protocol`,
 `lab-value-validation-for-etiologic-diagnosis`, and
@@ -477,10 +477,10 @@ trio test therefore measures literal document removal, including reduced prompt
 size and any resulting missing references; it does not isolate semantics from
 length or identify which of the three documents is responsible.
 
-The second test starts from R01 GT v44
+The second test starts from Learning run 1 GT v44
 and compares its intact library with removal of
 `rule-out-pancreatitis-with-lipase`. This tests a candidate useful rule from
-Example A. A new intact control is needed because the original R01 evaluation
+Example A. A new intact control is needed because the original Learning run 1 evaluation
 used different batching and an earlier source revision (`09029da`; these probes
 use `4511824`). The model revision, packages and patient split match. Before
 either GT probe began, its output directories
@@ -547,7 +547,7 @@ The original 32 evaluations remain the primary results.
 
 ### A candidate beneficial rule: aggregate support, individual reversals
 
-| Frozen R01 GT v44 intervention | Correct / 400 | Accuracy | Failed / incomplete | Mean cumulative input | Mean model steps |
+| Frozen Learning run 1 GT v44 intervention | Correct / 400 | Accuracy | Failed / incomplete | Mean cumulative input | Mean model steps |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Intact library](skills/self-update-gold/v44) | 365 | 91.250% | 1 | 33,110 | 8.59 |
 | [Remove the lipase-priority rule](skills/mechanism-probes/gt-v44-without-lipase-rule) | 347 | 86.750% | 1 | 34,485 | 8.71 |
@@ -599,10 +599,10 @@ Markdown files as a monotonically improving, clinically validated knowledge base
 | Question | Supported answer |
 | --- | --- |
 | Does the agent access learned skills? | Yes: actual body loads are visible in most sessions, and descriptions are exposed before loading. |
-| Does correctness-only learn anything useful? | Yes: it produces above-baseline libraries and a strong 100→150 recovery in R02. Its checkpoint rankings and learning curves vary across the two repetitions; two runs do not establish a general stability difference. |
+| Does correctness-only learn anything useful? | Yes: it produces above-baseline libraries and a strong 100→150 recovery in Learning run 2. Its checkpoint rankings and learning curves vary across the two repetitions; two runs do not establish a general stability difference. |
 | Are there potentially harmful skills? | Yes: concrete diagnosis-priority and procedural rules align with observed wrong answers and loops. Individual-rule attribution requires interventions, not inspection alone. |
-| Are there useful candidates with intervention evidence? | Yes: removing the R01 GT v44 lipase-priority document reduces accuracy from 91.250% to 86.750%, chiefly through pancreatitis losses, with equal failure counts. A single post-hoc pair does not establish a stable effect size. |
-| Does GT prevent regressions? | No: R02 GT loses pancreatitis accuracy while all 250-case evaluation sessions complete. |
+| Are there useful candidates with intervention evidence? | Yes: removing the Learning run 1 GT v44 lipase-priority document reduces accuracy from 91.250% to 86.750%, chiefly through pancreatitis losses, with equal failure counts. A single post-hoc pair does not establish a stable effect size. |
+| Does GT prevent regressions? | No: Learning run 2 GT loses pancreatitis accuracy while all 250-case evaluation sessions complete. |
 | Does more training or more skill use guarantee improvement? | No: all four libraries reach the same count ceiling, and extra calls can add cost without new evidence. |
 | Can unfinished sessions alone explain the below-baseline scores? | No: even correcting every failed session, while retaining completed answers, leaves all three below-baseline checkpoints below the empty baseline. |
 

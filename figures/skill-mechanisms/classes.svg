@@ -317,7 +317,7 @@ L 396.049776 328.211176
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="363.263281" y="314.100555" transform="rotate(-0 363.263281 314.100555)">74.2</text>
    </g>
    <g id="text_50">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="264.903794" y="23.518125" transform="rotate(-0 264.903794 23.518125)">R01: class accuracy (%)</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="264.903794" y="23.518125" transform="rotate(-0 264.903794 23.518125)">Learning run 1: class accuracy (%)</text>
    </g>
   </g>
   <g id="axes_2">
@@ -600,7 +600,7 @@ L 786.339552 328.211176
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="753.553056" y="314.100555" transform="rotate(-0 753.553056 314.100555)">68.9</text>
    </g>
    <g id="text_100">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="655.19357" y="23.518125" transform="rotate(-0 655.19357 23.518125)">R02: class accuracy (%)</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="655.19357" y="23.518125" transform="rotate(-0 655.19357 23.518125)">Learning run 2: class accuracy (%)</text>
    </g>
   </g>
   <g id="axes_3">

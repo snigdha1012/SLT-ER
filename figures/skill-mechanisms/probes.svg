@@ -219,7 +219,7 @@ L 312.641187 263.414604
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="273.089583" y="94.683833" transform="rotate(-0 273.089583 94.683833)">86.00</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(106.878093 42.100167)">R02 correctness-only v91</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(70.225593 42.100167)">Learning run 2 · Correctness-only v91</text>
     <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(143.719968 55.537542)">Accuracy (%)</text>
    </g>
   </g>
@@ -420,7 +420,7 @@ L 610.520353 263.414604
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="570.968749" y="209.580721" transform="rotate(-0 570.968749 209.580721)">3</text>
    </g>
    <g id="text_29">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(404.75726 42.100167)">R02 correctness-only v91</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(368.10476 42.100167)">Learning run 2 · Correctness-only v91</text>
     <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(398.805073 55.537542)">Failed / incomplete (of 400)</text>
    </g>
   </g>
@@ -606,7 +606,7 @@ L 908.39952 263.414604
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="868.847916" y="96.808511" transform="rotate(-0 868.847916 96.808511)">44.43</text>
    </g>
    <g id="text_43">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(702.636427 42.100167)">R02 correctness-only v91</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(665.983927 42.100167)">Learning run 2 · Correctness-only v91</text>
     <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(667.662052 55.537542)">Cumulative input tokens / session (k)</text>
    </g>
   </g>
@@ -770,7 +770,7 @@ L 312.641187 527.723582
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="255.927413" y="357.425862" transform="rotate(-0 255.927413 357.425862)">86.75</text>
    </g>
    <g id="text_55">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(148.503093 306.409146)">R01 GT v44</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(112.741218 306.409146)">Learning run 1 · GT v44</text>
     <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(143.719968 319.846521)">Accuracy (%)</text>
    </g>
   </g>
@@ -874,7 +874,7 @@ L 610.520353 527.723582
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="553.80658" y="356.12808" transform="rotate(-0 553.80658 356.12808)">1</text>
    </g>
    <g id="text_63">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(446.38226 306.409146)">R01 GT v44</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(410.620385 306.409146)">Learning run 1 · GT v44</text>
     <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(398.805073 319.846521)">Failed / incomplete (of 400)</text>
    </g>
   </g>
@@ -1083,7 +1083,7 @@ L 908.39952 527.723582
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="851.685746" y="356.12808" transform="rotate(-0 851.685746 356.12808)">34.48</text>
    </g>
    <g id="text_78">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(744.261427 306.409146)">R01 GT v44</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(708.499552 306.409146)">Learning run 1 · GT v44</text>
     <text style="font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(667.662052 319.846521)">Cumulative input tokens / session (k)</text>
    </g>
   </g>

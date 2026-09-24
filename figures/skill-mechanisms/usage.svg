@@ -1443,41 +1443,41 @@ L 944.39952 460.132477
   </g>
   <g id="legend_1">
    <g id="patch_20">
-    <path d="M 206.178041 520.79976
-L 752.621479 520.79976
-Q 754.421479 520.79976 754.421479 518.99976
-L 754.421479 506.689447
-Q 754.421479 504.889448 752.621479 504.889448
-L 206.178041 504.889448
-Q 204.378041 504.889448 204.378041 506.689447
-L 204.378041 518.99976
-Q 204.378041 520.79976 206.178041 520.79976
+    <path d="M 110.333666 520.79976
+L 848.465854 520.79976
+Q 850.265854 520.79976 850.265854 518.99976
+L 850.265854 506.689447
+Q 850.265854 504.889448 848.465854 504.889448
+L 110.333666 504.889448
+Q 108.533666 504.889448 108.533666 506.689447
+L 108.533666 518.99976
+Q 108.533666 520.79976 110.333666 520.79976
 z
 " style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_133">
-    <path d="M 207.978041 512.178041
-L 216.978041 512.178041
-L 225.978041 512.178041
+    <path d="M 112.133666 512.178041
+L 121.133666 512.178041
+L 130.133666 512.178041
 " style="fill: none; stroke: #177e89; stroke-width: 2; stroke-linecap: square"/>
     <g>
-     <use xlink:href="#mf079fa241d" x="216.978041" y="512.178041" style="fill: #177e89; stroke: #177e89"/>
+     <use xlink:href="#mf079fa241d" x="121.133666" y="512.178041" style="fill: #177e89; stroke: #177e89"/>
     </g>
    </g>
    <g id="text_79">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="233.178041" y="515.328041" transform="rotate(-0 233.178041 515.328041)">R01 · Gold diagnosis</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="137.333666" y="515.328041" transform="rotate(-0 137.333666 515.328041)">Learning run 1 · Gold diagnosis</text>
    </g>
    <g id="line2d_134">
-    <path d="M 343.550385 512.178041
-L 352.550385 512.178041
-L 361.550385 512.178041
+    <path d="M 295.628197 512.178041
+L 304.628197 512.178041
+L 313.628197 512.178041
 " style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #177e89; stroke-width: 2"/>
     <g>
-     <use xlink:href="#mbe2b2f7b8d" x="352.550385" y="512.178041" style="fill: #177e89; stroke: #177e89; stroke-linejoin: miter"/>
+     <use xlink:href="#mbe2b2f7b8d" x="304.628197" y="512.178041" style="fill: #177e89; stroke: #177e89; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_80">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="368.750385" y="515.328041" transform="rotate(-0 368.750385 515.328041)">R02 · Gold diagnosis</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="320.828197" y="515.328041" transform="rotate(-0 320.828197 515.328041)">Learning run 2 · Gold diagnosis</text>
    </g>
    <g id="line2d_135">
     <path d="M 479.122729 512.178041
@@ -1489,19 +1489,19 @@ L 497.122729 512.178041
     </g>
    </g>
    <g id="text_81">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="504.322729" y="515.328041" transform="rotate(-0 504.322729 515.328041)">R01 · Correctness only</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="504.322729" y="515.328041" transform="rotate(-0 504.322729 515.328041)">Learning run 1 · Correctness only</text>
    </g>
    <g id="line2d_136">
-    <path d="M 623.972104 512.178041
-L 632.972104 512.178041
-L 641.972104 512.178041
+    <path d="M 671.894291 512.178041
+L 680.894291 512.178041
+L 689.894291 512.178041
 " style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #c55a35; stroke-width: 2"/>
     <g>
-     <use xlink:href="#m5bfef8ef70" x="632.972104" y="512.178041" style="fill: #c55a35; stroke: #c55a35; stroke-linejoin: miter"/>
+     <use xlink:href="#m5bfef8ef70" x="680.894291" y="512.178041" style="fill: #c55a35; stroke: #c55a35; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_82">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="649.172104" y="515.328041" transform="rotate(-0 649.172104 515.328041)">R02 · Correctness only</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="697.094291" y="515.328041" transform="rotate(-0 697.094291 515.328041)">Learning run 2 · Correctness only</text>
    </g>
   </g>
  </g>

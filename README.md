@@ -158,21 +158,23 @@ have no reported mean.
 
 **Empty-skill baseline:** [80.750%](results/baselines.md) (seed 0: 82.00%; seed 1: 79.50%).
 
-**Two independent learning repetitions:** R01 and R02 start from empty skills
+**Two independent learning repetitions:** Learning run 1 and Learning run 2 start from empty skills
 and use training engine seeds 1 and 2 respectively, with the same ordered
 patients and clinical budgets. Each table cell is a two-inference-seed mean;
 click it for the exact skill library. [Per-seed results and audit records](results/feedback-replications.md).
 
 ![Two independent learning trajectories for gold diagnosis and correctness-only feedback.](figures/feedback-repetitions.png)
 
-*Lines connect measured means, not confidence intervals. All four checkpoints
-were fixed before R02; R01's 50/150 checkpoints were added retrospectively.
-R02 changed evaluation batching after its first run; see the
+*Each panel shows one independent learning run: teal is GT and orange is
+correctness-only. Both panels use the same axes and empty-skill baseline.
+Lines connect measured means, not confidence intervals. All four checkpoints
+were fixed before Learning run 2; Learning run 1's 50/150 checkpoints were added retrospectively.
+Learning run 2 changed evaluation batching after its first run; see the
 [deployment amendment](results/feedback-replications.md#evaluation-deployment-amendment-2026-09-24).
 [SVG](figures/feedback-repetitions.svg) · [Plot script](scripts/evaluation/plot_feedback_repetitions.py) ·
 [Source data](results/skills/checkpoints.json).*
 
-| Training cases | R01: GT | R02: GT | R01: Correctness-only | R02: Correctness-only |
+| Training cases | Learning run 1: GT | Learning run 2: GT | Learning run 1: Correctness-only | Learning run 2: Correctness-only |
 | ---: | ---: | ---: | ---: | ---: |
 | 50 | [83.750%](results/skills/self-update-gold/v19) | [86.375%](results/skills/self-update-gold-r02/v12) | [85.625%](results/skills/self-update-correctness-only/v22) | [75.500%](results/skills/self-update-correctness-only-r02/v20) |
 | 100 | [85.875%](results/skills/self-update-gold/v35) | [89.500%](results/skills/self-update-gold-r02/v21) | [86.375%](results/skills/self-update-correctness-only/v35) | [78.000%](results/skills/self-update-correctness-only-r02/v40) |
@@ -181,19 +183,19 @@ R02 changed evaluation batching after its first run; see the
 
 **Finding: GT is higher at 150 and 250 cases in both repetitions, but the
 advantage and learning-curve shape vary.** At 250 cases, the GT advantage is
-12.500 points in R01 and 2.875 in R02. At 50/100 cases, the ranking reverses
+12.500 points in Learning run 1 and 2.875 in Learning run 2. At 50/100 cases, the ranking reverses
 between repetitions. More training does not consistently improve either arm.
 
 The earlier pancreatitis improvement also reverses: from 100 to 250 cases,
-GT correct counts rise from **57/59 to 85/81** in R01, but fall from **84/83
-to 66/68** in R02 (95 patients per seed). These changes explain much of the
+GT correct counts rise from **57/59 to 85/81** in Learning run 1, but fall from **84/83
+to 66/68** in Learning run 2 (95 patients per seed). These changes explain much of the
 overall movement; improvement is not uniform across diagnoses. See the
 [class breakdown and failure counts](results/feedback-replications.md#where-the-changes-occur).
 
-All 32 R01/R02 evaluation runs passed artifact audits. Failed sessions remain
+All 32 evaluations across both learning runs passed artifact audits. Failed sessions remain
 in the 400-case denominator, and audits do not validate learned clinical rules.
 The [snapshot index](results/skills/README.md) records creation cases and hashes;
-[R01 details](results/feedback.md) and [R02 protocol/results](results/feedback-replications.md)
+[Learning run 1 details](results/feedback.md) and [Learning run 2 protocol/results](results/feedback-replications.md)
 preserve the separate trajectories.
 
 For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
@@ -207,11 +209,11 @@ holdouts in every row. The ongoing correctness-only Qwen3.8 run is not included.
 
 | Skill-update method | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Self-update (R01) | 100 | 85.75% | 86.00% | [85.875%](results/skills/self-update-gold/v35) | 1 A100 |
-| Self-update (R02) | 100 | 90.00% | 89.00% | [89.500%](results/skills/self-update-gold-r02/v21) | 1 A100 |
+| Self-update (Learning run 1) | 100 | 85.75% | 86.00% | [85.875%](results/skills/self-update-gold/v35) | 1 A100 |
+| Self-update (Learning run 2) | 100 | 90.00% | 89.00% | [89.500%](results/skills/self-update-gold-r02/v21) | 1 A100 |
 | Qwen3.8-27B update | 100 | 89.25% | 91.25% | **[90.250%](results/skills/qwen38-editor/v23)** | 3 A100s |
-| Self-update (R01) | 250 | 92.00% | 91.25% | **[91.625%](results/skills/self-update-gold/v67)** | 1 A100 |
-| Self-update (R02) | 250 | 86.50% | 87.50% | [87.000%](results/skills/self-update-gold-r02/v47) | 1 A100 |
+| Self-update (Learning run 1) | 250 | 92.00% | 91.25% | **[91.625%](results/skills/self-update-gold/v67)** | 1 A100 |
+| Self-update (Learning run 2) | 250 | 86.50% | 87.50% | [87.000%](results/skills/self-update-gold-r02/v47) | 1 A100 |
 | Qwen3.8-27B update | 250 | [88.50%](results/skills/qwen38-editor/v58) | Pending | Pending | 3 A6000s (seed 0) |
 
 Accuracy links open the exact evaluated skill folders for each update model;
@@ -261,8 +263,8 @@ adapted from [DxEvolve](https://github.com/yhao-wang/DxEvolve).
 Click either mean to see an [actual generated case experience](results/experience-example),
 including its case pattern, test-ordering advice and diagnostic advice.
 
-At 100 cases, this baseline is 5.125 points above R01 GT self-updated skills,
-1.500 points above R02 GT, and 0.750 points above Qwen3.8-27B-updated skills
+At 100 cases, this baseline is 5.125 points above Learning run 1 GT self-updated skills,
+1.500 points above Learning run 2 GT, and 0.750 points above Qwen3.8-27B-updated skills
 with GT. It is a comparison of complete approaches:
 skills are capped at 12 files / 32,000 bytes, while retrieval searches all saved
 training summaries. Prompts, update procedures and capacity differ. Increasing
@@ -280,21 +282,21 @@ content. Checks found no cross-use of skills or case collections. Planned
 
 ### Checkpoint selection
 
-R01's 50/150-case checkpoints were added after seeing its 100-case results,
-using saved libraries without further training. R02 fixed all four checkpoints
+Learning run 1's 50/150-case checkpoints were added after seeing its 100-case results,
+using saved libraries without further training. Learning run 2 fixed all four checkpoints
 in advance. Both repetitions evaluate all four with both inference seeds:
 **32 evaluation runs in total**. This does not independently confirm whichever
 checkpoint scores best on the repeatedly used holdouts.
-See [R01 checkpoint provenance](results/feedback.md#additional-checkpoints-at-50-and-150-cases)
-and [R02 protocol and audits](results/feedback-replications.md).
+See [Learning run 1 checkpoint provenance](results/feedback.md#additional-checkpoints-at-50-and-150-cases)
+and [Learning run 2 protocol and audits](results/feedback-replications.md).
 
 ### Learning curves across methods
 
 ![Holdout accuracy versus training cases for self-updated skills, stronger-model skill updates, and case retrieval.](figures/method-learning-curves.png)
 
 All curves use the same diagnosis model. **The self-update curves in this
-across-method figure use R01**; the independent-repetition comparison above
-shows R01 and R02 separately. Filled markers are two-seed means; the open diamond is the
+across-method figure use Learning run 1**; the independent-repetition comparison above
+shows Learning run 1 and Learning run 2 separately. Filled markers are two-seed means; the open diamond is the
 stronger updater's 250-case **seed-0-only** result. Dashed segments connect
 measured endpoints across a missing checkpoint or to that single-seed result.
 Costs, prompts and knowledge capacity differ across methods.
@@ -305,7 +307,7 @@ Costs, prompts and knowledge capacity differ across methods.
 The feedback comparison contains **two learning trajectories per condition**,
 with fixed training order. The stronger-updater and retrieval results remain
 single learning trajectories. Two inference seeds use the same 400 patients,
-not 800 independent patients. R02's evaluation batching changed after its first
+not 800 independent patients. Learning run 2's evaluation batching changed after its first
 run, so differences between repetitions cannot be assigned solely to the
 training seed. See [the deployment record](results/feedback-replications.md#evaluation-deployment-amendment-2026-09-24).
 More training does not guarantee improvement. Reusing holdouts for multiple

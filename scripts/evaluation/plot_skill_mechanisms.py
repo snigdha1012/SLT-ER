@@ -11,6 +11,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 COLORS = {"GT": "#177E89", "binary": "#C55A35"}
+RUN_LABELS = {"R01": "Learning run 1", "R02": "Learning run 2"}
 NAMES = {"GT": "Gold diagnosis", "binary": "Correctness only"}
 ARMS = ["R01-GT", "R02-GT", "R01-binary", "R02-binary"]
 
@@ -81,7 +82,7 @@ def main():
         kw = {
             "color": COLORS[cond],
             "ls": ls,
-            "label": f"{rep} · {NAMES[cond]}",
+            "label": f"{RUN_LABELS[rep]} · {NAMES[cond]}",
             "lw": 2,
         }
         axs[0].step(x, [0] + [r["skill_count"] for r in g], where="post", **kw)
@@ -139,7 +140,7 @@ def main():
                 fontsize=10,
             )
         ax.set(
-            title=arm.replace("binary", "Correctness only"),
+            title=" · ".join((RUN_LABELS[arm.split("-")[0]], NAMES[arm.split("-")[1]])),
             xticks=xpos,
             xticklabels=ns,
             ylim=(0, 103),
@@ -168,7 +169,7 @@ def main():
                 marker="o" if rep == "R01" else "s",
                 ls="-" if rep == "R01" else "--",
                 color=COLORS[cond],
-                label=f"{rep} · {NAMES[cond]}",
+                label=f"{RUN_LABELS[rep]} · {NAMES[cond]}",
                 lw=2,
                 ms=4,
             )
@@ -228,7 +229,7 @@ def main():
                 "Diverticulitis\n(n=46)",
                 "Pancreatitis\n(n=95)",
             ],
-            title=f"{rep}: class accuracy (%)",
+            title=f"{RUN_LABELS[rep]}: class accuracy (%)",
         )
         ax.axhline(0.5, color="white", lw=3)
         ax.axhline(4.5, color="white", lw=3)
@@ -278,7 +279,7 @@ def main():
         ylim=(70, 103),
         xlabel="Recall: fraction of true pancreatitis sessions found (%)",
         ylabel="Precision: fraction of pancreatitis predictions correct (%)",
-        title="R02 correctness-only: finding more cases can create more false positives",
+        title="Learning run 2: correctness-only trades precision for recall",
     )
     ax.grid(alpha=0.18)
     save(fig, "precision-recall")
@@ -370,7 +371,7 @@ def main():
         for row, g in enumerate(groups):
             cs = g["conditions"]
             binary = cs[0]["condition"] == "intact"
-            title = "R02 correctness-only v91" if binary else "R01 GT v44"
+            title = "Learning run 2 · Correctness-only v91" if binary else "Learning run 1 · GT v44"
             color = COLORS["binary" if binary else "GT"]
             labels = [names[c["condition"]] for c in cs]
             for ax, key, factor, label in zip(

@@ -400,7 +400,7 @@ z
     <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(343.854879 101.553944)">R 68.9% · P 94.2%</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="303.710697" y="23.518125" transform="rotate(-0 303.710697 23.518125)">R02 correctness-only: finding more cases can create more false positives</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="303.710697" y="23.518125" transform="rotate(-0 303.710697 23.518125)">Learning run 2: correctness-only trades precision for recall</text>
    </g>
   </g>
  </g>

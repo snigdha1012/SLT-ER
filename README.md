@@ -21,8 +21,9 @@ as needed. See the [Agent Skills overview](https://agentskills.io/home) and
 [DeepSeek Harness skill support](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill).
 
 In this project, the agent starts with an empty skill library and revises it
-from completed cases and feedback. It carries those skills to each new patient,
-while keeping patient conversations separate.
+from completed cases and feedback. The experiments below learn Markdown
+instructions; they do not add executable clinical tools. The agent carries
+those skills to each new patient, while keeping patient conversations separate.
 
 We compare **different feedback** and **different skill-update models**, alongside
 two baselines: diagnosis without learned skills, and retrieval from a knowledge
@@ -31,8 +32,15 @@ base of accumulated training cases.
 [Model baselines](#model-baselines-without-skill-learning) ·
 [Feedback conditions](#feedback-conditions) ·
 [Skill-learning results](#feedback-comparison) ·
+[Skill mechanisms](results/skill-mechanisms.md) ·
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
 [Run experiments](#getting-started)
+
+**Current work:** Qwen3.8 is learning skills from correctness-only feedback,
+starting empty and targeting 250 cases. Holdout results are pending. The
+[fixed follow-up plan](results/three-a100-followup-protocol.md) also schedules
+a frozen-library context × procedural-skill comparison; a separate
+[new-patient confirmation](results/confirmation-protocol.md) is planned if time permits.
 
 ## Feedback Conditions
 
@@ -190,13 +198,12 @@ preserve the separate trajectories.
 
 For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
 
-The [predeclared follow-up](results/three-a100-followup-protocol.md) is now running Qwen3.8 editing with correctness-only feedback from an empty library, targeting 250 cases. A frozen-library context-by-procedural-skill comparison is scheduled in the evaluation phases. [Deployment validation](results/three-a100-deployment.json) is complete; no new holdout results are available yet. A [new-patient confirmation split and plan](results/confirmation-protocol.md) are frozen for a later validation pass if time permits.
-
 ### Stronger model for skill updates
 
-Here we keep the diagnosis model and feedback fixed, and change who updates
-the skills: the clinical agent itself or Qwen3.8-27B. The clinical agent uses
-Qwen3-30B-A3B for diagnosis in both conditions.
+**Every row in this table uses score + gold diagnosis + full trajectory (GT).**
+We keep the diagnosis model and feedback fixed, and change who updates the
+skills: the clinical agent itself or Qwen3.8-27B. Qwen3-30B-A3B diagnoses the
+holdouts in every row. The ongoing correctness-only Qwen3.8 run is not included.
 
 | Skill-update method | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -254,8 +261,9 @@ adapted from [DxEvolve](https://github.com/yhao-wang/DxEvolve).
 Click either mean to see an [actual generated case experience](results/experience-example),
 including its case pattern, test-ordering advice and diagnostic advice.
 
-At 100 cases, this baseline is 5.125 points above R01 self-updated skills,
-1.500 points above R02, and 0.750 points above Qwen3.8-27B-updated skills. It is a comparison of complete approaches:
+At 100 cases, this baseline is 5.125 points above R01 GT self-updated skills,
+1.500 points above R02 GT, and 0.750 points above Qwen3.8-27B-updated skills
+with GT. It is a comparison of complete approaches:
 skills are capped at 12 files / 32,000 bytes, while retrieval searches all saved
 training summaries. Prompts, update procedures and capacity differ. Increasing
 the case collection from 100 to 200 did not improve measured accuracy.

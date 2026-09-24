@@ -4,6 +4,11 @@
 [Main results](../README.md#feedback-comparison) · [Exact checkpoint libraries](skills/README.md) ·
 [Aggregate evidence](skill-mechanisms-data.json) · [Case excerpts](skill-mechanisms-examples.json)
 
+Read Sections 1–4 for what was learned and loaded, Sections 5–6 for diagnostic
+and execution failures, Section 7 for the five frozen-library probe runs, and
+Section 8 for conclusions and follow-up. This report covers MoE self-update;
+the ongoing Qwen3.8-editor experiment has no results in this report.
+
 The agent really loads the learned Markdown instructions. What it learns changes
 both **which diagnosis it chooses** and **how it spends its limited actions and
 context before answering**. Those effects can move in opposite directions.
@@ -51,9 +56,10 @@ reflection context from case one, and a capacity of 12 skills / 32,000 UTF-8 byt
 
 Each frozen 50/100/150/250-case library is tested on the same 400 held-out
 patients with inference seeds 0 and 1. A checkpoint therefore has **800 sessions,
-not 800 independent patients**. The full analysis covers 1,000 training steps
-and 12,800 holdout sessions, but only four training trajectories and 400 distinct
-holdout patients. R01's 50/150 checkpoints were added retrospectively; all four
+not 800 independent patients**. The primary checkpoint analysis covers 1,000
+training steps and 12,800 holdout sessions across four training trajectories.
+The five probes in Section 7 add 2,000 sessions on the same holdouts; all these
+evaluations use only 400 distinct holdout patients. R01's 50/150 checkpoints were added retrospectively; all four
 were specified before R02. R02 changed evaluation batching after its first run;
 [the recorded amendment](feedback-replications.md#evaluation-deployment-amendment-2026-09-24)
 prevents attributing all between-repetition variation exclusively to training seed.
@@ -593,14 +599,20 @@ Markdown files as a monotonically improving, clinically validated knowledge base
 | Question | Supported answer |
 | --- | --- |
 | Does the agent access learned skills? | Yes: actual body loads are visible in most sessions, and descriptions are exposed before loading. |
-| Does correctness-only learn anything useful? | Yes: it produces above-baseline libraries and a strong 100→150 recovery in R02. Its trajectory is substantially less consistent across these two repetitions. |
+| Does correctness-only learn anything useful? | Yes: it produces above-baseline libraries and a strong 100→150 recovery in R02. Its checkpoint rankings and learning curves vary across the two repetitions; two runs do not establish a general stability difference. |
 | Are there potentially harmful skills? | Yes: concrete diagnosis-priority and procedural rules align with observed wrong answers and loops. Individual-rule attribution requires interventions, not inspection alone. |
 | Are there useful candidates with intervention evidence? | Yes: removing the R01 GT v44 lipase-priority document reduces accuracy from 91.250% to 86.750%, chiefly through pancreatitis losses, with equal failure counts. A single post-hoc pair does not establish a stable effect size. |
 | Does GT prevent regressions? | No: R02 GT loses pancreatitis accuracy while all 250-case evaluation sessions complete. |
 | Does more training or more skill use guarantee improvement? | No: all four libraries reach the same count ceiling, and extra calls can add cost without new evidence. |
 | Can unfinished sessions alone explain the below-baseline scores? | No: even correcting every failed session, while retaining completed answers, leaves all three below-baseline checkpoints below the empty baseline. |
 
-The most informative next changes would address the demonstrated failure modes:
+The [fixed follow-up program](three-a100-followup-protocol.md) first fills the
+missing Qwen3.8-editor / correctness-only cell and tests diagnosis context
+(16K versus 32K) × procedural-trio removal with frozen skills. These experiments
+have no new holdout results yet. A [new-patient confirmation](confirmation-protocol.md)
+is separately planned if time permits.
+
+Beyond that program, candidate changes addressing the observed failure modes are:
 distinguish the repair warranted by a diagnostic error from that warranted by
 incomplete execution (the status is already visible, but both receive a zero
 diagnosis score); test whether

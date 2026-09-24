@@ -100,3 +100,22 @@ cmp splits/confirmation400-matchedmix-seed20260924.json /tmp/confirmation400-rec
 The output path must be new. The command verifies the parent and resulting
 splits against the archive before writing the manifest. Clinical records and
 case-level prediction archives remain outside Git.
+
+## Report paired effects without treating seeds as new patients
+
+The [confirmation collector](../scripts/evaluation/collect_confirmation.py)
+requires every available planned cell and both seeds, checks the frozen test
+patients and model settings, and reads verified case archives without extraction.
+It reports each library against the new empty baseline and GT versus
+correctness-only within each editor/repetition. Its 5,000-resample percentile
+intervals resample patients within each pathology stratum, keeping both seed
+outcomes together and preserving the fixed class mixture. These are conditional
+intervals for the evaluated libraries, not intervals over learning trajectories;
+they are not adjusted for the multiple reported contrasts.
+
+```bash
+PYTHONPATH=src .venv-harness/bin/python -m scripts.evaluation.collect_confirmation \
+  --plan /path/to/confirmation-program/plan.json \
+  --durable-root /path/to/three-a100-confirmation-results \
+  --output /path/to/new-confirmation-report.json
+```

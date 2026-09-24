@@ -1,6 +1,6 @@
 # Follow-up: feedback information, editor capability, and execution budget
 
-**Status: deployment validated; formal experiments are next. No new holdout results yet.**
+**Status: the first correctness-only Qwen3.8 trajectory is running from an empty library, targeting 250 cases. No new holdout results yet.**
 This plan was fixed before the new outcomes. It follows the
 [two learning repetitions](feedback-replications.md) and
 [skill-mechanism report](skill-mechanisms.md). The experiments below answer

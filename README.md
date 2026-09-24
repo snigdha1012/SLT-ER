@@ -190,7 +190,7 @@ preserve the separate trajectories.
 
 For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
 
-The [predeclared follow-up](results/three-a100-followup-protocol.md) tests Qwen3.8 editing with correctness-only feedback and an independent frozen-library context-by-procedural-skill comparison. These are planned experiments, not completed results.
+The [predeclared follow-up](results/three-a100-followup-protocol.md) is now running Qwen3.8 editing with correctness-only feedback from an empty library, targeting 250 cases. A frozen-library context-by-procedural-skill comparison is scheduled in the evaluation phases. [Deployment validation](results/three-a100-deployment.json) is complete; no new holdout results are available yet.
 
 ### Stronger model for skill updates
 

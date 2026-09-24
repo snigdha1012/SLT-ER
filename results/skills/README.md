@@ -60,3 +60,5 @@ checkpoints are still pending; see [progress and protocol](../feedback-replicati
 | --- | ---: | --- | ---: |
 | Gold diagnosis | 100 | [v21](self-update-gold-r02/v21) | 89.500% |
 | Correctness-only | 100 | [v40](self-update-correctness-only-r02/v40) | 78.000% |
+| Gold diagnosis | 250 | [v47](self-update-gold-r02/v47) | 87.000% |
+| Correctness-only | 250 | [v91](self-update-correctness-only-r02/v91) | 84.125% |

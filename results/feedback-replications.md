@@ -20,29 +20,41 @@ Correctness-only training is also complete at 250 cases and passed learning and
 durable archive audits. It produced 91 updates, 148 validated no-change decisions
 and 11 rejected reflections, with 7,483.082 seconds of recorded case processing.
 The feedback-isolation check covered all 250 initial reflection messages and
-all successful case/history tool responses. Four of the 16 R02 holdout evaluations have passed artifact and durable-copy
-audits: both 100-case libraries, each with inference seeds 0 and 1. The GT
-library scored 360/400 and 356/400; the correctness-only library scored 315/400
-and 309/400. Failed or incomplete sessions count as incorrect in every 400-case
-denominator. GT seed 1 had one transport failure; correctness-only seeds 0/1
-had three/six step-budget failures. The remaining checkpoints are pending.
+all successful case/history tool responses. Eight of the 16 R02 holdout evaluations have passed artifact and durable-copy
+audits: the 100- and 250-case libraries from both conditions, each with inference
+seeds 0 and 1. The 50- and 150-case evaluations remain pending. Failed or
+incomplete sessions count as incorrect in every 400-case denominator.
+
+At 100 cases, GT seed 1 had one transport failure; correctness-only seeds 0/1
+had three/six step-budget failures. Both GT 250-case evaluations completed all
+400 sessions. Correctness-only at 250 cases had 25 token-limit terminations and
+one step-budget failure in seed 0, and 12 token-limit terminations in seed 1.
+These were retained, not retried or excluded.
 
 | Feedback | Training cases | Saved library | Seed 0 | Seed 1 | Mean accuracy |
 | --- | ---: | --- | ---: | ---: | ---: |
 | Gold diagnosis | 50 | v12 | Pending | Pending | Pending |
 | Gold diagnosis | 100 | [v21](skills/self-update-gold-r02/v21) | 90.00% | 89.00% | [89.500%](skills/self-update-gold-r02/v21) |
 | Gold diagnosis | 150 | v28 | Pending | Pending | Pending |
-| Gold diagnosis | 250 | v47 | Pending | Pending | Pending |
+| Gold diagnosis | 250 | [v47](skills/self-update-gold-r02/v47) | 86.50% | 87.50% | [87.000%](skills/self-update-gold-r02/v47) |
 | Correctness-only | 50 | v20 | Pending | Pending | Pending |
 | Correctness-only | 100 | [v40](skills/self-update-correctness-only-r02/v40) | 78.75% | 77.25% | [78.000%](skills/self-update-correctness-only-r02/v40) |
 | Correctness-only | 150 | v55 | Pending | Pending | Pending |
-| Correctness-only | 250 | v91 | Pending | Pending | Pending |
+| Correctness-only | 250 | [v91](skills/self-update-correctness-only-r02/v91) | 82.50% | 85.75% | [84.125%](skills/self-update-correctness-only-r02/v91) |
 
-At 100 cases, R01 means were 85.875% (GT) and 86.375% (correctness-only).
-The corresponding R02 differences are +3.625 and −8.375 percentage points.
-This is evidence of trajectory variation at this checkpoint, not yet a
-conclusion about the complete learning curves. See the evaluation deployment
-amendment below before treating the repetitions as deployment-identical.
+The completed checkpoints already show variation between learning trajectories:
+
+| Training cases | R01 GT | R02 GT | R01 correctness-only | R02 correctness-only |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | 85.875% | 89.500% | 86.375% | 78.000% |
+| 250 | 91.625% | 87.000% | 79.125% | 84.125% |
+
+GT exceeds correctness-only at 250 cases in both repetitions, but the gap is
+12.500 percentage points in R01 and 2.875 in R02. From 100 to 250 cases, the GT
+mean rises in R01 and falls in R02; correctness-only moves in the opposite
+direction in each run. Do not infer a stable learning-curve shape from either
+trajectory alone. The remaining checkpoints are still pending, and the
+evaluation deployment amendment below limits a deployment-identical comparison.
 
 ## Run naming and provenance
 

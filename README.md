@@ -295,7 +295,7 @@ Costs, prompts and knowledge capacity differ across methods.
 
 The results above describe **one completed learning trajectory per condition (R01)**.
 A [second independent repetition (R02)](results/feedback-replications.md) starts
-from empty skills with training seed 2. Its 100-case evaluations are complete;
+from empty skills with training seed 2. Its 100- and 250-case evaluations are complete;
 the remaining checkpoints are in progress and are not included in the tables above. Two inference seeds use the
 same 400 patients, not 800 independent patients or two learning replications.
 More training does not guarantee improvement. Reusing holdouts for multiple

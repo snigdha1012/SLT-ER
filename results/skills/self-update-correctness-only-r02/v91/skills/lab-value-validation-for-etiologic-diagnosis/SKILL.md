@@ -1,0 +1,10 @@
+---
+name: lab-value-validation-for-etiologic-diagnosis
+description: "When diagnosing inflammatory conditions, proactively validate elevated CBC values (WBC >10.0 K/uL, neutrophils >71%) using this skill even if not part of another rule. Confirm exact values and reference ranges to ensure elevation. Do not proceed without validation."
+---
+
+When making a diagnosis that relies on a specific abnormal laboratory value (e.g., hypertriglyceridemic pancreatitis, obstructive pancreatitis), first verify the reported value against the reference range provided in the lab result. For example, in a report stating 'Lipase: 38.0 IU/L (ref: 0.0-60.0)', the value is not above the upper limit (60.0). Therefore, do not diagnose pancreatitis or obstructive pancreatitis. Always use the exact reference range from the report. If the value is below or equal to the upper reference limit, the value is not elevated. Do not proceed with any diagnosis requiring elevation. This applies to all lab values used in diagnostic rules.
+
+**For inflammatory conditions such as appendicitis, proactively validate the presence of elevated white blood cell count (e.g., >10.0 K/uL) or neutrophil count (e.g., >71%) using this skill, even if not part of another diagnostic rule. This strengthens diagnostic confidence and ensures that abnormal lab findings are not overlooked. Use the exact value and range from the lab report to confirm elevation. If no values are available or not elevated, consider alternative etiologies.**
+
+Additionally, when preparing a clinical diagnosis in the absence of imaging (e.g., 'No further report available'), confirm that key laboratory tests (e.g., lipase, LFTs) are available. If any are missing (e.g., 'Not available or name not recognized'), explicitly request them again. Do not proceed with diagnosis until all required labs are confirmed. This prevents diagnosis based on incomplete data. Use this skill to ensure that a clinical diagnosis is only made when both clinical features and lab data are fully available.

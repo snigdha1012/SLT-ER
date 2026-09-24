@@ -312,6 +312,45 @@
     ]
   },
   {
+    "experiment": "self-update-gold-r02",
+    "replicate": 2,
+    "training_engine_seed": 2,
+    "training_cases": 250,
+    "created_after_case": 250,
+    "version": "v47",
+    "skills": 12,
+    "tree_sha256": "b98f675ded473edfd113e865c7a67852099ce6e5c05b89c180eb59618ad23113",
+    "snapshot": "self-update-gold-r02/v47",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "score-gold-trajectory",
+    "reflection_context_tokens": 65536,
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 346,
+        "accuracy": 0.865,
+        "statuses": {
+          "completed": 400
+        },
+        "manifest_sha256": "47ac21bdc065b10d763c5cf892cebc5eb6736a18410fef9e2428d156987660d7",
+        "audit_sha256": "133fd38d9edad1bfdef24627306bb129353e89b7d31af82169181a319c5a62b7"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 350,
+        "accuracy": 0.875,
+        "statuses": {
+          "completed": 400
+        },
+        "manifest_sha256": "870be7639d8c522acf7befee1cfbd399603b0dad6812baa5fc0b829778d39ff7",
+        "audit_sha256": "c8e831d453399396e4199d13ee64986898c0f7af7a63a1c6bc7ca6a0ca3a9653"
+      }
+    ]
+  },
+  {
     "experiment": "self-update-correctness-only-r02",
     "replicate": 2,
     "training_engine_seed": 2,
@@ -349,6 +388,48 @@
         },
         "manifest_sha256": "febd1d387c7cae359c8c7eb7b6b8d7d4540597cb338917b55d1b1bccdffe95ca",
         "audit_sha256": "2bb8154e60c1438ff4445c187fdb558d632227e64f9fa1a90ce5e5c3bbb18038"
+      }
+    ]
+  },
+  {
+    "experiment": "self-update-correctness-only-r02",
+    "replicate": 2,
+    "training_engine_seed": 2,
+    "training_cases": 250,
+    "created_after_case": 249,
+    "version": "v91",
+    "skills": 12,
+    "tree_sha256": "e9b48041e1184b82f6ee1db282e5a361d62bcc94325c8860fc42094887299489",
+    "snapshot": "self-update-correctness-only-r02/v91",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "score-only-trajectory",
+    "reflection_context_tokens": 65536,
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 330,
+        "accuracy": 0.825,
+        "statuses": {
+          "completed": 374,
+          "incomplete": 25,
+          "error": 1
+        },
+        "manifest_sha256": "554a5623c1b9338d42565df09f9cad7672d489e5b258ecd4f4c59c9493381345",
+        "audit_sha256": "c1e0835502eee7efc3529cd4c9a39fcb29bb94135df59494066737af15563412"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 343,
+        "accuracy": 0.8575,
+        "statuses": {
+          "completed": 388,
+          "incomplete": 12
+        },
+        "manifest_sha256": "218e6e55e215c7708a9e1ceca02731c4489fb5ba3e006505f442f33933af6092",
+        "audit_sha256": "108b4b57b0a892b80b3b745cb408cdd4e9b06f1666debd04db7e9179c0ef33ee"
       }
     ]
   }

@@ -7,8 +7,8 @@
 R01 is complete: two feedback conditions, 250 sequential training cases per
 condition, and two-seed evaluations at 50/100/150/250 cases. R02 was launched
 on 2026-09-23 from two independent empty libraries. It is a new learning
-trajectory per condition, not another evaluation of R01 skills. R02 results
-are pending; the main result tables currently show R01 only.
+trajectory per condition, not another evaluation of R01 skills. R02 evaluation
+is in progress; the main result tables currently show R01 only.
 
 ## R02 progress
 
@@ -20,20 +20,29 @@ Correctness-only training is also complete at 250 cases and passed learning and
 durable archive audits. It produced 91 updates, 148 validated no-change decisions
 and 11 rejected reflections, with 7,483.082 seconds of recorded case processing.
 The feedback-isolation check covered all 250 initial reflection messages and
-all successful case/history tool responses. Both arms have entered holdout evaluation. The first audited run, gold feedback
-at 100 training cases with inference seed 0, completed all 400 sessions and
-scored 360/400 (90.00%). Other evaluations remain pending.
+all successful case/history tool responses. Four of the 16 R02 holdout evaluations have passed artifact and durable-copy
+audits: both 100-case libraries, each with inference seeds 0 and 1. The GT
+library scored 360/400 and 356/400; the correctness-only library scored 315/400
+and 309/400. Failed or incomplete sessions count as incorrect in every 400-case
+denominator. GT seed 1 had one transport failure; correctness-only seeds 0/1
+had three/six step-budget failures. The remaining checkpoints are pending.
 
 | Feedback | Training cases | Saved library | Seed 0 | Seed 1 | Mean accuracy |
 | --- | ---: | --- | ---: | ---: | ---: |
 | Gold diagnosis | 50 | v12 | Pending | Pending | Pending |
-| Gold diagnosis | 100 | v21 | 90.00% (360/400) | Pending | Pending |
+| Gold diagnosis | 100 | [v21](skills/self-update-gold-r02/v21) | 90.00% | 89.00% | [89.500%](skills/self-update-gold-r02/v21) |
 | Gold diagnosis | 150 | v28 | Pending | Pending | Pending |
 | Gold diagnosis | 250 | v47 | Pending | Pending | Pending |
 | Correctness-only | 50 | v20 | Pending | Pending | Pending |
-| Correctness-only | 100 | v40 | Pending | Pending | Pending |
+| Correctness-only | 100 | [v40](skills/self-update-correctness-only-r02/v40) | 78.75% | 77.25% | [78.000%](skills/self-update-correctness-only-r02/v40) |
 | Correctness-only | 150 | v55 | Pending | Pending | Pending |
 | Correctness-only | 250 | v91 | Pending | Pending | Pending |
+
+At 100 cases, R01 means were 85.875% (GT) and 86.375% (correctness-only).
+The corresponding R02 differences are +3.625 and −8.375 percentage points.
+This is evidence of trajectory variation at this checkpoint, not yet a
+conclusion about the complete learning curves. See the evaluation deployment
+amendment below before treating the repetitions as deployment-identical.
 
 ## Run naming and provenance
 

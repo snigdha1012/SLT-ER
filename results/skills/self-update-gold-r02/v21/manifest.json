@@ -1,0 +1,17 @@
+{
+  "files": {
+    "assess-pancreatitis-mild-lipase/SKILL.md": "d8465dfeb347143638fce2dd418875483a0bec6395febcd0201e36bb3980ab02",
+    "assess-pancreatitis-with-gallstones/SKILL.md": "464f9bc674bc6dafd9901889831a9e90166654d5e696fd37f0b6f1932a6e0cf2",
+    "diagnose-appendicitis-abscess-ct/SKILL.md": "863bee22ef9cf3c150a72db9ae0ea341d54b6c19edb631d7d5ed97a52deb1234",
+    "diagnose-cholecystitis-with-stones/SKILL.md": "c4986c3783a07abde424e0ed088ba4d3a93cdc2124be2f9d4b9f71238b9c82b1",
+    "diagnose-cholecystitis-without-stones/SKILL.md": "8ec412bae89b5fb3cde0661ee224e26f3f0a22332d5ce2181de3f76f6471b2a0",
+    "diagnose-diverticulitis-ct/SKILL.md": "fe00bc6ff0417d8e18d7e79d378c33a36b2c44d9a0065fe57daec6262964c6bf",
+    "diagnose-duodenal-diverticulitis-ct/SKILL.md": "07b4cb4634c469e4836b8755aa618fd91cafbac741463573869d9a41951e7d3c",
+    "diagnose-early-appendicitis-ct/SKILL.md": "d03128dc7ba0ff0cee101b1c36e3a351549cb790abeca8bc06400a24c9cd03c3",
+    "diagnose-early-appendicitis-rlq-thickening/SKILL.md": "d7e3938a38dd8f7de11c58afaae13f877753eda90a85b6a9ad76483bf704e35d",
+    "diagnose-early-appendicitis-ultrasound/SKILL.md": "fed8a8b29c76520fa8962aef488fcb83cb1ba874424756270fab93b951461eb5",
+    "diagnose-pancreatitis-high-lipase/SKILL.md": "37c1b9f1b9f9fba199d2355819f87ddb6e58f1550b27b49660e40cd77a649636"
+  },
+  "schema_version": 1,
+  "tree_sha256": "cb1389cc39466ba9229be32579411c5a3dc2064ae1e97ab21d2eff935c4b4049"
+}

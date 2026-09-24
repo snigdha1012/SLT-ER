@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendicitis-early-ct-interpretation/SKILL.md": "c9bead6c8939d6b3aab16c2cc1567c2c0dabd0e5fe5c73ffb43782e8f416247f",
+    "cholestatic-liver-pattern-interpretation/SKILL.md": "57b5f58b3eeb271284351046117d6e8f6c276e37b4ce4db05917336ac875ab0f",
+    "clinical-diagnosis-when-imaging-unavailable/SKILL.md": "c9665bb80284e7b00b82acb1df601ee8a285aad868217c34a636fe28bbaa7112",
+    "fistula-diagnosis-integration/SKILL.md": "53460663a4296b4fb9e987e31e93a403fdc097f6c4fc37be38bcee810f1115c1",
+    "imaging-confirmation-for-pancreatitis/SKILL.md": "22aa9a71da5c26b54c4d22e9065a8eaebbadb9dab07760dc28dcbf25859f1720",
+    "imaging-finding-interpretation/SKILL.md": "003a7c3c25a2c7b648da7fee5f88549cfa060d2f1eadb7caef57fec9eb194587",
+    "imaging-first-rule/SKILL.md": "b7c10733643b93c7fd3616c2b287bcd15d7e78b0d7b7851bbf63b9c0ebc4a32b",
+    "imaging-interpretation-abscess/SKILL.md": "3d8a08f257e9746f8f62309a8b74e86eb7e2075cbc47018fab9dfef5e35174af",
+    "imaging-interpretation-integration-validation/SKILL.md": "50b0920d31a0582db7b7748ad52cb57ca3f93ae0ed90217d2dd2b10477825016",
+    "lab-value-validation-for-etiologic-diagnosis/SKILL.md": "cf43b4291ce35242347e44f59bbdcdff9f26692fdd21e302e2f04ecbb494aec6",
+    "lesion-characterization-first/SKILL.md": "97dd3eedb9c6dc224d08f503fc6e6ec1184386d10bbda9ab586dec3ae2aa12ad",
+    "obstructive-pancreatitis-first/SKILL.md": "ddecbaee6e66f9ef1fdc72ca10fee0aa5fc5abfbb9c32086d029c90c8834e283"
+  },
+  "schema_version": 1,
+  "tree_sha256": "da08ca93e664519decfec20a1f8d47a88d3b3a15f0f33b0bf8b7f16591fe2450"
+}

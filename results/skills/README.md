@@ -48,3 +48,15 @@ These are not snapshots from the historical run whose first 100 reflections used
 evaluation manifest hashes, audit hashes and scores for each self-update library.
 All eight self-update checkpoint libraries and their two-seed evaluations are
 complete. See [feedback results](../feedback.md) for the full learning curves.
+
+## Independent repetition R02
+
+These libraries start from empty skills with training engine seed 2; they are
+not continuations of R01. Each published library matches both audited inference
+seed evaluations. Version numbers are local to the named run. Other R02
+checkpoints are still pending; see [progress and protocol](../feedback-replications.md).
+
+| Feedback | Training cases | Library | Mean accuracy |
+| --- | ---: | --- | ---: |
+| Gold diagnosis | 100 | [v21](self-update-gold-r02/v21) | 89.500% |
+| Correctness-only | 100 | [v40](self-update-correctness-only-r02/v40) | 78.000% |

@@ -1,0 +1,6 @@
+---
+name: diagnose-duodenal-diverticulitis-ct
+description: "Use when a CT scan shows a fluid collection adjacent to the duodenum with air, peripheral enhancement, and a diverticulum arising from the duodenum. Prioritize duodenal diverticulitis with abscess formation over other diagnoses, especially when the appendix is normal and the patient has recurrent abdominal pain."
+---
+
+When a CT scan of the abdomen and pelvis reveals a fluid collection adjacent to the duodenum (particularly the second or third portion) containing air, showing peripheral enhancement suggestive of abscess formation, and a diverticulum is visualized arising from the duodenal wall, interpret these findings as indicative of duodenal diverticulitis with abscess. Assess for mass effect on adjacent structures such as the superior mesenteric vein, portal vein, or IVC, as this increases the likelihood of complications and the need for intervention. Even if the appendix appears normal, do not assume appendicitis; duodenal pathology may mimic appendiceal disease. Use this pattern to guide diagnosis when recurrent or persistent abdominal pain is present, especially with a history of prior imaging showing progressive collection. This is a high-risk condition requiring prompt antimicrobial therapy and possible image-guided drainage or surgical consultation.

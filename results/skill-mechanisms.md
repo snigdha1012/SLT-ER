@@ -5,10 +5,27 @@
 [Agent's update reasons](reflection-reasons.json) ·
 [Paired checkpoint changes](checkpoint-changes.json)
 
-**Updates can help one diagnostic pattern while damaging another.** The first
-learning run mainly shows changes in diagnostic decisions; the second also
-shows a late execution problem caused by costly skill use. Neither “all later
-skills are harmful” nor “the context is simply too small” explains both runs.
+## Executive summary
+
+- **Learning can forget useful guidance.** A full correctness-only library deletes
+  an appendix rule to make room; appendicitis then loses **48 correct answers**
+  across two seeds. The deletion is a concrete candidate, not yet an isolated
+  cause. [Case 154 and the later error](#a-full-library-trades-away-an-appendix-rule).
+- **Early skills can reinforce a mistaken diagnosis.** In learning run 2, an
+  answer marked incorrect becomes a new diagnostic rule; later safeguards
+  still fail on a traced patient in both seeds. The 50-case library is
+  **5.25 points below baseline**. [Creation, repair and error](#at-50-cases-an-early-diagnostic-preference-survives-attempted-repair).
+- **Some skills have measurable value.** Removing the GT lipase rule reduces
+  accuracy **91.25%→86.75%** in a fresh-control experiment.
+  [Intervention evidence](#gt-a-pancreatitis-priority-rule-becomes-more-explicit).
+- **Lower cost does not guarantee better diagnosis.** Removing three procedural
+  skills cuts input **40.2%** and failures **10→0**, but accuracy stays
+  **88.00%→87.75%**. [Execution versus accuracy](#late-correctness-only-updates-add-procedural-demandseven-after-correct-answers).
+
+- **The stronger updater can write clearer, more actionable skills.** Its tool-use
+  guide gives a bounded fallback procedure; the MoE comparison repeats a rigid
+  “first suggestion” rule in two documents. This is a design example, not an
+  isolated accuracy effect. [Rendered skill and comparison](#stronger-updater-example-a-clearer-tool-use-guide).
 
 ![GT and correctness-only feedback compared within each independent learning run.](../figures/feedback-repetitions.png)
 
@@ -24,6 +41,25 @@ Below, “correct answers across both seeds” counts 800 diagnosis attempts on
 **what the agent wrote when updating skills**, not verified clinical reasoning.
 The selected proposals, archive hashes and actual published edits are preserved
 in [reflection-reasons.json](reflection-reasons.json).
+
+## The library fills up; subsequent learning mostly changes existing content
+
+![Skill count, text size and published versions across both learning runs.](../figures/skill-mechanisms/growth.png)
+
+**Figure 2 — Library evolution.** Teal = GT; orange = correctness-only. **Solid = learning
+run 1; dashed = learning run 2.** Left: active skill count, capped at 12.
+Middle: total skill-file bytes, not tokens or prompt length. Right: cumulative
+published library versions, including additions, edits and removals; unchanged
+decisions do not increment the version.
+
+The correctness-only libraries first reach 12 skills at cases **45 and 49**;
+GT reaches that limit at **55 and 124**. At case 250, correctness-only has
+published **85 and 91** versions, versus GT's **67 and 47**. More revisions have
+not produced higher final accuracy. The count ceiling hides substantial
+replacement: learning run 1's correctness-only library stays at 12 skills at
+both 150 and 250, but **seven files are removed and seven added** between them.
+This is why the content changes below matter more than the number of files.
+[Source metrics](skill-mechanisms-data.json) · [Exact file changes](checkpoint-changes.json).
 
 ## 1. First learning run: GT rises; correctness-only loses diagnostic behavior
 
@@ -52,19 +88,13 @@ library scores **91.25%**; deleting only the lipase-priority document scores
 have one unfinished case. This supports a useful contribution from that document,
 though it does not assign the entire historical gain to one of the three edits.
 
-Improved accuracy does not make the reflection's reasoning sound. At training
-case 124, it writes that **147 IU/L is “>8× ULN (ULN = 60 IU/L)”**. In fact,
-147/60 = **2.45**. It then strengthens the priority instruction. The gold label
-can steer the agent toward a benchmark diagnosis while its explanation contains
-an arithmetic error. The rule is an experiment artifact, not a validated guideline.
-
 ### Correctness-only, 100→150: the pancreatitis rule becomes restrictive
 
 Accuracy falls **86.375%→81.500%**. Pancreatitis correct answers fall **172→133**;
 other diseases contribute zero net change. Of the earlier correct attempts,
 **76 become completed wrong answers and only two become unfinished**. This is
-primarily a diagnostic regression. Mean input consumption also falls from
-38,457 to 30,329 tokens, rather than growing toward the context limit.
+primarily a diagnostic regression. Cumulative input also falls from 38,457 to 30,329 tokens per attempt;
+that is total usage, not the length of an individual context.
 
 At training case **130 (v42→v43)**, after an incorrect pancreatitis answer, the agent writes:
 
@@ -82,37 +112,41 @@ causal attribution. The older rule also required elevated lipase, and this
 interval includes two additions, two removals and six edited files. We have not
 yet tested whether restoring the old rule recovers those lost patients.
 
-### Correctness-only, 150→250: useful guidance is removed to make room
+### A full library trades away an appendix rule
 
-Accuracy falls again, **81.500% (v48)→79.125% (v85)**. This time the loss is concentrated in
-**appendicitis: −48 correct answers**, partly offset by +29 across other diseases.
-There are 76 correct-to-completed-wrong transitions and four correct-to-unfinished
-transitions. Context failure again accounts for little of the regression.
+**Learning run 1, correctness-only, 150→250: 81.500% (v48)→79.125% (v85).**
+Appendicitis loses **48 correct answers**, while other diseases gain 29:
+a net loss of 19 across 800 attempts. Of the previously correct answers,
+76 become completed errors and four become unfinished. Unfinished execution
+explains little of this regression.
 
-At training case **154 (v48→v49)**, the library is full. The agent wants a new skill for
-distinguishing perforation from abscess and chooses to delete the appendix CT
-skill. Its stated justification is:
+At **training case 154 (v48→v49)**, the agent needs space for a new distinction
+between perforation with peritonitis and perforation with abscess. It deletes
+`interpret-negative-appendix-ct`, explaining:
 
 > “Its retention does not provide unique value beyond what is already available.”
 
-It treats the appendix guidance as redundant with other imaging rules.
-The published proposal actually deletes `interpret-negative-appendix-ct` and
-adds `differentiate-perforation-abscess`.
+The accepted proposal replaces that document with
+`differentiate-perforation-abscess`. The new lesson concerns a different
+decision; the agent's redundancy judgment discards the appendix-specific cue.
 
-In holdout position 170, both 100-case seeds answer appendicitis correctly;
-both 250-case seeds answer diverticulitis. The seed-0 traces receive the same CT
-findings: a dilated 12-mm appendix with surrounding stranding, without an
-organized collection. The earlier agent reads
-[the appendix rule](skills/self-update-correctness-only/v35/skills/interpret-negative-appendix-ct/SKILL.md);
-the later agent reads
-[a sigmoid-diverticulitis rule](skills/self-update-correctness-only/v85/skills/avoid-epiploic-sigmoid/SKILL.md)
-and answers sigmoid diverticulitis with abscess, despite the absent sigmoid
-findings in the returned CT.
+| Before / change / after | Inspectable evidence |
+| --- | --- |
+| **Before: v48, 12 skills** | The [appendix document](skills/self-update-correctness-only/v48/skills/interpret-negative-appendix-ct/SKILL.md) says: “Do not apply exclusion-based logic in such cases.” It directs the agent to prioritize positive appendix CT findings. |
+| **Change: case 154, v48→v49** | [Accepted proposal and justification](reflection-reasons.json): delete the appendix document; add the perforation-versus-abscess distinction. |
+| **Later: holdout position 170** | Both **100-case v35** seeds correctly answer appendicitis; both **250-case v85** seeds answer diverticulitis. The seed-0 traces receive the **same CT: a 12-mm appendix with surrounding stranding and no organized collection**. |
+| **Different guidance read** | Earlier: [appendix rule](skills/self-update-correctness-only/v35/skills/interpret-negative-appendix-ct/SKILL.md). Later: [sigmoid-diverticulitis rule](skills/self-update-correctness-only/v85/skills/avoid-epiploic-sigmoid/SKILL.md), followed by “sigmoid diverticulitis with abscess,” unsupported by those CT findings. [Trace excerpts](skill-mechanisms-examples.json). |
 
-**The candidate mechanism is loss of useful specialization under the capacity
-limit**, not just addition of a harmful skill. Seven files are removed and seven
-added over 150→250, so restoring the appendix rule is still needed to measure
-its individual contribution. That test has not been run.
+**The insight is selective forgetting under a capacity limit:** a locally
+reasonable addition can displace guidance used successfully on another patient.
+The paired case is **100 versus 250**, while the class-level loss is **150 versus
+250**; these are distinct comparisons. Seven removals, seven additions and two
+edits occur in the latter interval. Restoring only the appendix document is the
+unperformed test needed to attribute an effect to that deletion.
+
+The old document is not uniformly sound: it also overstates when perforation
+is confirmed. Its observed use in a correct primary diagnosis does not validate
+every instruction it contains.
 
 ## 2. Second learning run: early diagnostic bias, recovery, then execution losses
 
@@ -124,7 +158,7 @@ even fixing all eight unfinished attempts would reach only 76.500%.
 
 ![Disease-specific losses at the three below-baseline checkpoints.](../figures/skill-mechanisms/below-baseline.png)
 
-**Below-baseline comparison.** Each bar is the net change in correct answers
+**Figure 3 — Below-baseline comparison.** Each bar is the net change in correct answers
 versus **empty skills**, across both inference seeds on 400 patients. First-run
 250 loses mostly appendicitis; second-run 50 loses appendicitis and pancreatitis;
 second-run 100 loses pancreatitis and diverticulitis. Even the optimistic bound
@@ -156,17 +190,6 @@ not explain all 42 net lost correct answers at 50.
 At 100 cases, **v40 scores 78.000%**. Relative to empty skills it gains seven
 appendicitis and 19 cholecystitis answers, but loses 21 diverticulitis and 27
 pancreatitis answers. Thus the partial overall recovery still hides new losses.
-
-In holdout **position 166**, both baseline seeds correctly diagnose diverticulitis;
-both v40 seeds read
-[`appendicitis-early-ct-interpretation`](skills/self-update-correctness-only-r02/v40/skills/appendicitis-early-ct-interpretation/SKILL.md)
-and answer appendicitis. Its instruction says **“Do not delay diagnosis based on
-lack of definitive signs”**, but requires a fluid-filled 7–8 mm appendix and RLQ
-tenderness. The returned CT instead describes distal descending-colon wall
-thickening with adjacent fat stranding; it does not report that appendix finding.
-This is another concrete instance consistent with overapplying a diagnostic
-template ([paired evidence](below-baseline-examples.json)), not proof of the
-document's isolated effect.
 
 A separate rule helps explain the pancreatitis losses. It was created **after**
 the 50-case checkpoint, so cannot explain that earlier deficit.
@@ -201,11 +224,13 @@ lose 14 net. Pancreatitis **recall rises 41.58%→92.11%, while precision falls
 pancreatitis, versus eight earlier. It has become more willing to choose that
 diagnosis—recovering true positives and creating false positives.
 
-![Changes in accuracy by disease across both learning runs.](../figures/skill-mechanisms/classes.png)
+![Pancreatitis precision and recall across learning run 2 correctness-only checkpoints.](../figures/skill-mechanisms/precision-recall.png)
 
-**Figure 2.** Class-specific accuracy, averaged over two seeds. Each seed has
-178 appendicitis, 81 cholecystitis, 46 diverticulitis and 95 pancreatitis patients.
-This explains why an overall curve can rise while another disease gets worse.
+**Figure 4 — Recovery changes the preferred diagnosis.** Arrows follow
+50→100→150→250 training cases. The large 100→150 gain in pancreatitis recall
+comes with lower precision: the agent finds more true cases but also assigns
+pancreatitis to more patients with other diagnoses. These are different learned
+libraries, not a confidence-threshold sweep.
 
 ### Late correctness-only updates add procedural demands—even after correct answers
 
@@ -226,20 +251,8 @@ The goal is reliability; the resulting instructions demand more work. From
 reading of the same file grows **12.875%→56.625%**, and cumulative input grows
 **25,584→50,004 tokens**. Unfinished attempts grow **0→38 out of 800**.
 
-![Skill reading and execution cost across the learning curves.](../figures/skill-mechanisms/usage.png)
-
-**Figure 3.** **Teal = GT; orange = correctness-only. Solid/circles = learning
-run 1; dashed/squares = learning run 2.** Each point summarizes 800 attempts
-on the same 400 patients. “Per case” means per diagnosis attempt, including failures.
-
-- **Read at least one skill:** successfully receive a skill file's contents.
-- **Read the same skill repeatedly:** receive the same file at least twice
-  within one case; reading two different files once each does not count.
-- **Skill-file reads:** count every successful read, including repeats.
-- **Model turns:** model steps, each allowing multiple tool calls. **Total input
-  tokens** sum all calls, not one prompt's length.
-- **Invalid tool-name calls:** attempts containing an `UNKNOWN_TOOL` error,
-  such as calling a skill filename as a clinical tool.
+The [execution plots](#supporting-figures) show how reading, repeated reading
+and model turns change across all checkpoints.
 
 In a traced unfinished case, the agent repeatedly calls nonexistent tools,
 reads skills to recover, and requests imaging again after using the available
@@ -261,6 +274,12 @@ Scheduling and agent-visible paths may contribute. Therefore, use the fresh
 control for the deletion contrast; do not present deletion as a gain over 82.500%.
 Removing only the skill-use protocol also fails to improve accuracy (86.000%).
 
+![Fresh-control deletion experiments: accuracy, unfinished cases and input cost.](../figures/skill-mechanisms/probes.png)
+
+**Figure 5 — Deletion experiments.** Removing the GT lipase rule hurts accuracy; removing
+procedural rules reduces cost without improving accuracy. These are separate
+questions from whether an entire later library performs worse.
+
 ### GT also regresses when a competing diagnostic rule gains priority
 
 The GT curve declines **89.625%→87.000%** at 150→250, with no unfinished attempts
@@ -276,21 +295,73 @@ but the returned ultrasound does not describe an impacted neck stone. This is
 consistent with applying the new priority outside its stated condition.
 Other rules also change; the individual effect is not isolated.
 
-## What the curves teach us—and what remains untested
+## Stronger-updater example: a clearer tool-use guide
 
-| Observed pattern | Supported interpretation | Remaining attribution gap |
+Qwen3.8 creates [`clinical-tool-usage` at training case 1, v1](skill-history/qwen38-v1-clinical-tool-usage.md).
+It remains **byte-identical through v23 (the 100-case checkpoint)**.
+Its structure makes the intended behavior easy to follow: when to load it,
+which tool names to use, which alternative to try, and when to stop.
+
+| Design choice | Qwen3.8 + GT: `clinical-tool-usage` | MoE + correctness-only, learning run 2, v20 |
 | --- | --- | --- |
-| First GT curve improves | A more explicit diagnostic priority can help; deleting the lipase document lowers accuracy in a fresh-control test. | It is not the sole proven cause of the full historical gain. |
-| First correctness-only curve declines | Completed diagnoses are lost; candidate changes include a stricter gate and deletion of useful guidance to free capacity. | Restore the earlier pancreatitis rule and the removed appendix rule in separate tests. |
-| Second correctness-only curve starts low, then rises | Early losses are mostly diagnostic; later recovery changes which disease is favored, trading precision for recall. | Early template misapplication is traced, but its share of the total deficit is not isolated. |
-| Second correctness-only curve falls again | Procedural demands increase reading and unfinished cases; deletion reduces cost but does not improve overall accuracy. | Separate context allowance from document content and diagnostic tradeoffs. |
-| Second GT curve falls | GT can also strengthen a competing rule that is misapplied; every case still finishes. | Test the suspect priority rule rather than attributing the drop to context. |
+| Failed lab request | Check suggestions for a **plausible alternative**; try at most one. | Use the **first exact suggestion**, even if only partially matching. |
+| Stop condition | Three numbered steps: inspect → try once → stop and continue diagnosis. | The same stopping instruction is repeated throughout a paragraph. |
+| Organization | Separate sections for naming, fallback and efficiency; also recommends batching related labs. | [`lab-test-name-correction`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction/SKILL.md) and [`lab-test-name-correction-improvement`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction-improvement/SKILL.md) have **identical instruction bodies**, occupying two of 12 slots. |
 
-The common failure is **a locally plausible repair becoming a general instruction
-without checking what earlier behavior it displaces**. The quoted proposals show
-how that can happen: inferred labels, stronger “must” requirements, and deletion
-of supposedly redundant skills. This is a synthesis of the selected evidence,
-not proof that every update follows the same mechanism.
+**The useful difference is bounded, selective action and less duplication—not
+just prettier headings.** Both versions limit retries. They differ in how the
+alternative is chosen and how clearly the procedure is expressed. These examples
+use different feedback and training checkpoints, so they do not isolate updater
+ability. The same v23
+[lipase document](skills/qwen38-editor/v23/skills/elevated-lipase-abdominal-pain/SKILL.md)
+makes elevated lipase mandatory despite listing a “2 of 3” diagnostic rule.
+A clear tool guide can coexist with internally conflicting diagnostic guidance.
+
+<details>
+<summary>Read the complete Qwen3.8 tool-use skill, rendered as Markdown</summary>
+
+**Name:** `clinical-tool-usage`
+
+**Description:** Load when calling any clinical tool (physical exam, labs, imaging)
+to use correct naming and avoid wasted retries on unavailable tests.
+
+#### Clinical Tool Naming
+
+All clinical tools use the prefix `mcp__clinical__`. Always call them with the full name:
+- `mcp__clinical__physical_examination`
+- `mcp__clinical__laboratory_tests`
+- `mcp__clinical__imaging`
+
+Do not call them without the prefix (e.g., `physical_examination` will error).
+
+#### Lab Test Name Fallback Strategy
+
+When a requested lab test returns "Not available or name not recognized":
+1. Check the returned `catalog_suggestions` for a plausible alternative name.
+2. Try at most one alternative from the suggestions.
+3. If that also fails, stop retrying that test and proceed to the next diagnostic step (e.g., imaging). Do not loop through multiple suggestions.
+
+This avoids wasting steps on tests that may simply not be available in the current environment.
+
+#### General Efficiency
+
+- Batch related lab tests in a single `mcp__clinical__laboratory_tests` call (e.g., `["CBC", "CMP", "Lipase"]`).
+- If the clinical picture strongly suggests a specific diagnosis and imaging is available, do not delay imaging to exhaust unavailable lab tests.
+- CRP may not be available; rely on WBC count and clinical findings when it cannot be obtained.
+
+[Exact original file](skill-history/qwen38-v1-clinical-tool-usage.md) ·
+[Identical file in evaluated v23](skills/qwen38-editor/v23/skills/clinical-tool-usage/SKILL.md).
+Only heading levels are adjusted in this display; the instructions are unchanged.
+
+</details>
+
+## What remains to be tested
+
+The most direct unresolved test is **restoring the removed appendix rule in the
+250-case library**, alongside restoring the earlier pancreatitis rule in a
+separate condition. The current evidence motivates these interventions; the
+observational changes do not substitute for them. Likewise, fixing execution
+costs must be evaluated separately from preserving diagnostic accuracy.
 
 The analysis uses all 12 adjacent checkpoint comparisons and five deletion/control
 runs; quoted cases and justifications are selected examples. Two learning runs,
@@ -299,8 +370,61 @@ limit effect-size and generalization claims. The first run's 50/150 checkpoints
 were retrospective. All quoted clinical statements are model-generated and can
 be wrong, even when the diagnosis score improves.
 
+## Supporting figures
+
+<details>
+<summary>Disease-level accuracy and skill-use costs across all checkpoints</summary>
+
+![Changes in accuracy by disease across both learning runs.](../figures/skill-mechanisms/classes.png)
+
+**Figure 6 — Disease-level results.** Class-specific accuracy, averaged over two seeds. Each seed has
+178 appendicitis, 81 cholecystitis, 46 diverticulitis and 95 pancreatitis patients.
+This explains why an overall curve can rise while another disease gets worse.
+
+![Skill reading and execution cost across the learning curves.](../figures/skill-mechanisms/usage.png)
+
+**Figure 7 — Skill use and execution.** **Teal = GT; orange = correctness-only. Solid/circles = learning
+run 1; dashed/squares = learning run 2.** Each point summarizes 800 attempts
+on the same 400 patients. “Per case” means per diagnosis attempt, including failures.
+
+</details>
+
 <details>
 <summary>Evidence, definitions and reproduction</summary>
+
+### A correct score does not validate the update's explanation
+
+Improved accuracy does not make the reflection's reasoning sound. At training
+case 124, it writes that **147 IU/L is “>8× ULN (ULN = 60 IU/L)”**. In fact,
+147/60 = **2.45**. It then strengthens the priority instruction. The gold label
+can steer the agent toward a benchmark diagnosis while its explanation contains
+an arithmetic error. The rule is an experiment artifact, not a validated guideline.
+
+### An additional diagnostic-template error at 100 cases
+
+In holdout **position 166**, both baseline seeds correctly diagnose diverticulitis;
+both v40 seeds read
+[`appendicitis-early-ct-interpretation`](skills/self-update-correctness-only-r02/v40/skills/appendicitis-early-ct-interpretation/SKILL.md)
+and answer appendicitis. Its instruction says **“Do not delay diagnosis based on
+lack of definitive signs”**, but requires a fluid-filled 7–8 mm appendix and RLQ
+tenderness. The returned CT instead describes distal descending-colon wall
+thickening with adjacent fat stranding; it does not report that appendix finding.
+This is another concrete instance consistent with overapplying a diagnostic
+template ([paired evidence](below-baseline-examples.json)), not proof of the
+document's isolated effect.
+
+### Reading and execution metrics
+
+- **Read at least one skill:** successfully receive a skill file's contents.
+- **Read the same skill repeatedly:** receive the same file at least twice
+  within one case; reading two different files once each does not count.
+- **Skill-file reads:** count every successful read, including repeats.
+- **Model turns:** model steps, each allowing multiple tool calls. **Total input
+  tokens** sum all calls, not one prompt's length.
+- **Invalid tool-name calls:** attempts containing an `UNKNOWN_TOOL` error,
+  such as calling a skill filename as a clinical tool.
+
+### Sources
 
 - [All checkpoint metrics](skill-mechanisms-data.json) and
   [paired changes and file diffs](checkpoint-changes.json).
@@ -319,12 +443,6 @@ be wrong, even when the diagnosis score improves.
 - [Original evaluation provenance](feedback-replications.md),
   [runtime inspection](skill-mechanisms-runtime.json), and
   [predeclared follow-up experiments](three-a100-followup-protocol.md).
-
-![Fresh-control deletion experiments: accuracy, unfinished cases and input cost.](../figures/skill-mechanisms/probes.png)
-
-**Deletion experiments.** Removing the GT lipase rule hurts accuracy; removing
-procedural rules reduces cost without improving accuracy. These are separate
-questions from whether an entire later library performs worse.
 
 A successful read requires returned file content; descriptions are also visible
 before reading. Exposure does not establish faithful application. Unfinished

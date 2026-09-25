@@ -294,43 +294,32 @@ replacement pancreatitis rules are present. In holdout position 3, both seeds
 change from the incorrect “cholestatic liver disease” to an accepted pancreatitis
 diagnosis after reading the newer rules.
 
-**The agent becomes much more willing to answer “pancreatitis.”** From 100 to
-150 training cases, it correctly identifies **79→175 of the 190 pancreatitis
-attempts**, but incorrectly calls **8→54 other-disease attempts** pancreatitis.
-Finding 96 additional true cases therefore also creates 46 false alarms.
-Across all four diseases, correct answers rise by 82; other diagnoses lose 14 net.
+**Better pancreatitis accuracy comes with more errors on other diseases.**
+The following results are from **learning run 2, correctness-only**; links open
+the exact evaluated libraries.
 
-![How pancreatitis recall and precision change across learned libraries.](../figures/skill-mechanisms/precision-recall.png)
+| Training cases | Pancreatitis accuracy (correct / actual cases) | Other diseases misdiagnosed as pancreatitis (count) | Overall accuracy across all four diseases |
+| ---: | ---: | ---: | ---: |
+| 50 | 87/190 = 45.79% | 1 | [75.500%](skills/self-update-correctness-only-r02/v20) |
+| 100 | 79/190 = 41.58% | 8 | [78.000%](skills/self-update-correctness-only-r02/v40) |
+| 150 | 175/190 = 92.11% | 54 | [88.250%](skills/self-update-correctness-only-r02/v55) |
+| 250 | 131/190 = 68.95% | 8 | [84.125%](skills/self-update-correctness-only-r02/v91) |
 
-**Figure 4 — How to read this plot.** Each point is one learned library from
-learning run 2, correctness-only, evaluated with two seeds on the same 400
-patients. Arrows show training order **50→100→150→250**.
+*Counts combine two inference seeds on the same 400 patients: 800 attempts,
+including 190 on actual pancreatitis patients and 610 on other diseases.
+Unfinished attempts remain incorrect in the accuracy denominators.*
 
-- **Horizontal axis — recall:** of the 190 attempts on actual pancreatitis
-  patients, what fraction correctly identifies pancreatitis? **Right means
-  fewer missed cases.** Unfinished attempts also count as not correctly identified.
-- **Vertical axis — precision:** of all answers naming pancreatitis, what
-  fraction is correct? **Up means fewer false alarms as a share of those answers.**
-  Here, false alarms are patients with another gold diagnosis labeled pancreatitis.
-- **Upper right is desirable**, but the libraries do not move steadily there.
+**100→150: pancreatitis gains 96 correct answers, while misdiagnoses of other
+diseases as pancreatitis increase by 46.** Overall correct answers still rise
+by 82 (78.000%→88.250%), so gains exceed losses. The other three diseases lose
+**14 correct answers net**, not 46: some of their other errors are corrected
+at the same time. The improvement is therefore not shared across all diseases.
 
-| Library after training cases | Actual pancreatitis correctly identified | Other diseases mislabeled as pancreatitis | Recall: found / 190 actual attempts | Precision: correct / all pancreatitis answers |
-| ---: | ---: | ---: | ---: | ---: |
-| 50 | 87 | 1 | 45.79% | 87/88 = 98.86% |
-| 100 | 79 | 8 | 41.58% | 79/87 = 90.80% |
-| 150 | 175 | 54 | 92.11% | 175/229 = 76.42% |
-| 250 | 131 | 8 | 68.95% | 131/139 = 94.24% |
-
-**The key move is 100→150: right and down.** The agent finds 96 more true
-pancreatitis attempts but makes 46 more false alarms. At 250 it moves left and
-up: fewer false alarms, but more missed true cases. Thus, the high precision at
-50 does not mean that library is best—it misses 103 of 190 true attempts.
-**The pancreatitis class accuracy reported elsewhere is exactly recall here:**
-correct pancreatitis answers divided by attempts on gold-labeled pancreatitis
-patients. Precision instead divides by all answers naming pancreatitis,
-including false positives from other diseases. Overall four-disease accuracy
-counts correct diagnoses across all four gold classes.
-It compares different learned libraries; it is not a confidence-threshold sweep.
+At 250, misdiagnoses as pancreatitis fall back to eight, but correct pancreatitis
+answers also fall to 131 and overall accuracy drops to 84.125%. The changing
+skills alter which diagnosis the agent favors; a more restrictive rule can
+reduce one kind of error while increasing another.
+[Source counts](skill-mechanisms-data.json).
 
 ### Late correctness-only updates add procedural demands—even after correct answers
 
@@ -376,7 +365,7 @@ Removing only the skill-use protocol also fails to improve accuracy (86.000%).
 
 ![Fresh-control deletion experiments: accuracy, unfinished cases and input cost.](../figures/skill-mechanisms/probes.png)
 
-**Figure 5 — Deletion experiments.** Removing the GT lipase rule hurts accuracy; removing
+**Figure 4 — Deletion experiments.** Removing the GT lipase rule hurts accuracy; removing
 procedural rules reduces cost without improving accuracy. These are separate
 questions from whether an entire later library performs worse.
 
@@ -417,13 +406,13 @@ be wrong, even when the diagnosis score improves.
 
 ![Changes in accuracy by disease across both learning runs.](../figures/skill-mechanisms/classes.png)
 
-**Figure 6 — Disease-level results.** Class-specific accuracy, averaged over two seeds. Each seed has
+**Figure 5 — Disease-level results.** Class-specific accuracy, averaged over two seeds. Each seed has
 178 appendicitis, 81 cholecystitis, 46 diverticulitis and 95 pancreatitis patients.
 This explains why an overall curve can rise while another disease gets worse.
 
 ![Skill reading and execution cost across the learning curves.](../figures/skill-mechanisms/usage.png)
 
-**Figure 7 — Skill use and execution.** **Teal = GT; orange = correctness-only. Solid/circles = learning
+**Figure 6 — Skill use and execution.** **Teal = GT; orange = correctness-only. Solid/circles = learning
 run 1; dashed/squares = learning run 2.** Each point summarizes 800 attempts
 on the same 400 patients. “Per case” means per diagnosis attempt, including failures.
 

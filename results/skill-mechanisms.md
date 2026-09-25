@@ -31,21 +31,13 @@
 
 ## Stronger-updater example: a clearer tool-use guide
 
-Qwen3.8-27B-FP8 creates [`clinical-tool-usage` at training case 1, v1](skill-history/qwen38-v1-clinical-tool-usage.md).
-It remains **byte-identical through v23 (the 100-case checkpoint)**.
-Its structure makes the intended behavior easy to follow: when to load it,
-which tool names to use, which alternative to try, and when to stop.
-
-| Design choice | Qwen3.8-27B-FP8 + GT: `clinical-tool-usage` | Qwen3-30B-A3B-Instruct-2507-FP8 + correctness-only, learning run 2, v20 |
-| --- | --- | --- |
-| Failed lab request | Check suggestions for a **plausible alternative**; try at most one. | Use the **first exact suggestion**, even if only partially matching. |
-| Stop condition | Three numbered steps: inspect → try once → stop and continue diagnosis. | The same stopping instruction is repeated throughout a paragraph. |
-| Organization | Separate sections for naming, fallback and efficiency; also recommends batching related labs. | [`lab-test-name-correction`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction/SKILL.md) and [`lab-test-name-correction-improvement`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction-improvement/SKILL.md) have **identical instruction bodies**, occupying two of 12 slots. |
-
-Both guides limit retries. The differences are how an alternative is selected,
-how the steps are organized, and whether the library duplicates the rule.
-**This comparison uses different feedback and training checkpoints; it
-illustrates the documents, not a controlled test of updater ability.**
+The two original skills below address failed clinical-tool requests.
+**Qwen3.8-27B-FP8 separates naming, retries and stopping into clear sections;
+Qwen3-30B-A3B-Instruct-2507-FP8 repeats its fallback rule in a paragraph.**
+Both limit retries, but the former asks for a plausible alternative while the
+latter requires the first suggestion. These are examples of instruction design;
+their different feedback and training checkpoints prevent an isolated comparison
+of updater ability.
 
 ### Qwen3.8-27B-FP8: complete original skill
 
@@ -82,6 +74,7 @@ illustrates the documents, not a controlled test of updater ability.**
 
 [Exact original file](skill-history/qwen38-v1-clinical-tool-usage.md) ·
 [Identical file in evaluated v23](skills/qwen38-editor/v23/skills/clinical-tool-usage/SKILL.md).
+Created at training case 1; unchanged through the 100-case checkpoint.
 Quoted blocks contain original skill text; headings and spacing are adjusted for display.
 
 
@@ -96,9 +89,24 @@ Quoted blocks contain original skill text; headings and spacing are adjusted for
 
 The companion
 [`lab-test-name-correction-improvement`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction-improvement/SKILL.md)
-has the same instruction body. Both documents remain separately available to the
-agent in v20. The comparison above concerns this selected pair of guides, not
-all skills from either model.
+has the same instruction body, so this library stores the rule twice.
+
+**The structural difference also appears beyond this example.** At 100 training
+cases, comparing libraries that all received **GT feedback**:
+
+| Skill updater and library | Skills | With Markdown headings | With numbered lists |
+| --- | ---: | ---: | ---: |
+| [Qwen3.8-27B-FP8, v23](skills/qwen38-editor/v23) | 7 | 7 | 6 |
+| [Qwen3-30B-A3B-Instruct-2507-FP8, learning run 1, v35](skills/self-update-gold/v35) | 12 | 0 | 0 |
+| [Qwen3-30B-A3B-Instruct-2507-FP8, learning run 2, v21](skills/self-update-gold-r02/v21) | 11 | 0 | 0 |
+
+For example, Qwen3.8's
+[`post-surgical-abdominal-pain`](skills/qwen38-editor/v23/skills/post-surgical-abdominal-pain/SKILL.md)
+organizes its guidance into three decision steps and a common-error example;
+[`rlq-pain-differential`](skills/qwen38-editor/v23/skills/rlq-pain-differential/SKILL.md)
+separates imaging findings, unavailable-imaging cases and a differential table.
+These are observable organization differences, not scores of clinical quality
+or evidence that formatting caused the accuracy difference.
 
 Clear writing does not establish that every generated rule is sound. The same
 Qwen3.8 v23 [lipase document](skills/qwen38-editor/v23/skills/elevated-lipase-abdominal-pain/SKILL.md)

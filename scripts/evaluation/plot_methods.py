@@ -34,10 +34,14 @@ def main():
             points.append((r["training_cases"], [100 * e["correct"] / e["cases"] for e in evaluations]))
         assert [x for x, _ in points] == [50, 100, 150, 250]
         series.append((label, color, marker, linestyle, points))
-    # Published counts, not estimates. The 250-case editor result has only seed 0.
+    # Published counts; every point has both inference seeds.
+    qwen = json.loads((ROOT / "results/qwen38-feedback.json").read_text())
     series.extend([
         ("Qwen3.8-27B update · gold diagnosis", "#7755A3", "D", "-",
-         [(100, [357 / 4, 365 / 4]), (250, [354 / 4])]),
+         [(100, [357 / 4, 365 / 4]), (250, [354 / 4, qwen["gold_250_seed1"]["correct"] / 4])]),
+        ("Qwen3.8-27B update · correctness only", "#9B6528", "v", "-",
+         [(r["training_cases"], [e["correct"] / 4 for e in r["evaluations"]])
+          for r in qwen["checkpoints"]]),
         ("Case retrieval · gold diagnosis", "#2875BA", "^", "-",
          [(100, [364 / 4, 364 / 4]), (200, [363 / 4, 363 / 4])]),
     ])
@@ -63,11 +67,6 @@ def main():
             ax.scatter(x, y, marker=marker, s=68, edgecolor=color,
                        facecolor=color if len(scores) == 2 else "white", linewidth=1.8, zorder=4)
         ax.plot([], [], color=color, marker=marker, linestyle=linestyle, label=label, linewidth=2)
-        x, scores = points[-1]
-        suffix = " (seed 0 only)" if len(scores) == 1 else ""
-        ax.annotate(f"{means[-1]:.3f}%{suffix}", (x, means[-1]),
-                    xytext=(-5, -22 if label.startswith("Case retrieval") else 10), textcoords="offset points", ha="right",
-                    fontsize=10, color=color, weight="bold")
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.08, .855),
                ncol=2, frameon=False, fontsize=10.5, handlelength=3.5)
     ax.set(xlim=(30, 275), ylim=(73.5, 94), xticks=[50, 100, 150, 200, 250],
@@ -77,8 +76,8 @@ def main():
     ax.spines[["left", "bottom"]].set_color("#CBD3DA")
     ax.tick_params(length=0, pad=8)
     fig.text(.09, .13, "Self-update: solid + circles = learning run 1; dashed + squares = learning run 2.", fontsize=10, color="#52616D")
-    fig.text(.09, .095, "Filled markers: two-inference-seed means. Open diamond + dotted segment: Qwen3.8 seed 0 only at 250.", fontsize=10, color="#52616D")
-    fig.text(.09, .06, "Two self-update trajectories per feedback condition; one for each other method. Costs and capacities differ.", fontsize=10, color="#52616D")
+    fig.text(.09, .095, "All markers: two-inference-seed means. Qwen3.8: purple diamonds = GT; brown triangles = correctness only.", fontsize=10, color="#52616D")
+    fig.text(.09, .06, "Two self-update trajectories per feedback condition; one completed per stronger-updater condition. Costs differ.", fontsize=10, color="#52616D")
     fig.text(.09, .025, "Lines connect measured endpoints. Learning run 1's 50/150-case checks were retrospective.", fontsize=10, color="#52616D")
     for extension in ("png", "svg"):
         path = ROOT / f"figures/method-learning-curves.{extension}"

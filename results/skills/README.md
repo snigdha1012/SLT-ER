@@ -13,7 +13,7 @@ agent traces are not included.
 | Evaluated after training cases | Library | Created after case | Skills | Seed 0 | Seed 1 | Mean |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
 | 100 | [v23](qwen38-editor/v23) | 98 | 7 | 89.25% | 91.25% | 90.250% |
-| 250 | [v58](qwen38-editor/v58) | 243 | 7 | 88.50% | Pending | Pending |
+| 250 | [v58](qwen38-editor/v58) | 243 | 7 | 88.50% | 85.00% | 86.750% |
 
 Each version folder contains `manifest.json` and the `skills/` directory. The
 [checkpoint map](checkpoints.json) records the experiment, models, training cutoff
@@ -23,9 +23,21 @@ frozen case-250 seed-0 evaluation snapshot. The v23 transfer matches the recorde
 case-100 checkpoint hash; its two evaluation scores are the previously published
 results from the originating machine. See [experiment provenance](../stronger-editor.md).
 
+## Qwen3.8 correctness-only updates: Learning run 1
+
+| Evaluated after training cases | Library | Created after case | Skills | Mean accuracy |
+| ---: | --- | ---: | ---: | ---: |
+| 50 | [v18](qwen38-editor-correctness-only/v18) | 43 | 1 | 87.000% |
+| 100 | [v19](qwen38-editor-correctness-only/v19) | 55 | 1 | 87.500% |
+| 150 | [v20](qwen38-editor-correctness-only/v20) | 142 | 2 | 87.750% |
+| 250 | [v26](qwen38-editor-correctness-only/v26) | 226 | 2 | 87.125% |
+
+All four snapshots match both audited frozen evaluation libraries. See
+[per-seed results and verification](../qwen38-feedback.md).
+
 <a id="self-updated-skills"></a>
 
-## Self-updated skills: R01
+## Self-updated skills: Learning run 1
 
 These snapshots come from the matched MoE feedback experiments, with 64K
 reflection context from the first training case. Each snapshot matches both
@@ -51,10 +63,10 @@ evaluation manifest hashes, audit hashes and scores for each self-update library
 All eight self-update checkpoint libraries and their two-seed evaluations are
 complete. See [feedback results](../feedback.md) for the full learning curves.
 
-## Independent repetition R02
+## Self-updated skills: Learning run 2
 
 All eight libraries and their two-seed evaluations are complete. These runs
-started empty with training engine seed 2; they are not continuations of R01.
+started empty with training engine seed 2; they are not continuations of Learning run 1.
 Every snapshot matches both audited evaluation manifests. Version numbers are
 local to each run. See [results, protocol and deployment](../feedback-replications.md).
 

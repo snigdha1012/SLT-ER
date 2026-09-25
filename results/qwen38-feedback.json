@@ -1,0 +1,427 @@
+{
+  "training_name": "qwen38-correctness-only-r01-trainseed1-ctx64k",
+  "training_cases": 250,
+  "training_seed": 1,
+  "accepted_updates": 26,
+  "unchanged_updates": 153,
+  "rejected_updates": 71,
+  "case_processing_seconds": 31816.281,
+  "training_audit_sha256": "f5f303d2025b58148c7e7dcd685516c6d6aefb299fad547612327213608b731b",
+  "restore_verification": {
+    "verified_unix": 1790304821.4035065,
+    "training_cases": 250,
+    "archives": 277,
+    "audited_files": 11581,
+    "audit_sha256": "f5f303d2025b58148c7e7dcd685516c6d6aefb299fad547612327213608b731b",
+    "method": "Full extraction under a fresh root, recorded-root audit, and equality of all audited artifact hashes."
+  },
+  "no_gold_audit": {
+    "training_cases": 250,
+    "initial_messages": 250,
+    "read_case_results": 1588,
+    "history_results": 1
+  },
+  "checkpoints": [
+    {
+      "experiment": "qwen38-editor-correctness-only",
+      "training_cases": 50,
+      "created_after_case": 43,
+      "version": "v18",
+      "skills": 1,
+      "tree_sha256": "e4819c4e6542ba809befa19957c6b599fd9fa347d53d8c8cf7f659bcd2d50d0e",
+      "snapshot": "qwen38-editor-correctness-only/v18",
+      "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+      "skill_update_model": "Qwen/Qwen3.8-27B-FP8",
+      "feedback": "score-only-trajectory",
+      "evaluations": [
+        {
+          "name": "qwen38-correctness-only-r01-trainseed1-ctx64k-after0050-seed0",
+          "cases": 400,
+          "correct": 350,
+          "accuracy": 0.875,
+          "statuses": {
+            "completed": 396,
+            "incomplete": 4
+          },
+          "by_class": {
+            "appendicitis": {
+              "n": 178,
+              "correct": 171,
+              "accuracy": 0.9606741573033708
+            },
+            "cholecystitis": {
+              "n": 81,
+              "correct": 75,
+              "accuracy": 0.9259259259259259
+            },
+            "diverticulitis": {
+              "n": 46,
+              "correct": 41,
+              "accuracy": 0.8913043478260869
+            },
+            "pancreatitis": {
+              "n": 95,
+              "correct": 63,
+              "accuracy": 0.6631578947368421
+            }
+          },
+          "manifest_sha256": "8e54fdbc99011337e523b09ed96cf1f23f91ef3152c8fb3de4befbbf79bf2d6c",
+          "audit_sha256": "ddbabe052639a48088a5b002eadd2c5f68cc3dbb9016361923414dfd9b1bb8e1",
+          "audited_files": 2000,
+          "patient_overlap": 0,
+          "skill_changes": 0,
+          "seed": 0
+        },
+        {
+          "name": "qwen38-correctness-only-r01-trainseed1-ctx64k-after0050-seed1",
+          "cases": 400,
+          "correct": 346,
+          "accuracy": 0.865,
+          "statuses": {
+            "completed": 396,
+            "incomplete": 4
+          },
+          "by_class": {
+            "appendicitis": {
+              "n": 178,
+              "correct": 171,
+              "accuracy": 0.9606741573033708
+            },
+            "cholecystitis": {
+              "n": 81,
+              "correct": 75,
+              "accuracy": 0.9259259259259259
+            },
+            "diverticulitis": {
+              "n": 46,
+              "correct": 40,
+              "accuracy": 0.8695652173913043
+            },
+            "pancreatitis": {
+              "n": 95,
+              "correct": 60,
+              "accuracy": 0.631578947368421
+            }
+          },
+          "manifest_sha256": "889ad0e6775336c3b422890f3a50a5f36ef1c2053508bf79b449cda8888926b6",
+          "audit_sha256": "df666a0963d4586c9c1d85cfc7c687d6e6f8424c0a7779e9a3f0421b284421df",
+          "audited_files": 2000,
+          "patient_overlap": 0,
+          "skill_changes": 0,
+          "seed": 1
+        }
+      ]
+    },
+    {
+      "experiment": "qwen38-editor-correctness-only",
+      "training_cases": 100,
+      "created_after_case": 55,
+      "version": "v19",
+      "skills": 1,
+      "tree_sha256": "7333e09512ca62da174dc717477d962a5969438517fbf0b83370f31c769c57b9",
+      "snapshot": "qwen38-editor-correctness-only/v19",
+      "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+      "skill_update_model": "Qwen/Qwen3.8-27B-FP8",
+      "feedback": "score-only-trajectory",
+      "evaluations": [
+        {
+          "name": "qwen38-correctness-only-r01-trainseed1-ctx64k-after0100-seed0",
+          "cases": 400,
+          "correct": 351,
+          "accuracy": 0.8775,
+          "statuses": {
+            "completed": 398,
+            "incomplete": 2
+          },
+          "by_class": {
+            "appendicitis": {
+              "n": 178,
+              "correct": 169,
+              "accuracy": 0.949438202247191
+            },
+            "cholecystitis": {
+              "n": 81,
+              "correct": 76,
+              "accuracy": 0.9382716049382716
+            },
+            "diverticulitis": {
+              "n": 46,
+              "correct": 41,
+              "accuracy": 0.8913043478260869
+            },
+            "pancreatitis": {
+              "n": 95,
+              "correct": 65,
+              "accuracy": 0.6842105263157895
+            }
+          },
+          "manifest_sha256": "9aceb370f1edae37726014a7e9f59ec97441d0e790e07140af9c4b71990ce42d",
+          "audit_sha256": "0056d9396d4f65d905549a2b4f0e0b081053487dd83e2c1d67a268ac5f4eba11",
+          "audited_files": 2000,
+          "patient_overlap": 0,
+          "skill_changes": 0,
+          "seed": 0
+        },
+        {
+          "name": "qwen38-correctness-only-r01-trainseed1-ctx64k-after0100-seed1",
+          "cases": 400,
+          "correct": 349,
+          "accuracy": 0.8725,
+          "statuses": {
+            "completed": 392,
+            "incomplete": 8
+          },
+          "by_class": {
+            "appendicitis": {
+              "n": 178,
+              "correct": 167,
+              "accuracy": 0.9382022471910112
+            },
+            "cholecystitis": {
+              "n": 81,
+              "correct": 77,
+              "accuracy": 0.9506172839506173
+            },
+            "diverticulitis": {
+              "n": 46,
+              "correct": 41,
+              "accuracy": 0.8913043478260869
+            },
+            "pancreatitis": {
+              "n": 95,
+              "correct": 64,
+              "accuracy": 0.6736842105263158
+            }
+          },
+          "manifest_sha256": "a67ac7c295e39d95fd684cbc9b043fa7aaae05240cb9e7767b1be0e14c5aed73",
+          "audit_sha256": "8199ac9e2da65bda2baed9c7cfeeef32a3d83a688c822b24adc915c76716bbe4",
+          "audited_files": 2000,
+          "patient_overlap": 0,
+          "skill_changes": 0,
+          "seed": 1
+        }
+      ]
+    },
+    {
+      "experiment": "qwen38-editor-correctness-only",
+      "training_cases": 150,
+      "created_after_case": 142,
+      "version": "v20",
+      "skills": 2,
+      "tree_sha256": "8352b8e99c5f283cc9824ff6177dd18f88d9ffb159cfe3295023d511aec4c36a",
+      "snapshot": "qwen38-editor-correctness-only/v20",
+      "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+      "skill_update_model": "Qwen/Qwen3.8-27B-FP8",
+      "feedback": "score-only-trajectory",
+      "evaluations": [
+        {
+          "name": "qwen38-correctness-only-r01-trainseed1-ctx64k-after0150-seed0",
+          "cases": 400,
+          "correct": 352,
+          "accuracy": 0.88,
+          "statuses": {
+            "completed": 400
+          },
+          "by_class": {
+            "appendicitis": {
+              "n": 178,
+              "correct": 171,
+              "accuracy": 0.9606741573033708
+            },
+            "cholecystitis": {
+              "n": 81,
+              "correct": 77,
+              "accuracy": 0.9506172839506173
+            },
+            "diverticulitis": {
+              "n": 46,
+              "correct": 42,
+              "accuracy": 0.9130434782608695
+            },
+            "pancreatitis": {
+              "n": 95,
+              "correct": 62,
+              "accuracy": 0.6526315789473685
+            }
+          },
+          "manifest_sha256": "dd02a8faf97b21a8ef4607f2d9efa3d6f72c1d1b1bd75f2beb60d3788cee8e17",
+          "audit_sha256": "24156584cd25ca2a7f4bdd5e4ced05ad3a56e6bee502d3943396fdd26e4046aa",
+          "audited_files": 2000,
+          "patient_overlap": 0,
+          "skill_changes": 0,
+          "seed": 0
+        },
+        {
+          "name": "qwen38-correctness-only-r01-trainseed1-ctx64k-after0150-seed1",
+          "cases": 400,
+          "correct": 350,
+          "accuracy": 0.875,
+          "statuses": {
+            "completed": 400
+          },
+          "by_class": {
+            "appendicitis": {
+              "n": 178,
+              "correct": 170,
+              "accuracy": 0.9550561797752809
+            },
+            "cholecystitis": {
+              "n": 81,
+              "correct": 78,
+              "accuracy": 0.9629629629629629
+            },
+            "diverticulitis": {
+              "n": 46,
+              "correct": 42,
+              "accuracy": 0.9130434782608695
+            },
+            "pancreatitis": {
+              "n": 95,
+              "correct": 60,
+              "accuracy": 0.631578947368421
+            }
+          },
+          "manifest_sha256": "c72b99ecad8402146477d4bae5c655088ddbdbb6b42469c6d2eaefc16e78522d",
+          "audit_sha256": "6b4dadf78a2202085e039f96cf8df9a6e670be5fb7f946833331944f431d250a",
+          "audited_files": 2000,
+          "patient_overlap": 0,
+          "skill_changes": 0,
+          "seed": 1
+        }
+      ]
+    },
+    {
+      "experiment": "qwen38-editor-correctness-only",
+      "training_cases": 250,
+      "created_after_case": 226,
+      "version": "v26",
+      "skills": 2,
+      "tree_sha256": "d6759de71fc84e5bc49d89d46264cc8d7f020a2a003f852e8051eb514ead1b71",
+      "snapshot": "qwen38-editor-correctness-only/v26",
+      "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+      "skill_update_model": "Qwen/Qwen3.8-27B-FP8",
+      "feedback": "score-only-trajectory",
+      "evaluations": [
+        {
+          "name": "qwen38-correctness-only-r01-trainseed1-ctx64k-after0250-seed0",
+          "cases": 400,
+          "correct": 347,
+          "accuracy": 0.8675,
+          "statuses": {
+            "completed": 400
+          },
+          "by_class": {
+            "appendicitis": {
+              "n": 178,
+              "correct": 169,
+              "accuracy": 0.949438202247191
+            },
+            "cholecystitis": {
+              "n": 81,
+              "correct": 77,
+              "accuracy": 0.9506172839506173
+            },
+            "diverticulitis": {
+              "n": 46,
+              "correct": 42,
+              "accuracy": 0.9130434782608695
+            },
+            "pancreatitis": {
+              "n": 95,
+              "correct": 59,
+              "accuracy": 0.6210526315789474
+            }
+          },
+          "manifest_sha256": "421edc02605e0ece84438965af1b37a0d44f226d1c794ca25617dac112bbb917",
+          "audit_sha256": "10357a72a0e97065e09ad8e47085421111a41bbac8cdc83062d92566fa3455a6",
+          "audited_files": 2000,
+          "patient_overlap": 0,
+          "skill_changes": 0,
+          "seed": 0
+        },
+        {
+          "name": "qwen38-correctness-only-r01-trainseed1-ctx64k-after0250-seed1",
+          "cases": 400,
+          "correct": 350,
+          "accuracy": 0.875,
+          "statuses": {
+            "completed": 400
+          },
+          "by_class": {
+            "appendicitis": {
+              "n": 178,
+              "correct": 169,
+              "accuracy": 0.949438202247191
+            },
+            "cholecystitis": {
+              "n": 81,
+              "correct": 77,
+              "accuracy": 0.9506172839506173
+            },
+            "diverticulitis": {
+              "n": 46,
+              "correct": 41,
+              "accuracy": 0.8913043478260869
+            },
+            "pancreatitis": {
+              "n": 95,
+              "correct": 63,
+              "accuracy": 0.6631578947368421
+            }
+          },
+          "manifest_sha256": "1b9810ffdbcf7ae26736d365e662554721ba8905bfc8eb86f253c422d14781b7",
+          "audit_sha256": "c71af53140ce351a2d7cb3cfdc4cc2b55bf5131aec4a5cf87d546ad9db0ddc7f",
+          "audited_files": 2000,
+          "patient_overlap": 0,
+          "skill_changes": 0,
+          "seed": 1
+        }
+      ]
+    }
+  ],
+  "gold_250_seed1": {
+    "name": "qwen38-gold-r01-after0250-seed1",
+    "cases": 400,
+    "correct": 340,
+    "accuracy": 0.85,
+    "statuses": {
+      "completed": 396,
+      "error": 1,
+      "incomplete": 3
+    },
+    "by_class": {
+      "appendicitis": {
+        "n": 178,
+        "correct": 171,
+        "accuracy": 0.9606741573033708
+      },
+      "cholecystitis": {
+        "n": 81,
+        "correct": 78,
+        "accuracy": 0.9629629629629629
+      },
+      "diverticulitis": {
+        "n": 46,
+        "correct": 39,
+        "accuracy": 0.8478260869565217
+      },
+      "pancreatitis": {
+        "n": 95,
+        "correct": 52,
+        "accuracy": 0.5473684210526316
+      }
+    },
+    "manifest_sha256": "109116fb570fb1cdedf541143037bd5661673e59b52298bb6503a1c5ead991ac",
+    "audit_sha256": "77f111a3792f50d3ea708c4499bb21b49d3e1589b74c8b3a56c5c83ef0b128eb",
+    "audited_files": 2000,
+    "patient_overlap": 0,
+    "skill_changes": 0,
+    "seed": 1
+  },
+  "second_pair_decision": {
+    "remaining_seconds": 126147.10308170319,
+    "projected_pair_and_evaluations_seconds": 101140.7025,
+    "basis": "2 x observed first-trajectory case time x 1.25 + six hours for evaluations, switching and audits",
+    "decision": "start-pair"
+  }
+}

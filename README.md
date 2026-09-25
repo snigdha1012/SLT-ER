@@ -53,7 +53,7 @@ After each training case, it receives feedback. We test two ways to update its s
   all actions and observations. Reflection also has access to the current skills.
 
   - [x] **Self-update:** two independent learning repetitions, each evaluated with both seeds at 50, 100, 150 and 250 training cases.
-  - [x] **Stronger-model update:** both seeds complete at 100 cases; seed 1 pending at 250.
+  - [x] **Stronger-model update:** both seeds complete at 100 and 250 cases; a second learning run is underway.
 
 - [x] **Correct/incorrect only**
 
@@ -61,7 +61,7 @@ After each training case, it receives feedback. We test two ways to update its s
   diagnosis from reflection and its readable history.
 
   - [x] **Self-update:** two independent learning repetitions, each evaluated with both seeds at 50, 100, 150 and 250 training cases.
-  - [ ] **Stronger-model update:** training is running from empty skills toward 250 cases; holdout evaluations are pending. See the [fixed follow-up protocol](results/three-a100-followup-protocol.md).
+  - [x] **Stronger-model update:** the first learning run has both seeds at 50, 100, 150 and 250 cases. See [results and audits](results/qwen38-feedback.md); the second run is queued after GT under the [fixed follow-up protocol](results/three-a100-followup-protocol.md).
 
 ### Additional feedback to test
 
@@ -197,7 +197,7 @@ For the mechanisms behind these curves, see [what the learned skills actually ch
 **Every row in this table uses score + gold diagnosis + full trajectory (GT).**
 We keep the diagnosis model and feedback fixed, and change who updates the
 skills: the clinical agent itself or Qwen3.8-27B. Qwen3-30B-A3B diagnoses the
-holdouts in every row. The ongoing correctness-only Qwen3.8 run is not included.
+holdouts in every row. Correctness-only results are reported separately below.
 
 | Skill-update method | Training cases | Seed 0 | Seed 1 | Mean accuracy | Evaluation GPUs per seed |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -206,7 +206,7 @@ holdouts in every row. The ongoing correctness-only Qwen3.8 run is not included.
 | Qwen3.8-27B update | 100 | 89.25% | 91.25% | **[90.250%](results/skills/qwen38-editor/v23)** | 3 A100s |
 | Self-update (Learning run 1) | 250 | 92.00% | 91.25% | **[91.625%](results/skills/self-update-gold/v67)** | 1 A100 |
 | Self-update (Learning run 2) | 250 | 86.50% | 87.50% | [87.000%](results/skills/self-update-gold-r02/v47) | 1 A100 |
-| Qwen3.8-27B update | 250 | [88.50%](results/skills/qwen38-editor/v58) | Pending | Pending | 3 A6000s (seed 0) |
+| Qwen3.8-27B update | 250 | 88.50% | 85.00% | [86.750%](results/skills/qwen38-editor/v58) | 3 A6000s (seed 0); 1 A100 (seed 1) |
 
 Accuracy links open the exact evaluated skill folders for each update model;
 see the [snapshot index](results/skills/README.md) for versions and provenance.
@@ -216,7 +216,8 @@ see the [snapshot index](results/skills/README.md) for versions and provenance.
 self-update is therefore 4.375 or 0.750 points depending on the trajectory;
 the stronger-updater learning run itself has not been independently repeated.
 
-Its 250-case evaluation still needs seed 1, so the longer-run comparison is incomplete.
+At 250 cases its mean falls to **86.750%**, below both self-update repetitions.
+A stronger updater does not guarantee a better later library in these trajectories.
 The Qwen3.8-27B diagnosis-only baseline above is a different experiment: here it
 only updates skills, while the clinical agent answers the holdout cases.
 
@@ -234,6 +235,25 @@ names called as tools. These are not failed-session counts; the one incomplete
 session is included as incorrect. See the [tool-call review](results/stronger-editor.md#case-250-tool-call-review).
 
 </details>
+
+### Stronger updater with correctness-only feedback
+
+Qwen3.8-27B-FP8 updates skills; Qwen3-30B-A3B-Instruct-2507-FP8 still diagnoses.
+The first learning run starts empty and keeps the same 64K reflection budget.
+Each mean covers both inference seeds on the fixed 400 holdouts.
+
+| Training cases | Mean accuracy |
+| ---: | ---: |
+| 50 | [87.000%](results/skills/qwen38-editor-correctness-only/v18) |
+| 100 | [87.500%](results/skills/qwen38-editor-correctness-only/v19) |
+| 150 | [87.750%](results/skills/qwen38-editor-correctness-only/v20) |
+| 250 | [87.125%](results/skills/qwen38-editor-correctness-only/v26) |
+
+**This trajectory stays near 87% across the four checkpoints.** At 250 cases,
+correctness-only scores 87.125% versus 86.750% with GT, a 0.375-point difference.
+These single trajectories do not establish equivalence or a reliable feedback
+advantage. The second GT/correctness-only pair is underway.
+[Per-seed counts, training outcomes and audits](results/qwen38-feedback.md).
 
 ### Case knowledge base: retrieval baseline
 
@@ -289,16 +309,16 @@ and [Learning run 2 protocol and audits](results/feedback-replications.md).
 All curves use the same diagnosis model. **Each self-update feedback condition
 now shows both independent learning runs**: teal is GT and orange is correctness-only;
 solid lines with circles are Learning run 1, dashed lines with squares are Learning run 2.
-Filled markers are two-inference-seed means. The open purple diamond and dotted
-segment mark the stronger updater's 250-case **seed-0-only** result.
+All markers are two-inference-seed means. Purple diamonds show stronger-updater GT;
+brown triangles show stronger-updater correctness-only, each from its first learning run.
 Lines connect measured endpoints. Costs, prompts and knowledge capacity differ across methods.
 [SVG](figures/method-learning-curves.svg) · [Plot script](scripts/evaluation/plot_methods.py).
 
 ### Interpretation limits
 
 The feedback comparison contains **two learning trajectories per condition**,
-with fixed training order. The stronger-updater and retrieval results remain
-single learning trajectories. Two inference seeds use the same 400 patients,
+with fixed training order. Each stronger-updater feedback condition and the retrieval results currently
+represent a single completed learning trajectory. Two inference seeds use the same 400 patients,
 not 800 independent patients. Learning run 2's evaluation batching changed after its first
 run, so differences between repetitions cannot be assigned solely to the
 training seed. See [the deployment record](results/feedback-replications.md#evaluation-deployment-amendment-2026-09-24).

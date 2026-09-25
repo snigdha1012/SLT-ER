@@ -51,8 +51,11 @@ was transferred after case 114 (v30) and has completed and audited 250 training
 cases: 58 updates, 154 validated no-change decisions and 38 rejected reflections.
 The retained library is v58, created at case 243, with seven skills. Seed 0
 evaluated all 400 holdouts and passed audit (354/400, 88.50%; one incomplete
-session counted as incorrect). Seed 1 remains pending, so there is no two-seed
-case-250 result yet. The verified first 114 cases are retained without replay. Continuation uses three
+session counted as incorrect). Seed 1 has now completed on one A100 with four
+concurrent cases: 340/400 (85.00%), with four failed or incomplete sessions counted
+as incorrect. The two-seed mean is **86.750%**. The frozen v58 is unchanged;
+[the added evaluation and correctness-only comparison](qwen38-feedback.md) record
+audit hashes and the deployment difference. The verified first 114 cases are retained without replay. Continuation uses three
 A6000 GPUs: one TP=1 MoE solver and a TP=2 Qwen3.8 editor. The hardware change
 and restarted inference RNG stream at case 115 distinguish this continuation
 from an uninterrupted run. The 100-case comparison below is unchanged. Clinical traces, serving manifests and detailed reports remain local. Selected
@@ -166,7 +169,7 @@ trajectory is exploratory because the first 100 reflection budgets differ.
 The 100-case comparison matches reflection budgets. The MoE self-update experiment with gold feedback has
 since completed its 250-case comparison with correctness-only feedback;
 see [current feedback results](../README.md#feedback-comparison). The
-stronger-editor case-250 two-seed result remains pending.
+stronger-editor case-250 two-seed mean is now 86.750%; see [the completed evaluation](qwen38-feedback.md).
 Use the existing 1,000-case split to align with prior work; do not expand training
 or add other feedback conditions in this experiment.
 
@@ -228,7 +231,8 @@ matched its file hashes. Default skill roots were disabled. All 894 successful
 `skill` loads returned bodies from those seven files. There was no experience
 search tool in any request catalog and no search calls. The diagnosis model was
 the pinned MoE, not the Qwen3.8 editor. Seed 0 used three independent TP=1 A6000
-replicas, one case per replica. Seed 1 is still pending.
+replicas, one case per replica. Seed 1 later used one A100 with four concurrent
+cases and scored 85.00%; see [its audit record](qwen38-feedback.json).
 
 For a future protocol revision, test a short explicit loading example in the
 shared diagnosis prompt and actionable error guidance, with the same change in

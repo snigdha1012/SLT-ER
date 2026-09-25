@@ -65,50 +65,50 @@ A clear tool guide can coexist with internally conflicting diagnostic guidance.
 
 ### Qwen3.8: complete original skill
 
-**Name:** `clinical-tool-usage`
-
-**Description:** Load when calling any clinical tool (physical exam, labs, imaging)
-to use correct naming and avoid wasted retries on unavailable tests.
-
-#### Clinical Tool Naming
-
-All clinical tools use the prefix `mcp__clinical__`. Always call them with the full name:
-
-- `mcp__clinical__physical_examination`
-- `mcp__clinical__laboratory_tests`
-- `mcp__clinical__imaging`
-
-Do not call them without the prefix (e.g., `physical_examination` will error).
-
-#### Lab Test Name Fallback Strategy
-
-When a requested lab test returns "Not available or name not recognized":
-
-1. Check the returned `catalog_suggestions` for a plausible alternative name.
-2. Try at most one alternative from the suggestions.
-3. If that also fails, stop retrying that test and proceed to the next diagnostic step (e.g., imaging). Do not loop through multiple suggestions.
-
-This avoids wasting steps on tests that may simply not be available in the current environment.
-
-#### General Efficiency
-
-- Batch related lab tests in a single `mcp__clinical__laboratory_tests` call (e.g., `["CBC", "CMP", "Lipase"]`).
-- If the clinical picture strongly suggests a specific diagnosis and imaging is available, do not delay imaging to exhaust unavailable lab tests.
-- CRP may not be available; rely on WBC count and clinical findings when it cannot be obtained.
+> **Name:** `clinical-tool-usage`
+>
+> **Description:** Load when calling any clinical tool (physical exam, labs, imaging)
+> to use correct naming and avoid wasted retries on unavailable tests.
+>
+> **Clinical Tool Naming**
+>
+> All clinical tools use the prefix `mcp__clinical__`. Always call them with the full name:
+>
+> - `mcp__clinical__physical_examination`
+> - `mcp__clinical__laboratory_tests`
+> - `mcp__clinical__imaging`
+>
+> Do not call them without the prefix (e.g., `physical_examination` will error).
+>
+> **Lab Test Name Fallback Strategy**
+>
+> When a requested lab test returns "Not available or name not recognized":
+>
+> 1. Check the returned `catalog_suggestions` for a plausible alternative name.
+> 2. Try at most one alternative from the suggestions.
+> 3. If that also fails, stop retrying that test and proceed to the next diagnostic step (e.g., imaging). Do not loop through multiple suggestions.
+>
+> This avoids wasting steps on tests that may simply not be available in the current environment.
+>
+> **General Efficiency**
+>
+> - Batch related lab tests in a single `mcp__clinical__laboratory_tests` call (e.g., `["CBC", "CMP", "Lipase"]`).
+> - If the clinical picture strongly suggests a specific diagnosis and imaging is available, do not delay imaging to exhaust unavailable lab tests.
+> - CRP may not be available; rely on WBC count and clinical findings when it cannot be obtained.
 
 [Exact original file](skill-history/qwen38-v1-clinical-tool-usage.md) ·
 [Identical file in evaluated v23](skills/qwen38-editor/v23/skills/clinical-tool-usage/SKILL.md).
-Heading levels and list spacing are adjusted for display; the instructions are unchanged.
+Quoted blocks contain original skill text; headings and spacing are adjusted for display.
 
 
 ### MoE: complete original comparison skill
 
-**Name:** `lab-test-name-correction`
-
-**Source:** Learning run 2, correctness-only, 50-case library v20.
-[Exact file](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction/SKILL.md).
-
-When a laboratory test request fails with 'Not available or name not recognized,' examine the 'catalog_suggestions' field in the response. Use the first exact suggested name from the list to resubmit the test request immediately. Do not make additional failed attempts with variations unless explicitly required. If the first suggested name has already been tried once and failed, do not re-submit it. Instead, proceed to the next diagnostic step (e.g., imaging) without further lab attempts. This ensures efficient and reliable test processing while avoiding redundant tool calls. Use the exact string from the first suggestion without modification or rephrasing, even if the name appears redundant or partially matching. This rule applies to all lab test requests, including CRP, LFTs, and others. Never retry the test with a different variant after the first suggestion has been tried once. If the first suggestion fails, do not attempt any other variant—proceed immediately to the next diagnostic step.
+> **Name:** `lab-test-name-correction`
+>
+> **Source:** Learning run 2, correctness-only, 50-case library v20.
+> [Exact file](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction/SKILL.md).
+>
+> When a laboratory test request fails with 'Not available or name not recognized,' examine the 'catalog_suggestions' field in the response. Use the first exact suggested name from the list to resubmit the test request immediately. Do not make additional failed attempts with variations unless explicitly required. If the first suggested name has already been tried once and failed, do not re-submit it. Instead, proceed to the next diagnostic step (e.g., imaging) without further lab attempts. This ensures efficient and reliable test processing while avoiding redundant tool calls. Use the exact string from the first suggestion without modification or rephrasing, even if the name appears redundant or partially matching. This rule applies to all lab test requests, including CRP, LFTs, and others. Never retry the test with a different variant after the first suggestion has been tried once. If the first suggestion fails, do not attempt any other variant—proceed immediately to the next diagnostic step.
 
 The companion
 [`lab-test-name-correction-improvement`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction-improvement/SKILL.md)
@@ -294,20 +294,39 @@ replacement pancreatitis rules are present. In holdout position 3, both seeds
 change from the incorrect “cholestatic liver disease” to an accepted pancreatitis
 diagnosis after reading the newer rules.
 
-The aggregate tradeoff is revealing: pancreatitis correct answers increase
-**79→175 out of 190**; total correct answers increase by only 82, so other diseases
-lose 14 net. Pancreatitis **recall rises 41.58%→92.11%, while precision falls
-90.80%→76.42%**. The later library labels 54 non-pancreatitis attempts as
-pancreatitis, versus eight earlier. It has become more willing to choose that
-diagnosis—recovering true positives and creating false positives.
+**The agent becomes much more willing to answer “pancreatitis.”** From 100 to
+150 training cases, it correctly identifies **79→175 of the 190 pancreatitis
+attempts**, but incorrectly calls **8→54 other-disease attempts** pancreatitis.
+Finding 96 additional true cases therefore also creates 46 false alarms.
+Across all four diseases, correct answers rise by 82; other diagnoses lose 14 net.
 
-![Pancreatitis precision and recall across learning run 2 correctness-only checkpoints.](../figures/skill-mechanisms/precision-recall.png)
+![How pancreatitis recall and precision change across learned libraries.](../figures/skill-mechanisms/precision-recall.png)
 
-**Figure 4 — Recovery changes the preferred diagnosis.** Arrows follow
-50→100→150→250 training cases. The large 100→150 gain in pancreatitis recall
-comes with lower precision: the agent finds more true cases but also assigns
-pancreatitis to more patients with other diagnoses. These are different learned
-libraries, not a confidence-threshold sweep.
+**Figure 4 — How to read this plot.** Each point is one learned library from
+learning run 2, correctness-only, evaluated with two seeds on the same 400
+patients. Arrows show training order **50→100→150→250**.
+
+- **Horizontal axis — recall:** of the 190 attempts on actual pancreatitis
+  patients, what fraction correctly identifies pancreatitis? **Right means
+  fewer missed cases.** Unfinished attempts also count as not correctly identified.
+- **Vertical axis — precision:** of all answers naming pancreatitis, what
+  fraction is correct? **Up means fewer false alarms as a share of those answers.**
+  Here, false alarms are patients with another gold diagnosis labeled pancreatitis.
+- **Upper right is desirable**, but the libraries do not move steadily there.
+
+| Library after training cases | Actual pancreatitis correctly identified | Other diseases mislabeled as pancreatitis | Recall: found / 190 actual attempts | Precision: correct / all pancreatitis answers |
+| ---: | ---: | ---: | ---: | ---: |
+| 50 | 87 | 1 | 45.79% | 87/88 = 98.86% |
+| 100 | 79 | 8 | 41.58% | 79/87 = 90.80% |
+| 150 | 175 | 54 | 92.11% | 175/229 = 76.42% |
+| 250 | 131 | 8 | 68.95% | 131/139 = 94.24% |
+
+**The key move is 100→150: right and down.** The agent finds 96 more true
+pancreatitis attempts but makes 46 more false alarms. At 250 it moves left and
+up: fewer false alarms, but more missed true cases. Thus, the high precision at
+50 does not mean that library is best—it misses 103 of 190 true attempts.
+This plot concerns pancreatitis only, not overall four-disease accuracy.
+It compares different learned libraries; it is not a confidence-threshold sweep.
 
 ### Late correctness-only updates add procedural demands—even after correct answers
 

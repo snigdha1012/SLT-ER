@@ -43,12 +43,12 @@ in [reflection-reasons.json](reflection-reasons.json).
 
 ## Stronger-updater example: a clearer tool-use guide
 
-Qwen3.8 creates [`clinical-tool-usage` at training case 1, v1](skill-history/qwen38-v1-clinical-tool-usage.md).
+Qwen3.8-27B-FP8 creates [`clinical-tool-usage` at training case 1, v1](skill-history/qwen38-v1-clinical-tool-usage.md).
 It remains **byte-identical through v23 (the 100-case checkpoint)**.
 Its structure makes the intended behavior easy to follow: when to load it,
 which tool names to use, which alternative to try, and when to stop.
 
-| Design choice | Qwen3.8 + GT: `clinical-tool-usage` | MoE + correctness-only, learning run 2, v20 |
+| Design choice | Qwen3.8-27B-FP8 + GT: `clinical-tool-usage` | Qwen3-30B-A3B-Instruct-2507-FP8 + correctness-only, learning run 2, v20 |
 | --- | --- | --- |
 | Failed lab request | Check suggestions for a **plausible alternative**; try at most one. | Use the **first exact suggestion**, even if only partially matching. |
 | Stop condition | Three numbered steps: inspect → try once → stop and continue diagnosis. | The same stopping instruction is repeated throughout a paragraph. |
@@ -63,7 +63,7 @@ ability. The same v23
 makes elevated lipase mandatory despite listing a “2 of 3” diagnostic rule.
 A clear tool guide can coexist with internally conflicting diagnostic guidance.
 
-### Qwen3.8: complete original skill
+### Qwen3.8-27B-FP8: complete original skill
 
 > **Name:** `clinical-tool-usage`
 >
@@ -101,7 +101,7 @@ A clear tool guide can coexist with internally conflicting diagnostic guidance.
 Quoted blocks contain original skill text; headings and spacing are adjusted for display.
 
 
-### MoE: complete original comparison skill
+### Qwen3-30B-A3B-Instruct-2507-FP8: complete original comparison skill
 
 > **Name:** `lab-test-name-correction`
 >
@@ -325,7 +325,11 @@ patients. Arrows show training order **50→100→150→250**.
 pancreatitis attempts but makes 46 more false alarms. At 250 it moves left and
 up: fewer false alarms, but more missed true cases. Thus, the high precision at
 50 does not mean that library is best—it misses 103 of 190 true attempts.
-This plot concerns pancreatitis only, not overall four-disease accuracy.
+**The pancreatitis class accuracy reported elsewhere is exactly recall here:**
+correct pancreatitis answers divided by attempts on gold-labeled pancreatitis
+patients. Precision instead divides by all answers naming pancreatitis,
+including false positives from other diseases. Overall four-disease accuracy
+counts correct diagnoses across all four gold classes.
 It compares different learned libraries; it is not a confidence-threshold sweep.
 
 ### Late correctness-only updates add procedural demands—even after correct answers

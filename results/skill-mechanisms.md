@@ -7,25 +7,24 @@
 
 ## Executive summary
 
-- **Learning can forget useful guidance.** A full correctness-only library deletes
-  an appendix rule to make room; appendicitis then loses **48 correct answers**
-  across two seeds. The deletion is a concrete candidate, not yet an isolated
-  cause. [Case 154 and the later error](#a-full-library-trades-away-an-appendix-rule).
+- **Some skills have measurable value.** Removing the GT lipase rule reduces
+  accuracy **91.25%→86.75%** in a fresh-control experiment.
+  [Intervention evidence](#gt-a-pancreatitis-priority-rule-becomes-more-explicit).
 - **Early skills can reinforce a mistaken diagnosis.** In learning run 2, an
   answer marked incorrect becomes a new diagnostic rule; later safeguards
   still fail on a traced patient in both seeds. The 50-case library is
   **5.25 points below baseline**. [Creation, repair and error](#at-50-cases-an-early-diagnostic-preference-survives-attempted-repair).
-- **Some skills have measurable value.** Removing the GT lipase rule reduces
-  accuracy **91.25%→86.75%** in a fresh-control experiment.
-  [Intervention evidence](#gt-a-pancreatitis-priority-rule-becomes-more-explicit).
-- **Lower cost does not guarantee better diagnosis.** Removing three procedural
-  skills cuts input **40.2%** and failures **10→0**, but accuracy stays
-  **88.00%→87.75%**. [Execution versus accuracy](#late-correctness-only-updates-add-procedural-demandseven-after-correct-answers).
-
 - **The stronger updater can write clearer, more actionable skills.** Its tool-use
   guide gives a bounded fallback procedure; the MoE comparison repeats a rigid
   “first suggestion” rule in two documents. This is a design example, not an
   isolated accuracy effect. [Rendered skill and comparison](#stronger-updater-example-a-clearer-tool-use-guide).
+- **Lower cost does not guarantee better diagnosis.** Removing three procedural
+  skills cuts input **40.2%** and failures **10→0**, but accuracy stays
+  **88.00%→87.75%**. [Execution versus accuracy](#late-correctness-only-updates-add-procedural-demandseven-after-correct-answers).
+- **Learning can forget useful guidance.** A full correctness-only library deletes
+  an appendix rule to make room; appendicitis then loses **48 correct answers**
+  across two seeds. The deletion is a concrete candidate, not yet an isolated
+  cause. [Case 154 and the later error](#a-full-library-trades-away-an-appendix-rule).
 
 ![GT and correctness-only feedback compared within each independent learning run.](../figures/feedback-repetitions.png)
 
@@ -41,6 +40,81 @@ Below, “correct answers across both seeds” counts 800 diagnosis attempts on
 **what the agent wrote when updating skills**, not verified clinical reasoning.
 The selected proposals, archive hashes and actual published edits are preserved
 in [reflection-reasons.json](reflection-reasons.json).
+
+## Stronger-updater example: a clearer tool-use guide
+
+Qwen3.8 creates [`clinical-tool-usage` at training case 1, v1](skill-history/qwen38-v1-clinical-tool-usage.md).
+It remains **byte-identical through v23 (the 100-case checkpoint)**.
+Its structure makes the intended behavior easy to follow: when to load it,
+which tool names to use, which alternative to try, and when to stop.
+
+| Design choice | Qwen3.8 + GT: `clinical-tool-usage` | MoE + correctness-only, learning run 2, v20 |
+| --- | --- | --- |
+| Failed lab request | Check suggestions for a **plausible alternative**; try at most one. | Use the **first exact suggestion**, even if only partially matching. |
+| Stop condition | Three numbered steps: inspect → try once → stop and continue diagnosis. | The same stopping instruction is repeated throughout a paragraph. |
+| Organization | Separate sections for naming, fallback and efficiency; also recommends batching related labs. | [`lab-test-name-correction`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction/SKILL.md) and [`lab-test-name-correction-improvement`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction-improvement/SKILL.md) have **identical instruction bodies**, occupying two of 12 slots. |
+
+**The useful difference is bounded, selective action and less duplication—not
+just prettier headings.** Both versions limit retries. They differ in how the
+alternative is chosen and how clearly the procedure is expressed. These examples
+use different feedback and training checkpoints, so they do not isolate updater
+ability. The same v23
+[lipase document](skills/qwen38-editor/v23/skills/elevated-lipase-abdominal-pain/SKILL.md)
+makes elevated lipase mandatory despite listing a “2 of 3” diagnostic rule.
+A clear tool guide can coexist with internally conflicting diagnostic guidance.
+
+### Qwen3.8: complete original skill
+
+**Name:** `clinical-tool-usage`
+
+**Description:** Load when calling any clinical tool (physical exam, labs, imaging)
+to use correct naming and avoid wasted retries on unavailable tests.
+
+#### Clinical Tool Naming
+
+All clinical tools use the prefix `mcp__clinical__`. Always call them with the full name:
+
+- `mcp__clinical__physical_examination`
+- `mcp__clinical__laboratory_tests`
+- `mcp__clinical__imaging`
+
+Do not call them without the prefix (e.g., `physical_examination` will error).
+
+#### Lab Test Name Fallback Strategy
+
+When a requested lab test returns "Not available or name not recognized":
+
+1. Check the returned `catalog_suggestions` for a plausible alternative name.
+2. Try at most one alternative from the suggestions.
+3. If that also fails, stop retrying that test and proceed to the next diagnostic step (e.g., imaging). Do not loop through multiple suggestions.
+
+This avoids wasting steps on tests that may simply not be available in the current environment.
+
+#### General Efficiency
+
+- Batch related lab tests in a single `mcp__clinical__laboratory_tests` call (e.g., `["CBC", "CMP", "Lipase"]`).
+- If the clinical picture strongly suggests a specific diagnosis and imaging is available, do not delay imaging to exhaust unavailable lab tests.
+- CRP may not be available; rely on WBC count and clinical findings when it cannot be obtained.
+
+[Exact original file](skill-history/qwen38-v1-clinical-tool-usage.md) ·
+[Identical file in evaluated v23](skills/qwen38-editor/v23/skills/clinical-tool-usage/SKILL.md).
+Heading levels and list spacing are adjusted for display; the instructions are unchanged.
+
+
+### MoE: complete original comparison skill
+
+**Name:** `lab-test-name-correction`
+
+**Source:** Learning run 2, correctness-only, 50-case library v20.
+[Exact file](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction/SKILL.md).
+
+When a laboratory test request fails with 'Not available or name not recognized,' examine the 'catalog_suggestions' field in the response. Use the first exact suggested name from the list to resubmit the test request immediately. Do not make additional failed attempts with variations unless explicitly required. If the first suggested name has already been tried once and failed, do not re-submit it. Instead, proceed to the next diagnostic step (e.g., imaging) without further lab attempts. This ensures efficient and reliable test processing while avoiding redundant tool calls. Use the exact string from the first suggestion without modification or rephrasing, even if the name appears redundant or partially matching. This rule applies to all lab test requests, including CRP, LFTs, and others. Never retry the test with a different variant after the first suggestion has been tried once. If the first suggestion fails, do not attempt any other variant—proceed immediately to the next diagnostic step.
+
+The companion
+[`lab-test-name-correction-improvement`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction-improvement/SKILL.md)
+has the same instruction body. Both documents remain separately available to the
+agent in v20. The comparison above concerns this selected pair of guides, not
+all skills from either model.
 
 ## The library fills up; subsequent learning mostly changes existing content
 
@@ -143,6 +217,9 @@ The paired case is **100 versus 250**, while the class-level loss is **150 versu
 250**; these are distinct comparisons. Seven removals, seven additions and two
 edits occur in the latter interval. Restoring only the appendix document is the
 unperformed test needed to attribute an effect to that deletion.
+
+We have not tested a larger skill-count limit; removing that limit is not an
+established remedy for these regressions.
 
 The old document is not uniformly sound: it also overstates when perforation
 is confirmed. Its observed use in a correct primary diagnosis does not validate
@@ -294,66 +371,6 @@ to incorrect cholecystitis. The later agent reads the
 but the returned ultrasound does not describe an impacted neck stone. This is
 consistent with applying the new priority outside its stated condition.
 Other rules also change; the individual effect is not isolated.
-
-## Stronger-updater example: a clearer tool-use guide
-
-Qwen3.8 creates [`clinical-tool-usage` at training case 1, v1](skill-history/qwen38-v1-clinical-tool-usage.md).
-It remains **byte-identical through v23 (the 100-case checkpoint)**.
-Its structure makes the intended behavior easy to follow: when to load it,
-which tool names to use, which alternative to try, and when to stop.
-
-| Design choice | Qwen3.8 + GT: `clinical-tool-usage` | MoE + correctness-only, learning run 2, v20 |
-| --- | --- | --- |
-| Failed lab request | Check suggestions for a **plausible alternative**; try at most one. | Use the **first exact suggestion**, even if only partially matching. |
-| Stop condition | Three numbered steps: inspect → try once → stop and continue diagnosis. | The same stopping instruction is repeated throughout a paragraph. |
-| Organization | Separate sections for naming, fallback and efficiency; also recommends batching related labs. | [`lab-test-name-correction`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction/SKILL.md) and [`lab-test-name-correction-improvement`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction-improvement/SKILL.md) have **identical instruction bodies**, occupying two of 12 slots. |
-
-**The useful difference is bounded, selective action and less duplication—not
-just prettier headings.** Both versions limit retries. They differ in how the
-alternative is chosen and how clearly the procedure is expressed. These examples
-use different feedback and training checkpoints, so they do not isolate updater
-ability. The same v23
-[lipase document](skills/qwen38-editor/v23/skills/elevated-lipase-abdominal-pain/SKILL.md)
-makes elevated lipase mandatory despite listing a “2 of 3” diagnostic rule.
-A clear tool guide can coexist with internally conflicting diagnostic guidance.
-
-<details>
-<summary>Read the complete Qwen3.8 tool-use skill, rendered as Markdown</summary>
-
-**Name:** `clinical-tool-usage`
-
-**Description:** Load when calling any clinical tool (physical exam, labs, imaging)
-to use correct naming and avoid wasted retries on unavailable tests.
-
-#### Clinical Tool Naming
-
-All clinical tools use the prefix `mcp__clinical__`. Always call them with the full name:
-- `mcp__clinical__physical_examination`
-- `mcp__clinical__laboratory_tests`
-- `mcp__clinical__imaging`
-
-Do not call them without the prefix (e.g., `physical_examination` will error).
-
-#### Lab Test Name Fallback Strategy
-
-When a requested lab test returns "Not available or name not recognized":
-1. Check the returned `catalog_suggestions` for a plausible alternative name.
-2. Try at most one alternative from the suggestions.
-3. If that also fails, stop retrying that test and proceed to the next diagnostic step (e.g., imaging). Do not loop through multiple suggestions.
-
-This avoids wasting steps on tests that may simply not be available in the current environment.
-
-#### General Efficiency
-
-- Batch related lab tests in a single `mcp__clinical__laboratory_tests` call (e.g., `["CBC", "CMP", "Lipase"]`).
-- If the clinical picture strongly suggests a specific diagnosis and imaging is available, do not delay imaging to exhaust unavailable lab tests.
-- CRP may not be available; rely on WBC count and clinical findings when it cannot be obtained.
-
-[Exact original file](skill-history/qwen38-v1-clinical-tool-usage.md) ·
-[Identical file in evaluated v23](skills/qwen38-editor/v23/skills/clinical-tool-usage/SKILL.md).
-Only heading levels are adjusted in this display; the instructions are unchanged.
-
-</details>
 
 ## What remains to be tested
 

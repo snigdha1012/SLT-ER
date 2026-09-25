@@ -286,12 +286,12 @@ and [Learning run 2 protocol and audits](results/feedback-replications.md).
 
 ![Holdout accuracy versus training cases for self-updated skills, stronger-model skill updates, and case retrieval.](figures/method-learning-curves.png)
 
-All curves use the same diagnosis model. **The self-update curves in this
-across-method figure use Learning run 1**; the independent-repetition comparison above
-shows Learning run 1 and Learning run 2 separately. Filled markers are two-seed means; the open diamond is the
-stronger updater's 250-case **seed-0-only** result. Dashed segments connect
-measured endpoints across a missing checkpoint or to that single-seed result.
-Costs, prompts and knowledge capacity differ across methods.
+All curves use the same diagnosis model. **Each self-update feedback condition
+now shows both independent learning runs**: teal is GT and orange is correctness-only;
+solid lines with circles are Learning run 1, dashed lines with squares are Learning run 2.
+Filled markers are two-inference-seed means. The open purple diamond and dotted
+segment mark the stronger updater's 250-case **seed-0-only** result.
+Lines connect measured endpoints. Costs, prompts and knowledge capacity differ across methods.
 [SVG](figures/method-learning-curves.svg) · [Plot script](scripts/evaluation/plot_methods.py).
 
 ### Interpretation limits

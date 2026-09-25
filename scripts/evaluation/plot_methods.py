@@ -18,9 +18,11 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     records = json.loads((ROOT / "results/skills/checkpoints.json").read_text())
     series = []
-    for name, label, color, marker in [
-        ("self-update-gold", "Self-update · gold diagnosis", "#087F8C", "o"),
-        ("self-update-correctness-only", "Self-update · correctness only", "#C45A21", "s"),
+    for name, label, color, marker, linestyle in [
+        ("self-update-gold", "Self-update · GT · learning run 1", "#087F8C", "o", "-"),
+        ("self-update-gold-r02", "Self-update · GT · learning run 2", "#087F8C", "s", "--"),
+        ("self-update-correctness-only", "Self-update · correctness only · learning run 1", "#C45A21", "o", "-"),
+        ("self-update-correctness-only-r02", "Self-update · correctness only · learning run 2", "#C45A21", "s", "--"),
     ]:
         rows = sorted((r for r in records if r["experiment"] == name),
                       key=lambda r: r["training_cases"])
@@ -30,18 +32,19 @@ def main():
             assert [e["seed"] for e in evaluations] == [0, 1]
             assert all(e["cases"] == 400 for e in evaluations)
             points.append((r["training_cases"], [100 * e["correct"] / e["cases"] for e in evaluations]))
-        series.append((label, color, marker, points))
+        assert [x for x, _ in points] == [50, 100, 150, 250]
+        series.append((label, color, marker, linestyle, points))
     # Published counts, not estimates. The 250-case editor result has only seed 0.
     series.extend([
-        ("Qwen3.8-27B update · gold diagnosis", "#7755A3", "D",
+        ("Qwen3.8-27B update · gold diagnosis", "#7755A3", "D", "-",
          [(100, [357 / 4, 365 / 4]), (250, [354 / 4])]),
-        ("Case retrieval · gold diagnosis", "#2875BA", "^",
+        ("Case retrieval · gold diagnosis", "#2875BA", "^", "-",
          [(100, [364 / 4, 364 / 4]), (200, [363 / 4, 363 / 4])]),
     ])
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11,
                          "svg.fonttype": "none", "svg.hashsalt": "method-curves"})
-    fig, ax = plt.subplots(figsize=(11, 6.6))
-    fig.subplots_adjust(left=.09, right=.96, top=.74, bottom=.24)
+    fig, ax = plt.subplots(figsize=(13, 8.5))
+    fig.subplots_adjust(left=.09, right=.96, top=.73, bottom=.21)
     fig.text(.09, .945, "Learning curves across methods", fontsize=18, weight="bold")
     fig.text(.09, .895, "Diagnosis model: Qwen3-30B-A3B-Instruct-2507-FP8 · same 400 holdout patients",
              fontsize=11, color="#52616D")
@@ -49,34 +52,34 @@ def main():
     ax.grid(axis="y", color="#E4E9ED")
     ax.axhline(80.75, color="#667580", linestyle=(0, (5, 4)), linewidth=1.2)
     ax.text(244, 81.03, "Empty skills: 80.75%", color="#52616D", ha="right", fontsize=10)
-    for label, color, marker, points in series:
+    for label, color, marker, linestyle, points in series:
         means = [sum(scores) / len(scores) for _, scores in points]
         for i in range(len(points) - 1):
             left, right = points[i], points[i + 1]
-            # Distinguish missing intermediate gold results and the single-seed endpoint.
-            dashed = len(right[1]) == 1 or (label.startswith("Self-update · gold") and left[0] == 100 and right[0] == 250)
+            # Dots only mark the segment ending at a single-seed result.
             ax.plot([left[0], right[0]], means[i:i + 2], color=color,
-                    linestyle="--" if dashed else "-", linewidth=2)
+                    linestyle=":" if len(right[1]) == 1 else linestyle, linewidth=2)
         for (x, scores), y in zip(points, means):
             ax.scatter(x, y, marker=marker, s=68, edgecolor=color,
                        facecolor=color if len(scores) == 2 else "white", linewidth=1.8, zorder=4)
-        ax.plot([], [], color=color, marker=marker, label=label, linewidth=2)
+        ax.plot([], [], color=color, marker=marker, linestyle=linestyle, label=label, linewidth=2)
         x, scores = points[-1]
         suffix = " (seed 0 only)" if len(scores) == 1 else ""
         ax.annotate(f"{means[-1]:.3f}%{suffix}", (x, means[-1]),
-                    xytext=(-5, -25 if len(scores) == 1 else 13), textcoords="offset points", ha="right",
+                    xytext=(-5, -22 if label.startswith("Case retrieval") else 10), textcoords="offset points", ha="right",
                     fontsize=10, color=color, weight="bold")
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.08, .865),
-               ncol=2, frameon=False, fontsize=10.5)
-    ax.set(xlim=(30, 275), ylim=(77.5, 94), xticks=[50, 100, 150, 200, 250],
-           yticks=[78, 82, 86, 90, 94], xlabel="Training cases seen",
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.08, .855),
+               ncol=2, frameon=False, fontsize=10.5, handlelength=3.5)
+    ax.set(xlim=(30, 275), ylim=(73.5, 94), xticks=[50, 100, 150, 200, 250],
+           yticks=[74, 78, 82, 86, 90, 94], xlabel="Training cases seen",
            ylabel="Holdout diagnosis accuracy (%)")
     ax.spines[["top", "right"]].set_visible(False)
     ax.spines[["left", "bottom"]].set_color("#CBD3DA")
     ax.tick_params(length=0, pad=8)
-    fig.text(.09, .125, "Filled markers: two-seed means. Open diamond: seed 0 only. Lines connect measured endpoints.", fontsize=10, color="#52616D")
-    fig.text(.09, .085, "Dashed segments span a missing checkpoint or lead to a single-seed result; no extrapolation.", fontsize=10, color="#52616D")
-    fig.text(.09, .045, "One learning trajectory per method; costs and capacities differ. The 50/150-case checks were retrospective.", fontsize=10, color="#52616D")
+    fig.text(.09, .13, "Self-update: solid + circles = learning run 1; dashed + squares = learning run 2.", fontsize=10, color="#52616D")
+    fig.text(.09, .095, "Filled markers: two-inference-seed means. Open diamond + dotted segment: Qwen3.8 seed 0 only at 250.", fontsize=10, color="#52616D")
+    fig.text(.09, .06, "Two self-update trajectories per feedback condition; one for each other method. Costs and capacities differ.", fontsize=10, color="#52616D")
+    fig.text(.09, .025, "Lines connect measured endpoints. Learning run 1's 50/150-case checks were retrospective.", fontsize=10, color="#52616D")
     for extension in ("png", "svg"):
         path = ROOT / f"figures/method-learning-curves.{extension}"
         fig.savefig(path, dpi=180, facecolor="white", metadata={"Date": None} if extension == "svg" else None)

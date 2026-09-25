@@ -139,7 +139,21 @@ def read_audited_run(root):
             'archive_index_sha256': digest(root / 'archive-index.json')}
 
 
-def collect(root, snapshots):
+def declared_layout(seed, amendment=None):
+    """Allow only explicitly recorded GPU/port reassignment, never budget edits."""
+    if amendment is None:
+        return {'gpu_ids': '2', 'port': '8002'}
+    layouts = amendment.get('seed_layouts', {})
+    require(set(layouts) == {'0', '1', '2'}, 'Deployment amendment must cover all three seeds')
+    for layout in layouts.values():
+        require(set(layout) == {'gpu_ids', 'port'}, 'Only GPU and port may vary by deployment amendment')
+        require(isinstance(layout['gpu_ids'], str) and layout['gpu_ids'].isdigit(), 'Expected one physical GPU')
+        require(isinstance(layout['port'], str) and layout['port'].isdigit()
+                and 1 <= int(layout['port']) <= 65535, 'Invalid recorded port')
+    return layouts[str(seed)]
+
+
+def collect(root, snapshots, deployment_amendment=None):
     output = {'schema_version': 1, 'scope': 'Predeclared four-condition mechanism follow-up on reused holdout patients; not independent generalization.',
               'conditions': [], 'contrasts': [], 'notes': [
                   'All failed and incomplete sessions stay in the 400-case denominator.',
@@ -170,7 +184,11 @@ def collect(root, snapshots):
             require(manifest['skill_manifest'] == snapshots['intact' if condition in 'AB' else 'deleted'], 'Wrong frozen library')
             server = manifest['serving']['servers'][0]
             argv = server['argv']
-            require(len(manifest['serving']['servers']) == 1 and server['gpu_ids'] == '2', 'Unexpected server layout')
+            layout = declared_layout(seed, deployment_amendment)
+            require(len(manifest['serving']['servers']) == 1 and server['gpu_ids'] == layout['gpu_ids'],
+                    'Unexpected server layout')
+            require('--port' in argv and argv[argv.index('--port') + 1] == layout['port'],
+                    'Server port differs from the recorded deployment')
             expected_args = {'--max-model-len': '32768', '--max-num-seqs': '4', '--tensor-parallel-size': '1',
                              '--seed': str(seed), '--revision': config.model_revision, '--served-model-name': config.agent.model,
                              '--gpu-memory-utilization': '0.92', '--tool-call-parser': 'hermes'}
@@ -183,7 +201,9 @@ def collect(root, snapshots):
             stable['settings_except_context'] = settings
             normalized_argv = list(argv)
             normalized_argv[normalized_argv.index('--seed') + 1] = '<seed>'
-            stable['server_argv_except_seed'] = normalized_argv
+            normalized_argv[normalized_argv.index('--port') + 1] = '<declared-port>'
+            stable['server_argv_except_seed_port'] = normalized_argv
+            stable['serving_packages'] = manifest['serving']['packages']
             require(manifest['serving']['generation_defaults'] == {
                 'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'enable_thinking': False, 'reasoning_effort': None},
                 'Recorded generation defaults changed')
@@ -196,7 +216,10 @@ def collect(root, snapshots):
                 'library_sha256': manifest['skill_manifest']['tree_sha256'],
                 'manifest_sha256': run['manifest_sha256'], 'audit_sha256': run['audit_sha256'],
                 'archive_index_sha256': run['archive_index_sha256'], 'source_commit': manifest['source_commit'],
-                'workers_per_endpoint': manifest['workers_per_endpoint']})
+                'workers_per_endpoint': manifest['workers_per_endpoint'],
+                'gpu_ids': server['gpu_ids'], 'port': layout['port'],
+                'driver': manifest['serving']['driver'],
+                'serving_packages': manifest['serving']['packages']})
         # Server argv (including engine seed) must match within each seed.
         require(all(cells[c]['manifest']['serving']['servers'][0]['argv'] == cells['A']['manifest']['serving']['servers'][0]['argv']
                     for c in 'BCD'), 'Within-seed server settings differ')
@@ -206,6 +229,7 @@ def collect(root, snapshots):
             contrasts[name] = paired_contrast(cells[before]['rows'], cells[after]['rows'])
         output['contrasts'].append({'seed': seed, **contrasts,
             'interaction_delta_pp': contrasts['context_deleted']['accuracy_delta_pp'] - contrasts['context_intact']['accuracy_delta_pp']})
+    output['deployment_amendment'] = deployment_amendment
     output['condition_mean_accuracy_percent'] = {condition: statistics.mean(
         row['summary']['accuracy_percent'] for row in output['conditions'] if row['condition'] == condition) for condition in 'ABCD'}
     return output
@@ -215,11 +239,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--durable-root', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--deployment-amendment', type=Path, help='Recorded per-seed GPU/port reassignment')
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[2]
     snapshots = {'intact': read(repo / 'results/skills/self-update-correctness-only-r02/v91/manifest.json'),
                  'deleted': read(repo / 'results/skills/mechanism-probes/without-procedural-trio/manifest.json')}
-    result = collect(args.durable_root, snapshots)
+    amendment = read(args.deployment_amendment) if args.deployment_amendment else None
+    result = collect(args.durable_root, snapshots, amendment)
+    if args.deployment_amendment:
+        result['deployment_amendment_sha256'] = digest(args.deployment_amendment)
     with args.output.open('x') as stream:
         stream.write(json.dumps(result, indent=2) + '\n')
 

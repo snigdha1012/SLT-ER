@@ -1,0 +1,15 @@
+{
+  "date": "2026-09-25",
+  "reason": "Original three-A100 job ended before seed 2; complete the unchanged seed-2 grid on the replacement single-A100 node.",
+  "original_node": "c302-004",
+  "replacement_node": "v330-001",
+  "original_job": 3462410,
+  "replacement_job": 3469852,
+  "seed_layouts": {
+    "0": {"gpu_ids": "2", "port": "8002"},
+    "1": {"gpu_ids": "2", "port": "8002"},
+    "2": {"gpu_ids": "0", "port": "8000"}
+  },
+  "unchanged": "Four conditions, frozen libraries, 400 patients, engine seeds, model revision, prompts, agent budgets, 32K serving capacity and four workers per endpoint.",
+  "interpretation": "Each within-seed contrast uses the same node and serving arguments. Node and GPU assignment differ between seed 2 and seeds 0/1; cross-seed variation is not solely a seed effect."
+}

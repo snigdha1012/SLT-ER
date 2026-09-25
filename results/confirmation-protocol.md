@@ -36,10 +36,10 @@ for each available learning repetition:
 
 | Editor and feedback | Repetitions |
 | --- | --- |
-| MoE + GT | R01 and R02 |
-| MoE + correctness only | R01 and R02 |
-| Qwen3.8 + GT | Existing R01; scheduled R02 if completed |
-| Qwen3.8 + correctness only | Scheduled R01 and R02 if completed |
+| MoE + GT | Learning runs 1 and 2 |
+| MoE + correctness only | Learning runs 1 and 2 |
+| Qwen3.8 + GT | Learning runs 1 and 2, both completed |
+| Qwen3.8 + correctness only | Scheduled Learning runs 1 and 2 if completed |
 
 Do not select the best checkpoint or revise a skill for this test. If a scheduled
 trajectory does not reach 250 within the allocation, mark its cell unavailable;
@@ -70,9 +70,9 @@ not a reason to interrupt the active trajectory or reduce any model budget.
 Use separate result directories and separate serving manifests. Deploy one
 MoE replica per GPU, with four workers per endpoint, 32K server capacity and
 the original 16K agent budget. Restart the server before every library/seed run.
-The fixed condition order is empty, MoE GT R01/R02, MoE correctness-only R01/R02,
-Qwen3.8 GT R01, Qwen3.8 correctness-only R01, Qwen3.8 GT R02, and Qwen3.8
-correctness-only R02. Skip unavailable or hash-identical cells as specified
+The fixed condition order is empty, MoE GT learning runs 1/2, MoE correctness-only learning runs 1/2,
+Qwen3.8 GT learning run 1, Qwen3.8 correctness-only learning run 1, Qwen3.8 GT
+learning run 2, and Qwen3.8 correctness-only learning run 2. Skip unavailable or hash-identical cells as specified
 above. Enumerate seeds 0 then 1 within each unique library and assign tasks
 round-robin to GPUs 0/1/2; retain neutral runtime aliases and all failed runs.
 
@@ -119,3 +119,18 @@ PYTHONPATH=src .venv-harness/bin/python -m scripts.evaluation.collect_confirmati
   --durable-root /path/to/three-a100-confirmation-results \
   --output /path/to/new-confirmation-report.json
 ```
+
+## Single-A100 scheduling amendment (2026-09-25)
+
+Following the original node interruption, the replacement allocation has one
+A100. Keep the same selected libraries, patient split, condition order, seeds,
+32K server capacity, 16K agent context and four workers per endpoint. Run all
+tasks serially on GPU 0, restarting the server before each library/seed run.
+The task plan records the actual assignment; the collector verifies it.
+
+Wait until continuation and its original-holdout evaluations finish. Use
+completed evaluations from this replacement node to calculate p90 and require
+`1.25 × unique runs × (p90 + 120 seconds) + 2 hours` of remaining allocation.
+This replaces the three-GPU time projection above. If the complete available
+comparison cannot fit, defer it rather than shorten cases or drop a seed.
+No confirmation outcome guides training or selection of a checkpoint.

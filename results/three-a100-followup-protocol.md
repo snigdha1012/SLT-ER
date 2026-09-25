@@ -70,7 +70,7 @@ The previous deletion probe removed failures but did not improve accuracy. The
 runtime investigation also found a context-dependent output clamp. Test these
 factors together while the learned content is frozen:
 
-| Condition | Diagnosis context | R02 correctness-only v91 library |
+| Condition | Diagnosis context | Learning run 2 correctness-only v91 library |
 | --- | ---: | --- |
 | A | 16K | Intact, 12 skills |
 | B | 32K | Intact, 12 skills |
@@ -183,6 +183,7 @@ aggregates and provenance, without patient identifiers or clinical text.
 ```bash
 PYTHONPATH=src .venv-harness/bin/python -m scripts.evaluation.collect_context_factorial \
   --durable-root /path/to/context-procedural-factorial \
+  --deployment-amendment results/context-factorial-deployment.json \
   --output /path/to/new-context-factorial-report.json
 ```
 
@@ -235,3 +236,23 @@ Re-estimate the confirmation time gate for serial execution (one GPU), rather
 than using the old three-GPU throughput projection. Preserve expanded logs on
 scratch and retain archive backups; the scheduler failure does not authorize
 removing browsable evidence.
+
+The [machine-readable deployment amendment](context-factorial-deployment.json)
+records GPU 2 / port 8002 for seeds 0–1 and GPU 0 / port 8000 for seed 2.
+The collector validates those assignments explicitly, keeps all scientific
+budget checks, and requires identical server arguments within each seed.
+Cross-seed variation includes the node change; within-seed contrasts remain
+matched on node and deployment.
+
+After all four v29 context-probe evaluations pass their audits, collect them with:
+
+```bash
+PYTHONPATH=src .venv-harness/bin/python -m scripts.evaluation.collect_budget_probe \
+  --durable-root /path/to/evaluations \
+  --output /path/to/new-v29-budget-report.json
+```
+
+This collector requires the exact published v29, both fresh 16K controls and
+both 32K runs. It rejects changed output/step budgets, feedback, patient order,
+model settings or concurrency. It reports paired outcome changes and short
+`max-tokens` endings alongside accuracy, including all failures.

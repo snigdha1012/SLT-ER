@@ -1,6 +1,6 @@
 # Follow-up: feedback information, editor capability, and execution budget
 
-**Status (2026-09-25): first correctness-only and second GT trajectories complete, each with both inference seeds at 50/100/150/250 cases. The original GT case-250 seed 1 is also complete. Second correctness-only training is running; eight of twelve context-factorial evaluations are complete. [Results and audits](qwen38-feedback.md).**
+**Status (2026-09-25): first correctness-only and second GT trajectories complete, each with both inference seeds at 50/100/150/250 cases. The original GT case-250 seed 1 is also complete. Second correctness-only training is recovering from 69 committed cases after the original job ended; eight of twelve context-factorial evaluations are complete. [Results and audits](qwen38-feedback.md).**
 This plan was fixed before the new outcomes. It follows the
 [two learning repetitions](feedback-replications.md) and
 [skill-mechanism report](skill-mechanisms.md). The experiments below answer
@@ -214,3 +214,24 @@ counts, finish reasons and patient/seed-paired outcome changes for both contexts
 This is a post-hoc mechanism probe on reused holdouts, not new-patient confirmation.
 No skill is revised from these outcomes. The results will determine whether
 32K is sufficient for this library; it is not assumed sufficient in advance.
+
+## Replacement-node scheduling amendment (2026-09-25)
+
+The original job ended at 09:23 CDT, before the second correctness-only run
+finished. The replacement node provides one A100 40GB through September 27.
+First finish the outstanding context-factorial seed 2 and the exact-v29 budget
+probe serially on this GPU while restoring the audited 69-case training prefix.
+This changes scheduling only: model revisions, condition definitions, libraries,
+engine seeds, per-endpoint concurrency and budgets remain fixed. Record the
+new node and serving manifests for every evaluation. The v29 probe's original
+three-GPU assignment is replaced by its same fixed task order on GPU 0.
+
+Validate single-GPU solve/reflection switching before continuing at case 70.
+The continuation uses a new linked directory and retains every committed parent
+step and skill version; the interrupted source manifest is not rewritten.
+Record any model reloads and inference RNG resets. Complete the remaining
+training and original-holdout evaluations before new-patient confirmation.
+Re-estimate the confirmation time gate for serial execution (one GPU), rather
+than using the old three-GPU throughput projection. Preserve expanded logs on
+scratch and retain archive backups; the scheduler failure does not authorize
+removing browsable evidence.

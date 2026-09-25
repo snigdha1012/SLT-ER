@@ -13,7 +13,12 @@ def verify(root, limit=None, recorded_root=None):
     if limit is not None:
         assert 0 < limit <= len(steps), 'Requested prefix is not complete'
         steps = steps[:limit]
-    assert manifest['feedback']=='score-only-trajectory' and 'parent' not in manifest
+    ancestor = manifest
+    while True:
+        assert ancestor['feedback'] == 'score-only-trajectory'
+        if 'parent' not in ancestor:
+            break
+        ancestor = ancestor['parent']['manifest']
     assert not json.loads((root/'skills/v0/manifest.json').read_text())['files']
     counts={'training_cases':len(steps),'initial_messages':0,'read_case_results':0,'history_results':0}
     private=[json.loads((root/'steps'/f'{i:04d}'/'solve/prediction.json').read_text()) for i in range(len(steps))]
@@ -21,7 +26,11 @@ def verify(root, limit=None, recorded_root=None):
     for i in range(len(steps)):
         folder=root/'steps'/f'{i:04d}'/'reflection';context=json.loads((folder/'context.json').read_text())
         assert context['feedback_mode']=='score-only-trajectory'
-        assert context['cases']==[str(recorded_root/'steps'/f'{j:04d}'/'solve') for j in range(i+1)]
+        case_root, ancestor = recorded_root, manifest
+        while 'parent' in ancestor and i < ancestor['parent']['training_cases']:
+            case_root = Path(ancestor['parent']['path'])
+            ancestor = ancestor['parent']['manifest']
+        assert context['cases']==[str(case_root/'steps'/f'{j:04d}'/'solve') for j in range(i+1)]
         calls={};initial=0
         for line in (folder/'events.jsonl').read_text().splitlines():
             e=json.loads(line);d=e['data']

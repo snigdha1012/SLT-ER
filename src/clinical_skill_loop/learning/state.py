@@ -15,8 +15,10 @@ def parent_state(parent: Path, cases: list[dict], settings: dict, revision: str,
     summary = json.loads((parent / "summary.json").read_text())
     audit = json.loads((parent / "audit.json").read_text())
     count = summary["training_cases"]
-    if count >= len(cases) or manifest["cases"] != cases[:count]:
-        raise ValueError("Continuation must preserve every parent training case in order")
+    planned = manifest["cases"]
+    shared = min(len(planned), len(cases))
+    if not 0 < count <= len(planned) or count >= len(cases) or planned[:shared] != cases[:shared]:
+        raise ValueError("Continuation must preserve the parent training order and committed prefix")
     if audit["verified_training_cases"] != count or audit["manifest_sha256"] != sha256_file(parent / "manifest.json"):
         raise ValueError("A completed, matching parent audit is required")
     if manifest["settings"] != settings or manifest["model_revision"] != revision:

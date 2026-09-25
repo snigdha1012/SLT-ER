@@ -116,7 +116,25 @@ not the medical validity of the learned rules.
 After this trajectory and its evaluations finished, the time gate estimated
 28.1 hours for a second GT/correctness-only pair and its evaluations, with
 35.0 hours remaining at that decision. The gate uses elapsed time, not holdout
-scores. **The second GT run and its evaluations are complete; the second correctness-only
-trajectory is running.**
+scores. **The second GT run and its evaluations are complete. The second correctness-only
+trajectory was interrupted at 69 committed cases (v23) and is being recovered.**
 Each starts empty with training seed 2 and targets the same 250 patients.
 The second correctness-only trajectory has no reported holdout results yet.
+
+## Node interruption and recovery (2026-09-25)
+
+The three-A100 job ended at 09:23 CDT with scheduler status `FAILED`, signal 15.
+Its local temporary storage is unavailable from the replacement node. The
+correctness-only second trajectory retains **69 committed cases and v23** in
+93 verified archives. Restoring that prefix passed the full partial-run audit
+and the gold-withholding audit: 69 initial feedback messages, 349 case reads
+and one history result. A summary was reconstructed from the original scored
+predictions and committed step records; no case was replayed or relabeled.
+
+The replacement allocation has one A100 40GB. Outstanding frozen-library
+evaluations can run serially while the training continuation is prepared. The
+remaining training must preserve case order, original skills and budgets; its
+changed deployment and restarted random-number stream are recorded separately.
+The restored prefix is not a new learning repetition. New-patient confirmation
+remains pending. Expanded logs are retained and are being copied with checksum verification to
+scratch; archives serve as additional backups.

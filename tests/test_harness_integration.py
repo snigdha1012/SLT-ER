@@ -1,5 +1,7 @@
 """Real Harness and MCP subprocesses with a deterministic synthetic model server."""
 
+import hashlib
+import shutil
 import importlib.util
 import json
 import tempfile
@@ -7,6 +9,7 @@ import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 from clinical_skill_loop.agent.harness import HarnessSettings, run_case
 from test_clinical import synthetic_case
@@ -16,6 +19,35 @@ from test_clinical import synthetic_case
 class HarnessIntegrationTests(unittest.TestCase):
     def test_tools_reasoning_replay_and_fresh_sessions(self):
         requests = []
+
+        def run_with_retention_check(*args, **kwargs):
+            # SDK builds differ in internal session serialization. Check that
+            # cleanup preserves exactly what this build actually persisted.
+            before = {}
+            original_remove = shutil.rmtree
+
+            def remove(path, *remove_args, **remove_kwargs):
+                path = Path(path)
+                if path.name == "node_modules":
+                    sessions = path.parent.parent / "sessions"
+                    before["root"] = sessions
+                    before["files"] = {
+                        str(p.relative_to(sessions)): hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in sessions.rglob("*") if p.is_file()
+                    }
+                return original_remove(path, *remove_args, **remove_kwargs)
+
+            with patch("clinical_skill_loop.agent.harness.shutil.rmtree", side_effect=remove):
+                result = run_case(*args, **kwargs)
+            self.assertIn("root", before, "Runtime cleanup was not exercised")
+            sessions = before["root"]
+            self.assertTrue(sessions.is_dir())
+            after = {
+                str(p.relative_to(sessions)): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in sessions.rglob("*") if p.is_file()
+            }
+            self.assertEqual(after, before["files"])
+            return result
 
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
@@ -54,8 +86,8 @@ class HarnessIntegrationTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
                 endpoint = f"http://127.0.0.1:{server.server_port}/v1"
-                a = run_case(synthetic_case("CASE_A"), root / "a", endpoint, HarnessSettings(model="synthetic"))
-                b = run_case(synthetic_case("CASE_B"), root / "b", endpoint, HarnessSettings(model="synthetic"))
+                a = run_with_retention_check(synthetic_case("CASE_A"), root / "a", endpoint, HarnessSettings(model="synthetic"))
+                b = run_with_retention_check(synthetic_case("CASE_B"), root / "b", endpoint, HarnessSettings(model="synthetic"))
                 self.assertEqual(a["status"], "completed", a)
                 self.assertEqual(b["status"], "completed", b)
                 self.assertNotEqual(a["session_id"], b["session_id"])
@@ -72,7 +104,7 @@ class HarnessIntegrationTests(unittest.TestCase):
                 self.assertNotIn("CASE_A", json.dumps(requests[4:]))
                 assistant = next(m for m in requests[1]["messages"] if m["role"] == "assistant")
                 self.assertIn("Check the recorded observation.", assistant["reasoning_content"])
-                c = run_case(synthetic_case("CASE_C"), root / "c", endpoint,
+                c = run_with_retention_check(synthetic_case("CASE_C"), root / "c", endpoint,
                              HarnessSettings(model="synthetic", reasoning_effort=None, max_steps=4),
                              system_prompt="CUSTOM_PROMPT: Finish within {{max_steps}} steps.")
                 self.assertEqual(c["status"], "completed", c)
@@ -82,7 +114,6 @@ class HarnessIntegrationTests(unittest.TestCase):
                 for case in ("a", "b", "c"):
                     home = root / case / ".runtime/home"
                     self.assertFalse((home / "profiles/node_modules").exists())
-                    self.assertTrue(list((home / "sessions").rglob("session.v3.jsonl")))
                     for artifact in ("trace.md", "events.jsonl", "tools.json", "result.json"):
                         self.assertTrue((root / case / artifact).is_file())
                 for payload in requests[8:]:

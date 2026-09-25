@@ -1,0 +1,13 @@
+{
+  "files": {
+    "biliary-stent-differential/SKILL.md": "32fe513134e1b9946024acbf9282e99ae09d98647a3fe2ce4bae2031fa1b7a02",
+    "diagnosis-name-the-source/SKILL.md": "f06cdeb0ed70e09a4b254d8fa9a18a426b81bd82a3ac93bb8d3d2607070e2e05",
+    "imaging-contradiction-check/SKILL.md": "5ffe96e602272b43d4fdfb3ca48b1f30d11024d6136bede6c84d4d895efe4521",
+    "lab-test-naming/SKILL.md": "92d0e11ffbe650f9efdafe918ca2404f7c9648f687b2cf85c254cbb9a0126c06",
+    "post-surgical-pain-differential/SKILL.md": "50e210b7395e065e830b8a8bc515f2ff14fdec13329c237c56616cf3eac772ae",
+    "surgical-diagnosis-priority/SKILL.md": "07aca696034f275375a7d61bb07d613a476f7af53b38be9493ed0e27915d92b9",
+    "unknown-tool-recovery/SKILL.md": "0b83c20e19ff32dfe11c538affacb4b0cf51aa846d33a04afb9c74a03b7b5893"
+  },
+  "schema_version": 1,
+  "tree_sha256": "b9253150f04197242a77de4aba8fe3dcfa6760379c499321ff59e069f0a6f353"
+}

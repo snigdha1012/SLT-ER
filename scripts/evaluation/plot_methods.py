@@ -37,9 +37,12 @@ def main():
     # Published counts; every point has both inference seeds.
     qwen = json.loads((ROOT / "results/qwen38-feedback.json").read_text())
     series.extend([
-        ("Qwen3.8-27B update · gold diagnosis", "#7755A3", "D", "-",
+        ("Qwen3.8-27B update · GT · learning run 1", "#7755A3", "D", "-",
          [(100, [357 / 4, 365 / 4]), (250, [354 / 4, qwen["gold_250_seed1"]["correct"] / 4])]),
-        ("Qwen3.8-27B update · correctness only", "#9B6528", "v", "-",
+        ("Qwen3.8-27B update · GT · learning run 2", "#7755A3", "s", "--",
+         [(r["training_cases"], [e["correct"] / 4 for e in r["evaluations"]])
+          for r in qwen["gold_learning_run2"]["checkpoints"]]),
+        ("Qwen3.8-27B update · correctness only · run 1", "#9B6528", "v", "-",
          [(r["training_cases"], [e["correct"] / 4 for e in r["evaluations"]])
           for r in qwen["checkpoints"]]),
         ("Case retrieval · gold diagnosis", "#2875BA", "^", "-",
@@ -76,8 +79,8 @@ def main():
     ax.spines[["left", "bottom"]].set_color("#CBD3DA")
     ax.tick_params(length=0, pad=8)
     fig.text(.09, .13, "Self-update: solid + circles = learning run 1; dashed + squares = learning run 2.", fontsize=10, color="#52616D")
-    fig.text(.09, .095, "All markers: two-inference-seed means. Qwen3.8: purple diamonds = GT; brown triangles = correctness only.", fontsize=10, color="#52616D")
-    fig.text(.09, .06, "Two self-update trajectories per feedback condition; one completed per stronger-updater condition. Costs differ.", fontsize=10, color="#52616D")
+    fig.text(.09, .095, "All markers: two-inference-seed means. Qwen3.8 GT: solid diamonds = run 1; dashed squares = run 2.", fontsize=10, color="#52616D")
+    fig.text(.09, .06, "Brown triangles: Qwen3.8 correctness-only run 1. Its second learning run is still training.", fontsize=10, color="#52616D")
     fig.text(.09, .025, "Lines connect measured endpoints. Learning run 1's 50/150-case checks were retrospective.", fontsize=10, color="#52616D")
     for extension in ("png", "svg"):
         path = ROOT / f"figures/method-learning-curves.{extension}"

@@ -49,6 +49,53 @@ still enforced 16K even though evaluation servers were provisioned for 32K.
 Hardware, batching and the transferred training RNG stream differ; see
 [GT provenance](stronger-editor.md) and the [fixed follow-up protocol](three-a100-followup-protocol.md).
 
+## GT: second learning run
+
+A fresh empty-library trajectory with training seed 2 uses the same ordered
+250 cases and budgets. Both inference seeds are complete at every checkpoint.
+
+| Training cases | Frozen library | Seed 0 | Seed 1 | Mean accuracy | Unfinished sessions, seed 0 / 1 |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 50 | [v13](skills/qwen38-editor-gold-run2/v13) | 320/400 (80.00%) | 323/400 (80.75%) | **80.375%** | 3 / 2 |
+| 100 | [v29](skills/qwen38-editor-gold-run2/v29) | 306/400 (76.50%) | 316/400 (79.00%) | **77.750%** | 59 / 50 |
+| 150 | [v35](skills/qwen38-editor-gold-run2/v35) | 327/400 (81.75%) | 330/400 (82.50%) | **82.125%** | 28 / 37 |
+| 250 | [v57](skills/qwen38-editor-gold-run2/v57) | 349/400 (87.25%) | 353/400 (88.25%) | **87.750%** | 7 / 7 |
+
+*Table note: “Unfinished” includes all errors and incomplete sessions, which remain
+incorrect in the 400-case denominator per seed. At 100 cases, 103 of the 109
+unfinished sessions end with `max-tokens`; six exceed the step limit. In those
+103 sessions, every call outputs at most 93 tokens, and 93 final calls output
+only one token. `max-tokens` therefore does not mean these answers generated
+4,096 tokens.*
+
+**The first run's 100-case advantage does not reproduce:** GT scores 90.250%
+in Learning run 1 but 77.750% in Learning run 2. At 250 cases their means are
+closer, 86.750% and 87.750%. A stronger updater can still create an unreliable
+intermediate library.
+
+At 100 cases, 109 of 800 sessions fail to finish: **103 end with `max-tokens`
+and six exceed the step limit**. All remain incorrect in the reported accuracy.
+The observed short endings are consistent with the adapter's context-dependent
+output clamp: `min(configured_max_tokens, max(1, context_window - estimated_context_tokens - 4096))`.
+The final calls have 11,218–14,418 input tokens (median 12,348); the nominal
+agent context is 16,384. HTTP request-level effective output limits were not
+retained, so their exact values cannot be recovered from these logs. Simply
+raising the configured 4,096 output cap would not remove a small remaining
+context allowance.
+It also does not establish that all remaining clinical instructions are useful.
+The predeclared context × procedural-skill experiment probes execution budget
+on a different frozen library; it cannot by itself explain this new GT library.
+A separate [fresh 16K/32K comparison of this exact v29 library](three-a100-followup-protocol.md#added-execution-probe-gt-learning-run-2-at-100-cases-2026-09-25)
+is queued after the existing experiments. It keeps the 4,096 output cap, which
+none of these 103 sessions approached, and tests the available context margin.
+
+Training produces 57 accepted updates, 158 validated no-change decisions and
+35 rejected reflections in 7.24 hours of cumulative case processing. All eight
+400-case evaluations passed the same isolation and artifact checks; all 16,000
+audited case-file hashes were rechecked against expanded logs. Restoring the
+training archive reproduced 21,968 audited artifact hashes. Counts, failure
+categories and provenance are in the [aggregate record](qwen38-feedback.json).
+
 ## Verification and continuation
 
 All eight correctness-only evaluations and the added GT seed passed artifact
@@ -69,6 +116,7 @@ not the medical validity of the learned rules.
 After this trajectory and its evaluations finished, the time gate estimated
 28.1 hours for a second GT/correctness-only pair and its evaluations, with
 35.0 hours remaining at that decision. The gate uses elapsed time, not holdout
-scores. **The second GT run has started; correctness-only follows automatically.**
+scores. **The second GT run and its evaluations are complete; the second correctness-only
+trajectory is running.**
 Each starts empty with training seed 2 and targets the same 250 patients.
-No results from the unfinished pair are included above.
+The second correctness-only trajectory has no reported holdout results yet.

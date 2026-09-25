@@ -1,6 +1,6 @@
 # Follow-up: feedback information, editor capability, and execution budget
 
-**Status: the first correctness-only Qwen3.8 trajectory is running from an empty library, targeting 250 cases. No new holdout results yet.**
+**Status (2026-09-25): first correctness-only and second GT trajectories complete, each with both inference seeds at 50/100/150/250 cases. The original GT case-250 seed 1 is also complete. Second correctness-only training is running; eight of twelve context-factorial evaluations are complete. [Results and audits](qwen38-feedback.md).**
 This plan was fixed before the new outcomes. It follows the
 [two learning repetitions](feedback-replications.md) and
 [skill-mechanism report](skill-mechanisms.md). The experiments below answer
@@ -8,12 +8,12 @@ different questions and must remain separate in reporting.
 
 ## 1. Primary priority: stronger editing without gold labels
 
-The current comparison is missing one cell:
+The planned comparison and current completion status are:
 
 | Skill editor | Score + gold diagnosis + trajectory | Score + trajectory, no explicit gold |
 | --- | --- | --- |
 | MoE | Two completed learning repetitions | Two completed learning repetitions |
-| Qwen3.8 | One trajectory; case-250 seed 1 pending in the published record | First trajectory running; holdout evaluations pending |
+| Qwen3.8 | Two completed trajectories; both seeds complete at 100/250 | First trajectory and both-seed evaluations complete; second training run underway |
 
 The new condition asks whether a stronger editor can extract more useful
 instructions from the agent's observations and correctness feedback, without
@@ -188,3 +188,29 @@ PYTHONPATH=src .venv-harness/bin/python -m scripts.evaluation.collect_context_fa
 
 The output file must be new. These results remain separate from the primary
 feedback comparison and the later new-patient confirmation test.
+
+## Added execution probe: GT Learning run 2 at 100 cases (2026-09-25)
+
+The frozen [case-100 v29 library](skills/qwen38-editor-gold-run2/v29) produced
+103 `max-tokens` endings across the two 400-case evaluations. None of those
+sessions generated more than 93 tokens in any call; 93 final calls emitted
+only one token. These observations motivate a context-budget test, not simply
+a larger nominal per-call output cap. See [usage measurements](qwen38-feedback.md#gt-second-learning-run).
+
+After the main queue and new-patient confirmation, run a fresh **16K versus 32K
+diagnosis-context comparison**, inference seeds 0 and 1, on all 400 original
+holdouts. Use the exact same v29 library, diagnosis prompt, tools, model revision,
+4,096 output cap, 20 steps and 900-second limit. All servers have 32K capacity
+and four workers; restart before each evaluation. Changing only agent context
+isolates the available conversation/output margin. Preserve the historical
+results and report the fresh 16K control alongside the 32K condition.
+
+Fixed task order is seed-0/16K, seed-1/32K, seed-0/32K, seed-1/16K; assign tasks
+round-robin to GPUs 0/1/2 using neutral aliases. Require three hours remaining
+before starting this four-run extension. Its controller waits for the preceding
+queues and never shares their training endpoints. If time is insufficient,
+defer it without shortening the experiment. Report official accuracy, completion
+counts, finish reasons and patient/seed-paired outcome changes for both contexts.
+This is a post-hoc mechanism probe on reused holdouts, not new-patient confirmation.
+No skill is revised from these outcomes. The results will determine whether
+32K is sufficient for this library; it is not assumed sufficient in advance.

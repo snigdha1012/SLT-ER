@@ -1,0 +1,12 @@
+{
+  "files": {
+    "diagnosis-name-the-source/SKILL.md": "19bbd2aff78176259e630fe050c7b0881444184bb13fa6119ad87287d8e807c5",
+    "imaging-contradiction-check/SKILL.md": "50c182674ba76a91dd1d16ec15627b69278386fefc291ddc90e877a09071e385",
+    "lab-test-naming/SKILL.md": "6ca07d1413ed6ba7ee4c9f0f24be9207b379e681c6ccef8fb375bc1d6164839d",
+    "post-surgical-pain-differential/SKILL.md": "86f8b04c543809090af3f7a27a28dc5535440d0aaff80bfdd0db02e6c34c5f12",
+    "surgical-diagnosis-priority/SKILL.md": "07aca696034f275375a7d61bb07d613a476f7af53b38be9493ed0e27915d92b9",
+    "unknown-tool-recovery/SKILL.md": "dd60f03c1be4db78f558be43cb44ab82108b844884c624091d2d3d8a20f1ddde"
+  },
+  "schema_version": 1,
+  "tree_sha256": "4f35aebfcd56f47c7927aaa7d624b7b077fde78444afb1ad46a52cd58f79904a"
+}

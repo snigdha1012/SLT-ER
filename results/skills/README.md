@@ -23,6 +23,17 @@ frozen case-250 seed-0 evaluation snapshot. The v23 transfer matches the recorde
 case-100 checkpoint hash; its two evaluation scores are the previously published
 results from the originating machine. See [experiment provenance](../stronger-editor.md).
 
+## Qwen3.8 gold diagnosis updates: Learning run 2
+
+| Evaluated after training cases | Library | Created after case | Skills | Mean accuracy |
+| ---: | --- | ---: | ---: | ---: |
+| 50 | [v13](qwen38-editor-gold-run2/v13) | 50 | 5 | 80.375% |
+| 100 | [v29](qwen38-editor-gold-run2/v29) | 97 | 6 | 77.750% |
+| 150 | [v35](qwen38-editor-gold-run2/v35) | 146 | 6 | 82.125% |
+| 250 | [v57](qwen38-editor-gold-run2/v57) | 250 | 7 | 87.750% |
+
+All four snapshots match both audited evaluations. [Results and failure counts](../qwen38-feedback.md#gt-second-learning-run).
+
 ## Qwen3.8 correctness-only updates: Learning run 1
 
 | Evaluated after training cases | Library | Created after case | Skills | Mean accuracy |

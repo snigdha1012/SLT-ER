@@ -218,27 +218,43 @@ L 815.466122 277.788293
    </g>
    <g id="line2d_36"/>
    <g id="line2d_37">
+    <path d="M 150.715102 376.753171
+L 316.902857 417.503415
+" clip-path="url(#p539a0bc4c6)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #7755a3; stroke-width: 2"/>
+   </g>
+   <g id="line2d_38">
+    <path d="M 316.902857 417.503415
+L 483.090612 349.586341
+" clip-path="url(#p539a0bc4c6)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #7755a3; stroke-width: 2"/>
+   </g>
+   <g id="line2d_39">
+    <path d="M 483.090612 349.586341
+L 815.466122 262.26439
+" clip-path="url(#p539a0bc4c6)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #7755a3; stroke-width: 2"/>
+   </g>
+   <g id="line2d_40"/>
+   <g id="line2d_41">
     <path d="M 150.715102 273.907317
 L 316.902857 266.145366
 " clip-path="url(#p539a0bc4c6)" style="fill: none; stroke: #9b6528; stroke-width: 2; stroke-linecap: square"/>
    </g>
-   <g id="line2d_38">
+   <g id="line2d_42">
     <path d="M 316.902857 266.145366
 L 483.090612 262.26439
 " clip-path="url(#p539a0bc4c6)" style="fill: none; stroke: #9b6528; stroke-width: 2; stroke-linecap: square"/>
    </g>
-   <g id="line2d_39">
+   <g id="line2d_43">
     <path d="M 483.090612 262.26439
 L 815.466122 271.966829
 " clip-path="url(#p539a0bc4c6)" style="fill: none; stroke: #9b6528; stroke-width: 2; stroke-linecap: square"/>
    </g>
-   <g id="line2d_40"/>
-   <g id="line2d_41">
+   <g id="line2d_44"/>
+   <g id="line2d_45">
     <path d="M 316.902857 211.811707
 L 649.278367 215.692683
 " clip-path="url(#p539a0bc4c6)" style="fill: none; stroke: #2875ba; stroke-width: 2; stroke-linecap: square"/>
    </g>
-   <g id="line2d_42"/>
+   <g id="line2d_46"/>
    <g id="patch_3">
     <path d="M 84.24 483.48
 L 84.24 165.24
@@ -394,6 +410,34 @@ z
    </g>
    <g id="PathCollection_19">
     <defs>
+     <path id="mf6dd8d25ae" d="M -4.123106 4.123106
+L 4.123106 4.123106
+L 4.123106 -4.123106
+L -4.123106 -4.123106
+z
+" style="stroke: #7755a3; stroke-width: 1.8"/>
+    </defs>
+    <g clip-path="url(#p539a0bc4c6)">
+     <use xlink:href="#mf6dd8d25ae" x="150.715102" y="376.753171" style="fill: #7755a3; stroke: #7755a3; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_20">
+    <g clip-path="url(#p539a0bc4c6)">
+     <use xlink:href="#mf6dd8d25ae" x="316.902857" y="417.503415" style="fill: #7755a3; stroke: #7755a3; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_21">
+    <g clip-path="url(#p539a0bc4c6)">
+     <use xlink:href="#mf6dd8d25ae" x="483.090612" y="349.586341" style="fill: #7755a3; stroke: #7755a3; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_22">
+    <g clip-path="url(#p539a0bc4c6)">
+     <use xlink:href="#mf6dd8d25ae" x="815.466122" y="262.26439" style="fill: #7755a3; stroke: #7755a3; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_23">
+    <defs>
      <path id="md5a7de63d9" d="M -0 4.123106
 L 4.123106 -4.123106
 L -4.123106 -4.123106
@@ -404,22 +448,22 @@ z
      <use xlink:href="#md5a7de63d9" x="150.715102" y="273.907317" style="fill: #9b6528; stroke: #9b6528; stroke-width: 1.8"/>
     </g>
    </g>
-   <g id="PathCollection_20">
+   <g id="PathCollection_24">
     <g clip-path="url(#p539a0bc4c6)">
      <use xlink:href="#md5a7de63d9" x="316.902857" y="266.145366" style="fill: #9b6528; stroke: #9b6528; stroke-width: 1.8"/>
     </g>
    </g>
-   <g id="PathCollection_21">
+   <g id="PathCollection_25">
     <g clip-path="url(#p539a0bc4c6)">
      <use xlink:href="#md5a7de63d9" x="483.090612" y="262.26439" style="fill: #9b6528; stroke: #9b6528; stroke-width: 1.8"/>
     </g>
    </g>
-   <g id="PathCollection_22">
+   <g id="PathCollection_26">
     <g clip-path="url(#p539a0bc4c6)">
      <use xlink:href="#md5a7de63d9" x="815.466122" y="271.966829" style="fill: #9b6528; stroke: #9b6528; stroke-width: 1.8"/>
     </g>
    </g>
-   <g id="PathCollection_23">
+   <g id="PathCollection_27">
     <defs>
      <path id="ma0cab816a4" d="M 0 -4.123106
 L -4.123106 4.123106
@@ -431,7 +475,7 @@ z
      <use xlink:href="#ma0cab816a4" x="316.902857" y="211.811707" style="fill: #2875ba; stroke: #2875ba; stroke-width: 1.8"/>
     </g>
    </g>
-   <g id="PathCollection_24">
+   <g id="PathCollection_28">
     <g clip-path="url(#p539a0bc4c6)">
      <use xlink:href="#ma0cab816a4" x="649.278367" y="215.692683" style="fill: #2875ba; stroke: #2875ba; stroke-width: 1.8"/>
     </g>
@@ -447,16 +491,16 @@ z
    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="84.24" y="532.44" transform="rotate(-0 84.24 532.44)">Self-update: solid + circles = learning run 1; dashed + squares = learning run 2.</text>
   </g>
   <g id="text_18">
-   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="84.24" y="553.86" transform="rotate(-0 84.24 553.86)">All markers: two-inference-seed means. Qwen3.8: purple diamonds = GT; brown triangles = correctness only.</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="84.24" y="553.86" transform="rotate(-0 84.24 553.86)">All markers: two-inference-seed means. Qwen3.8 GT: solid diamonds = run 1; dashed squares = run 2.</text>
   </g>
   <g id="text_19">
-   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="84.24" y="575.28" transform="rotate(-0 84.24 575.28)">Two self-update trajectories per feedback condition; one completed per stronger-updater condition. Costs differ.</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="84.24" y="575.28" transform="rotate(-0 84.24 575.28)">Brown triangles: Qwen3.8 correctness-only run 1. Its second learning run is still training.</text>
   </g>
   <g id="text_20">
    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52616d" x="84.24" y="596.7" transform="rotate(-0 84.24 596.7)">Lines connect measured endpoints. Learning run 1's 50/150-case checks were retrospective.</text>
   </g>
   <g id="legend_1">
-   <g id="line2d_43">
+   <g id="line2d_47">
     <path d="M 84.33 102.493359
 L 102.705 102.493359
 L 121.08 102.493359
@@ -481,7 +525,7 @@ z
    <g id="text_21">
     <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="129.48" y="106.168359" transform="rotate(-0 129.48 106.168359)">Self-update · GT · learning run 1</text>
    </g>
-   <g id="line2d_44">
+   <g id="line2d_48">
     <path d="M 84.33 117.905391
 L 102.705 117.905391
 L 121.08 117.905391
@@ -501,7 +545,7 @@ z
    <g id="text_22">
     <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="129.48" y="121.580391" transform="rotate(-0 129.48 121.580391)">Self-update · GT · learning run 2</text>
    </g>
-   <g id="line2d_45">
+   <g id="line2d_49">
     <path d="M 84.33 133.317422
 L 102.705 133.317422
 L 121.08 133.317422
@@ -526,7 +570,7 @@ z
    <g id="text_23">
     <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="129.48" y="136.992422" transform="rotate(-0 129.48 136.992422)">Self-update · correctness only · learning run 1</text>
    </g>
-   <g id="line2d_46">
+   <g id="line2d_50">
     <path d="M 84.33 148.729453
 L 102.705 148.729453
 L 121.08 148.729453
@@ -546,7 +590,7 @@ z
    <g id="text_24">
     <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="129.48" y="152.404453" transform="rotate(-0 129.48 152.404453)">Self-update · correctness only · learning run 2</text>
    </g>
-   <g id="line2d_47">
+   <g id="line2d_51">
     <path d="M 390.631406 102.493359
 L 409.006406 102.493359
 L 427.381406 102.493359
@@ -564,12 +608,32 @@ z
     </g>
    </g>
    <g id="text_25">
-    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="435.781406" y="106.168359" transform="rotate(-0 435.781406 106.168359)">Qwen3.8-27B update · gold diagnosis</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="435.781406" y="106.168359" transform="rotate(-0 435.781406 106.168359)">Qwen3.8-27B update · GT · learning run 1</text>
    </g>
-   <g id="line2d_48">
+   <g id="line2d_52">
     <path d="M 390.631406 117.905391
 L 409.006406 117.905391
 L 427.381406 117.905391
+" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #7755a3; stroke-width: 2"/>
+    <defs>
+     <path id="mdb09592edc" d="M -3 3
+L 3 3
+L 3 -3
+L -3 -3
+z
+" style="stroke: #7755a3; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#mdb09592edc" x="409.006406" y="117.905391" style="fill: #7755a3; stroke: #7755a3; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="435.781406" y="121.580391" transform="rotate(-0 435.781406 121.580391)">Qwen3.8-27B update · GT · learning run 2</text>
+   </g>
+   <g id="line2d_53">
+    <path d="M 390.631406 133.317422
+L 409.006406 133.317422
+L 427.381406 133.317422
 " style="fill: none; stroke: #9b6528; stroke-width: 2; stroke-linecap: square"/>
     <defs>
      <path id="me2a601f8d3" d="M -0 3
@@ -579,16 +643,16 @@ z
 " style="stroke: #9b6528; stroke-linejoin: miter"/>
     </defs>
     <g>
-     <use xlink:href="#me2a601f8d3" x="409.006406" y="117.905391" style="fill: #9b6528; stroke: #9b6528; stroke-linejoin: miter"/>
+     <use xlink:href="#me2a601f8d3" x="409.006406" y="133.317422" style="fill: #9b6528; stroke: #9b6528; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="text_26">
-    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="435.781406" y="121.580391" transform="rotate(-0 435.781406 121.580391)">Qwen3.8-27B update · correctness only</text>
+   <g id="text_27">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="435.781406" y="136.992422" transform="rotate(-0 435.781406 136.992422)">Qwen3.8-27B update · correctness only · run 1</text>
    </g>
-   <g id="line2d_49">
-    <path d="M 390.631406 133.317422
-L 409.006406 133.317422
-L 427.381406 133.317422
+   <g id="line2d_54">
+    <path d="M 390.631406 148.729453
+L 409.006406 148.729453
+L 427.381406 148.729453
 " style="fill: none; stroke: #2875ba; stroke-width: 2; stroke-linecap: square"/>
     <defs>
      <path id="m9bb59148a2" d="M 0 -3
@@ -598,11 +662,11 @@ z
 " style="stroke: #2875ba; stroke-linejoin: miter"/>
     </defs>
     <g>
-     <use xlink:href="#m9bb59148a2" x="409.006406" y="133.317422" style="fill: #2875ba; stroke: #2875ba; stroke-linejoin: miter"/>
+     <use xlink:href="#m9bb59148a2" x="409.006406" y="148.729453" style="fill: #2875ba; stroke: #2875ba; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="text_27">
-    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="435.781406" y="136.992422" transform="rotate(-0 435.781406 136.992422)">Case retrieval · gold diagnosis</text>
+   <g id="text_28">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="435.781406" y="152.404453" transform="rotate(-0 435.781406 152.404453)">Case retrieval · gold diagnosis</text>
    </g>
   </g>
  </g>

@@ -53,7 +53,7 @@ After each training case, it receives feedback. We test two ways to update its s
   all actions and observations. Reflection also has access to the current skills.
 
   - [x] **Self-update:** two independent learning repetitions, each evaluated with both seeds at 50, 100, 150 and 250 training cases.
-  - [x] **Stronger-model update:** both seeds complete at 100 and 250 cases; a second learning run is underway.
+  - [x] **Stronger-model update:** Learning run 1 has both seeds at 100/250 cases; Learning run 2 has both seeds at 50/100/150/250.
 
 - [x] **Correct/incorrect only**
 
@@ -61,7 +61,7 @@ After each training case, it receives feedback. We test two ways to update its s
   diagnosis from reflection and its readable history.
 
   - [x] **Self-update:** two independent learning repetitions, each evaluated with both seeds at 50, 100, 150 and 250 training cases.
-  - [x] **Stronger-model update:** the first learning run has both seeds at 50, 100, 150 and 250 cases. See [results and audits](results/qwen38-feedback.md); the second run is queued after GT under the [fixed follow-up protocol](results/three-a100-followup-protocol.md).
+  - [x] **Stronger-model update:** the first learning run has both seeds at 50, 100, 150 and 250 cases. See [results and audits](results/qwen38-feedback.md); the second run is training under the [fixed follow-up protocol](results/three-a100-followup-protocol.md).
 
 ### Additional feedback to test
 
@@ -203,21 +203,32 @@ holdouts in every row. Correctness-only results are reported separately below.
 | --- | ---: | ---: | ---: | ---: | --- |
 | Self-update (Learning run 1) | 100 | 85.75% | 86.00% | [85.875%](results/skills/self-update-gold/v35) | 1 A100 |
 | Self-update (Learning run 2) | 100 | 90.00% | 89.00% | [89.500%](results/skills/self-update-gold-r02/v21) | 1 A100 |
-| Qwen3.8-27B update | 100 | 89.25% | 91.25% | **[90.250%](results/skills/qwen38-editor/v23)** | 3 A100s |
+| Qwen3.8-27B update (Learning run 1) | 100 | 89.25% | 91.25% | **[90.250%](results/skills/qwen38-editor/v23)** | 3 A100s |
+| Qwen3.8-27B update (Learning run 2) | 100 | 76.50% | 79.00% | [77.750%](results/skills/qwen38-editor-gold-run2/v29) | 1 A100 |
 | Self-update (Learning run 1) | 250 | 92.00% | 91.25% | **[91.625%](results/skills/self-update-gold/v67)** | 1 A100 |
 | Self-update (Learning run 2) | 250 | 86.50% | 87.50% | [87.000%](results/skills/self-update-gold-r02/v47) | 1 A100 |
-| Qwen3.8-27B update | 250 | 88.50% | 85.00% | [86.750%](results/skills/qwen38-editor/v58) | 3 A6000s (seed 0); 1 A100 (seed 1) |
+| Qwen3.8-27B update (Learning run 1) | 250 | 88.50% | 85.00% | [86.750%](results/skills/qwen38-editor/v58) | 3 A6000s (seed 0); 1 A100 (seed 1) |
+| Qwen3.8-27B update (Learning run 2) | 250 | 87.25% | 88.25% | [87.750%](results/skills/qwen38-editor-gold-run2/v57) | 1 A100 |
+
+*Table note: Learning run 2 at 100 cases includes **109/800 unfinished sessions**
+(59 in seed 0; 50 in seed 1): 103 `max-tokens` endings and six step-limit failures.
+Among those 103 sessions, no call outputs more than 93 tokens; 93 final calls
+output just one token. Thus the low score is not evidence of 103 answers using
+up the nominal 4,096-token output allowance. All failures count as incorrect;
+[measured usage and budget interpretation](results/qwen38-feedback.md#gt-second-learning-run).*
 
 Accuracy links open the exact evaluated skill folders for each update model;
 see the [snapshot index](results/skills/README.md) for versions and provenance.
 
-**Finding: the stronger updater reaches 90.250% at 100 cases, versus
-85.875% and 89.500% for the two self-update repetitions.** Its lead over
-self-update is therefore 4.375 or 0.750 points depending on the trajectory;
-the stronger-updater learning run itself has not been independently repeated.
+**Finding: the stronger updater's 100-case advantage does not reproduce.**
+Its two learning runs score **90.250% and 77.750%** at 100 cases, versus
+85.875% and 89.500% for self-update. At 250 cases the stronger-updater results
+are closer: **86.750% and 87.750%**.
 
-At 250 cases its mean falls to **86.750%**, below both self-update repetitions.
-A stronger updater does not guarantee a better later library in these trajectories.
+The second run's 100-case library has **109 unfinished sessions across 800
+attempts**: 103 `max-tokens` endings and six step-limit failures, all counted
+incorrect. This prevents attributing the entire decline to bad clinical rules.
+See [all four checkpoints, failures and audits](results/qwen38-feedback.md#gt-second-learning-run).
 The Qwen3.8-27B diagnosis-only baseline above is a different experiment: here it
 only updates skills, while the clinical agent answers the holdout cases.
 
@@ -251,8 +262,8 @@ Each mean covers both inference seeds on the fixed 400 holdouts.
 
 **This trajectory stays near 87% across the four checkpoints.** At 250 cases,
 correctness-only scores 87.125% versus 86.750% with GT, a 0.375-point difference.
-These single trajectories do not establish equivalence or a reliable feedback
-advantage. The second GT/correctness-only pair is underway.
+This first pair does not establish equivalence or a reliable feedback
+advantage. The second GT trajectory is complete; correctness-only is still training.
 [Per-seed counts, training outcomes and audits](results/qwen38-feedback.md).
 
 ### Case knowledge base: retrieval baseline
@@ -309,16 +320,17 @@ and [Learning run 2 protocol and audits](results/feedback-replications.md).
 All curves use the same diagnosis model. **Each self-update feedback condition
 now shows both independent learning runs**: teal is GT and orange is correctness-only;
 solid lines with circles are Learning run 1, dashed lines with squares are Learning run 2.
-All markers are two-inference-seed means. Purple diamonds show stronger-updater GT;
-brown triangles show stronger-updater correctness-only, each from its first learning run.
+All markers are two-inference-seed means. Purple shows both stronger-updater GT
+runs (solid diamonds: run 1; dashed squares: run 2). Brown triangles show the
+first stronger-updater correctness-only run.
 Lines connect measured endpoints. Costs, prompts and knowledge capacity differ across methods.
 [SVG](figures/method-learning-curves.svg) · [Plot script](scripts/evaluation/plot_methods.py).
 
 ### Interpretation limits
 
 The feedback comparison contains **two learning trajectories per condition**,
-with fixed training order. Each stronger-updater feedback condition and the retrieval results currently
-represent a single completed learning trajectory. Two inference seeds use the same 400 patients,
+with fixed training order. Stronger-updater GT also has two completed trajectories;
+stronger-updater correctness-only and retrieval each currently have one. Two inference seeds use the same 400 patients,
 not 800 independent patients. Learning run 2's evaluation batching changed after its first
 run, so differences between repetitions cannot be assigned solely to the
 training seed. See [the deployment record](results/feedback-replications.md#evaluation-deployment-amendment-2026-09-24).

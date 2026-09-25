@@ -79,6 +79,12 @@ class HarnessIntegrationTests(unittest.TestCase):
                 self.assertEqual((root / "c/prompt.md").read_text(), "CUSTOM_PROMPT: Finish within 4 steps.")
                 self.assertNotIn(c["session_id"], {a["session_id"], b["session_id"]})
                 self.assertEqual(len(requests), 12)
+                for case in ("a", "b", "c"):
+                    home = root / case / ".runtime/home"
+                    self.assertFalse((home / "profiles/node_modules").exists())
+                    self.assertTrue(list((home / "sessions").rglob("session.v3.jsonl")))
+                    for artifact in ("trace.md", "events.jsonl", "tools.json", "result.json"):
+                        self.assertTrue((root / case / artifact).is_file())
                 for payload in requests[8:]:
                     self.assertIn("CUSTOM_PROMPT: Finish within 4 steps.", json.dumps(payload["messages"]))
                     self.assertNotIn("reasoning_effort", payload)

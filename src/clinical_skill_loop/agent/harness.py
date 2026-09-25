@@ -102,4 +102,14 @@ def run_session(root: Path, endpoint: str, settings: HarnessSettings,
         result.update(status="error", error="Frozen session skills changed")
     (root / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     render_trace(root)
+    # Harness has exited and durable evidence is saved. Its generated module
+    # shims are reproducible; retain profiles, sessions and workspace for debugging.
+    try:
+        shutil.rmtree(runtime / "home/profiles/node_modules")
+    except FileNotFoundError:
+        pass  # Initialization may have failed before creating the shims.
+    except OSError as exc:
+        # A housekeeping failure must not invalidate a scored session.
+        result["runtime_cleanup_error"] = str(exc)
+        (root / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     return result

@@ -7,17 +7,20 @@
 
 ## Executive summary
 
+- **The stronger updater writes a clearer guide in this example.**
+  Qwen3.8-27B-FP8's [`clinical-tool-usage`](#qwen38-27b-fp8-complete-original-skill)
+  organizes tool naming, one retry and stopping into explicit steps.
+  Qwen3-30B-A3B-Instruct-2507-FP8's
+  [`lab-test-name-correction`](#qwen3-30b-a3b-instruct-2507-fp8-complete-original-comparison-skill)
+  repeats its rule in a paragraph. These illustrate skill design, not an
+  isolated model-quality effect.
 - **Some skills have measurable value.** Removing the GT lipase rule reduces
-  accuracy **91.25%→86.75%** in a fresh-control experiment.
+  accuracy **91.25%→86.75%** in a single-seed experiment with a fresh intact control.
   [Intervention evidence](#gt-a-pancreatitis-priority-rule-becomes-more-explicit).
 - **Early skills can reinforce a mistaken diagnosis.** In learning run 2, an
   answer marked incorrect becomes a new diagnostic rule; later safeguards
   still fail on a traced patient in both seeds. The 50-case library is
   **5.25 points below baseline**. [Creation, repair and error](#at-50-cases-an-early-diagnostic-preference-survives-attempted-repair).
-- **The stronger updater can write clearer, more actionable skills.** Its tool-use
-  guide gives a bounded fallback procedure; the MoE comparison repeats a rigid
-  “first suggestion” rule in two documents. This is a design example, not an
-  isolated accuracy effect. [Rendered skill and comparison](#stronger-updater-example-a-clearer-tool-use-guide).
 - **Lower cost does not guarantee better diagnosis.** Removing three procedural
   skills cuts input **40.2%** and failures **10→0**, but accuracy stays
   **88.00%→87.75%**. [Execution versus accuracy](#late-correctness-only-updates-add-procedural-demandseven-after-correct-answers).
@@ -25,21 +28,6 @@
   an appendix rule to make room; appendicitis then loses **48 correct answers**
   across two seeds. The deletion is a concrete candidate, not yet an isolated
   cause. [Case 154 and the later error](#a-full-library-trades-away-an-appendix-rule).
-
-![GT and correctness-only feedback compared within each independent learning run.](../figures/feedback-repetitions.png)
-
-**Figure 1.** Teal is GT; orange is correctness-only. Each panel starts both
-conditions from empty skills on the same ordered training patients. Points are
-means of inference seeds 0 and 1 on the same 400 holdouts. Model weights remain
-fixed: MoE diagnoses and edits skills, with 16K diagnosis context and 64K reflection
-context. Only the skill library carries between cases. Full settings are in the
-[main comparison](../README.md#feedback-comparison).
-
-Below, “correct answers across both seeds” counts 800 diagnosis attempts on
-400 patients. Unfinished attempts count as incorrect. Quoted justifications are
-**what the agent wrote when updating skills**, not verified clinical reasoning.
-The selected proposals, archive hashes and actual published edits are preserved
-in [reflection-reasons.json](reflection-reasons.json).
 
 ## Stronger-updater example: a clearer tool-use guide
 
@@ -54,14 +42,10 @@ which tool names to use, which alternative to try, and when to stop.
 | Stop condition | Three numbered steps: inspect → try once → stop and continue diagnosis. | The same stopping instruction is repeated throughout a paragraph. |
 | Organization | Separate sections for naming, fallback and efficiency; also recommends batching related labs. | [`lab-test-name-correction`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction/SKILL.md) and [`lab-test-name-correction-improvement`](skills/self-update-correctness-only-r02/v20/skills/lab-test-name-correction-improvement/SKILL.md) have **identical instruction bodies**, occupying two of 12 slots. |
 
-**The useful difference is bounded, selective action and less duplication—not
-just prettier headings.** Both versions limit retries. They differ in how the
-alternative is chosen and how clearly the procedure is expressed. These examples
-use different feedback and training checkpoints, so they do not isolate updater
-ability. The same v23
-[lipase document](skills/qwen38-editor/v23/skills/elevated-lipase-abdominal-pain/SKILL.md)
-makes elevated lipase mandatory despite listing a “2 of 3” diagnostic rule.
-A clear tool guide can coexist with internally conflicting diagnostic guidance.
+Both guides limit retries. The differences are how an alternative is selected,
+how the steps are organized, and whether the library duplicates the rule.
+**This comparison uses different feedback and training checkpoints; it
+illustrates the documents, not a controlled test of updater ability.**
 
 ### Qwen3.8-27B-FP8: complete original skill
 
@@ -115,6 +99,34 @@ The companion
 has the same instruction body. Both documents remain separately available to the
 agent in v20. The comparison above concerns this selected pair of guides, not
 all skills from either model.
+
+Clear writing does not establish that every generated rule is sound. The same
+Qwen3.8 v23 [lipase document](skills/qwen38-editor/v23/skills/elevated-lipase-abdominal-pain/SKILL.md)
+makes elevated lipase mandatory despite listing a “2 of 3” diagnostic rule.
+
+## The two self-update learning runs
+
+The examples above show what a skill looks like. The following curves ask
+whether changing these instructions improves diagnosis on unseen patients.
+**Both curves in each panel use Qwen3-30B-A3B-Instruct-2507-FP8 for diagnosis
+and skill updates; the Qwen3.8 example is a separate experiment.**
+
+![GT and correctness-only feedback compared within each independent learning run.](../figures/feedback-repetitions.png)
+
+**Figure 1.** Teal = feedback with the gold diagnosis (GT); orange =
+correct/incorrect feedback without the gold diagnosis. Both include the case
+trajectory during reflection. Each panel starts both
+conditions from empty skills on the same ordered training patients. Points are
+means of inference seeds 0 and 1 on the same 400 holdouts. Model weights remain
+fixed: Qwen3-30B-A3B-Instruct-2507-FP8 diagnoses and edits skills, with 16K diagnosis context and 64K reflection
+context. Only the skill library carries between cases. Full settings are in the
+[main comparison](../README.md#feedback-comparison).
+
+Below, “correct answers across both seeds” counts 800 diagnosis attempts on
+400 patients. Unfinished attempts count as incorrect. Quoted justifications are
+**what the agent wrote when updating skills**, not verified clinical reasoning.
+The selected proposals, archive hashes and actual published edits are preserved
+in [reflection-reasons.json](reflection-reasons.json).
 
 ## The library fills up; subsequent learning mostly changes existing content
 

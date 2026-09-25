@@ -112,9 +112,66 @@ Clear writing does not establish that every generated rule is sound. The same
 Qwen3.8 v23 [lipase document](skills/qwen38-editor/v23/skills/elevated-lipase-abdominal-pain/SKILL.md)
 makes elevated lipase mandatory despite listing a “2 of 3” diagnostic rule.
 
+## Second example: the same training patient, the same GT feedback condition
+
+**Selection rule:** compare skills first published after **training case 14
+(position 0013)** in both GT runs. We verified that this is the same patient
+and gold diagnosis, both diagnosis attempts completed and were scored incorrect,
+and both resulting skills remain unchanged in the 100-case libraries.
+The pair was selected for its shared training origin, not for holdout performance.
+[Verified provenance and full update reasons](matched-skill-example.json).
+
+The two updaters draw different lessons. Qwen3.8-27B-FP8 writes a three-step
+guide to reassess prior surgical complications using current evidence.
+Qwen3-30B-A3B-Instruct-2507-FP8 writes a shorter instruction to check pancreatic
+enzymes after gastrectomy, even when another diagnosis has been made.
+**The first is more structured and general; the second is more concise and
+focused.** This example does not make length or formatting a measure of quality.
+
+### Qwen3.8-27B-FP8: post-surgical abdominal pain
+
+**Skill:** [post-surgical-abdominal-pain](skills/qwen38-editor/v23/skills/post-surgical-abdominal-pain/SKILL.md) · Created at case 14, v4; unchanged at 100 cases.
+
+> **Post-Surgical Abdominal Pain: Avoiding History Anchoring**
+>
+> When a patient with prior abdominal surgery presents with new abdominal pain, do not anchor on the historical surgical complication as the current diagnosis. Current objective data must drive the diagnosis.
+>
+> **Key Decision Steps**
+>
+> 1. **Check whether current imaging EXCLUDES the historical condition.**
+>    - No free air + no extraluminal contrast on CT → effectively excludes anastomotic or stump leak.
+>    - No free fluid + no new collection → argues against active leak or abscess.
+>    If imaging explicitly excludes the prior complication, do not diagnose it regardless of how prominent it is in the history.
+>
+> 2. **Let markedly abnormal labs redirect the differential.**
+>    - Lipase >3× upper limit of normal with typical epigastric pain meets criteria for acute pancreatitis (Atlanta criteria require 2 of 3: characteristic pain, lipase >3× ULN, imaging). CT can be normal or near-normal early in the course.
+>    - A pancreas described as "unremarkable" on CT does NOT exclude early or mild pancreatitis; enzyme elevation plus typical pain is sufficient for diagnosis.
+>
+> 3. **Integrate all current data before concluding.**
+>    - A soft abdomen without peritonitis argues against an active leak or perforation.
+>    - Normal WBC argues against an active surgical-site infection or abscess.
+>    - Match the diagnosis to the strongest objective evidence, not the most prominent historical detail.
+>
+> **Common Error**
+>
+> Anchoring on a dramatic historical complication (e.g., prior duodenal stump leak) and diagnosing it again despite current imaging excluding it and current labs pointing to a different diagnosis. The diagnosis must follow current objective evidence, not the most memorable item in the history.
+
+### Qwen3-30B-A3B-Instruct-2507-FP8: pancreatitis after gastrectomy
+
+**Skill:** [rule-out-pancreatitis-post-gastrectomy](skills/self-update-gold/v35/skills/rule-out-pancreatitis-post-gastrectomy/SKILL.md) · Created at case 14, v5; unchanged at 100 cases.
+
+> In a patient with a history of gastrectomy presenting with epigastric pain, order serum lipase and amylase tests to evaluate for pancreatitis, even if another diagnosis (e.g., duodenal diverticulitis) is identified. Review CT imaging for signs of acute pancreatitis: pancreatic enlargement, heterogeneous enhancement, peripancreatic fluid, or ductal dilation. Perform this evaluation as a parallel step after initial diagnosis to avoid missing a coexisting or alternative diagnosis. A prior history of pancreatic disease or obstruction increases risk and justifies this step. Use this skill when epigastric pain is present post-gastrectomy and no definitive lab or imaging evidence for pancreatitis exists.
+
+**What is matched—and what is not:** patient, GT feedback condition, training
+position and the 100-case review point match. Earlier libraries, thinking settings, requested
+observations and diagnosis trajectories differ, so the reflection inputs are
+not identical. The contrast supports a difference in how the lesson is
+formulated; neither skill has an isolated holdout-effect estimate. Both contain
+strong clinical assertions that this text comparison does not validate.
+
 ## The two self-update learning runs
 
-The examples above show what a skill looks like. The following curves ask
+The two pairs above show what skills look like. The following curves ask
 whether changing these instructions improves diagnosis on unseen patients.
 **Both curves in each panel use Qwen3-30B-A3B-Instruct-2507-FP8 for diagnosis
 and skill updates; the Qwen3.8 example is a separate experiment.**

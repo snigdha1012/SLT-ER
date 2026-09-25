@@ -1,0 +1,52 @@
+{
+  "selection": "Same training position and verified patient identity, same gold label, both solves completed and scored incorrect; both published skills unchanged at 100 cases. Selected for shared origin rather than held-out performance. Diagnosis trajectories and prior skill libraries differ; this is not a controlled single-prompt comparison.",
+  "same_patient_verified": true,
+  "records": [
+    {
+      "source_run": "stronger-editor-seed1",
+      "updater": "Qwen3.8-27B-FP8",
+      "training_case": 14,
+      "position": 13,
+      "version_before": 3,
+      "version_after": 4,
+      "correct": false,
+      "skill": "post-surgical-abdominal-pain",
+      "published_100_case_snapshot": "results/skills/qwen38-editor/v23/skills/post-surgical-abdominal-pain/SKILL.md",
+      "skill_sha256": "5b0f553948052646d59b80d110ea40453fd02218fe04878db142215160de6f7f",
+      "proposal_sha256": "2bb50d04df340968b342e51b6a10efd378c3a948c60dd9d2f4353be1ddecf7c9",
+      "step_sha256": "47aa12fa949f42cf33b830a92b8c5e60e167fedae4fe59680494793ff766b48b",
+      "rationale": "Case 13 demonstrates anchoring bias: the agent diagnosed a prior surgical complication (duodenal stump leak) despite current CT explicitly excluding it (no free air, no contrast extravasation) and lipase at 10x ULN pointing to pancreatitis. A skill addressing this pattern \u2014 checking whether current imaging excludes the historical condition, and recognizing that markedly elevated lipase with pain meets pancreatitis criteria even with normal CT \u2014 would help future cases with post-surgical patients presenting new symptoms. This is a generalizable reasoning error, not a single-case lookup.",
+      "recorded_reflection_settings": {
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "reasoning_effort": "low",
+        "max_tokens": 4096,
+        "context_window": 65536,
+        "max_steps": 20,
+        "timeout_seconds": 900
+      }
+    },
+    {
+      "source_run": "gt_01",
+      "updater": "Qwen3-30B-A3B-Instruct-2507-FP8",
+      "training_case": 14,
+      "position": 13,
+      "version_before": 4,
+      "version_after": 5,
+      "correct": false,
+      "skill": "rule-out-pancreatitis-post-gastrectomy",
+      "published_100_case_snapshot": "results/skills/self-update-gold/v35/skills/rule-out-pancreatitis-post-gastrectomy/SKILL.md",
+      "skill_sha256": "cdf9e4323055dc63a3979d008e7944c55d74cc9dd43d21630051eeb8d2b90274",
+      "proposal_sha256": "d5322a7e19ee984247ad093833625eb1b508f61a1d6be32ddb5d493acdf9b174",
+      "step_sha256": "7de171bd54f8c77b8f0a9533d855e7f48df0184da7f2c214dfa7c38b46352b1b",
+      "rationale": "The submitted diagnosis of duodenal diverticulitis with abscess is clinically correct based on the CT imaging findings: a fluid collection adjacent to the duodenum with air and peripheral enhancement, along with a visible diverticulum. The patient's history of prior duodenal stump leak and surgical intervention increases the likelihood of this complication. However, the expected label is 'pancreatitis', indicating a diagnostic mismatch. The case was handled correctly using the `diagnose-duodenal-diverticulitis-ct` skill, which was properly applied. The error lies not in skill execution but in the differential diagnosis process: pancreatitis is a plausible alternative in a post-gastrectomy patient with epigastric pain, and no confirmatory lab (e.g., elevated lipase) or imaging (e.g., pancreatic duct dilation, peripancreatic fluid) was obtained. The agent failed to request pancreatic enzyme testing or explicitly rule out pancreatitis, despite the clinical context. A new skill should guide agents to evaluate pancreatitis in the differential when epigastric pain occurs post-gastrectomy, even after a positive diagnosis for another condition, to ensure complete workup. This is not a flaw in the diverticulitis skill, but a gap in diagnostic breadth.",
+      "recorded_reflection_settings": {
+        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+        "reasoning_effort": "none",
+        "max_tokens": 4096,
+        "context_window": 65536,
+        "max_steps": 20,
+        "timeout_seconds": 900
+      }
+    }
+  ]
+}

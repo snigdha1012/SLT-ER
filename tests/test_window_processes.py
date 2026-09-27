@@ -55,3 +55,22 @@ class EvaluationReportTests(unittest.TestCase):
             results[1]['correct'] = 399
             with self.assertRaisesRegex(ValueError, 'differs from its saved summary'):
                 write_evaluation_report(root, selection, results)
+
+
+class ServerHandoffTests(unittest.TestCase):
+    def test_waits_for_exec_and_rejects_a_different_command(self):
+        import sys
+        from scripts.serving.start_local import wait_for_recorded_command
+        command = ['/bin/sleep', '30']
+        child = subprocess.Popen([sys.executable, '-c',
+            "import os,time; time.sleep(.15); os.execv('/bin/sleep', ['/bin/sleep','30'])"])
+        try:
+            wait_for_recorded_command(child, command)
+            self.assertTrue(live({'pid': child.pid, 'argv': command}))
+            with self.assertRaises(TimeoutError):
+                wait_for_recorded_command(child, ['/another/program'], timeout=.1)
+        finally:
+            child.terminate()
+            child.wait()
+        with self.assertRaises(RuntimeError):
+            wait_for_recorded_command(child, command)

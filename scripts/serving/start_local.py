@@ -3,12 +3,29 @@ import argparse
 import json
 import os
 import subprocess
+import time
 from pathlib import Path
 
 MODELS = {
     'solve': ('Qwen/Qwen3-30B-A3B-Instruct-2507-FP8', '5a5a776300a41aaa681dd7ff0106608ef2bc90db', 16384, 'hermes', False),
     'reflection': ('Qwen/Qwen3.8-27B-FP8', '017b9c7af6b5689d5dd426a76e0bc077eb5ca20a', 65536, 'qwen3_xml', True),
 }
+
+def wait_for_recorded_command(process, command, timeout=10):
+    """Do not hand off a newly spawned PID until its exact command is visible."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if process.poll() is not None:
+            raise RuntimeError("Server exited before installing its recorded command")
+        try:
+            actual = (Path('/proc') / str(process.pid) / 'cmdline').read_bytes().rstrip(b'\0').decode().split('\0')
+        except FileNotFoundError:
+            actual = []
+        if actual == command:
+            return
+        time.sleep(.05)
+    raise TimeoutError("Server command identity did not stabilize; inspect the saved process record")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -58,6 +75,7 @@ def main():
     record = {'pid': process.pid, 'argv': command, 'gpu_ids': args.gpu_ids,
               'model': model, 'revision': revision, 'endpoint': f'http://127.0.0.1:{args.port}/v1'}
     (args.output/'process.json').write_text(json.dumps(record, indent=2)+'\n')
+    wait_for_recorded_command(process, command)
     print(json.dumps(record))
 
 if __name__ == '__main__':

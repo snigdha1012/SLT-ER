@@ -256,3 +256,29 @@ This collector requires the exact published v29, both fresh 16K controls and
 both 32K runs. It rejects changed output/step budgets, feedback, patient order,
 model settings or concurrency. It reports paired outcome changes and short
 `max-tokens` endings alongside accuracy, including all failures.
+
+## Audit and storage recovery (2026-09-26)
+
+The last mechanism evaluation finished all 400 cases on September 25, but its
+post-run audit stopped the dependent queue at 18:54 CDT. Four cases timed out
+while initializing Harness, before any patient message or model call. The audit
+incorrectly required an input message for these unstarted sessions. The repaired
+check accepts only an empty event stream with the specific initialization timeout,
+zero steps, calls and tokens, no answer, and an incorrect score. All other patient,
+source, scoring and frozen-library checks remain required. No case is replayed
+and no failed score is removed. The corrected run audit records the four positions.
+
+Recovery began on September 26; the GPU was idle between the stopped queue and
+recovery. A separate later log-copy operation reported `No space left on device`;
+current personal quotas do not establish the cause of that transient write error.
+Control records and result backups were checksum-migrated to shared scratch,
+with symlinks preserving their original paths. Expanded logs remain browsable.
+A transient server-command identity mismatch during recovery also prompted a
+bounded wait for the exact launched command before handing its PID to observers;
+the strict identity check remains in place.
+
+Keep the 250-case continuation target, but reserve the final four allocation hours
+for evaluation. If learning stops earlier at a committed boundary, evaluate the
+available predefined checkpoints in the original priority order: 100, 250, 50,
+150. Do not manufacture a 250-case result or shorten scientific budgets to fit.
+The separate new-patient confirmation retains its measured-time gate.

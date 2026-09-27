@@ -134,3 +134,12 @@ completed evaluations from this replacement node to calculate p90 and require
 This replaces the three-GPU time projection above. If the complete available
 comparison cannot fit, defer it rather than shorten cases or drop a seed.
 No confirmation outcome guides training or selection of a checkpoint.
+
+## Return to three GPUs (2026-09-27)
+
+The replacement three-A100 allocation restores the original round-robin GPU
+assignment and parallel time-gate formula above. First finish and audit the
+second correctness-only continuation and its original-holdout evaluations.
+Use this node's completed primary evaluation timings for p90. The frozen
+patients, final-library selection, condition order and scientific budgets do
+not change; no confirmation prediction has been run at this amendment.

@@ -1,6 +1,6 @@
 # Follow-up: feedback information, editor capability, and execution budget
 
-**Status (2026-09-26): first correctness-only and second GT trajectories complete, each with both inference seeds at 50/100/150/250 cases. The original GT case-250 seed 1 is also complete. All twelve [context-factorial evaluations](context-factorial.md) and all four [v29 diagnosis-context evaluations](qwen38-diagnosis-context.md) are complete and audited. Second correctness-only training continues under the single-A100 recovery below; its final checkpoint results are pending. [Results and audits](qwen38-feedback.md).**
+**Status (2026-09-27): first correctness-only and second GT trajectories complete, each with both inference seeds at 50/100/150/250 cases. The original GT case-250 seed 1 is also complete. All twelve [context-factorial evaluations](context-factorial.md) and all four [v29 diagnosis-context evaluations](qwen38-diagnosis-context.md) are complete and audited. The second correctness-only trajectory has 191 committed cases saved after another node interruption; three-A100 recovery is in preparation. Its checkpoint evaluations remain pending. [Results and audits](qwen38-feedback.md).**
 This plan was fixed before the new outcomes. It follows the
 [two learning repetitions](feedback-replications.md) and
 [skill-mechanism report](skill-mechanisms.md). The experiments below answer
@@ -400,3 +400,39 @@ inference seeds before reporting a checkpoint mean. It uses the same audited
 Complete pairs from the beginning of the fixed queue may be reported while
 secondary pairs remain pending; unpaired results cannot become a two-seed mean.
 A training stop before 250 remains explicit rather than becoming a 250-case row.
+
+## Three-A100 recovery and remaining priorities (2026-09-27)
+
+The single-A100 job was cancelled at 09:35 CDT on September 27. Expanded scratch
+copies and archive backups preserve 191 committed cases and v42. The in-flight
+case 192 has no recovered durable phase artifacts; access to the old node is
+denied after cancellation. Verify the preserved prefix before restarting from
+the last committed boundary, and retain the interrupted-run provenance.
+
+The replacement allocation on `c317-012` has three A100 40GB GPUs through
+September 29 at 06:23 CDT. The priorities remain:
+
+1. Complete the second Qwen3.8 correctness-only trajectory to 250 cases. Use
+   GPU 0 for resident diagnosis and GPUs 1–2 for the TP=2 editor, following the
+   earlier layout benchmark. Validate the new node with synthetic long inputs,
+   then restart both services with training seed 2 before continuation. Record
+   the TP=1→TP=2 transition and random-stream resets; all clinical budgets stay fixed.
+2. Evaluate retained checkpoints in priority order 100, 250, 50, 150, with both
+   inference seeds. Enumerate each checkpoint's seeds 0 then 1 and distribute
+   tasks round-robin over three independent single-GPU diagnosis services.
+   Save the assignment before evaluation and restart before every library/seed.
+   Each endpoint retains four workers, 32K server capacity and a 16K agent budget.
+3. Run the [predeclared new-patient confirmation](confirmation-protocol.md),
+   including a fresh empty baseline and every available final 250-case library,
+   if its measured three-GPU time gate passes. Do not repeat the completed
+   mechanism grids or select new skills using holdout outcomes.
+
+Weights and serving environments are staged on node-local storage; expanded
+case logs, skill versions and control records are mirrored to scratch. The new
+mirror also copies in-flight phase logs. Archives remain additional backups.
+Published results must distinguish the resumed trajectory from an uninterrupted
+learning repetition and retain failed sessions in their fixed denominators.
+
+For this three-GPU evaluation queue, pass its saved plan as
+`--deployment-plan /path/to/primary-evaluation-plan.json` to the recovered-learning
+collector. The historical single-GPU collector mode remains the default.

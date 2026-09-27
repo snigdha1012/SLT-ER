@@ -34,7 +34,22 @@ def validate_index(index, checkpoints, count):
     return points
 
 
-def collect(training, evaluations, index_path, repo):
+def validate_deployment(plan, index):
+    """Accept physical GPU changes only from the saved round-robin task plan."""
+    require(plan['assignment'] == 'round-robin-3', 'Unknown deployment assignment')
+    tasks = plan['tasks']
+    require(len(tasks) >= len(index), 'Deployment plan omits an evaluation')
+    require(len({t['name'] for t in tasks}) == len(tasks), 'Duplicate deployment task')
+    for i, task in enumerate(tasks):
+        require(task['gpu'] == i % 3 and task['port'] == 8000 + i % 3,
+                'Deployment differs from round-robin plan')
+    for task, row in zip(tasks, index):
+        require(all(task[k] == row[k] for k in ('name', 'cutoff', 'seed', 'version', 'tree_sha256')),
+                'Deployment plan differs from evaluated checkpoint')
+    return {task['name']: task['gpu'] for task in tasks}
+
+
+def collect(training, evaluations, index_path, repo, deployment_path=None):
     manifest, summary, audit = (read(training / n) for n in ('manifest.json', 'summary.json', 'audit.json'))
     count = summary['training_cases']
     require(0 < count <= 250, 'Expected the fixed continuation target of at most 250 cases')
@@ -66,6 +81,8 @@ def collect(training, evaluations, index_path, repo):
     require(no_gold['training_cases'] == count, 'Feedback audit is incomplete')
     index = read(index_path)
     points = validate_index(index, read(training / 'checkpoints.json'), count)
+    deployment = read(deployment_path) if deployment_path else None
+    assignments = validate_deployment(deployment, index) if deployment else {}
     output = {'schema_version': 1, 'condition': 'Qwen3.8-27B-FP8 updater, correctness-only, learning run 2',
               'training_cases': count, 'training_target': 250, 'target_reached': count == 250,
               'final_version': steps[-1]['version_after'], 'updates': dict(Counter(s['update_status'] for s in steps)),
@@ -78,6 +95,9 @@ def collect(training, evaluations, index_path, repo):
                   'Failed and incomplete sessions remain incorrect in every 400-case denominator.',
                   'This is a resumed learning trajectory; node changes and random-stream resets are recorded separately.',
                   'Only complete seed pairs are reported; pending checkpoints and unreached training targets remain explicit.']}
+    if deployment:
+        output['evaluation_deployment'] = {'plan_sha256': digest(deployment_path),
+                                           'assignment': deployment['assignment'], 'tasks': deployment['tasks']}
     stable_reference = None
     for cutoff in sorted({row['cutoff'] for row in index}):
         point = points[cutoff]
@@ -90,8 +110,12 @@ def collect(training, evaluations, index_path, repo):
                 'tree_sha256': snapshot['tree_sha256'], 'runs': []}
         for row in [r for r in index if r['cutoff'] == cutoff]:
             run = read_audited_run(evaluations / row['name'])
+            if deployment:
+                require(deployment['created_unix'] <= run['timing']['started_unix'],
+                        'Deployment plan was not saved before evaluation')
             stable = validate_manifest(run['manifest'], solve, digest(config_path), snapshot,
-                                       split['holdout'], digest(split_path), row['seed'])
+                                       split['holdout'], digest(split_path), row['seed'],
+                                       expected_gpu=assignments.get(row['name'], 0))
             require(stable['archive_sha256'] == manifest['archive_sha256'], 'Evaluation uses different data')
             if stable_reference is None:
                 stable_reference = stable
@@ -110,9 +134,11 @@ def main():
     parser.add_argument('--evaluations-root', required=True, type=Path)
     parser.add_argument('--evaluation-index', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--deployment-plan', type=Path,
+                        help='Pre-execution three-GPU task plan; omitted for historical GPU-0 runs')
     args = parser.parse_args()
     result = collect(args.training_run, args.evaluations_root, args.evaluation_index,
-                     Path(__file__).resolve().parents[2])
+                     Path(__file__).resolve().parents[2], args.deployment_plan)
     with args.output.open('x') as stream:
         stream.write(json.dumps(result, indent=2) + '\n')
 

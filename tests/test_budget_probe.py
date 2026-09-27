@@ -36,6 +36,19 @@ class BudgetProbeTests(unittest.TestCase):
         manifest, args = self.fixture()
         self.assertEqual(validate_manifest(manifest, *args)['archive_sha256'], 'archive')
 
+    def test_declared_replica_changes_only_gpu_and_port(self):
+        manifest, args = self.fixture()
+        reference = validate_manifest(manifest, *args)
+        server = manifest['serving']['servers'][0]
+        server['gpu_ids'] = '2'
+        server['argv'][server['argv'].index('--port') + 1] = '8002'
+        with self.assertRaises(ValueError):
+            validate_manifest(manifest, *args)
+        self.assertEqual(reference, validate_manifest(manifest, *args, expected_gpu=2))
+        server['argv'][server['argv'].index('--max-model-len') + 1] = '16384'
+        with self.assertRaises(ValueError):
+            validate_manifest(manifest, *args, expected_gpu=2)
+
     def test_scientific_drift_is_rejected(self):
         original, args = self.fixture()
         for field, value in [('feedback', 'score-gold-trajectory'), ('cases', list(reversed(original['cases']))),

@@ -1,7 +1,7 @@
 """A recovered trajectory must not acquire a false complete two-seed table."""
 from copy import deepcopy
 import unittest
-from scripts.evaluation.collect_recovered_learning import validate_index
+from scripts.evaluation.collect_recovered_learning import validate_index, validate_deployment
 
 
 class RecoveredLearningReportTests(unittest.TestCase):
@@ -41,3 +41,13 @@ class RecoveredLearningReportTests(unittest.TestCase):
         index, points = self.fixture()
         with self.assertRaisesRegex(ValueError, 'checkpoint is missing'):
             validate_index(index, [p for p in points if p['training_cases'] != 100], 210)
+
+    def test_round_robin_deployment_requires_exact_cells_and_assignments(self):
+        index, _ = self.fixture()
+        plan = {'assignment': 'round-robin-3', 'tasks': [
+            dict(row, gpu=i % 3, port=8000 + i % 3) for i, row in enumerate(index)]}
+        self.assertEqual(validate_deployment(plan, index)[index[2]['name']], 2)
+        for field, value in [('gpu', 1), ('port', 8001), ('tree_sha256', 'changed')]:
+            bad = deepcopy(plan); bad['tasks'][0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate_deployment(bad, index)

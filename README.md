@@ -61,7 +61,7 @@ After each training case, it receives feedback. We test two ways to update its s
   diagnosis from reflection and its readable history.
 
   - [x] **Self-update:** two independent learning repetitions, each evaluated with both seeds at 50, 100, 150 and 250 training cases.
-  - [x] **Stronger-model update:** the first learning run has both seeds at 50, 100, 150 and 250 cases. See [results and audits](results/qwen38-feedback.md); the second run is being recovered from 69 committed cases after a node interruption under the [fixed follow-up protocol](results/three-a100-followup-protocol.md).
+  - [x] **Stronger-model update:** the first learning run has both seeds at 50, 100, 150 and 250 cases. See [results and audits](results/qwen38-feedback.md); the second run has 191 committed cases saved and is being recovered on three A100s under the [fixed follow-up protocol](results/three-a100-followup-protocol.md#three-a100-recovery-and-remaining-priorities-2026-09-27). Its evaluations remain pending.
 
 ### Additional feedback to test
 
@@ -275,9 +275,10 @@ Each mean covers both inference seeds on the fixed 400 holdouts.
 **This trajectory stays near 87% across the four checkpoints.** At 250 cases,
 correctness-only scores 87.125% versus 86.750% with GT, a 0.375-point difference.
 This first pair does not establish equivalence or a reliable feedback
-advantage. The second GT trajectory is complete. Correctness-only stopped at
-69 committed cases when the three-GPU job ended; its audited prefix is preserved
-for continuation on the replacement node.
+advantage. The second GT trajectory is complete. The second correctness-only
+trajectory reached 191 committed cases through interrupted continuations;
+recovery to 250 on the replacement three-A100 node is in preparation. Its
+checkpoint evaluations remain pending.
 [Per-seed counts, training outcomes and audits](results/qwen38-feedback.md).
 
 ### Case knowledge base: retrieval baseline

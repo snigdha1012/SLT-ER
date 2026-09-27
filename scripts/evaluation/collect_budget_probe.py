@@ -11,7 +11,7 @@ from clinical_skill_loop.experiments.config import load_config
 from scripts.evaluation.collect_context_factorial import read, digest, read_audited_run, paired_contrast, require
 
 
-def validate_manifest(manifest, config, config_hash, snapshot, cases, split_hash, seed):
+def validate_manifest(manifest, config, config_hash, snapshot, cases, split_hash, seed, *, expected_gpu=0):
     require(manifest['cases'] == cases and manifest['split_sha256'] == split_hash, 'Holdout patients changed')
     require(manifest['partition'] == 'holdout' and manifest['feedback'] == 'none', 'Probe must not provide feedback')
     require(manifest['settings'] == asdict(config.agent) and manifest['model_revision'] == config.model_revision,
@@ -24,10 +24,11 @@ def validate_manifest(manifest, config, config_hash, snapshot, cases, split_hash
     serving = manifest['serving']
     require(serving['engine_seed'] == seed and len(serving['servers']) == 1, 'Inference seed or replica count changed')
     server = serving['servers'][0]
-    require(server['gpu_ids'] == '0', 'Single-GPU reassignment changed')
+    require(type(expected_gpu) is int and expected_gpu in (0, 1, 2), 'Invalid declared GPU')
+    require(server['gpu_ids'] == str(expected_gpu), 'Single-GPU reassignment changed')
     argv = server['argv']
     expected = {'--max-model-len': '32768', '--max-num-seqs': '4', '--tensor-parallel-size': '1',
-                '--seed': str(seed), '--port': '8000', '--gpu-memory-utilization': '0.92',
+                '--seed': str(seed), '--port': str(8000 + expected_gpu), '--gpu-memory-utilization': '0.92',
                 '--tool-call-parser': 'hermes', '--served-model-name': config.agent.model, '--revision': config.model_revision}
     require(all(flag in argv and argv[argv.index(flag) + 1] == value for flag, value in expected.items()),
             'Serving arguments changed')
@@ -37,6 +38,7 @@ def validate_manifest(manifest, config, config_hash, snapshot, cases, split_hash
             'Diagnosis thinking changed')
     normalized = list(argv)
     normalized[normalized.index('--seed') + 1] = '<seed>'
+    normalized[normalized.index('--port') + 1] = '<declared-port>'
     return {'source_sha256': manifest['source_sha256'], 'packages': manifest['packages'],
             'archive_sha256': manifest['archive_sha256'], 'server_argv_except_seed': normalized,
             'serving_packages': serving['packages'], 'driver': serving['driver']}

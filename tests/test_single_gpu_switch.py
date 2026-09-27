@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -8,6 +11,19 @@ from scripts.experiments.single_gpu_learning import PhaseSwitcher, RestartSolver
 
 
 class SingleGpuSwitchTests(unittest.TestCase):
+    def test_direct_script_can_import_restart_helpers_outside_repo(self):
+        root = Path(__file__).resolve().parents[1]
+        script = root / 'scripts/experiments/single_gpu_learning.py'
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                [sys.executable, '-c',
+                 'import runpy,sys; runpy.run_path(sys.argv[1]); '
+                 'from scripts.experiments.stronger_editor_window import live,stop',
+                 str(script)], cwd=tmp,
+                env=dict(os.environ, PYTHONPATH=str(root / 'src')),
+                capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_restart_recovery_waits_for_existing_server_readiness(self):
         with tempfile.TemporaryDirectory() as tmp:
             template = Path(tmp) / 'template.json'

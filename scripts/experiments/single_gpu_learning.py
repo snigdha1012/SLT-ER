@@ -15,6 +15,11 @@ import time
 import urllib.request
 from pathlib import Path
 
+# Direct script invocation otherwise exposes only scripts/experiments on
+# sys.path; restart mode imports sibling repository helpers at phase changes.
+if __package__ in (None, ''):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 
 def request(endpoint, path, post=False):
     base = endpoint.removesuffix('/v1').rstrip('/')

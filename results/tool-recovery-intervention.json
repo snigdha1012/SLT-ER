@@ -1,0 +1,38 @@
+{
+  "created_unix": 1790535080.3647919,
+  "source_checkpoint": 100,
+  "source_version": 31,
+  "source_tree_sha256": "908048a046123a725b7e04e27c293394a38c6022156c053ddc47c11e0ee1187c",
+  "intact": {
+    "files": {
+      "abdominal-pain-workup/SKILL.md": "e9bf4d0aa8b0a28986428e34b307d5bfd81addbfb23cdad1ff573a09944a424a",
+      "biliary-colic-vs-cholecystitis/SKILL.md": "1d03bfc8cd0df637445213b590e6edf23ffab6ace2d5e78f62aeb3fff12fa125"
+    },
+    "schema_version": 1,
+    "tree_sha256": "908048a046123a725b7e04e27c293394a38c6022156c053ddc47c11e0ee1187c"
+  },
+  "delete_stop": {
+    "schema_version": 1,
+    "tree_sha256": "782995413ab4dccd29d2ade9077e0160f725e23629bbad60b0c005b408f9e445",
+    "files": {
+      "abdominal-pain-workup/SKILL.md": "a507494e286cdd1d17c036e460a60e01227bf4fb6803195fe015f43ae4b9f08f",
+      "biliary-colic-vs-cholecystitis/SKILL.md": "1d03bfc8cd0df637445213b590e6edf23ffab6ace2d5e78f62aeb3fff12fa125"
+    }
+  },
+  "changed_file": "abdominal-pain-workup/SKILL.md",
+  "deleted_sentence": "If a tool call returns \"unknown tool\" or a similar availability error, the tool does not exist in this environment\u2014do not retry it. ",
+  "deleted_utf8_bytes": 134,
+  "introduction": {
+    "training_case": 85,
+    "version_before": 26,
+    "version_after": 27,
+    "proposal_sha256": "729f3f1e19cf4fd9ea9bda187105b6449da66fc0f37dbab88694726fd1c4341f"
+  },
+  "later_tool_name_guidance": {
+    "training_case": 142,
+    "version_before": 37,
+    "version_after": 38
+  },
+  "diagnostic_rules_changed": false,
+  "source": "Post-hoc hypothesis from original-holdout tool logs; no confirmation outcomes used."
+}

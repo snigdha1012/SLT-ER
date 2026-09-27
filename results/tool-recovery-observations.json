@@ -1,0 +1,182 @@
+{
+  "scope": "Post-hoc descriptive tool-name recovery analysis; not a causal intervention.",
+  "runs": [
+    {
+      "cutoff": 50,
+      "seed": 0,
+      "all": {
+        "cases": 400,
+        "correct": 354,
+        "unknown_clinical_name": 387,
+        "unknown_lab_name": 9,
+        "lab_corrected_after_unknown": 9,
+        "unknown_lab_without_corrected_name": 0,
+        "recognized_lab_result": 400
+      },
+      "pancreatitis": {
+        "cases": 95,
+        "correct": 83,
+        "unknown_clinical_name": 92,
+        "unknown_lab_name": 2,
+        "lab_corrected_after_unknown": 2,
+        "unknown_lab_without_corrected_name": 0,
+        "recognized_lab_result": 95
+      }
+    },
+    {
+      "cutoff": 50,
+      "seed": 1,
+      "all": {
+        "cases": 400,
+        "correct": 352,
+        "unknown_clinical_name": 391,
+        "unknown_lab_name": 6,
+        "lab_corrected_after_unknown": 6,
+        "unknown_lab_without_corrected_name": 0,
+        "recognized_lab_result": 400
+      },
+      "pancreatitis": {
+        "cases": 95,
+        "correct": 84,
+        "unknown_clinical_name": 93,
+        "unknown_lab_name": 2,
+        "lab_corrected_after_unknown": 2,
+        "unknown_lab_without_corrected_name": 0,
+        "recognized_lab_result": 95
+      }
+    },
+    {
+      "cutoff": 100,
+      "seed": 0,
+      "all": {
+        "cases": 400,
+        "correct": 330,
+        "unknown_clinical_name": 376,
+        "unknown_lab_name": 181,
+        "lab_corrected_after_unknown": 13,
+        "unknown_lab_without_corrected_name": 168,
+        "recognized_lab_result": 231
+      },
+      "pancreatitis": {
+        "cases": 95,
+        "correct": 63,
+        "unknown_clinical_name": 77,
+        "unknown_lab_name": 53,
+        "lab_corrected_after_unknown": 5,
+        "unknown_lab_without_corrected_name": 48,
+        "recognized_lab_result": 47
+      }
+    },
+    {
+      "cutoff": 100,
+      "seed": 1,
+      "all": {
+        "cases": 400,
+        "correct": 327,
+        "unknown_clinical_name": 383,
+        "unknown_lab_name": 196,
+        "lab_corrected_after_unknown": 12,
+        "unknown_lab_without_corrected_name": 184,
+        "recognized_lab_result": 215
+      },
+      "pancreatitis": {
+        "cases": 95,
+        "correct": 58,
+        "unknown_clinical_name": 83,
+        "unknown_lab_name": 69,
+        "lab_corrected_after_unknown": 5,
+        "unknown_lab_without_corrected_name": 64,
+        "recognized_lab_result": 30
+      }
+    },
+    {
+      "cutoff": 150,
+      "seed": 0,
+      "all": {
+        "cases": 400,
+        "correct": 352,
+        "unknown_clinical_name": 60,
+        "unknown_lab_name": 12,
+        "lab_corrected_after_unknown": 9,
+        "unknown_lab_without_corrected_name": 3,
+        "recognized_lab_result": 397
+      },
+      "pancreatitis": {
+        "cases": 95,
+        "correct": 76,
+        "unknown_clinical_name": 19,
+        "unknown_lab_name": 4,
+        "lab_corrected_after_unknown": 3,
+        "unknown_lab_without_corrected_name": 1,
+        "recognized_lab_result": 94
+      }
+    },
+    {
+      "cutoff": 150,
+      "seed": 1,
+      "all": {
+        "cases": 400,
+        "correct": 351,
+        "unknown_clinical_name": 45,
+        "unknown_lab_name": 7,
+        "lab_corrected_after_unknown": 7,
+        "unknown_lab_without_corrected_name": 0,
+        "recognized_lab_result": 400
+      },
+      "pancreatitis": {
+        "cases": 95,
+        "correct": 75,
+        "unknown_clinical_name": 13,
+        "unknown_lab_name": 3,
+        "lab_corrected_after_unknown": 3,
+        "unknown_lab_without_corrected_name": 0,
+        "recognized_lab_result": 95
+      }
+    },
+    {
+      "cutoff": 250,
+      "seed": 0,
+      "all": {
+        "cases": 400,
+        "correct": 363,
+        "unknown_clinical_name": 13,
+        "unknown_lab_name": 6,
+        "lab_corrected_after_unknown": 5,
+        "unknown_lab_without_corrected_name": 1,
+        "recognized_lab_result": 399
+      },
+      "pancreatitis": {
+        "cases": 95,
+        "correct": 78,
+        "unknown_clinical_name": 5,
+        "unknown_lab_name": 3,
+        "lab_corrected_after_unknown": 2,
+        "unknown_lab_without_corrected_name": 1,
+        "recognized_lab_result": 94
+      }
+    },
+    {
+      "cutoff": 250,
+      "seed": 1,
+      "all": {
+        "cases": 400,
+        "correct": 361,
+        "unknown_clinical_name": 8,
+        "unknown_lab_name": 4,
+        "lab_corrected_after_unknown": 4,
+        "unknown_lab_without_corrected_name": 0,
+        "recognized_lab_result": 400
+      },
+      "pancreatitis": {
+        "cases": 95,
+        "correct": 75,
+        "unknown_clinical_name": 2,
+        "unknown_lab_name": 1,
+        "lab_corrected_after_unknown": 1,
+        "unknown_lab_without_corrected_name": 0,
+        "recognized_lab_result": 95
+      }
+    }
+  ],
+  "method": "Unknown clinical names are the unprefixed physical_examination, laboratory_tests, and imaging names. Corrected retries are subsequent calls with mcp__clinical__ plus the same operation. Recognized results have no tool-dispatch error. Every source prediction and event stream was checked against its run audit hash."
+}

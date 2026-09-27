@@ -6,6 +6,17 @@ import argparse
 import json
 from pathlib import Path
 from clinical_skill_loop.learning.feedback import visible_prediction
+from scripts.evaluation.initialization import verify_unstarted_session
+
+def verify_unstarted_reflection(folder, indexed_step):
+    """Require positive evidence of initialization failure, not merely empty logs."""
+    result = json.loads((folder / 'result.json').read_text())
+    step = json.loads((folder.parent / 'step.json').read_text())
+    assert step == indexed_step
+    assert verify_unstarted_session(result, [])
+    assert result['skill_hash_before'] == result['skill_hash_after']
+    assert step['reflection_status'] == 'error' and step['update_status'] == 'rejected'
+    assert step['version_before'] == step['version_after']
 
 def verify(root, limit=None, recorded_root=None):
     root=Path(root);manifest=json.loads((root/'manifest.json').read_text());steps=json.loads((root/'steps.json').read_text())
@@ -20,7 +31,8 @@ def verify(root, limit=None, recorded_root=None):
             break
         ancestor = ancestor['parent']['manifest']
     assert not json.loads((root/'skills/v0/manifest.json').read_text())['files']
-    counts={'training_cases':len(steps),'initial_messages':0,'read_case_results':0,'history_results':0}
+    counts={'training_cases':len(steps),'initial_messages':0,'read_case_results':0,'history_results':0,
+            'unstarted_reflections':0, 'unstarted_positions':[]}
     private=[json.loads((root/'steps'/f'{i:04d}'/'solve/prediction.json').read_text()) for i in range(len(steps))]
     assert all('expected_label' in p for p in private)
     for i in range(len(steps)):
@@ -31,8 +43,14 @@ def verify(root, limit=None, recorded_root=None):
             case_root = Path(ancestor['parent']['path'])
             ancestor = ancestor['parent']['manifest']
         assert context['cases']==[str(case_root/'steps'/f'{j:04d}'/'solve') for j in range(i+1)]
+        lines = (folder/'events.jsonl').read_text().splitlines()
+        if not lines:
+            verify_unstarted_reflection(folder, steps[i])
+            counts['unstarted_reflections'] += 1
+            counts['unstarted_positions'].append(i)
+            continue
         calls={};initial=0
-        for line in (folder/'events.jsonl').read_text().splitlines():
+        for line in lines:
             e=json.loads(line);d=e['data']
             if e['type']=='user/message':
                 for b in d['content']:

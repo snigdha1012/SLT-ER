@@ -24,6 +24,10 @@ from clinical_skill_loop.learning.feedback import FEEDBACK_MODES, trajectory, ev
 from clinical_skill_loop.learning.library import apply_proposal
 from clinical_skill_loop.learning.reflection import REFLECTION_TOOLS
 from clinical_skill_loop.agent.patch import ALLOWED_TOOLS
+if __package__:
+    from .initialization import verify_unstarted_session
+else:
+    from initialization import verify_unstarted_session
 
 
 def read(path):
@@ -141,6 +145,14 @@ def main():
                 validate_phase_connection(patch, raw, settings, endpoint)
             assert next(p["config"]["personaPrefix"] for p in patch if p.get("id") == "system-prompt") == prompt
             events = [json.loads(line) for line in (phase / "events.jsonl").read_text().splitlines()]
+            if verify_unstarted_session(raw, events):
+                # No request header or tool catalog exists before initialization.
+                assert not (phase / "tools.json").exists()
+                if phase == reflection:
+                    assert step['reflection_status'] == 'error'
+                    assert step['update_status'] == 'rejected'
+                    assert step['version_before'] == step['version_after']
+                continue
             if manifest.get("schema_version", 1) >= 2:
                 headers = [e["data"]["header"]["config"] for e in events if e["type"] == "request/header"]
                 assert headers

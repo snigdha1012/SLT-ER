@@ -22,8 +22,7 @@ kept fixed throughout training.
 The 250-case result is 6.375 percentage points above the 80.750% empty-library
 reference. This one trajectory does not show the large later regressions seen
 in the two correctness-only self-update runs; it does not establish that the
-stronger updater is consistently more stable. A second learning run is needed
-to test reproducibility.
+stronger updater is consistently more stable. The second learning run below tests this pattern.
 
 Training produced **26 accepted updates, 153 validated no-change decisions and
 71 rejected reflections**. Cumulative case processing took **8.84 hours**,
@@ -31,6 +30,51 @@ including diagnosis and reflection but excluding server startup and evaluation.
 The four libraries contain only 1, 1, 2 and 2 skills respectively; the model
 mostly revises a large abdominal-workup guide, then adds a submission guide.
 Skill count alone therefore does not measure how much instruction is retained.
+
+## Correctness-only: second learning run
+
+The second empty-library trajectory uses training seed 2 and the same ordered
+250 patients and budgets. It resumed across node interruptions; this is one
+continued trajectory, not an additional independent repetition. All eight
+checkpoint evaluations are complete and audited. [Counts and provenance](qwen38-correctness-only-run2.json).
+
+| Training cases | Frozen library | Seed 0 | Seed 1 | Mean accuracy | Unfinished sessions, seed 0 / 1 |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 50 | [v17](skills/qwen38-editor-correctness-only-run2/v17) | 354/400 (88.50%) | 352/400 (88.00%) | **88.250%** | 0 / 0 |
+| 100 | [v31](skills/qwen38-editor-correctness-only-run2/v31) | 330/400 (82.50%) | 327/400 (81.75%) | **82.125%** | 5 / 6 |
+| 150 | [v39](skills/qwen38-editor-correctness-only-run2/v39) | 352/400 (88.00%) | 351/400 (87.75%) | **87.875%** | 3 / 1 |
+| 250 | [v55](skills/qwen38-editor-correctness-only-run2/v55) | 363/400 (90.75%) | 361/400 (90.25%) | **90.500%** | 1 / 2 |
+
+*All 18 unfinished sessions across the eight evaluations end with `max-tokens`
+and count as incorrect. The 50-case evaluations finish all 800 sessions; the
+100-case pair has 11 unfinished, the 150-case pair four, and the 250-case pair
+three. Two inference seeds repeat the same patients, not 800 independent patients.*
+
+**The first run's nearly flat curve does not reproduce.** Accuracy falls
+88.250%→82.125% from 50 to 100 cases, then recovers to 90.500% at 250.
+Pancreatitis correct answers fall from 83/84 to 63/58 across the two seeds
+(95 patients per seed): 46 fewer correct answers, against 49 fewer overall.
+The 11 unfinished sessions alone cannot account for that net decline. This
+class breakdown locates the regression; it does not isolate a particular skill
+edit or rule out other effects of context limits.
+
+At 250 cases, correctness-only exceeds GT by 0.375 points in Learning run 1
+(87.125% versus 86.750%) and 2.750 in Learning run 2 (90.500% versus 87.750%).
+In the two self-update repetitions, GT is higher at that checkpoint. This is a
+candidate interaction between updater and feedback, based on only two learning
+trajectories per condition and repeatedly used holdouts. The
+[new-patient confirmation](confirmation-protocol.md) tests the fixed final
+libraries without selecting their best checkpoints.
+
+Training retains 55 accepted updates, 153 validated no-change decisions and
+42 rejected reflections: 41 `max-tokens` endings and one initialization error.
+Recorded case-processing times sum to 15.18 hours across the changing deployments;
+this is not uninterrupted wall time or a single-deployment throughput benchmark.
+The final four-skill library was created at case 242. The training audit covers
+250 cases and 500 distinct recorded solve/reflection sessions. The gold-withholding
+audit checks 249 initial reflection messages, 1,519 case-read results and one
+history result; case 111 never initialized its reflection. No explicit gold
+diagnosis is exposed by these recorded feedback interfaces.
 
 ## GT at 250 cases: second inference seed completed
 
@@ -119,10 +163,10 @@ not the medical validity of the learned rules.
 After this trajectory and its evaluations finished, the time gate estimated
 28.1 hours for a second GT/correctness-only pair and its evaluations, with
 35.0 hours remaining at that decision. The gate uses elapsed time, not holdout
-scores. **The second GT run and its evaluations are complete. The second correctness-only
-trajectory has resumed from 191 audited, committed cases (v42) on three A100s.**
-Each starts empty with training seed 2 and targets the same 250 patients.
-The second correctness-only trajectory has no reported holdout results yet.
+scores. **Both second learning runs and all their scheduled original-holdout evaluations
+are complete at 250 cases.** Each started empty with training seed 2 and used
+the same ordered patients. Recovery details below preserve the interrupted
+correctness-only trajectory's provenance.
 
 ## Node interruption and recovery (2026-09-25)
 
@@ -150,14 +194,14 @@ and gold-withholding audits. The unfinished case 192 had no recoverable phase
 artifacts, so execution resumes from the last committed boundary. This remains
 the same learning trajectory, not a new repetition.
 
-Training has resumed on the replacement node: one A100 serves diagnosis at 16K,
-and two A100s serve the updater at 64K with tensor parallelism. Both services
+Training completed at 250 cases on the replacement node: one A100 served diagnosis
+at 16K, and two A100s served the updater at 64K with tensor parallelism. Both services
 passed resource checks before restarting with training seed 2. Model revisions,
 feedback, case order and agent budgets are unchanged; the deployment change and
-random-stream restart are recorded. No second-run holdout results are available
-yet. After case 250 and its audits, three independent diagnosis replicas will
-run the fixed checkpoint evaluations, followed by the time-gated
-[new-patient confirmation](confirmation-protocol.md).
+random-stream restart are recorded. All eight fixed-checkpoint evaluations
+subsequently passed their audits, using three independent diagnosis replicas. The time gate passed and the
+[new-patient confirmation](confirmation-protocol.md) is now running; its results
+remain pending.
 
 Expanded steps and skill versions remain browsable on scratch, alongside backup
 archives. See the [recovery protocol](three-a100-followup-protocol.md#three-a100-recovery-and-remaining-priorities-2026-09-27).

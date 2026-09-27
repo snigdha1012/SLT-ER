@@ -1,6 +1,6 @@
 # Follow-up: feedback information, editor capability, and execution budget
 
-**Status (2026-09-27): first correctness-only and second GT trajectories complete, each with both inference seeds at 50/100/150/250 cases. The original GT case-250 seed 1 is also complete. All twelve [context-factorial evaluations](context-factorial.md) and all four [v29 diagnosis-context evaluations](qwen38-diagnosis-context.md) are complete and audited. The second correctness-only trajectory has 191 committed cases saved after another node interruption; three-A100 recovery is in preparation. Its checkpoint evaluations remain pending. [Results and audits](qwen38-feedback.md).**
+**Status (2026-09-27): both stronger-updater correctness-only trajectories and their eight checkpoint evaluations per trajectory are complete. Both GT trajectories have their scheduled evaluations, including the original case-250 seed 1. All twelve [context-factorial evaluations](context-factorial.md) and all four [v29 diagnosis-context evaluations](qwen38-diagnosis-context.md) are complete and audited. The time gate passed for the 18-run [new-patient confirmation](confirmation-protocol.md), which is running with results pending. [Results and audits](qwen38-feedback.md).**
 This plan was fixed before the new outcomes. It follows the
 [two learning repetitions](feedback-replications.md) and
 [skill-mechanism report](skill-mechanisms.md). The experiments below answer
@@ -13,7 +13,7 @@ The planned comparison and current completion status are:
 | Skill editor | Score + gold diagnosis + trajectory | Score + trajectory, no explicit gold |
 | --- | --- | --- |
 | MoE | Two completed learning repetitions | Two completed learning repetitions |
-| Qwen3.8 | Two completed trajectories; both seeds complete at 100/250 | First trajectory and both-seed evaluations complete; second training run underway |
+| Qwen3.8 | Two completed trajectories; both seeds complete at 100/250 | Two completed trajectories; both seeds complete at 50/100/150/250 |
 
 The new condition asks whether a stronger editor can extract more useful
 instructions from the agent's observations and correctness feedback, without

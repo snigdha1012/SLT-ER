@@ -1,0 +1,10 @@
+{
+  "files": {
+    "abdominal-pain-workup/SKILL.md": "764cba152853103a86a333be98c34a8e372ae87e6ee4950b0021dbc87525b4c5",
+    "biliary-colic-vs-cholecystitis/SKILL.md": "661a5f954cd1f47d9264c9dd0ac3d8ea99e88f7cdb2ebd7c85e68c26c783d50e",
+    "post-bariatric-anastomotic-pain/SKILL.md": "b76bda9a5e2ee870962b4b99b39bf315217c8ed6c62a740b1fc108e436f2436d",
+    "sbp-vs-secondary-peritonitis/SKILL.md": "ecfbe9b7b0bb5e3b3258814abe2a7acda93da06d96ac5bd5ecb5d364743f32d7"
+  },
+  "schema_version": 1,
+  "tree_sha256": "f6fc964e84acfa22e2f74eabb49e6dcb4d7c4234da84e07aee315f6d58002a16"
+}

@@ -46,6 +46,17 @@ All four snapshots match both audited evaluations. [Results and failure counts](
 All four snapshots match both audited frozen evaluation libraries. See
 [per-seed results and verification](../qwen38-feedback.md).
 
+## Qwen3.8 correctness-only updates: Learning run 2
+
+| Evaluated after training cases | Library | Created after case | Skills | Mean accuracy |
+| ---: | --- | ---: | ---: | ---: |
+| 50 | [v17](qwen38-editor-correctness-only-run2/v17) | 46 | 2 | 88.250% |
+| 100 | [v31](qwen38-editor-correctness-only-run2/v31) | 96 | 2 | 82.125% |
+| 150 | [v39](qwen38-editor-correctness-only-run2/v39) | 145 | 2 | 87.875% |
+| 250 | [v55](qwen38-editor-correctness-only-run2/v55) | 242 | 4 | 90.500% |
+
+All four snapshots match both audited evaluation libraries. This resumed trajectory retains its original ordered training prefix; deployment changes and failures are recorded in the [results](../qwen38-feedback.md#correctness-only-second-learning-run).
+
 <a id="self-updated-skills"></a>
 
 ## Self-updated skills: Learning run 1

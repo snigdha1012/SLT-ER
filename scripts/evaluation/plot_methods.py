@@ -36,6 +36,10 @@ def main():
         series.append((label, color, marker, linestyle, points))
     # Published counts; every point has both inference seeds.
     qwen = json.loads((ROOT / "results/qwen38-feedback.json").read_text())
+    qwen_correctness_run2 = json.loads((ROOT / "results/qwen38-correctness-only-run2.json").read_text())
+    assert qwen_correctness_run2["target_reached"] and not qwen_correctness_run2["pending_checkpoints"]
+    for row in qwen_correctness_run2["checkpoints"]:
+        assert [run["seed"] for run in row["runs"]] == [0, 1]
     series.extend([
         ("Qwen3.8-27B update · GT · learning run 1", "#7755A3", "D", "-",
          [(100, [357 / 4, 365 / 4]), (250, [354 / 4, qwen["gold_250_seed1"]["correct"] / 4])]),
@@ -45,13 +49,16 @@ def main():
         ("Qwen3.8-27B update · correctness only · run 1", "#9B6528", "v", "-",
          [(r["training_cases"], [e["correct"] / 4 for e in r["evaluations"]])
           for r in qwen["checkpoints"]]),
+        ("Qwen3.8-27B update · correctness only · run 2", "#9B6528", "s", "--",
+         [(r["training_cases"], [e["summary"]["correct"] / 4 for e in r["runs"]])
+          for r in qwen_correctness_run2["checkpoints"]]),
         ("Case retrieval · gold diagnosis", "#2875BA", "^", "-",
          [(100, [364 / 4, 364 / 4]), (200, [363 / 4, 363 / 4])]),
     ])
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11,
                          "svg.fonttype": "none", "svg.hashsalt": "method-curves"})
     fig, ax = plt.subplots(figsize=(13, 8.5))
-    fig.subplots_adjust(left=.09, right=.96, top=.73, bottom=.21)
+    fig.subplots_adjust(left=.09, right=.96, top=.69, bottom=.21)
     fig.text(.09, .945, "Learning curves across methods", fontsize=18, weight="bold")
     fig.text(.09, .895, "Diagnosis model: Qwen3-30B-A3B-Instruct-2507-FP8 · same 400 holdout patients",
              fontsize=11, color="#52616D")
@@ -80,7 +87,7 @@ def main():
     ax.tick_params(length=0, pad=8)
     fig.text(.09, .13, "Self-update: solid + circles = learning run 1; dashed + squares = learning run 2.", fontsize=10, color="#52616D")
     fig.text(.09, .095, "All markers: two-inference-seed means. Qwen3.8 GT: solid diamonds = run 1; dashed squares = run 2.", fontsize=10, color="#52616D")
-    fig.text(.09, .06, "Brown triangles: Qwen3.8 correctness-only run 1. Its second learning run is still training.", fontsize=10, color="#52616D")
+    fig.text(.09, .06, "Qwen3.8 correctness-only: brown solid triangles = run 1; brown dashed squares = run 2.", fontsize=10, color="#52616D")
     fig.text(.09, .025, "Lines connect measured endpoints. Learning run 1's 50/150-case checks were retrospective.", fontsize=10, color="#52616D")
     for extension in ("png", "svg"):
         path = ROOT / f"figures/method-learning-curves.{extension}"

@@ -1405,5 +1405,133 @@
         ]
       }
     ]
+  },
+  {
+    "experiment": "qwen38-editor-correctness-only-run2",
+    "training_cases": 50,
+    "created_after_case": 46,
+    "version": "v17",
+    "skills": 2,
+    "tree_sha256": "93b40b2b064de62ef5dbb8430b2b5a8137d684bb0def6f2ed46771a9696e5921",
+    "snapshot": "qwen38-editor-correctness-only-run2/v17",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3.8-27B-FP8",
+    "feedback": "score-only-trajectory",
+    "reflection_context_tokens": 65536,
+    "training_engine_seed": 2,
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 354,
+        "accuracy": 0.885,
+        "manifest_sha256": "534aeb28b13905658453513394e65bc5cc7ed68f3666c47dfae090d08b1e0913",
+        "audit_sha256": "3d88886e6c03265a04f3bd6bff4f1e0f6c916f51391abe85bbe781ad79738e79"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 352,
+        "accuracy": 0.88,
+        "manifest_sha256": "eea0d718ee9bbb126eea1b1540ef73d263eab9b650ca95ebee6301143f44927a",
+        "audit_sha256": "3281c22083f2cd030581baa927d3097ad8100d79d1cccb61865b76a7dc2d06fe"
+      }
+    ]
+  },
+  {
+    "experiment": "qwen38-editor-correctness-only-run2",
+    "training_cases": 100,
+    "created_after_case": 96,
+    "version": "v31",
+    "skills": 2,
+    "tree_sha256": "908048a046123a725b7e04e27c293394a38c6022156c053ddc47c11e0ee1187c",
+    "snapshot": "qwen38-editor-correctness-only-run2/v31",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3.8-27B-FP8",
+    "feedback": "score-only-trajectory",
+    "reflection_context_tokens": 65536,
+    "training_engine_seed": 2,
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 330,
+        "accuracy": 0.825,
+        "manifest_sha256": "0e9995fc15852b39812936cfa301baab6051120cc9d1aa636cdfa18bb56de2ca",
+        "audit_sha256": "feb91b8f6266a36a5a69cc4bfdea915bd70f06179b5702c84171a1fdbe6c3f3e"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 327,
+        "accuracy": 0.8175,
+        "manifest_sha256": "32e4c3098f22e9330bafa20b18616fddfaa85f0f2663bfe01748c3e124780f91",
+        "audit_sha256": "0d7dcd8cef091f2fa67e71189804cce62a89726397320f74af0b148a9e187ea7"
+      }
+    ]
+  },
+  {
+    "experiment": "qwen38-editor-correctness-only-run2",
+    "training_cases": 150,
+    "created_after_case": 145,
+    "version": "v39",
+    "skills": 2,
+    "tree_sha256": "9ae5b086cf36603d18a1272fe59988e47f69d37c388459603cb51680b291225a",
+    "snapshot": "qwen38-editor-correctness-only-run2/v39",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3.8-27B-FP8",
+    "feedback": "score-only-trajectory",
+    "reflection_context_tokens": 65536,
+    "training_engine_seed": 2,
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 352,
+        "accuracy": 0.88,
+        "manifest_sha256": "dd3ee1760cfbeb9ce4dc21e44ef088ff50e6d9ca69517f575e304e7feee8e94a",
+        "audit_sha256": "49bee95f603588e6b5b63e164049c9f636f2cafb154a780c7812439bad00d4ca"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 351,
+        "accuracy": 0.8775,
+        "manifest_sha256": "ff2042639cf5f7a486852b7eb6a331c690b67825a71ecbbef346d3e09ce68698",
+        "audit_sha256": "fb5e10379b91bbac2e2e4a6bf70505e0e281dcaecd282d3b4ae440c6d9e86011"
+      }
+    ]
+  },
+  {
+    "experiment": "qwen38-editor-correctness-only-run2",
+    "training_cases": 250,
+    "created_after_case": 242,
+    "version": "v55",
+    "skills": 4,
+    "tree_sha256": "f6fc964e84acfa22e2f74eabb49e6dcb4d7c4234da84e07aee315f6d58002a16",
+    "snapshot": "qwen38-editor-correctness-only-run2/v55",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3.8-27B-FP8",
+    "feedback": "score-only-trajectory",
+    "reflection_context_tokens": 65536,
+    "training_engine_seed": 2,
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 363,
+        "accuracy": 0.9075,
+        "manifest_sha256": "3a8cb6d68f83152f1a9124333527283eff5122a79d09305f9e5a90d18b37f803",
+        "audit_sha256": "7cc853f2a70f86d14a0a7d38535465e6ee663719b7b94bd6a48a2a5f00de6985"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 361,
+        "accuracy": 0.9025,
+        "manifest_sha256": "91dbdd04680299061a5660e58116bb9d3e23cf263c0ee4f48b5056ed4bdc1631",
+        "audit_sha256": "6751bb7e7c4f6097469b2fbbaa363fb66db7c42aaba23b80db1a3c3e6eb3263b"
+      }
+    ]
   }
 ]

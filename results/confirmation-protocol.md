@@ -1,6 +1,9 @@
 # Confirmation on new patients
 
-**Status: split and plan frozen; no confirmation predictions have been run.**
+**Status: the full 18-run confirmation is running; results remain pending.**
+The fixed plan includes a new empty baseline and all eight final 250-case
+libraries, each evaluated with seeds 0 and 1. The three-A100 time gate passed
+after all eight second-run correctness-only checkpoint evaluations were audited.
 This is a follow-up to the [mechanism analysis](skill-mechanisms.md) and the
 [three-A100 experiments](three-a100-followup-protocol.md). It does not replace
 or resample their original 400-patient holdout.

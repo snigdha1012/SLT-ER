@@ -61,7 +61,7 @@ After each training case, it receives feedback. We test two ways to update its s
   diagnosis from reflection and its readable history.
 
   - [x] **Self-update:** two independent learning repetitions, each evaluated with both seeds at 50, 100, 150 and 250 training cases.
-  - [x] **Stronger-model update:** the first learning run has both seeds at 50, 100, 150 and 250 cases. See [results and audits](results/qwen38-feedback.md); the second run has 191 committed cases saved and is being recovered on three A100s under the [fixed follow-up protocol](results/three-a100-followup-protocol.md#three-a100-recovery-and-remaining-priorities-2026-09-27). Its evaluations remain pending.
+  - [x] **Stronger-model update:** both learning runs have both seeds at 50, 100, 150 and 250 cases. See [results, failures and recovery provenance](results/qwen38-feedback.md).
 
 ### Additional feedback to test
 
@@ -262,24 +262,32 @@ session is included as incorrect. See the [tool-call review](results/stronger-ed
 ### Stronger updater with correctness-only feedback
 
 Qwen3.8-27B-FP8 updates skills; Qwen3-30B-A3B-Instruct-2507-FP8 still diagnoses.
-The first learning run starts empty and keeps the same 64K reflection budget.
+Both learning runs start empty and keep the same 64K reflection budget.
 Each mean covers both inference seeds on the fixed 400 holdouts.
 
-| Training cases | Mean accuracy |
-| ---: | ---: |
-| 50 | [87.000%](results/skills/qwen38-editor-correctness-only/v18) |
-| 100 | [87.500%](results/skills/qwen38-editor-correctness-only/v19) |
-| 150 | [87.750%](results/skills/qwen38-editor-correctness-only/v20) |
-| 250 | [87.125%](results/skills/qwen38-editor-correctness-only/v26) |
+| Training cases | Learning run 1 | Learning run 2 |
+| ---: | ---: | ---: |
+| 50 | [87.000%](results/skills/qwen38-editor-correctness-only/v18) | [88.250%](results/skills/qwen38-editor-correctness-only-run2/v17) |
+| 100 | [87.500%](results/skills/qwen38-editor-correctness-only/v19) | [82.125%](results/skills/qwen38-editor-correctness-only-run2/v31) |
+| 150 | [87.750%](results/skills/qwen38-editor-correctness-only/v20) | [87.875%](results/skills/qwen38-editor-correctness-only-run2/v39) |
+| 250 | [87.125%](results/skills/qwen38-editor-correctness-only/v26) | [90.500%](results/skills/qwen38-editor-correctness-only-run2/v55) |
 
-**This trajectory stays near 87% across the four checkpoints.** At 250 cases,
-correctness-only scores 87.125% versus 86.750% with GT, a 0.375-point difference.
-This first pair does not establish equivalence or a reliable feedback
-advantage. The second GT trajectory is complete. The second correctness-only
-trajectory reached 191 committed cases through interrupted continuations;
-training has resumed toward 250 on the replacement three-A100 node. Its
-checkpoint evaluations remain pending.
-[Per-seed counts, training outcomes and audits](results/qwen38-feedback.md).
+*Learning run 2 has 0, 11, 4 and 3 unfinished sessions across the two seeds at
+50, 100, 150 and 250 cases respectively; all end with `max-tokens` and count as
+incorrect. It resumed across node changes without changing scientific budgets.
+[Per-seed results, class counts and provenance](results/qwen38-feedback.md#correctness-only-second-learning-run).*
+
+**The first run's stable curve does not reproduce:** Learning run 2 drops at
+100 cases before recovering to 90.500% at 250. Its 50→100 decline is concentrated
+in pancreatitis, with 46 fewer correct answers across both seeds against 49
+fewer overall; the 11 unfinished sessions alone do not explain that decrease.
+
+At 250 cases, correctness-only exceeds GT by 0.375 points in Learning run 1 and
+2.750 in Learning run 2. GT instead leads in both self-update repetitions.
+This suggests an updater–feedback interaction worth testing, not an established
+advantage from two trajectories per condition. The predeclared
+[new-patient confirmation](results/confirmation-protocol.md) is running on the
+fixed final libraries; those results remain pending.
 
 ### Case knowledge base: retrieval baseline
 
@@ -336,16 +344,17 @@ All curves use the same diagnosis model. **Each self-update feedback condition
 now shows both independent learning runs**: teal is GT and orange is correctness-only;
 solid lines with circles are Learning run 1, dashed lines with squares are Learning run 2.
 All markers are two-inference-seed means. Purple shows both stronger-updater GT
-runs (solid diamonds: run 1; dashed squares: run 2). Brown triangles show the
-first stronger-updater correctness-only run.
+runs (solid diamonds: run 1; dashed squares: run 2). Brown shows both stronger-updater
+correctness-only runs (solid triangles: run 1; dashed squares: run 2).
 Lines connect measured endpoints. Costs, prompts and knowledge capacity differ across methods.
 [SVG](figures/method-learning-curves.svg) · [Plot script](scripts/evaluation/plot_methods.py).
 
 ### Interpretation limits
 
 The feedback comparison contains **two learning trajectories per condition**,
-with fixed training order. Stronger-updater GT also has two completed trajectories;
-stronger-updater correctness-only and retrieval each currently have one. Two inference seeds use the same 400 patients,
+with fixed training order. Both stronger-updater feedback conditions also have
+two completed trajectories; retrieval currently has one. Two inference seeds use
+the same 400 patients,
 not 800 independent patients. Learning run 2's evaluation batching changed after its first
 run, so differences between repetitions cannot be assigned solely to the
 training seed. See [the deployment record](results/feedback-replications.md#evaluation-deployment-amendment-2026-09-24).

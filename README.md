@@ -285,9 +285,33 @@ fewer overall; the 11 unfinished sessions alone do not explain that decrease.
 At 250 cases, correctness-only exceeds GT by 0.375 points in Learning run 1 and
 2.750 in Learning run 2. GT instead leads in both self-update repetitions.
 This suggests an updater–feedback interaction worth testing, not an established
-advantage from two trajectories per condition. The predeclared
-[new-patient confirmation](results/confirmation-protocol.md) is running on the
-fixed final libraries; those results remain pending.
+advantage from two trajectories per condition. The new-patient comparison below
+does not reproduce the stronger updater's correctness-only advantage.
+
+### Confirmation on 400 new patients
+
+All eight **final 250-case libraries** were evaluated on a separately frozen,
+patient-disjoint cohort, without selecting the best checkpoints or updating
+skills. The diagnosis model and 16K budget stay fixed. Each mean uses both
+inference seeds; the **new empty baseline is 76.500%**.
+
+| Skill updater | Learning run | GT | Correctness-only |
+| --- | ---: | ---: | ---: |
+| Self-update | 1 | [88.375%](results/skills/self-update-gold/v67) | [75.375%](results/skills/self-update-correctness-only/v85) |
+| Self-update | 2 | [85.250%](results/skills/self-update-gold-r02/v47) | [83.875%](results/skills/self-update-correctness-only-r02/v91) |
+| Qwen3.8-27B update | 1 | [86.750%](results/skills/qwen38-editor/v58) | [84.625%](results/skills/qwen38-editor-correctness-only/v26) |
+| Qwen3.8-27B update | 2 | [85.875%](results/skills/qwen38-editor-gold-run2/v57) | [85.625%](results/skills/qwen38-editor-correctness-only-run2/v55) |
+
+*All 18 runs passed artifact audits. Across 7,200 sessions, 57 were unfinished
+(43 `max-tokens`, 14 step-budget failures) and counted as incorrect. These are
+400 patients evaluated repeatedly, not 7,200 independent patients. The original
+holdout results above remain separate.*
+
+Seven of eight libraries beat the new empty baseline. GT leads numerically in
+all four comparisons, but only self-update Learning run 1's paired 95% interval
+excludes zero. The other three intervals include zero; these two learning
+repetitions do not establish a universally better feedback method or updater.
+See the [figure, per-seed failures, class counts and all paired intervals](results/new-patient-confirmation.md).
 
 ### Case knowledge base: retrieval baseline
 

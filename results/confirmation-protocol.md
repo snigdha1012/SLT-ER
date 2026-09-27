@@ -1,6 +1,7 @@
 # Confirmation on new patients
 
-**Status: the full 18-run confirmation is running; results remain pending.**
+**Status: all 18 confirmation runs are complete and audited.**
+See the [results, per-seed failures and paired comparisons](new-patient-confirmation.md).
 The fixed plan includes a new empty baseline and all eight final 250-case
 libraries, each evaluated with seeds 0 and 1. The three-A100 time gate passed
 after all eight second-run correctness-only checkpoint evaluations were audited.
@@ -42,7 +43,7 @@ for each available learning repetition:
 | MoE + GT | Learning runs 1 and 2 |
 | MoE + correctness only | Learning runs 1 and 2 |
 | Qwen3.8 + GT | Learning runs 1 and 2, both completed |
-| Qwen3.8 + correctness only | Scheduled Learning runs 1 and 2 if completed |
+| Qwen3.8 + correctness only | Learning runs 1 and 2, both completed |
 
 Do not select the best checkpoint or revise a skill for this test. If a scheduled
 trajectory does not reach 250 within the allocation, mark its cell unavailable;

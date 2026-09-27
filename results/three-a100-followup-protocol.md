@@ -1,6 +1,6 @@
 # Follow-up: feedback information, editor capability, and execution budget
 
-**Status (2026-09-27): both stronger-updater correctness-only trajectories and their eight checkpoint evaluations per trajectory are complete. Both GT trajectories have their scheduled evaluations, including the original case-250 seed 1. All twelve [context-factorial evaluations](context-factorial.md) and all four [v29 diagnosis-context evaluations](qwen38-diagnosis-context.md) are complete and audited. The time gate passed for the 18-run [new-patient confirmation](confirmation-protocol.md), which is running with results pending. [Results and audits](qwen38-feedback.md).**
+**Status (2026-09-27): both stronger-updater correctness-only trajectories and their eight checkpoint evaluations per trajectory are complete. Both GT trajectories have their scheduled evaluations, including the original case-250 seed 1. All twelve [context-factorial evaluations](context-factorial.md) and all four [v29 diagnosis-context evaluations](qwen38-diagnosis-context.md) are complete and audited. All 18 [new-patient confirmation evaluations](new-patient-confirmation.md) are complete and audited. The [single-sentence tool-recovery probe](tool-recovery-protocol.md) is running. [Results and audits](qwen38-feedback.md).**
 This plan was fixed before the new outcomes. It follows the
 [two learning repetitions](feedback-replications.md) and
 [skill-mechanism report](skill-mechanisms.md). The experiments below answer

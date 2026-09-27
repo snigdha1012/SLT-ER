@@ -70,8 +70,11 @@ At 250 cases, correctness-only exceeds GT by 0.375 points in Learning run 1
 In the two self-update repetitions, GT is higher at that checkpoint. This is a
 candidate interaction between updater and feedback, based on only two learning
 trajectories per condition and repeatedly used holdouts. The
-[new-patient confirmation](confirmation-protocol.md) tests the fixed final
-libraries without selecting their best checkpoints.
+[completed new-patient confirmation](new-patient-confirmation.md) tests the fixed
+final libraries without selecting their best checkpoints. Its Qwen3.8 GT means
+are 86.750% and 85.875%, versus 84.625% and 85.625% for correctness-only. The
+original holdout's correctness-only advantage does not reproduce; both paired
+GT-minus-correctness-only intervals include zero.
 
 Training retains 55 accepted updates, 153 validated no-change decisions and
 42 rejected reflections: 41 `max-tokens` endings and one initialization error.
@@ -207,8 +210,8 @@ passed resource checks before restarting with training seed 2. Model revisions,
 feedback, case order and agent budgets are unchanged; the deployment change and
 random-stream restart are recorded. All eight fixed-checkpoint evaluations
 subsequently passed their audits, using three independent diagnosis replicas. The time gate passed and the
-[new-patient confirmation](confirmation-protocol.md) is now running; its results
-remain pending.
+[new-patient confirmation](new-patient-confirmation.md) is complete: all 18 runs
+passed audits and their expanded records are retained on scratch.
 
 Expanded steps and skill versions remain browsable on scratch, alongside backup
 archives. See the [recovery protocol](three-a100-followup-protocol.md#three-a100-recovery-and-remaining-priorities-2026-09-27).

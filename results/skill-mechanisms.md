@@ -33,6 +33,12 @@
   across two seeds. The deletion is a concrete candidate, not yet an isolated
   cause. [Case 154 and the later error](#a-full-library-trades-away-an-appendix-rule).
 
+The [new-patient confirmation](new-patient-confirmation.md) evaluates all eight
+final libraries without selecting checkpoints. Seven beat its new empty baseline;
+GT leads numerically in all four feedback comparisons, but only self-update
+Learning run 1 has a paired interval excluding zero. It tests transfer of the
+final libraries, not the individual mechanisms below.
+
 ## Stronger-updater example: a clearer tool-use guide
 
 The two original skills below address failed clinical-tool requests.

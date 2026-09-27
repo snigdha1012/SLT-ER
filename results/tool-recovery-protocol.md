@@ -1,6 +1,6 @@
 # Does an instruction to stop after a tool-name error harm diagnosis?
 
-**Status: four evaluations planned after the new-patient confirmation; no intervention results yet.**
+**Status: four evaluations are running after all 18 new-patient confirmation runs passed audit; no intervention results yet.**
 This is a post-hoc mechanism test on the original 400 holdouts. It does not
 change the ongoing confirmation experiment or its frozen final libraries.
 

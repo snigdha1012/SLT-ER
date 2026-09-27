@@ -21,9 +21,10 @@
   answer marked incorrect becomes a new diagnostic rule; later safeguards
   still fail on a traced patient in both seeds. The 50-case library is
   **5.25 points below baseline**. [Creation, repair and error](#at-50-cases-an-early-diagnostic-preference-survives-attempted-repair).
-- **Lower cost does not guarantee better diagnosis.** Removing three procedural
-  skills cuts input **40.2%** and failures **10→0**, but accuracy stays
-  **88.00%→87.75%**. [Execution versus accuracy](#late-correctness-only-updates-add-procedural-demandseven-after-correct-answers).
+- **Procedural instructions can make context limits more costly.** In a three-seed
+  frozen-library test, increasing diagnosis context from 16K to 32K improves
+  accuracy **84.917%→88.083%**. Removing three procedural skills helps at 16K,
+  but not consistently at 32K. [Context × skill evidence](context-factorial.md).
 - **Learning can forget useful guidance.** A full correctness-only library deletes
   an appendix rule to make room; appendicitis then loses **48 correct answers**
   across two seeds. The deletion is a concrete candidate, not yet an isolated
@@ -428,7 +429,7 @@ input tokens and a median of one output token. The adapter's 4,096-token safety
 reserve can exhaust output allowance before the nominal 16K context is full
 ([runtime evidence](skill-mechanisms-runtime.json)).
 
-**The deletion experiment tests this mechanism:** removing the three procedural
+**The initial single-seed deletion experiment:** removing the three procedural
 skills reduces unfinished cases **10→0** and input by **40.2%**, but accuracy
 changes **88.000%→87.750%** against a fresh intact control. Nine failed answers
 are rescued and four completed errors corrected, but 14 correct answers become
@@ -442,9 +443,19 @@ Removing only the skill-use protocol also fails to improve accuracy (86.000%).
 
 ![Fresh-control deletion experiments: accuracy, unfinished cases and input cost.](../figures/skill-mechanisms/probes.png)
 
-**Figure 4 — Deletion experiments.** Removing the GT lipase rule hurts accuracy; removing
-procedural rules reduces cost without improving accuracy. These are separate
+**Figure 4 — Initial single-seed deletion experiments.** Removing the GT lipase rule hurts accuracy; removing
+procedural rules reduces cost without improving accuracy in this initial probe. These are separate
 questions from whether an entire later library performs worse.
+
+**The completed three-seed follow-up separates context from deletion.** With the
+intact v91 library, 16K→32K raises mean accuracy **84.917%→88.083%** and reduces
+unfinished sessions **39→11**. Deletion at 16K raises accuracy to **87.167%**,
+reduces unfinished sessions to one, and cuts cumulative input by **40.1%**.
+At 32K, deletion instead changes accuracy **88.083%→87.333%** with mixed effects
+across seeds, even though no unfinished sessions remain. The 4,096-token output
+cap stays fixed. Thus, procedural demands can contribute to execution losses;
+removing them is not a universally better diagnostic policy. See the
+[complete four-condition table, failure counts and paired changes](context-factorial.md).
 
 ### GT also regresses when a competing diagnostic rule gains priority
 
@@ -469,9 +480,9 @@ separate condition. The current evidence motivates these interventions; the
 observational changes do not substitute for them. Likewise, fixing execution
 costs must be evaluated separately from preserving diagnostic accuracy.
 
-The analysis uses all 12 adjacent checkpoint comparisons and five deletion/control
-runs; quoted cases and justifications are selected examples. Two learning runs,
-reused holdouts, differing evaluation batching and one seed per deletion condition
+The analysis uses all 12 adjacent checkpoint comparisons, five initial deletion/control
+runs and the 12-evaluation context × procedural-skill grid; quoted cases and justifications are selected examples. Two learning runs,
+reused holdouts, differing evaluation batching and one seed per initial deletion condition
 limit effect-size and generalization claims. The first run's 50/150 checkpoints
 were retrospective. All quoted clinical statements are model-generated and can
 be wrong, even when the diagnosis score improves.

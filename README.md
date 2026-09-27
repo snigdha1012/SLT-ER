@@ -192,6 +192,13 @@ preserve the separate trajectories.
 
 For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
 
+A separate [frozen-library mechanism test](results/context-factorial.md) finds
+that 16K→32K diagnosis context improves the final correctness-only Learning run 2
+library from **84.917% to 88.083%** over three inference seeds. Removing three
+procedural skills helps at 16K but not consistently at 32K. These post-hoc budget
+probes are separate from the fixed-16K learning curves above; failure counts and
+the exact four-condition comparison are in the linked report.
+
 ### Stronger model for skill updates
 
 **Every row in this table uses score + gold diagnosis + full trajectory (GT).**

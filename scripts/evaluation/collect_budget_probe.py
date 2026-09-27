@@ -17,7 +17,7 @@ def validate_manifest(manifest, config, config_hash, snapshot, cases, split_hash
     require(manifest['settings'] == asdict(config.agent) and manifest['model_revision'] == config.model_revision,
             'Diagnosis settings changed beyond the declared context')
     require(manifest['config_sha256'] == config_hash, 'Configuration bytes changed')
-    require(manifest['skill_manifest'] == snapshot, 'Frozen v29 library changed')
+    require(manifest['skill_manifest'] == snapshot, 'Frozen skill library changed')
     require(manifest['prompt_sha256'] == hashlib.sha256(render_prompt(config.prompt_template, config.agent).encode()).hexdigest(),
             'Diagnosis prompt changed')
     require(manifest['workers_per_endpoint'] == 4, 'Concurrency changed')

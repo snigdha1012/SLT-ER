@@ -379,3 +379,24 @@ rejecting the final secondary seed merely because of the earlier conservative
 cutoff. It does not shorten a case budget or guarantee completion; interrupted
 results remain incomplete. The independent confirmation time gate is unchanged.
 The future evaluation wrappers also use the tested owned-process shutdown fix.
+
+## Collect the recovered learning results
+
+After training's boundary audit and the holdout audits finish, collect the
+second correctness-only trajectory with:
+
+```bash
+PYTHONPATH=src .venv-harness/bin/python -m scripts.evaluation.collect_recovered_learning \
+  --training-run /path/to/expanded-continuation \
+  --evaluations-root /path/to/verified-evaluations \
+  --evaluation-index /path/to/continuation-evaluations/evaluations.json \
+  --output /path/to/new-recovered-learning-report.json
+```
+
+The collector rechecks the training artifact hashes and gold-withholding audit,
+links each evaluated snapshot to its committed training case, and requires both
+inference seeds before reporting a checkpoint mean. It uses the same audited
+400-case reader and fixed-setting checks as the completed context probe.
+Complete pairs from the beginning of the fixed queue may be reported while
+secondary pairs remain pending; unpaired results cannot become a two-seed mean.
+A training stop before 250 remains explicit rather than becoming a 250-case row.

@@ -120,7 +120,7 @@ After this trajectory and its evaluations finished, the time gate estimated
 28.1 hours for a second GT/correctness-only pair and its evaluations, with
 35.0 hours remaining at that decision. The gate uses elapsed time, not holdout
 scores. **The second GT run and its evaluations are complete. The second correctness-only
-trajectory was interrupted at 69 committed cases (v23) and is being recovered.**
+trajectory has resumed from 191 audited, committed cases (v42) on three A100s.**
 Each starts empty with training seed 2 and targets the same 250 patients.
 The second correctness-only trajectory has no reported holdout results yet.
 
@@ -141,3 +141,23 @@ changed deployment and restarted random-number stream are recorded separately.
 The restored prefix is not a new learning repetition. New-patient confirmation
 remains pending. Expanded logs are retained and are being copied with checksum verification to
 scratch; archives serve as additional backups.
+
+## Three-A100 continuation (2026-09-27)
+
+The single-A100 allocation was cancelled at 09:35 CDT. Its continuation retains
+**191 committed cases and v42**; the restored prefix passed the training-artifact
+and gold-withholding audits. The unfinished case 192 had no recoverable phase
+artifacts, so execution resumes from the last committed boundary. This remains
+the same learning trajectory, not a new repetition.
+
+Training has resumed on the replacement node: one A100 serves diagnosis at 16K,
+and two A100s serve the updater at 64K with tensor parallelism. Both services
+passed resource checks before restarting with training seed 2. Model revisions,
+feedback, case order and agent budgets are unchanged; the deployment change and
+random-stream restart are recorded. No second-run holdout results are available
+yet. After case 250 and its audits, three independent diagnosis replicas will
+run the fixed checkpoint evaluations, followed by the time-gated
+[new-patient confirmation](confirmation-protocol.md).
+
+Expanded steps and skill versions remain browsable on scratch, alongside backup
+archives. See the [recovery protocol](three-a100-followup-protocol.md#three-a100-recovery-and-remaining-priorities-2026-09-27).

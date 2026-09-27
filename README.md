@@ -277,7 +277,7 @@ correctness-only scores 87.125% versus 86.750% with GT, a 0.375-point difference
 This first pair does not establish equivalence or a reliable feedback
 advantage. The second GT trajectory is complete. The second correctness-only
 trajectory reached 191 committed cases through interrupted continuations;
-recovery to 250 on the replacement three-A100 node is in preparation. Its
+training has resumed toward 250 on the replacement three-A100 node. Its
 checkpoint evaluations remain pending.
 [Per-seed counts, training outcomes and audits](results/qwen38-feedback.md).
 

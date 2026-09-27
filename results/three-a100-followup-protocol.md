@@ -1,6 +1,6 @@
 # Follow-up: feedback information, editor capability, and execution budget
 
-**Status (2026-09-25): first correctness-only and second GT trajectories complete, each with both inference seeds at 50/100/150/250 cases. The original GT case-250 seed 1 is also complete. Second correctness-only training is recovering from 69 committed cases after the original job ended; eight of twelve context-factorial evaluations are complete. [Results and audits](qwen38-feedback.md).**
+**Status (2026-09-26): first correctness-only and second GT trajectories complete, each with both inference seeds at 50/100/150/250 cases. The original GT case-250 seed 1 is also complete. All twelve [context-factorial evaluations](context-factorial.md) and all four [v29 diagnosis-context evaluations](qwen38-diagnosis-context.md) are complete and audited. Second correctness-only training continues under the single-A100 recovery below; its final checkpoint results are pending. [Results and audits](qwen38-feedback.md).**
 This plan was fixed before the new outcomes. It follows the
 [two learning repetitions](feedback-replications.md) and
 [skill-mechanism report](skill-mechanisms.md). The experiments below answer
@@ -331,3 +331,29 @@ available through the shared-scratch `qwen_correct_only_02` alias and under
 `single-a100-20260925-browsable/qwen38-correctness-only-run2-single-a100-continuation`.
 Archive copies are additional backups. The 250-case target, final four-hour
 evaluation reserve and predefined checkpoint priority above remain unchanged.
+
+### Host-memory recovery after case 75
+
+The continuation committed cases 70–75, retaining v24. Before case 76 began,
+restarting the diagnosis server failed while memory-mapping a 10,001,462,368-byte
+weight shard. A retry reproduced the failure with about 7–9 GiB of host memory
+available while the editor's CPU-backed sleep state was retained. Advising the
+kernel to discard clean model-file cache did not resolve it. No case-76
+prediction or reflection existed, and the 75 committed cases were preserved.
+
+The recovery uses safetensors' `pread` backend for the diagnosis server, reading
+individual tensors instead of mapping a whole shard. All **37,491 tensors**
+across its four unchanged weight files were checked for identical dtype, shape
+and raw bytes against the original `mmap` reader. This changes weight loading,
+not weights, prompts, inference budgets or feedback. The opt-in loader is
+restricted to the serving environment. Its source and hash, the full comparison
+result and the interruption record are retained in the run's
+`deployment-after75-pread.json`; expanded records and backups remain on scratch.
+
+The recovered service successfully entered case 76 at approximately 22:40 CDT
+on September 26. Both models restart with seed 2 during this recovery. As with the earlier
+node recovery, the editor's random stream is therefore reset, not reproduced
+bit for bit. Resume uses the original parent metadata and committed steps,
+checks the v24 hash, and passes a no-gold-feedback audit of all 75 initial
+reflection messages and 389 case-evidence reads. The final artifact audit and
+holdout results remain required after training reaches its stopping boundary.

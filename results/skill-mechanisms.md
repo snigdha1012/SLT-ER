@@ -25,6 +25,9 @@
   frozen-library test, increasing diagnosis context from 16K to 32K improves
   accuracy **84.917%→88.083%**. Removing three procedural skills helps at 16K,
   but not consistently at 32K. [Context × skill evidence](context-factorial.md).
+  A separate Qwen3.8-updated GT library improves **75.500%→85.625%** with the
+  same context change; `max-tokens` endings fall **114→0** without increasing
+  the output cap. [Fresh two-seed comparison](qwen38-diagnosis-context.md).
 - **Learning can forget useful guidance.** A full correctness-only library deletes
   an appendix rule to make room; appendicitis then loses **48 correct answers**
   across two seeds. The deletion is a concrete candidate, not yet an isolated

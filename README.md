@@ -222,7 +222,12 @@ holdouts in every row. Correctness-only results are reported separately below.
 Among those 103 sessions, no call outputs more than 93 tokens; 93 final calls
 output just one token. Thus the low score is not evidence of 103 answers using
 up the nominal 4,096-token output allowance. All failures count as incorrect;
-[measured usage and budget interpretation](results/qwen38-feedback.md#gt-second-learning-run).*
+[measured usage and budget interpretation](results/qwen38-feedback.md#gt-second-learning-run).
+A subsequent [fixed-library context test](results/qwen38-diagnosis-context.md)
+scores **75.500% at 16K versus 85.625% at 32K** with fresh controls;
+unfinished sessions fall from **119 to 21 of 800**, and `max-tokens` endings
+from **114 to zero**, with the same 4,096-token output cap. These follow-up
+results do not replace the original table.*
 
 Accuracy links open the exact evaluated skill folders for each update model;
 see the [snapshot index](results/skills/README.md) for versions and provenance.

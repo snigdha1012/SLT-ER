@@ -85,9 +85,12 @@ context allowance.
 It also does not establish that all remaining clinical instructions are useful.
 The predeclared context × procedural-skill experiment probes execution budget
 on a different frozen library; it cannot by itself explain this new GT library.
-A separate [fresh 16K/32K comparison of this exact v29 library](three-a100-followup-protocol.md#added-execution-probe-gt-learning-run-2-at-100-cases-2026-09-25)
-is queued after the existing experiments. It keeps the 4,096 output cap, which
-none of these 103 sessions approached, and tests the available context margin.
+The completed [fresh 16K/32K comparison of this exact v29 library](qwen38-diagnosis-context.md)
+raises mean accuracy **75.500%→85.625%**, with unfinished sessions **119→21 of 800**
+and `max-tokens` endings **114→0**. The output cap remains 4,096; no skills
+change. This supports an execution-budget contribution to the low score.
+The follow-up has its own fresh 16K controls and does not replace the original
+77.750% result above.
 
 Training produces 57 accepted updates, 158 validated no-change decisions and
 35 rejected reflections in 7.24 hours of cumulative case processing. All eight

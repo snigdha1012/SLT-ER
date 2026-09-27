@@ -368,3 +368,14 @@ and waits through an open `/proc` directory tied to that original process.
 Tests cover normal exit, an argv change during shutdown, and refusing to signal
 an initially mismatched command. The local helper source and completed diagnosis
 hash are recorded in `deployment-case76-reflection-recovery.json`.
+
+The final four-hour evaluation reserve remains fixed. For original-holdout
+runs, the launch cutoff now retains one hour before allocation expiry instead
+of two. The four fresh v29 evaluations took 22.1–23.1 minutes each from execution
+start through audit; one hour exceeds twice the slowest measured duration plus
+ten minutes. Six sequential evaluations with three minutes of startup allowance
+each are projected to take about 157 minutes. This scheduling adjustment avoids
+rejecting the final secondary seed merely because of the earlier conservative
+cutoff. It does not shorten a case budget or guarantee completion; interrupted
+results remain incomplete. The independent confirmation time gate is unchanged.
+The future evaluation wrappers also use the tested owned-process shutdown fix.

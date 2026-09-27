@@ -357,3 +357,14 @@ bit for bit. Resume uses the original parent metadata and committed steps,
 checks the v24 hash, and passes a no-gold-feedback audit of all 75 initial
 reflection messages and 389 case-evidence reads. The final artifact audit and
 holdout results remain required after training reaches its stopping boundary.
+
+Case 76's diagnosis subsequently completed, but its transition to reflection
+hit a separate shutdown race: the solver's command line disappeared during
+normal exit, before its process state became a zombie. The controller's strict
+argv recheck treated that transient state as a different process and stopped.
+The completed diagnosis is retained and reused; recovery starts its reflection,
+not another diagnosis. The shutdown helper now checks identity before signalling
+and waits through an open `/proc` directory tied to that original process.
+Tests cover normal exit, an argv change during shutdown, and refusing to signal
+an initially mismatched command. The local helper source and completed diagnosis
+hash are recorded in `deployment-case76-reflection-recovery.json`.

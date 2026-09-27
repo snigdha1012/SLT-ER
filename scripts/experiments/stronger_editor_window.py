@@ -60,16 +60,10 @@ def live(record):
 
 
 def stop(records):
-    for record in records:
-        if live(record):
-            os.killpg(record['pid'], signal.SIGTERM)
-    deadline = time.monotonic() + 35
-    while any(live(r) for r in records) and time.monotonic() < deadline:
-        time.sleep(1)
-    for record in records:
-        if live(record):
-            os.killpg(record['pid'], signal.SIGKILL)
-    time.sleep(2)
+    # argv is checked before signalling. During exit, keep the original /proc
+    # directory open instead of interpreting a transient empty argv as PID reuse.
+    from scripts.experiments.process_stop import stop_owned
+    stop_owned(records)
 
 
 def start(role, gpu_ids, port, seed, cache, output, cuda_graphs=False):

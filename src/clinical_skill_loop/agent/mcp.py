@@ -6,6 +6,7 @@ from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
+from .imaging_catalog import list_imaging as catalog
 from .tools import ClinicalTools, Observations
 
 
@@ -33,10 +34,20 @@ def main() -> None:
     @mcp.tool()
     def imaging(region: str, modality: str) -> dict:
         """Request an imaging report for a region (e.g. Abdomen, Chest) and
-        modality (CT, Ultrasound, Radiograph, MRI, MRCP, HIDA). Each repeat request
+        modality (CT, Ultrasound, Radiograph, MRI, MRCP, ERCP). Each repeat request
         returns the next matching report in dataset order, if available.
         """
         return tools.imaging(region, modality)
+
+    # To disable list_imaging, comment out this tool AND remove "mcp__clinical__list_imaging"
+    # from ALLOWED_TOOLS in patch.py: sessions stop if the served tools differ from that set.
+    @mcp.tool()
+    def list_imaging() -> dict:
+        """List the imaging studies recorded for this patient: region, modality and
+        number of reports. Request any of them with the imaging tool using the same
+        region and modality. An empty list means no imaging was recorded.
+        """
+        return catalog(tools.case)
 
     mcp.run(transport="stdio")
 

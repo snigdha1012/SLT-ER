@@ -13,6 +13,8 @@ class PanelSettings:
     max_tests_per_round: int = 3
     challenger_review: bool = True    # one devil's-advocate round before the first accepted diagnosis
     budget_usd: float | None = None   # None = no-budget variant; otherwise Stewardship enforces it
+    workup_check: bool = False        # Dr. Checklist blocks a diagnosis until the core workup is done
+    max_workup_nudges: int = 2        # how many times the workup gate may send the panel back
 
 
 def render_panel_prompt(template: str, panel: PanelSettings) -> str:
@@ -35,6 +37,8 @@ def load_panel(path: Path) -> PanelSettings:
         raise ValueError("confidence_threshold must be in (0, 1]")
     if panel.max_tests_per_round < 1:
         raise ValueError("max_tests_per_round must be positive")
+    if panel.max_workup_nudges < 0:
+        raise ValueError("max_workup_nudges must not be negative")
     if panel.budget_usd is not None and panel.budget_usd <= 0:
         raise ValueError("budget_usd must be positive when set")
     return panel

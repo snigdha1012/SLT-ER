@@ -1,0 +1,10 @@
+# v2 panel: no Challenger review (no effect in the Qwen3-4B ablation), one required evidence
+# round, four observations per round, and Dr. Checklist's workup-completeness gate.
+[panel]
+max_rounds = 10
+min_evidence_rounds = 1
+confidence_threshold = 0.85
+max_tests_per_round = 4
+challenger_review = false
+workup_check = true
+max_workup_nudges = 2

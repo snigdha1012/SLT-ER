@@ -7,7 +7,27 @@ import json
 import re
 from dataclasses import dataclass, field
 
+from ..agent.tools import normalize
 from .settings import PanelSettings
+
+# Generic acute-abdominal-pain workup items checked by Dr. Checklist (requested names, any outcome).
+CORE_LABS = {"complete blood count": re.compile(r"\bcbc\b|blood count|white blood|\bwbc\b|hemogram"),
+             "liver and metabolic panel": re.compile(r"\bcmp\b|\bbmp\b|\blft|liver|metabolic|\balt\b|"
+                                                     r"\bast\b|bilirubin|alkaline|chem"),
+             "lipase": re.compile(r"lipase|amylase")}
+MAIN_ABDOMINAL_MODALITIES = {"ct", "ultrasound"}
+
+
+# Same region/modality rules as ClinicalTools.imaging, so the ledger records what the tool matched.
+def _region(text: str) -> str:
+    r = normalize(text)
+    return "abdomen" if any(x in r for x in ["abdom", "pelvi", "ruq", "right upper", "gallbladder"]) else r
+
+
+def _modality(text: str) -> str:
+    m = normalize(text)
+    return {"us": "ultrasound", "ultrasonography": "ultrasound", "x ray": "radiograph",
+            "xray": "radiograph", "computed tomography": "ct", "magnetic resonance imaging": "mri"}.get(m, m)
 
 _DECISION = re.compile(r"DECISION\s*:\s*(\{.*?\})", re.DOTALL | re.IGNORECASE)
 
@@ -45,19 +65,40 @@ class Ledger:
     """Dr. Checklist's record of what was obtained and what is not recorded for this patient."""
     obtained: list[str] = field(default_factory=list)
     unavailable: list[str] = field(default_factory=list)
+    exam: bool = False
+    labs_requested: set[str] = field(default_factory=set)
+    abdominal_imaging_obtained: set[str] = field(default_factory=set)
+    abdominal_imaging_unrecorded: set[str] = field(default_factory=set)
+    no_abdominal_imaging_listed: bool = False    # list_imaging showed no abdominal study
 
     def add(self, name: str, arguments: dict, result_text: str | None) -> None:
         name = name.removeprefix("mcp__clinical__")
         if name == "physical_examination":
+            self.exam = True
             self._note(self.obtained, "physical examination")
         elif name == "imaging":
             label = f"imaging {arguments.get('region', '?')} {arguments.get('modality', '?')}"
-            self._note(self.unavailable if "No further report" in (result_text or "") else self.obtained, label)
+            missing = "No further report" in (result_text or "")
+            self._note(self.unavailable if missing else self.obtained, label)
+            if _region(str(arguments.get("region", ""))) == "abdomen":
+                modality = _modality(str(arguments.get("modality", "")))
+                (self.abdominal_imaging_unrecorded if missing else self.abdominal_imaging_obtained).add(modality)
+        elif name == "list_imaging":
+            try:
+                studies = json.loads(result_text or "{}").get("studies")
+            except (json.JSONDecodeError, AttributeError):
+                studies = None
+            if isinstance(studies, list):
+                self.no_abdominal_imaging_listed = not any(
+                    isinstance(x, dict) and _region(str(x.get("region", ""))) == "abdomen" for x in studies)
         elif name == "laboratory_tests":
             try:
                 rows = json.loads(result_text or "{}").get("tests", [])
             except (json.JSONDecodeError, AttributeError):
                 rows = []
+            for test in arguments.get("tests") or []:
+                if isinstance(test, str):
+                    self.labs_requested.add(normalize(test))
             for row in rows if isinstance(rows, list) else []:
                 if isinstance(row, dict) and row.get("requested"):
                     self._note(self.obtained if row.get("results") else self.unavailable, str(row["requested"]))
@@ -66,6 +107,19 @@ class Ledger:
     def _note(items: list[str], label: str) -> None:
         if label.lower() not in {x.lower() for x in items}:
             items.append(label)
+
+    def missing_workup(self) -> list[str]:
+        """Core items never requested; a request reported as not recorded counts as done."""
+        missing = [] if self.exam else ["physical examination"]
+        missing += [item for item, pattern in CORE_LABS.items()
+                    if not any(pattern.search(test) for test in self.labs_requested)]
+        if (not self.abdominal_imaging_obtained and not self.no_abdominal_imaging_listed
+                and not MAIN_ABDOMINAL_MODALITIES <= self.abdominal_imaging_unrecorded):
+            tried = sorted(self.abdominal_imaging_unrecorded)
+            missing.append("abdominal imaging" + (f" (not recorded: {', '.join(tried)}; request "
+                                                  f"{' or '.join(sorted(MAIN_ABDOMINAL_MODALITIES - set(tried)))})"
+                                                  if tried else " (CT or Ultrasound)"))
+        return missing
 
     def text(self) -> str:
         if not (self.obtained or self.unavailable):
@@ -82,6 +136,7 @@ class PanelState:
     challenged: bool = False
     spent_usd: float = 0.0
     ledger: Ledger = field(default_factory=Ledger)
+    workup_nudges: int = 0
 
 
 def first_prompt(history: str, panel: PanelSettings) -> str:
@@ -113,6 +168,12 @@ def next_prompt(decision: Decision, ordered: int, panel: PanelSettings, state: P
             return header + (
                 f"Dr. Hypothesis reports confidence below {panel.confidence_threshold:.2f}. "
                 "Order the observations that would raise or lower it most.")
+        missing = state.ledger.missing_workup() if panel.workup_check else []
+        if missing and state.workup_nudges < panel.max_workup_nudges:
+            state.workup_nudges += 1
+            return header + (
+                "Dr. Checklist: the core acute abdominal pain workup is incomplete: " + "; ".join(missing)
+                + ". Order these before committing; a study reported as not recorded counts as done.")
         if panel.challenger_review and not state.challenged:
             state.challenged = True
             return header + (

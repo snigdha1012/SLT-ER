@@ -72,6 +72,31 @@ class PanelTests(unittest.TestCase):
         prompt = next_prompt(parse_decision(decision_text("order_tests")), 1, PanelSettings(), state)
         self.assertIn("do not re-request under other names): CRP, imaging Abdomen MRI", prompt)
 
+    def test_workup_gate_names_missing_items_and_accepts_unrecorded_attempts(self):
+        panel = PanelSettings(min_evidence_rounds=1, challenger_review=False, workup_check=True)
+        state = PanelState(round=1, evidence_rounds=1)
+        state.ledger.add("mcp__clinical__physical_examination", {}, "exam")
+        state.ledger.add("mcp__clinical__laboratory_tests", {"tests": ["CBC", "LFTs"]},
+                         json.dumps({"tests": [{"requested": "CBC", "results": [{"test": "WBC"}]},
+                                               {"requested": "LFTs", "results": [{"test": "ALT"}]}]}))
+        state.ledger.add("mcp__clinical__imaging", {"region": "Abdomen", "modality": "US"},
+                         '{"status": "No further report available for this region and modality."}')
+        prompt = next_prompt(parse_decision(decision_text("diagnose")), 0, panel, state)
+        self.assertIn("lipase", prompt)
+        self.assertIn("not recorded: ultrasound; request ct", prompt)
+        self.assertNotIn("physical examination;", prompt)
+        state.ledger.add("mcp__clinical__laboratory_tests", {"tests": ["Lipase"]},
+                         json.dumps({"tests": [{"requested": "Lipase", "status": "Not available or name not recognized."}]}))
+        state.ledger.add("mcp__clinical__imaging", {"region": "RUQ", "modality": "CT abdomen"}, '{"text": "report"}')
+        self.assertEqual(state.ledger.missing_workup(), [])
+        self.assertIsNone(next_prompt(parse_decision(decision_text("diagnose")), 0, panel, state))
+
+    def test_workup_gate_gives_up_after_its_nudge_budget(self):
+        panel = PanelSettings(min_evidence_rounds=1, challenger_review=False, workup_check=True, max_workup_nudges=1)
+        state = PanelState(round=1, evidence_rounds=1)
+        self.assertIn("incomplete", next_prompt(parse_decision(decision_text("diagnose")), 0, panel, state))
+        self.assertIsNone(next_prompt(parse_decision(decision_text("diagnose")), 0, panel, state))
+
     def test_load_panel_validates(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "panel.toml"

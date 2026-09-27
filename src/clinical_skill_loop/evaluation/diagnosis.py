@@ -6,12 +6,17 @@ import re
 from collections import Counter
 
 LABELS = ("appendicitis", "cholecystitis", "diverticulitis", "pancreatitis")
+# An explicit abstention: scored as not correct, but reported separately from wrong answers.
+ABSTENTION = re.compile(r"^\s*diagnosis incomplete\b", re.IGNORECASE)
 
 
 def score_response(response: str, expected: str) -> dict:
     if expected not in LABELS:
         raise ValueError("Unknown reference cohort")
     text = response.strip()
+    if ABSTENTION.match(text):
+        return {"valid_format": True, "strict_format": False, "correct": False, "predicted_label": None,
+                "abstained": True, "diagnosis": text[:500]}
     if text.startswith("```json") and text.endswith("```"):
         text = text[7:-3].strip()
     elif text.startswith("```") and text.endswith("```"):
@@ -40,6 +45,9 @@ def score_response(response: str, expected: str) -> dict:
     if (not isinstance(value, dict) or set(value) != {"diagnosis", "treatment"}
             or not all(isinstance(v, str) and v.strip() for v in value.values())):
         return {"valid_format": False, "strict_format": False, "correct": False, "predicted_label": None}
+    if ABSTENTION.match(value["diagnosis"]):
+        return {"valid_format": True, "strict_format": strict, "correct": False, "predicted_label": None,
+                "abstained": True, "diagnosis": value["diagnosis"]}
     diagnosis = value["diagnosis"].lower()
     matches = [label for label in LABELS if re.search(r"\b" + label + r"\b", diagnosis)]
     # Conservative handling: negated diagnoses and differentials receive no match.
@@ -76,4 +84,15 @@ def summarize(results: list[dict]) -> dict:
             "tool_calls": dict(sum((Counter(r.get("tool_calls", {})) for r in results), Counter())),
             "tokens": {k: sum(r["usage"][k] for r in results)
                        for k in ("inputTokens", "outputTokens", "totalTokens")},
-            "skill_changes": sum(r["skill_hash_before"] != r["skill_hash_after"] for r in results)}
+            "skill_changes": sum(r["skill_hash_before"] != r["skill_hash_after"] for r in results),
+            **_abstention_summary(results)}
+
+
+def _abstention_summary(results: list[dict]) -> dict:
+    """Abstention rate and accuracy on answered cases; empty when nothing was abstained."""
+    abstained = sum(bool(r["score"].get("abstained")) for r in results)
+    if not abstained:
+        return {}
+    answered = [r for r in results if not r["score"].get("abstained")]
+    return {"abstentions": abstained,
+            "answered_accuracy": sum(r["score"]["correct"] for r in answered) / len(answered) if answered else None}

@@ -74,5 +74,7 @@ class PanelDriver:
         extra = {"orchestrator": {"rounds": rounds, "round_count": state.round,
                                   "evidence_rounds": state.evidence_rounds, "challenged": state.challenged,
                                   "stop_reason": stop, "estimated_cost_usd": state.spent_usd,
-                                  "obtained": state.ledger.obtained, "unavailable": state.ledger.unavailable}}
+                                  "obtained": state.ledger.obtained, "unavailable": state.ledger.unavailable,
+                                  "workup_nudges": state.workup_nudges,
+                                  "workup_missing_at_end": state.ledger.missing_workup()}}
         return final, extra

@@ -6,8 +6,9 @@ from urllib.parse import urlsplit
 
 from .settings import HarnessSettings, render_prompt
 
+# Must match the tools registered in mcp.py (plus the Harness skill tool) exactly.
 ALLOWED_TOOLS = {"mcp__clinical__physical_examination", "mcp__clinical__laboratory_tests",
-                 "mcp__clinical__imaging", "skill"}
+                 "mcp__clinical__imaging", "mcp__clinical__list_imaging", "skill"}
 
 
 def baseline_patch(root: Path, endpoint: str, settings: HarnessSettings, system_prompt: str | None = None) -> list[dict]:

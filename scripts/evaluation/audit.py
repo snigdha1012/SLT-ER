@@ -18,6 +18,20 @@ from clinical_skill_loop.agent.skills import verify_snapshot
 from clinical_skill_loop.evaluation.provenance import verify_sources
 
 
+def verify_initialization_timeout(result, events):
+    """Accept missing input only for an evidenced failure before any model activity."""
+    if events:
+        return False
+    assert result["status"] == "error"
+    assert result.get("error_type") == "TimeoutError"
+    assert result.get("error", "").startswith("initialize timed out waiting for DeepSeek Harness runtime")
+    assert result["final_response"] == "" and result.get("finish_reason") is None
+    assert result["steps"] == 0 and result["tool_calls"] == {}
+    assert result["usage"] == {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0}
+    assert result["score"]["correct"] is False
+    return True
+
+
 def verify_rejected_tools(events):
     """Unknown model-generated names are safe only if Harness rejected them."""
     rejected = Counter()
@@ -64,6 +78,7 @@ def main():
         assert sha256_file(args.run / "resolved_config.json") == manifest["resolved_config_sha256"]
         saved_prompt = (args.run / "prompt.md").read_text(encoding="utf-8")
     sessions, results, hashes = set(), [], {}
+    initialization_timeouts = []
     tools_by_case = Counter()
     rejected_tools = Counter()
     for position, case in enumerate(manifest["cases"]):
@@ -86,11 +101,15 @@ def main():
         assert len({e["seq"] for e in events}) == len(events)
         users = [e["data"] for e in events if e["type"] == "user/message"
                  and e["data"].get("source", {}).get("kind") == "user"]
-        assert len(users) == 1
-        assert users[0]["content"] == [{"type": "text", "text": "Patient history:\n" + observation["history"]}]
+        initialization_timeout = verify_initialization_timeout(result, events)
+        if initialization_timeout:
+            initialization_timeouts.append(position)
+        else:
+            assert len(users) == 1
+            assert users[0]["content"] == [{"type": "text", "text": "Patient history:\n" + observation["history"]}]
         catalogs = [e["data"]["header"]["tools"] for e in events
                     if e["type"] == "request/header" and "tools" in e["data"]["header"]]
-        assert catalogs and all({t["name"] for t in catalog} == ALLOWED_TOOLS for catalog in catalogs)
+        assert (catalogs or initialization_timeout) and all({t["name"] for t in catalog} == ALLOWED_TOOLS for catalog in catalogs)
         calls = Counter(e["data"]["name"] for e in events if e["type"] == "tool/call")
         assert dict(calls) == result["tool_calls"]
         rejected_tools.update(verify_rejected_tools(events))
@@ -128,6 +147,7 @@ def main():
     assert stored["manifest_sha256"] == sha256_file(manifest_path)
     audit = {"verified_cases": len(results), "unique_sessions": len(sessions),
              "patient_overlap": 0, "skill_changes": 0, "unexpected_tool_catalogs": 0,
+             "initialization_timeout_positions": initialization_timeouts,
              "cases_using_each_tool": dict(tools_by_case), "statuses": stored["statuses"],
              "rejected_unknown_tool_calls": dict(rejected_tools),
              "manifest_sha256": sha256_file(manifest_path), "artifact_sha256": hashes}

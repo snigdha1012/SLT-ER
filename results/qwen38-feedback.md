@@ -61,9 +61,10 @@ edit or rule out other effects of context limits.
 One concrete candidate is a new instruction to abandon a tool after a name error.
 Recognized lab-tool results fall from 400/400 sessions per seed at 50 cases to
 231/215 at 100, then recover to 397/400 after full tool names are added.
-A [predeclared sentence-deletion probe](tool-recovery-protocol.md) will compare
-the intact 100-case library with removal of only that stop instruction, using
-fresh controls after the new-patient confirmation. Its results remain pending.
+A [controlled sentence-deletion probe](tool-recovery-protocol.md#results-at-16k)
+restores recognized lab results from 424 to 793 of 800 sessions. But unfinished
+sessions rise from 11 to 36, and accuracy changes only 82.500%→83.375%; the paired
+interval includes zero. A fixed-library 32K follow-up will test context headroom.
 
 At 250 cases, correctness-only exceeds GT by 0.375 points in Learning run 1
 (87.125% versus 86.750%) and 2.750 in Learning run 2 (90.500% versus 87.750%).

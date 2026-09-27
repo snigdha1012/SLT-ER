@@ -282,6 +282,12 @@ incorrect. It resumed across node changes without changing scientific budgets.
 in pancreatitis, with 46 fewer correct answers across both seeds against 49
 fewer overall; the 11 unfinished sessions alone do not explain that decrease.
 
+A [single-sentence deletion](results/tool-recovery-protocol.md#results-at-16k)
+restores lab-tool use in the weak 100-case library (424→793 of 800 sessions),
+but increases unfinished sessions (11→36). Accuracy changes 82.500%→83.375%,
+with a paired interval including zero: improved tool use alone is not a
+confirmed diagnosis improvement.
+
 At 250 cases, correctness-only exceeds GT by 0.375 points in Learning run 1 and
 2.750 in Learning run 2. GT instead leads in both self-update repetitions.
 This suggests an updater–feedback interaction worth testing, not an established

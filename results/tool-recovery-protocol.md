@@ -1,6 +1,8 @@
 # Does an instruction to stop after a tool-name error harm diagnosis?
 
-**Status: four evaluations are running after all 18 new-patient confirmation runs passed audit; no intervention results yet.**
+**Completed: deleting the sentence restores lab-tool use, but does not establish
+a clear overall accuracy gain at 16K.** All four evaluations passed artifact audits.
+[Results](#results-at-16k) · [Exact aggregate and audits](tool-recovery-probe.json).
 This is a post-hoc mechanism test on the original 400 holdouts. It does not
 change the ongoing confirmation experiment or its frozen final libraries.
 
@@ -81,3 +83,70 @@ pancreatitis counts test the proposed execution pathway. Deletion also shortens
 the prompt, so report failures alongside accuracy. This targeted intervention
 can test this sentence's contribution; it cannot assign the entire historical
 50→100 decline to that sentence or establish generalization to new patients.
+
+## Results at 16K
+
+Only the 134-byte sentence above is removed; all other skill bytes remain
+identical. Both conditions have fresh controls on the original 400 holdouts.
+The historical intact mean of 82.125% is not substituted for the new control.
+
+| Condition | Seed 0 | Seed 1 | Mean accuracy | Unfinished, seed 0 / 1 |
+| --- | ---: | ---: | ---: | ---: |
+| Intact v31 | 83.00% | 82.00% | **82.500%** | 5 / 6 |
+| Delete stop sentence | 83.25% | 83.50% | **83.375%** | 17 / 19 |
+
+The primary deletion effect is **+0.875 percentage points**, with a paired
+patient-bootstrap 95% interval of **[−2.375, +4.250]**. This does not establish a
+clear overall accuracy gain. All 47 unfinished sessions end with `max-tokens`
+and remain incorrect in the fixed denominators.
+
+The execution effect is much larger than the accuracy effect:
+
+| Measure, across both seeds | Intact | Delete sentence |
+| --- | ---: | ---: |
+| Sessions with a recognized lab-tool result / 800 | 424 | 793 |
+| Lab-name error without a later corrected-name call / 800 | 373 | 4 |
+| Correct pancreatitis answers / 190 | 121 | 137 |
+| Unfinished sessions / 800 | 11 | 36 |
+
+Per seed, recognized lab results rise **205/219 → 398/395**; pancreatitis correct
+answers rise **61/60 → 67/70**. Other diseases offset part of this gain:
+appendicitis has no net change, cholecystitis loses six correct answers and
+diverticulitis loses three, leaving seven additional correct answers overall.
+Paired outcomes include **25 previously correct sessions becoming unfinished**.
+The two seeds repeat the same 400 patients, not 800 independent patients.
+
+Mean input usage rises **48,071 → 60,321 tokens per session** (summed over
+model calls), and mean steps rise **7.54 → 8.45**. More tool evidence also means
+more interaction and input. The edit shortens the static skill text, but the
+resulting conversations are longer on average. This motivates testing context
+headroom; it does not by itself prove that context explains the residual errors.
+Per-seed output usage, timings, class counts, error counts and paired transitions
+are retained in the [aggregate](tool-recovery-probe.json).
+
+The controlled deletion supports a contribution of this sentence to suppressed
+lab-tool use. It does **not** explain the entire historical 50→100 accuracy
+decline: other instructions differ between checkpoints, and this intervention
+still leaves several clinical rules untouched. The follow-up below tests the
+context explanation with the same fixed skill variants.
+
+## Predeclared 32K follow-up (2026-09-27)
+
+After observing the completed 16K probe, evaluate the **same intact and deletion
+libraries at 32K agent context**, seeds 0 and 1, on all 400 original holdouts.
+This is a post-hoc extension declared before any 32K predictions. Do not learn,
+edit another sentence, select cases, or change the output cap, steps or timeout.
+Use `configs/diagnosis-32k-probe.toml`; only its agent context differs from the
+16K configuration. Keep the same 32K server, model revision, prompt, clinical
+tools, four workers and fresh server per library/seed.
+
+Fixed task order: intact seed 0, deletion seed 0, intact seed 1, deletion seed 1;
+GPU assignment 0/1/2/0. Use new run directories and retain the complete 16K
+experiment. Launch only if `1.25 × ceil(4/3) × (p90 + 120 seconds) + 30 minutes`
+fits the remaining allocation, using the completed 16K probe's wall times.
+Report all four cells of the context × deletion comparison, including both
+seeds, unfinished sessions and lab-tool use. The primary new contrast is deletion
+minus intact **at 32K**; also report each variant's 32K-minus-16K contrast with
+paired patients and both seeds kept together. These separate sessions and their
+stochastic variation must remain visible. This follow-up can test the context
+explanation; it cannot establish generalization beyond the reused holdout.

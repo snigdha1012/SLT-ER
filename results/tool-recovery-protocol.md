@@ -1,10 +1,11 @@
 # Does an instruction to stop after a tool-name error harm diagnosis?
 
-**Completed: deleting the sentence restores lab-tool use, but does not establish
-a clear overall accuracy gain at 16K.** All four evaluations passed artifact audits.
-[Results](#results-at-16k) · [Exact aggregate and audits](tool-recovery-probe.json).
+**Completed: the stop instruction suppresses lab-tool use; at 32K, removing it
+improves accuracy from 82.375% to 87.000%.** At 16K the same edit restores tool use
+but also increases unfinished sessions, leaving little net accuracy gain.
+All eight evaluations passed artifact audits. [Four-condition comparison](#results-context-and-deletion-together).
 This is a post-hoc mechanism test on the original 400 holdouts. It does not
-change the ongoing confirmation experiment or its frozen final libraries.
+change the completed confirmation experiment or its frozen final libraries.
 
 ## Observed failure and provenance
 
@@ -150,3 +151,61 @@ minus intact **at 32K**; also report each variant's 32K-minus-16K contrast with
 paired patients and both seeds kept together. These separate sessions and their
 stochastic variation must remain visible. This follow-up can test the context
 explanation; it cannot establish generalization beyond the reused holdout.
+
+## Results: context and deletion together
+
+The 32K follow-up changes only agent context. It uses exactly the same two
+frozen libraries, output cap, steps, timeout, model and original holdouts as
+the 16K probe. Each row contains 400 patients evaluated with seeds 0 and 1.
+
+| Context | Library | Seed 0 | Seed 1 | Mean | Unfinished, seed 0 / 1 | Recognized lab result / 800 | Correct pancreatitis / 190 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 16K | Intact | 83.00% | 82.00% | 82.500% | 5 / 6 | 424 | 121 |
+| 16K | Delete sentence | 83.25% | 83.50% | 83.375% | 17 / 19 | 793 | 137 |
+| 32K | Intact | 82.25% | 82.50% | 82.375% | 0 / 0 | 435 | 127 |
+| 32K | Delete sentence | 87.00% | 87.00% | **87.000%** | 0 / 1 | 790 | 154 |
+
+At 32K, **deletion improves accuracy by 4.625 points**, with a paired 95% interval
+of **[+1.875, +7.500]**. Both seeds improve: +4.75 and +4.50 points. Pancreatitis
+accounts for 27 of 37 additional correct answers across both seeds; cholecystitis
+adds six and diverticulitis four, with no net appendicitis change.
+
+| Paired contrast | Mean change (points) | 95% patient-bootstrap interval |
+| --- | ---: | ---: |
+| Delete minus intact, 16K | +0.875 | [−2.375, +4.250] |
+| Delete minus intact, 32K | +4.625 | [+1.875, +7.500] |
+| 32K minus 16K, intact | −0.125 | [−2.625, +2.375] |
+| 32K minus 16K, deletion | +3.625 | [+1.125, +6.125] |
+
+Intervals use 5,000 pathology-stratified patient resamples, with both seeds kept
+together. They are conditional on these fixed libraries and reused patients,
+not on repeated learning trajectories, and are not adjusted for multiple contrasts.
+
+**The two changes address different problems.** Increasing context alone leaves
+the stop instruction in place: recognized lab-result counts and accuracy barely
+change. Removing the instruction restores lab-tool use at either context, but
+at 16K the additional interaction coincides with 36 unfinished sessions. At 32K,
+only one deletion session is unfinished (a step-budget failure); no 32K session
+ends with `max-tokens`. Of the deletion version's 36 unfinished 16K sessions,
+**33 become correct at 32K** and three become completed wrong answers. One
+previously correct session becomes unfinished. Context headroom therefore
+resolves concrete failures after the edit, rather than merely producing a
+higher headline score.
+
+This controlled comparison supports a harmful contribution from this particular
+sentence under the tested conditions, with its accuracy cost clearer at 32K.
+It does not prove that all stopping rules are harmful, that the sentence explains
+the entire historical 50→100 decline, or that the repaired library generalizes
+to new patients. The edit also shortens the prompt by 134 bytes. The 32K extension
+was chosen after seeing the 16K results; it is a post-hoc mechanism experiment,
+not a replacement for any original learning-curve point or new-patient result.
+
+[Complete eight-run aggregate](tool-recovery-context32k.json) includes the
+reaudited 16K reference, per-seed classes, tool events, failures, input/output
+usage, wall times, all paired transitions and artifact hashes. Scientific source
+remains `5b627d8e5106eb1c5452cc8327431af8a1a30c1e`; collection uses
+`ac0743ac6085163990893988b546d58f325efb83`. All 3,200 case records remain expanded
+under `runs/three-a100-resume-20260927-browsable/evaluations/` on scratch, with
+separate backup archives. The [collector](../scripts/evaluation/collect_tool_recovery_probe.py)
+checks the exact single-sentence deletion and allows only the declared context
+change across the two configurations.

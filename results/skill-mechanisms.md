@@ -28,10 +28,11 @@
   A separate Qwen3.8-updated GT library improves **75.500%→85.625%** with the
   same context change; `max-tokens` endings fall **114→0** without increasing
   the output cap. [Fresh two-seed comparison](qwen38-diagnosis-context.md).
-- **A stop rule suppresses useful evidence, but removing it also increases failures.**
-  Deleting one sentence restores lab-tool results **424→793 of 800 sessions**;
-  unfinished sessions rise **11→36**, and accuracy changes **82.500%→83.375%**
-  with a paired interval including zero. [Controlled deletion](tool-recovery-protocol.md#results-at-16k).
+- **A harmful stop rule and a tight context budget can compound each other.**
+  Removing one sentence restores lab-tool use, but at 16K unfinished sessions
+  rise **11→36**. At 32K, deletion improves accuracy **82.375%→87.000%** with only
+  one unfinished session. Increasing context without deleting the rule barely
+  changes accuracy. [Controlled comparison](#a-stop-rule-and-context-headroom-have-different-effects).
 - **Learning can forget useful guidance.** A full correctness-only library deletes
   an appendix rule to make room; appendicitis then loses **48 correct answers**
   across two seeds. The deletion is a concrete candidate, not yet an isolated
@@ -485,6 +486,34 @@ but the returned ultrasound does not describe an impacted neck stone. This is
 consistent with applying the new priority outside its stated condition.
 Other rules also change; the individual effect is not isolated.
 
+## A stop rule and context headroom have different effects
+
+Qwen3.8-27B-FP8's second correctness-only learning run adds this instruction
+at **case 85 (v26→v27)**, retained in the [100-case v31 library](skills/qwen38-editor-correctness-only-run2/v31/skills/abdominal-pain-workup/SKILL.md):
+
+> If a tool call returns "unknown tool" or a similar availability error, the tool does not exist in this environment—do not retry it.
+
+But `laboratory_tests` is merely the wrong name for the available
+`mcp__clinical__laboratory_tests` tool. A controlled test removes only that
+sentence, keeping every other skill byte unchanged:
+
+| Diagnosis context | Intact accuracy | Delete-sentence accuracy | Recognized lab results, intact → deletion | Unfinished, intact → deletion |
+| --- | ---: | ---: | ---: | ---: |
+| 16K | 82.500% | 83.375% | 424 → 793 | 11 → 36 |
+| 32K | 82.375% | **87.000%** | 435 → 790 | 0 → 1 |
+
+Each accuracy is a two-seed mean on the same original 400 holdouts; counts are
+out of 800 sessions. At 32K, deletion gains **4.625 points [95% paired interval:
+1.875, 7.500]**. Pancreatitis supplies 27 of the 37 additional correct answers.
+Of the deletion version's 36 unfinished 16K sessions, 33 become correct at 32K.
+
+The rule suppresses evidence gathering; more context alone does not repair that
+behavior. Removing it restores evidence gathering, and more context lets the
+agent complete the longer interaction. This supports a harmful contribution
+from this specific instruction, not an explanation for every historical error.
+The 32K extension was selected after the 16K result, and both use reused holdouts.
+[Per-seed results, provenance, budgets and all paired contrasts](tool-recovery-protocol.md#results-context-and-deletion-together).
+
 ## What remains to be tested
 
 The most direct unresolved test is **restoring the removed appendix rule in the
@@ -494,7 +523,8 @@ observational changes do not substitute for them. Likewise, fixing execution
 costs must be evaluated separately from preserving diagnostic accuracy.
 
 The analysis uses all 12 adjacent checkpoint comparisons, five initial deletion/control
-runs and the 12-evaluation context × procedural-skill grid; quoted cases and justifications are selected examples. Two learning runs,
+runs, the 12-evaluation context × procedural-skill grid, and eight stop-instruction/context
+evaluations; quoted cases and justifications are selected examples. Two learning runs,
 reused holdouts, differing evaluation batching and one seed per initial deletion condition
 limit effect-size and generalization claims. The first run's 50/150 checkpoints
 were retrospective. All quoted clinical statements are model-generated and can

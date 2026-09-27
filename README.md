@@ -282,11 +282,14 @@ incorrect. It resumed across node changes without changing scientific budgets.
 in pancreatitis, with 46 fewer correct answers across both seeds against 49
 fewer overall; the 11 unfinished sessions alone do not explain that decrease.
 
-A [single-sentence deletion](results/tool-recovery-protocol.md#results-at-16k)
-restores lab-tool use in the weak 100-case library (424→793 of 800 sessions),
-but increases unfinished sessions (11→36). Accuracy changes 82.500%→83.375%,
-with a paired interval including zero: improved tool use alone is not a
-confirmed diagnosis improvement.
+A [controlled single-sentence deletion](results/tool-recovery-protocol.md#results-context-and-deletion-together)
+restores lab-tool use in the weak 100-case library. At 16K it also increases
+unfinished sessions (11→36), leaving little accuracy gain. At 32K, deletion
+improves accuracy **82.375%→87.000%** (paired 95% interval for the gain:
+**1.875–7.500 points**) with only one unfinished session. Increasing context
+without deleting the rule barely changes accuracy. This post-hoc mechanism test
+supports a harmful instruction interacting with execution limits; it does not
+replace the original learning curve.
 
 At 250 cases, correctness-only exceeds GT by 0.375 points in Learning run 1 and
 2.750 in Learning run 2. GT instead leads in both self-update repetitions.

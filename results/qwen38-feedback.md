@@ -64,7 +64,9 @@ Recognized lab-tool results fall from 400/400 sessions per seed at 50 cases to
 A [controlled sentence-deletion probe](tool-recovery-protocol.md#results-at-16k)
 restores recognized lab results from 424 to 793 of 800 sessions. But unfinished
 sessions rise from 11 to 36, and accuracy changes only 82.500%→83.375%; the paired
-interval includes zero. A fixed-library 32K follow-up will test context headroom.
+interval includes zero. The [32K follow-up](tool-recovery-protocol.md#results-context-and-deletion-together)
+then finds 82.375% intact versus 87.000% after deletion, with unfinished sessions
+at 0 and 1. More context alone leaves intact-library accuracy nearly unchanged.
 
 At 250 cases, correctness-only exceeds GT by 0.375 points in Learning run 1
 (87.125% versus 86.750%) and 2.750 in Learning run 2 (90.500% versus 87.750%).

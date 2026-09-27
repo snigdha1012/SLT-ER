@@ -6,7 +6,7 @@ import unittest
 
 from clinical_skill_loop.agent.skills import snapshot
 from scripts.evaluation.analyze_tool_recovery import recovery_row
-from scripts.evaluation.collect_tool_recovery_probe import validate_deletion, validate_tasks
+from scripts.evaluation.collect_tool_recovery_probe import context_config, validate_deletion, validate_tasks
 
 
 def call(identifier, name):
@@ -21,6 +21,24 @@ def result(identifier, error=None):
 
 
 class ToolRecoveryProbeTests(unittest.TestCase):
+    def test_context_extension_only_changes_declared_context(self):
+        repo = Path(__file__).resolve().parents[1]
+        self.assertEqual(context_config({}, repo)[1].agent.context_window, 16384)
+        self.assertEqual(context_config({'context_window': 32768}, repo)[1].agent.context_window, 32768)
+        with self.assertRaisesRegex(ValueError, 'Undeclared context'):
+            context_config({'context_window': 65536}, repo)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); (root/'configs').mkdir()
+            for name in ['learning.toml', 'diagnosis-32k-probe.toml']:
+                content = (repo/'configs'/name).read_text()
+                # Make prompt paths absolute for this isolated configuration copy.
+                content = content.replace('../src/', str(repo/'src')+'/')
+                if name.startswith('diagnosis'):
+                    content = content.replace('max_tokens = 4096', 'max_tokens = 8192')
+                (root/'configs'/name).write_text(content)
+            with self.assertRaisesRegex(ValueError, 'changes another setting'):
+                context_config({'context_window': 32768}, root)
+
     def metric(self, events):
         prediction = {'position': 0, 'expected_label': 'pancreatitis', 'status': 'completed',
                       'score': {'correct': False, 'predicted_label': None}}

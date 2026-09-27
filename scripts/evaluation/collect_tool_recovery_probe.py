@@ -1,5 +1,6 @@
 """Audit the v31 stop-instruction deletion and compare fresh paired evaluations."""
 import argparse
+from dataclasses import asdict
 import hashlib
 import json
 from pathlib import Path
@@ -70,7 +71,20 @@ def recovery_metrics(root, audit):
             'pancreatitis': summarize([row for row in rows if row['label'] == 'pancreatitis'])}
 
 
-def collect(plan_path, intervention_path, durable_root, repo):
+def context_config(plan, repo):
+    context = plan.get('context_window', 16384)
+    require(context in (16384, 32768), 'Undeclared context budget')
+    path = repo / 'configs' / ('learning.toml' if context == 16384 else 'diagnosis-32k-probe.toml')
+    config = load_config(path)
+    base = load_config(repo / 'configs/learning.toml')
+    actual, expected = asdict(config.agent), asdict(base.agent)
+    expected['context_window'] = context
+    require(actual == expected and config.model_revision == base.model_revision
+            and config.prompt_template == base.prompt_template, 'Context extension changes another setting')
+    return path, config
+
+
+def collect(plan_path, intervention_path, durable_root, repo, *, include_details=False):
     plan, intervention = read(plan_path), read(intervention_path)
     validate_tasks(plan['tasks'])
     require(digest(intervention_path) == plan['intervention_sha256'], 'Frozen intervention record changed')
@@ -79,9 +93,9 @@ def collect(plan_path, intervention_path, durable_root, repo):
     snapshots = {name: Path(next(t['snapshot'] for t in plan['tasks'] if t['condition'] == name))
                  for name in ('intact', 'delete-stop')}
     validate_deletion(snapshots['intact'], snapshots['delete-stop'], intervention)
-    config_path = repo / 'configs/learning.toml'
+    config_path, config = context_config(plan, repo)
     split_path = repo / 'splits/train1000-holdout400-seed42.json'
-    config, split = load_config(config_path), read(split_path)
+    split = read(split_path)
     groups, results, reference = {'intact': {}, 'delete-stop': {}}, {'intact': [], 'delete-stop': []}, None
     for task in plan['tasks']:
         root = durable_root / task['name']
@@ -102,8 +116,9 @@ def collect(plan_path, intervention_path, durable_root, repo):
             tool_recovery=recovery_metrics(root, read(root / 'audit.json')),
             manifest_sha256=run['manifest_sha256'], audit_sha256=run['audit_sha256'],
             archive_index_sha256=run['archive_index_sha256']))
-    return dict(
+    result = dict(
         schema_version=1, scope='Post-hoc single-sentence deletion on the reused original 400 holdouts.',
+        context_window=config.agent.context_window,
         plan_sha256=digest(plan_path), intervention_sha256=digest(intervention_path),
         protocol_sha256=plan['protocol_sha256'], intervention=intervention, conditions=results,
         mean_accuracy_percent={name: statistics.mean(r['summary']['accuracy_percent'] for r in rows)
@@ -113,6 +128,7 @@ def collect(plan_path, intervention_path, durable_root, repo):
                'Two seeds repeat the same 400 patients; failed sessions count as incorrect.',
                'The edit removes one sentence and shortens the prompt by 134 UTF-8 bytes.',
                'This isolates this deletion under these budgets, not the entire historical regression or new-patient generalization.'])
+    return (result, groups, reference) if include_details else result
 
 
 def main():
@@ -121,8 +137,22 @@ def main():
     parser.add_argument('--intervention', required=True, type=Path)
     parser.add_argument('--durable-root', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--reference-plan', type=Path,
+                        help='Reaudit the completed 16K plan and compare it with a declared 32K extension.')
     args = parser.parse_args()
-    result = collect(args.plan, args.intervention, args.durable_root, Path(__file__).resolve().parents[2])
+    repo = Path(__file__).resolve().parents[2]
+    result, groups, stable = collect(args.plan, args.intervention, args.durable_root, repo, include_details=True)
+    if args.reference_plan:
+        before, before_groups, before_stable = collect(args.reference_plan, args.intervention,
+                                                       args.durable_root, repo, include_details=True)
+        require(before['context_window'] == 16384 and result['context_window'] == 32768,
+                'Context comparison requires a 16K reference and a 32K extension')
+        require(before['intervention'] == result['intervention'] and before_stable == stable,
+                'Libraries or runtime differ across context conditions')
+        result['reference_16k'] = before
+        result['context_contrasts_32k_minus_16k'] = {
+            name: paired_seeds(before_groups[name], groups[name], repetitions=5000)
+            for name in ('intact', 'delete-stop')}
     with args.output.open('x') as stream:
         stream.write(json.dumps(result, indent=2) + '\n')
 

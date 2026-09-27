@@ -1,10 +1,20 @@
 """A recovered trajectory must not acquire a false complete two-seed table."""
 from copy import deepcopy
 import unittest
-from scripts.evaluation.collect_recovered_learning import validate_index, validate_deployment
+from scripts.evaluation.collect_recovered_learning import (
+    validate_index, validate_deployment, validate_plan_timing,
+)
 
 
 class RecoveredLearningReportTests(unittest.TestCase):
+    def test_plan_precedes_recorded_process_start_not_timer_observation(self):
+        timing = {'started_at_unix': 100.5, 'recorded_at_utc': '2026-09-27T17:25:00+00:00'}
+        validate_plan_timing({'created_unix': 99.0}, timing)
+        with self.assertRaisesRegex(ValueError, 'not saved before evaluation'):
+            validate_plan_timing({'created_unix': 101.0}, timing)
+        with self.assertRaisesRegex(ValueError, 'lacks the process start'):
+            validate_plan_timing({'created_unix': 99.0}, {'started_unix': 100.5})
+
     def fixture(self):
         points = [{'training_cases': n, 'version': n // 5, 'tree_sha256': str(n)}
                   for n in (0, 50, 100, 150, 210)]

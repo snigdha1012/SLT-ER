@@ -49,6 +49,13 @@ def validate_deployment(plan, index):
     return {task['name']: task['gpu'] for task in tasks}
 
 
+def validate_plan_timing(plan, timing):
+    """Check the timer's recorded process start, not the observer start time."""
+    require('started_at_unix' in timing, 'Timing record lacks the process start')
+    require(plan['created_unix'] <= timing['started_at_unix'],
+            'Deployment plan was not saved before evaluation')
+
+
 def collect(training, evaluations, index_path, repo, deployment_path=None):
     manifest, summary, audit = (read(training / n) for n in ('manifest.json', 'summary.json', 'audit.json'))
     count = summary['training_cases']
@@ -111,8 +118,7 @@ def collect(training, evaluations, index_path, repo, deployment_path=None):
         for row in [r for r in index if r['cutoff'] == cutoff]:
             run = read_audited_run(evaluations / row['name'])
             if deployment:
-                require(deployment['created_unix'] <= run['timing']['started_unix'],
-                        'Deployment plan was not saved before evaluation')
+                validate_plan_timing(deployment, run['timing'])
             stable = validate_manifest(run['manifest'], solve, digest(config_path), snapshot,
                                        split['holdout'], digest(split_path), row['seed'],
                                        expected_gpu=assignments.get(row['name'], 0))

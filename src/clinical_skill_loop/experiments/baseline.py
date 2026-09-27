@@ -38,6 +38,8 @@ def main() -> None:
     parser.add_argument("--model", help="Override the configured model; also pin --model-revision")
     parser.add_argument("--model-revision", help="Required when selecting another model")
     parser.add_argument("--reasoning-effort", choices=["low", "none"])
+    parser.add_argument("--orchestrator", type=Path,
+                        help="Panel TOML: run each case as MAI-DxO-style panel rounds (use the orchestrator prompt)")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     config = load_config(args.config)
@@ -50,12 +52,19 @@ def main() -> None:
         settings = replace(settings, reasoning_effort=None if args.reasoning_effort == "none" else args.reasoning_effort)
     model_revision = args.model_revision or config.model_revision
     template = args.prompt.read_text(encoding="utf-8") if args.prompt else config.prompt_template
+    driver, panel = None, None
+    if args.orchestrator:
+        from ..orchestrator import PanelDriver, load_panel, render_panel_prompt
+        panel = load_panel(args.orchestrator)
+        template = render_panel_prompt(template, panel)
+        driver = PanelDriver(panel)
     system_prompt = render_prompt(template, settings)
     prompt_sha256 = hashlib.sha256(system_prompt.encode()).hexdigest()
     skill_manifest = verify_snapshot(args.skills_snapshot) if args.skills_snapshot else None
     skill_mode = "frozen-library" if skill_manifest else "empty-frozen"
     resolved_config = {"agent": asdict(settings), "model_revision": model_revision,
-                       "prompt_sha256": prompt_sha256, "skills": skill_mode}
+                       "prompt_sha256": prompt_sha256, "skills": skill_mode,
+                       **({"orchestrator": asdict(panel)} if panel else {})}
     resolved_bytes = (json.dumps(resolved_config, indent=2) + "\n").encode()
     split = json.loads(args.split.read_text())
     archive = CDMArchive(args.archive)
@@ -71,8 +80,8 @@ def main() -> None:
         cases = cases[:args.limit]
     if len(args.endpoints) > 6 or len(set(args.endpoints)) != len(args.endpoints):
         parser.error("Use one to six distinct endpoints")
-    if not 1 <= args.workers_per_endpoint <= 4:
-        parser.error("Use one to four workers per endpoint")
+    if not 1 <= args.workers_per_endpoint <= 32:
+        parser.error("Use one to 32 workers per endpoint")
     source = Path(__file__).resolve().parents[1]
     source_hashes = {str(p.relative_to(source)): sha256_file(p) for p in sorted(source.rglob("*"))
                      if p.is_file() and "__pycache__" not in p.parts}
@@ -90,6 +99,9 @@ def main() -> None:
                              for p in ["deepseek-harness-sdk", "deepseek-harness-runtime-bin", "mcp"]},
                 "metric": "single-final-JSON-primary-diagnosis-v2",
                 "skills": skill_mode, "feedback": "none"}
+    if panel:
+        manifest["inference"] = "orchestrator-panel"
+        manifest["orchestrator"] = {"panel": asdict(panel), "config_sha256": sha256_file(args.orchestrator)}
     if skill_manifest:
         manifest["skill_manifest"] = skill_manifest
     if args.serving_manifest:
@@ -125,7 +137,8 @@ def main() -> None:
             if prediction.exists():
                 result = json.loads(prediction.read_text())
             else:
-                result = run_case(repo.get(case["admission_id"]), directory, endpoint, settings, system_prompt=system_prompt, skill_source=skill_source)
+                result = run_case(repo.get(case["admission_id"]), directory, endpoint, settings, system_prompt=system_prompt,
+                                  skill_source=skill_source, **({"driver": driver} if panel else {}))
                 result["position"] = position
                 result["admission_id"] = case["admission_id"]
                 result["expected_label"] = case["pathology"]

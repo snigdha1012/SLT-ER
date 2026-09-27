@@ -18,23 +18,33 @@ class StepBudgetExceeded(RuntimeError):
     pass
 
 
+def single_turn(harness, message: str, session_id: str, on_notification) -> tuple[object, dict]:
+    """Default driver: one prompt, one agent turn. Returns the SDK result and extra result fields."""
+    return harness.run(message, session_id=session_id, on_notification=on_notification), {}
+
+
 def run_case(observations: Observations, root: Path, endpoint: str,
              settings: HarnessSettings = HarnessSettings(),
              system_prompt: str | None = None,
-             skill_source: Path | None = None) -> dict:
+             skill_source: Path | None = None, driver=single_turn) -> dict:
     root = root.resolve()
     root.mkdir(parents=True, exist_ok=False)
     (root / "observations.json").write_text(json.dumps(observations.to_dict()))
     return run_session(root, endpoint, settings, system_prompt,
                        "Patient history:\n" + observations.history,
-                       skill_source=skill_source)
+                       skill_source=skill_source, driver=driver)
 
 
 def run_session(root: Path, endpoint: str, settings: HarnessSettings,
                 system_prompt: str | None, message: str, *,
                 skill_source: Path | None = None, patch_factory=baseline_patch,
-                allowed_tools: set[str] = ALLOWED_TOOLS) -> dict:
-    """Run one fresh session with an explicit prompt, tool catalog, and skill copy."""
+                allowed_tools: set[str] = ALLOWED_TOOLS, driver=single_turn) -> dict:
+    """Run one fresh session with an explicit prompt, tool catalog, and skill copy.
+
+    `driver(harness, message, session_id, on_notification)` runs the turns of the
+    session; the default sends one prompt. A driver may send several prompts to the
+    same session (see clinical_skill_loop.orchestrator) and returns extra result fields.
+    """
     from deepseek_harness import DeepSeekHarness
 
     root = root.resolve()
@@ -84,8 +94,8 @@ def run_session(root: Path, endpoint: str, settings: HarnessSettings,
                 env={"LOCAL_LLM_API_KEY": "local", "DSH_AGENTS_HOME": str(runtime / "empty-agents")},
                 initialize_timeout_seconds=60, request_timeout_seconds=settings.timeout_seconds,
             ) as harness:
-                output = harness.run(message,
-                                     session_id=session_id, on_notification=record)
+                output, extra = driver(harness, message, session_id, record)
+            result.update(extra)
             result.update(final_response=output.final_response, finish_reason=output.finish_reason,
                           status="completed" if output.finish_reason == "completed" else "incomplete")
         except Exception as exc:

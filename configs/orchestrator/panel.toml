@@ -1,0 +1,7 @@
+# MAI-DxO-style panel budgets (no-budget variant). See src/clinical_skill_loop/orchestrator.
+[panel]
+max_rounds = 10
+min_evidence_rounds = 2
+confidence_threshold = 0.85
+max_tests_per_round = 3
+challenger_review = true

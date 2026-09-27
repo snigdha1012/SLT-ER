@@ -282,3 +282,52 @@ for evaluation. If learning stops earlier at a committed boundary, evaluate the
 available predefined checkpoints in the original priority order: 100, 250, 50,
 150. Do not manufacture a 250-case result or shorten scientific budgets to fit.
 The separate new-patient confirmation retains its measured-time gate.
+
+
+## Single-A100 continuation validation (2026-09-26)
+
+The full 12-run [context × procedural-skill comparison](context-factorial.md)
+and four-run [v29 diagnosis-context comparison](qwen38-diagnosis-context.md)
+are complete and audited. The correctness-only stronger-updater continuation
+started processing case 70 at approximately 21:44 CDT on September 26, from the
+69-case parent and its retained v23. The pilot library is not inherited.
+
+The validated deployment keeps Qwen3.8-27B-FP8 resident with a CPU-backed sleep
+state and restarts Qwen3-30B-A3B-Instruct-2507-FP8 for each diagnosis phase.
+Both use the single A100 40GB. The editor changes from TP=2 on the interrupted
+node to TP=1 here; its resumed inference stream starts with seed 2. The solver
+also starts with seed 2 on every restart, rather than preserving one continuous
+RNG stream across patients. These deployment changes are recorded and mean this
+is not a bitwise continuation of uninterrupted three-GPU training. Context,
+output, step, timeout, feedback and skill-capacity budgets remain unchanged.
+
+Validation evidence includes:
+
+- A synthetic Qwen3.8 request with **60,066 input and 4,096 output tokens**;
+  the 4,096-token completion is deliberately forced for the resource test.
+- Successful editor sleep, followed by a solver request with **12,022 input
+  and 64 output tokens** on the same GPU while the editor's CPU backup remains.
+- An independent empty-library, one-case correctness-only pilot: completed
+  diagnosis and reflection, an accepted v0→v1 update, a passing artifact audit,
+  and a feedback audit covering one initial message and two case-evidence reads.
+- Fresh model restarts after that pilot, then successful continuation from the
+  original v23. Model-switch timings remain outside the individual session
+  timeout and inside the enclosing training-step duration.
+
+Two launcher errors occurred before any pilot patient execution: a direct-script
+import could not find repository helpers, and a retry still pointed at the old
+output directory, which the CLI refused to overwrite. Both failed attempts are
+retained. The successful launcher uses `python -m scripts.experiments.single_gpu_learning`
+from the frozen checkout and checks that new output paths do not exist before
+loading models. Previously passed synthetic capacity evidence was reused only
+after checking identical serving arguments; the clinical pilot was executed
+and audited, not reused. Neither failure replayed a scored training case.
+
+The scientific execution checkout remains at `107eb06`; launcher recovery
+records and phase-switch logs retain the actual commands. The repository's
+standalone wrapper also now resolves sibling helpers correctly, with a regression
+test for invocation outside the repository. Expanded continuation records are
+available through the shared-scratch `qwen_correct_only_02` alias and under
+`single-a100-20260925-browsable/qwen38-correctness-only-run2-single-a100-continuation`.
+Archive copies are additional backups. The 250-case target, final four-hour
+evaluation reserve and predefined checkpoint priority above remain unchanged.

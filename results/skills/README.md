@@ -102,3 +102,9 @@ local to each run. See [results, protocol and deployment](../feedback-replicatio
 | Correctness-only | 150 | [v55](self-update-correctness-only-r02/v55) | 150 | 12 | [88.250%](self-update-correctness-only-r02/v55) |
 | Gold diagnosis | 250 | [v47](self-update-gold-r02/v47) | 250 | 12 | [87.000%](self-update-gold-r02/v47) |
 | Correctness-only | 250 | [v91](self-update-correctness-only-r02/v91) | 249 | 12 | [84.125%](self-update-correctness-only-r02/v91) |
+
+## Controlled intervention snapshots
+
+[Delete the tool-stop sentence from Qwen3.8 correctness-only Learning run 2, v31](interventions/qwen38-correctness-only-run2-v31-delete-stop)
+contains the exact two-skill variant used in the 16K/32K mechanism comparison.
+It is a manually defined deletion, not a new learned checkpoint.

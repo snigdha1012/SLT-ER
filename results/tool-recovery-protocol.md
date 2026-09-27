@@ -94,7 +94,7 @@ The historical intact mean of 82.125% is not substituted for the new control.
 | Condition | Seed 0 | Seed 1 | Mean accuracy | Unfinished, seed 0 / 1 |
 | --- | ---: | ---: | ---: | ---: |
 | Intact v31 | 83.00% | 82.00% | **82.500%** | 5 / 6 |
-| Delete stop sentence | 83.25% | 83.50% | **83.375%** | 17 / 19 |
+| [Delete stop sentence](skills/interventions/qwen38-correctness-only-run2-v31-delete-stop) | 83.25% | 83.50% | **83.375%** | 17 / 19 |
 
 The primary deletion effect is **+0.875 percentage points**, with a paired
 patient-bootstrap 95% interval of **[−2.375, +4.250]**. This does not establish a
@@ -161,9 +161,9 @@ the 16K probe. Each row contains 400 patients evaluated with seeds 0 and 1.
 | Context | Library | Seed 0 | Seed 1 | Mean | Unfinished, seed 0 / 1 | Recognized lab result / 800 | Correct pancreatitis / 190 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 16K | Intact | 83.00% | 82.00% | 82.500% | 5 / 6 | 424 | 121 |
-| 16K | Delete sentence | 83.25% | 83.50% | 83.375% | 17 / 19 | 793 | 137 |
+| 16K | [Delete sentence](skills/interventions/qwen38-correctness-only-run2-v31-delete-stop) | 83.25% | 83.50% | 83.375% | 17 / 19 | 793 | 137 |
 | 32K | Intact | 82.25% | 82.50% | 82.375% | 0 / 0 | 435 | 127 |
-| 32K | Delete sentence | 87.00% | 87.00% | **87.000%** | 0 / 1 | 790 | 154 |
+| 32K | [Delete sentence](skills/interventions/qwen38-correctness-only-run2-v31-delete-stop) | 87.00% | 87.00% | **87.000%** | 0 / 1 | 790 | 154 |
 
 At 32K, **deletion improves accuracy by 4.625 points**, with a paired 95% interval
 of **[+1.875, +7.500]**. Both seeds improve: +4.75 and +4.50 points. Pancreatitis

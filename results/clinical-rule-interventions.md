@@ -77,6 +77,9 @@ historical curve is overwritten. The pancreatitis comparison shares the fresh
 [Collector](../scripts/evaluation/collect_clinical_rule_interventions.py) ·
 [Protocol as committed before evaluation](https://github.com/jiaweixu98/skillLearningLoop/blob/a04f7f12cef32809b4afe67e79ed76cb0510f927/results/clinical-rule-interventions.md).
 
+A [fixed transfer follow-up](appendix-transfer.md) will test the same appendix
+restoration on the separate 400-patient cohort with fresh controls; results are pending.
+
 ## Questions and exact interventions
 
 | Condition | Starting library | Only change | Skill count |

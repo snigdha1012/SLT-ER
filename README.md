@@ -201,6 +201,8 @@ deleting the associated lab-request document improves
 These post-hoc edits remain separate from the learning curves; the appendix
 restoration uses 13 frozen skills. A separate [early-imaging deletion](results/early-imaging-intervention.md)
 tests Learning run 2's weak 50-case library; its results are pending.
+The [appendix transfer follow-up](results/appendix-transfer.md) will test the same
+restoration on the separate patient cohort; its results are also pending.
 
 A separate [frozen-library mechanism test](results/context-factorial.md) finds
 that 16K→32K diagnosis context improves the final correctness-only Learning run 2

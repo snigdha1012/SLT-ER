@@ -140,6 +140,20 @@ The renderer checks seed pairs, denominators, means and contrast directions;
 the collector remains responsible for artifact and protocol audits. Review
 the report's interpretation before publication.
 
+With matplotlib installed, plot the complete original-400 comparison separately
+from the existing GT/correctness-only figure:
+
+```bash
+python -m scripts.evaluation.plot_feedback_value \
+  /path/to/new-report-directory/trajectory-only-original400-results.json \
+  --output-prefix /path/to/new-report-directory/trajectory-only-comparison
+```
+
+Add `--supplementary /path/to/trajectory-only-supplementary-results.json` only
+after both supplementary seed pairs at both checkpoints are complete. The plot
+uses the original-400 empty baseline from its recorded counts, preserves the GT
+and correctness-only colors, and records input hashes beside the PNG/SVG files.
+
 
 ## Supplementary checkpoints: scheduling amendment, September 28
 

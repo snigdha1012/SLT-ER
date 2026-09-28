@@ -1,0 +1,6 @@
+---
+name: diagnose-pancreatitis
+description: "Diagnose biliary pancreatitis when lipase is elevated (>3\u00d7 ULN) and a biliary risk factor (e.g., sludge, biliary stricture, elevated LFTs) is present, even if CBD dilation (>6 mm) is not confirmed on imaging. Use this in combination with clinical findings (epigastric pain, nausea, vomiting) and to reject acute cholecystitis when CT/MRI does not show wall thickening, pericholecystic fluid, or fat stranding. Do not apply if lipase is not elevated."
+---
+
+When lipase is elevated (>3× ULN), and there is a biliary risk factor such as gallbladder sludge, biliary stricture, or elevated LFTs (e.g., bilirubin >1.5 mg/dL, AST/ALT >3× ULN), diagnose biliary pancreatitis even in the absence of documented CBD dilation (>6 mm) on imaging. Confirm the patient has epigastric pain, nausea, vomiting, or other typical symptoms. Use CT or MRCP to assess for gallbladder sludge or obstruction; if no wall thickening, fat stranding, or pericholecystic fluid ≥5 mm is seen on CT/MRI, reject acute cholecystitis. Do not apply this skill if lipase is not elevated. This skill expands the diagnostic criteria for biliary pancreatitis to include cases where CBD dilation is not documented, preventing underdiagnosis when imaging is negative for dilation but other risk factors and enzyme elevations are present.

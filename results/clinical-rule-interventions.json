@@ -1,0 +1,238 @@
+{
+  "conditions": {
+    "case150-delete-appendix": {
+      "base_version": "v48",
+      "copied_skills": {},
+      "deleted_skills": [
+        "interpret-negative-appendix-ct"
+      ],
+      "skill_count": 11,
+      "snapshot": {
+        "files": {
+          "avoid-epiploic-misdiagnosis/SKILL.md": "08041666cc89a924c9cb19cb54f663d5dec10a3040bda1c04e46c0dd101931f1",
+          "avoid-epiploic-sigmoid/SKILL.md": "ab908ae3bfc43e53415c3a1134adffe8908579a3a0dc438acd2b069f02ea3b59",
+          "confirm-cholecystitis-ct/SKILL.md": "69dbd756058e8e8d59e7e44db950d31cd96ea1b65638b72ce608a4982adeb031",
+          "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+          "diagnose-biliary-adenocarcinoma/SKILL.md": "ae92cf06207641bb5261ddea8c1e60590051722ebdeaa7156c6fe9cafe6fcc21",
+          "diagnose-pancreatitis/SKILL.md": "1d8a8f2f827bffef43eaf4e0685af403efd8015cfa36f1c5b1541a788ebb088b",
+          "evaluate-cholecystitis-risk/SKILL.md": "84008af1e21110ac0848dbe2422ef732436ce4e2885136ffabcd983b4584758b",
+          "interpret-duodenal-perforation/SKILL.md": "77ac46c9cc3e0951bfff1efa59f051923157ff04ab7120301f6cfe5654e12e16",
+          "prevent-epiploic-without-imaging/SKILL.md": "5e28bead564e3203b242af20df1c562d1dbae53816b1d4bbf4b6169d8435444e",
+          "request-lab-for-pancreatitis/SKILL.md": "4e2edd7571033587b1591beb6e94087648e2cbd4d38f639ce3464b9c5f9efcf5",
+          "verify-bile-leak-ct/SKILL.md": "40aeafadd41f72970fa57a66816b8ec975b1303a3e2472ce44a11d2e32d516f4"
+        },
+        "schema_version": 1,
+        "tree_sha256": "801b4aa08d201141338d88aa8768094d5634d4bccdffa960866e2191593175cc"
+      }
+    },
+    "case150-delete-lab-gate": {
+      "base_version": "v48",
+      "copied_skills": {},
+      "deleted_skills": [
+        "request-lab-for-pancreatitis"
+      ],
+      "skill_count": 11,
+      "snapshot": {
+        "files": {
+          "avoid-epiploic-misdiagnosis/SKILL.md": "08041666cc89a924c9cb19cb54f663d5dec10a3040bda1c04e46c0dd101931f1",
+          "avoid-epiploic-sigmoid/SKILL.md": "ab908ae3bfc43e53415c3a1134adffe8908579a3a0dc438acd2b069f02ea3b59",
+          "confirm-cholecystitis-ct/SKILL.md": "69dbd756058e8e8d59e7e44db950d31cd96ea1b65638b72ce608a4982adeb031",
+          "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+          "diagnose-biliary-adenocarcinoma/SKILL.md": "ae92cf06207641bb5261ddea8c1e60590051722ebdeaa7156c6fe9cafe6fcc21",
+          "diagnose-pancreatitis/SKILL.md": "1d8a8f2f827bffef43eaf4e0685af403efd8015cfa36f1c5b1541a788ebb088b",
+          "evaluate-cholecystitis-risk/SKILL.md": "84008af1e21110ac0848dbe2422ef732436ce4e2885136ffabcd983b4584758b",
+          "interpret-duodenal-perforation/SKILL.md": "77ac46c9cc3e0951bfff1efa59f051923157ff04ab7120301f6cfe5654e12e16",
+          "interpret-negative-appendix-ct/SKILL.md": "2a3b38220a16602ecd26140041cfcb193eb61cc225316eb67f4c92d1d66817e2",
+          "prevent-epiploic-without-imaging/SKILL.md": "5e28bead564e3203b242af20df1c562d1dbae53816b1d4bbf4b6169d8435444e",
+          "verify-bile-leak-ct/SKILL.md": "40aeafadd41f72970fa57a66816b8ec975b1303a3e2472ce44a11d2e32d516f4"
+        },
+        "schema_version": 1,
+        "tree_sha256": "74630cf22387d24246af8aa580660a9c622eab8851d72c1cdbdcc7dfa5af4bfc"
+      }
+    },
+    "case150-intact": {
+      "base_version": "v48",
+      "copied_skills": {},
+      "deleted_skills": [],
+      "skill_count": 12,
+      "snapshot": {
+        "files": {
+          "avoid-epiploic-misdiagnosis/SKILL.md": "08041666cc89a924c9cb19cb54f663d5dec10a3040bda1c04e46c0dd101931f1",
+          "avoid-epiploic-sigmoid/SKILL.md": "ab908ae3bfc43e53415c3a1134adffe8908579a3a0dc438acd2b069f02ea3b59",
+          "confirm-cholecystitis-ct/SKILL.md": "69dbd756058e8e8d59e7e44db950d31cd96ea1b65638b72ce608a4982adeb031",
+          "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+          "diagnose-biliary-adenocarcinoma/SKILL.md": "ae92cf06207641bb5261ddea8c1e60590051722ebdeaa7156c6fe9cafe6fcc21",
+          "diagnose-pancreatitis/SKILL.md": "1d8a8f2f827bffef43eaf4e0685af403efd8015cfa36f1c5b1541a788ebb088b",
+          "evaluate-cholecystitis-risk/SKILL.md": "84008af1e21110ac0848dbe2422ef732436ce4e2885136ffabcd983b4584758b",
+          "interpret-duodenal-perforation/SKILL.md": "77ac46c9cc3e0951bfff1efa59f051923157ff04ab7120301f6cfe5654e12e16",
+          "interpret-negative-appendix-ct/SKILL.md": "2a3b38220a16602ecd26140041cfcb193eb61cc225316eb67f4c92d1d66817e2",
+          "prevent-epiploic-without-imaging/SKILL.md": "5e28bead564e3203b242af20df1c562d1dbae53816b1d4bbf4b6169d8435444e",
+          "request-lab-for-pancreatitis/SKILL.md": "4e2edd7571033587b1591beb6e94087648e2cbd4d38f639ce3464b9c5f9efcf5",
+          "verify-bile-leak-ct/SKILL.md": "40aeafadd41f72970fa57a66816b8ec975b1303a3e2472ce44a11d2e32d516f4"
+        },
+        "schema_version": 1,
+        "tree_sha256": "94e8a7d1c8e30d34aa41602c0ab67c02d2eae1235d7fab961826911fb50ba249"
+      }
+    },
+    "case150-old-pancreatitis": {
+      "base_version": "v48",
+      "copied_skills": {
+        "diagnose-pancreatitis": "v35"
+      },
+      "deleted_skills": [],
+      "skill_count": 12,
+      "snapshot": {
+        "files": {
+          "avoid-epiploic-misdiagnosis/SKILL.md": "08041666cc89a924c9cb19cb54f663d5dec10a3040bda1c04e46c0dd101931f1",
+          "avoid-epiploic-sigmoid/SKILL.md": "ab908ae3bfc43e53415c3a1134adffe8908579a3a0dc438acd2b069f02ea3b59",
+          "confirm-cholecystitis-ct/SKILL.md": "69dbd756058e8e8d59e7e44db950d31cd96ea1b65638b72ce608a4982adeb031",
+          "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+          "diagnose-biliary-adenocarcinoma/SKILL.md": "ae92cf06207641bb5261ddea8c1e60590051722ebdeaa7156c6fe9cafe6fcc21",
+          "diagnose-pancreatitis/SKILL.md": "7a7d26c2c774f55e489dd989c956e3a9d594fbac0438688b09f3348c6f8c9f97",
+          "evaluate-cholecystitis-risk/SKILL.md": "84008af1e21110ac0848dbe2422ef732436ce4e2885136ffabcd983b4584758b",
+          "interpret-duodenal-perforation/SKILL.md": "77ac46c9cc3e0951bfff1efa59f051923157ff04ab7120301f6cfe5654e12e16",
+          "interpret-negative-appendix-ct/SKILL.md": "2a3b38220a16602ecd26140041cfcb193eb61cc225316eb67f4c92d1d66817e2",
+          "prevent-epiploic-without-imaging/SKILL.md": "5e28bead564e3203b242af20df1c562d1dbae53816b1d4bbf4b6169d8435444e",
+          "request-lab-for-pancreatitis/SKILL.md": "4e2edd7571033587b1591beb6e94087648e2cbd4d38f639ce3464b9c5f9efcf5",
+          "verify-bile-leak-ct/SKILL.md": "40aeafadd41f72970fa57a66816b8ec975b1303a3e2472ce44a11d2e32d516f4"
+        },
+        "schema_version": 1,
+        "tree_sha256": "07e0d71d5ef1d7f084dd19f977b867384d63f25d338f57ff3869cb1809fa9285"
+      }
+    },
+    "case150-old-pancreatitis-delete-lab-gate": {
+      "base_version": "v48",
+      "copied_skills": {
+        "diagnose-pancreatitis": "v35"
+      },
+      "deleted_skills": [
+        "request-lab-for-pancreatitis"
+      ],
+      "skill_count": 11,
+      "snapshot": {
+        "files": {
+          "avoid-epiploic-misdiagnosis/SKILL.md": "08041666cc89a924c9cb19cb54f663d5dec10a3040bda1c04e46c0dd101931f1",
+          "avoid-epiploic-sigmoid/SKILL.md": "ab908ae3bfc43e53415c3a1134adffe8908579a3a0dc438acd2b069f02ea3b59",
+          "confirm-cholecystitis-ct/SKILL.md": "69dbd756058e8e8d59e7e44db950d31cd96ea1b65638b72ce608a4982adeb031",
+          "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+          "diagnose-biliary-adenocarcinoma/SKILL.md": "ae92cf06207641bb5261ddea8c1e60590051722ebdeaa7156c6fe9cafe6fcc21",
+          "diagnose-pancreatitis/SKILL.md": "7a7d26c2c774f55e489dd989c956e3a9d594fbac0438688b09f3348c6f8c9f97",
+          "evaluate-cholecystitis-risk/SKILL.md": "84008af1e21110ac0848dbe2422ef732436ce4e2885136ffabcd983b4584758b",
+          "interpret-duodenal-perforation/SKILL.md": "77ac46c9cc3e0951bfff1efa59f051923157ff04ab7120301f6cfe5654e12e16",
+          "interpret-negative-appendix-ct/SKILL.md": "2a3b38220a16602ecd26140041cfcb193eb61cc225316eb67f4c92d1d66817e2",
+          "prevent-epiploic-without-imaging/SKILL.md": "5e28bead564e3203b242af20df1c562d1dbae53816b1d4bbf4b6169d8435444e",
+          "verify-bile-leak-ct/SKILL.md": "40aeafadd41f72970fa57a66816b8ec975b1303a3e2472ce44a11d2e32d516f4"
+        },
+        "schema_version": 1,
+        "tree_sha256": "51ae9181917ea52b79324fdb5148623a4855d5ab8a381ed67055cb2e71ea2b80"
+      }
+    },
+    "case250-intact": {
+      "base_version": "v85",
+      "copied_skills": {},
+      "deleted_skills": [],
+      "skill_count": 12,
+      "snapshot": {
+        "files": {
+          "avoid-epiploic-misdiagnosis/SKILL.md": "cc031fa8f14d49abdc17049b33f619d9afd3eb8f8cfd52c9b4d715e19f477cd7",
+          "avoid-epiploic-sigmoid/SKILL.md": "ab908ae3bfc43e53415c3a1134adffe8908579a3a0dc438acd2b069f02ea3b59",
+          "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+          "confirm-obstruction-ct/SKILL.md": "50691551db56bb6b828694f12e3fc10f8e33a2607e84b8ecf8806eba09734d10",
+          "confirm-perforation-ct/SKILL.md": "3242e78c61af6876545f1fce705c9b9f921629d2f752807e5007e11d6de0e1db",
+          "diagnose-mirizzi-syndrome/SKILL.md": "6408d515566f98e32932094a2c2e78aa3360b2e9b9d95ee03dc444876d15ecb4",
+          "diagnose-pancreatitis-contrast/SKILL.md": "f745db3284dcc0df24cd9e5170500e19503c3295a3a21a09620be6725e120259",
+          "differentiate-perforation-abscess/SKILL.md": "0e7a27889944d42dca737bd45e2fc37413e9c10d36389fb1dd991476058ebed1",
+          "evaluate-cholecystitis-risk/SKILL.md": "fd456897036308732550c739014e4bda9a4d105754004fbbd4bff286ae77a012",
+          "require-imaging-for-cholecystitis/SKILL.md": "226478e65c2855a46d2b0b379d2f1c8a21f901519805ace4a848c27bea4bf010",
+          "validate-imaging-availability/SKILL.md": "341d4d0fecbd9237e67395a9f5875f3136f3c10d5d254e991c9be362e9a202e0",
+          "verify-bile-leak-ct/SKILL.md": "40aeafadd41f72970fa57a66816b8ec975b1303a3e2472ce44a11d2e32d516f4"
+        },
+        "schema_version": 1,
+        "tree_sha256": "d01e0a46b461db0238c0df93eb50ca18227e25bfb11e6c01f3665bf17a2762e0"
+      }
+    },
+    "case250-restore-appendix": {
+      "base_version": "v85",
+      "copied_skills": {
+        "interpret-negative-appendix-ct": "v48"
+      },
+      "deleted_skills": [],
+      "skill_count": 13,
+      "snapshot": {
+        "files": {
+          "avoid-epiploic-misdiagnosis/SKILL.md": "cc031fa8f14d49abdc17049b33f619d9afd3eb8f8cfd52c9b4d715e19f477cd7",
+          "avoid-epiploic-sigmoid/SKILL.md": "ab908ae3bfc43e53415c3a1134adffe8908579a3a0dc438acd2b069f02ea3b59",
+          "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+          "confirm-obstruction-ct/SKILL.md": "50691551db56bb6b828694f12e3fc10f8e33a2607e84b8ecf8806eba09734d10",
+          "confirm-perforation-ct/SKILL.md": "3242e78c61af6876545f1fce705c9b9f921629d2f752807e5007e11d6de0e1db",
+          "diagnose-mirizzi-syndrome/SKILL.md": "6408d515566f98e32932094a2c2e78aa3360b2e9b9d95ee03dc444876d15ecb4",
+          "diagnose-pancreatitis-contrast/SKILL.md": "f745db3284dcc0df24cd9e5170500e19503c3295a3a21a09620be6725e120259",
+          "differentiate-perforation-abscess/SKILL.md": "0e7a27889944d42dca737bd45e2fc37413e9c10d36389fb1dd991476058ebed1",
+          "evaluate-cholecystitis-risk/SKILL.md": "fd456897036308732550c739014e4bda9a4d105754004fbbd4bff286ae77a012",
+          "interpret-negative-appendix-ct/SKILL.md": "2a3b38220a16602ecd26140041cfcb193eb61cc225316eb67f4c92d1d66817e2",
+          "require-imaging-for-cholecystitis/SKILL.md": "226478e65c2855a46d2b0b379d2f1c8a21f901519805ace4a848c27bea4bf010",
+          "validate-imaging-availability/SKILL.md": "341d4d0fecbd9237e67395a9f5875f3136f3c10d5d254e991c9be362e9a202e0",
+          "verify-bile-leak-ct/SKILL.md": "40aeafadd41f72970fa57a66816b8ec975b1303a3e2472ce44a11d2e32d516f4"
+        },
+        "schema_version": 1,
+        "tree_sha256": "674d12e7f6ed76bfbc37f934df21a1ca2fa9bee444acbb7f355bf37dd4faca2a"
+      }
+    }
+  },
+  "source_snapshots": {
+    "v35": {
+      "files": {
+        "avoid-epiploic-misdiagnosis/SKILL.md": "08041666cc89a924c9cb19cb54f663d5dec10a3040bda1c04e46c0dd101931f1",
+        "avoid-epiploic-sigmoid/SKILL.md": "ab6a802e4a00f6dcbe888f09a0c3c06fdafda963ebfd59854c17519dfadcf9a4",
+        "confirm-cholecystitis-ct/SKILL.md": "218edd03072af31128d226dd2dae1fb6f71dd79ed7f3214aa0aa9ba3c3820dfe",
+        "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+        "diagnose-biliary-adenocarcinoma/SKILL.md": "ae92cf06207641bb5261ddea8c1e60590051722ebdeaa7156c6fe9cafe6fcc21",
+        "diagnose-pancreatitis/SKILL.md": "7a7d26c2c774f55e489dd989c956e3a9d594fbac0438688b09f3348c6f8c9f97",
+        "evaluate-cholecystitis-risk/SKILL.md": "bf3e133217ad4816d292dfd232c96e58c7e15f5da5bc8726d6e4242ff2271a2f",
+        "interpret-duodenal-perforation/SKILL.md": "d8ee5848ea40869d611522214622ff7161699d590e637b0fb2ed33fa3f13a644",
+        "interpret-negative-appendix-ct/SKILL.md": "3abffe72f07b334d875dd1e438397cf1a16c9e96fb3bf12caddb82f5efc7308d",
+        "prevent-epiploic-without-imaging/SKILL.md": "5e28bead564e3203b242af20df1c562d1dbae53816b1d4bbf4b6169d8435444e",
+        "verify-duodenal-leak-ct/SKILL.md": "7dd3114f3c035af8c63d07f664445cb97b44a201f598fe50c89da558c0ab1e3a",
+        "verify-epiploic-appendagitis-ct/SKILL.md": "a20f61a942fd31faea2890818fc4528053528c8f6af4957a46c12a721d86d569"
+      },
+      "schema_version": 1,
+      "tree_sha256": "917aca840d2d051429a41730705c6f5e74b8bb5b78d5c5d5eb4fef97b999f856"
+    },
+    "v48": {
+      "files": {
+        "avoid-epiploic-misdiagnosis/SKILL.md": "08041666cc89a924c9cb19cb54f663d5dec10a3040bda1c04e46c0dd101931f1",
+        "avoid-epiploic-sigmoid/SKILL.md": "ab908ae3bfc43e53415c3a1134adffe8908579a3a0dc438acd2b069f02ea3b59",
+        "confirm-cholecystitis-ct/SKILL.md": "69dbd756058e8e8d59e7e44db950d31cd96ea1b65638b72ce608a4982adeb031",
+        "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+        "diagnose-biliary-adenocarcinoma/SKILL.md": "ae92cf06207641bb5261ddea8c1e60590051722ebdeaa7156c6fe9cafe6fcc21",
+        "diagnose-pancreatitis/SKILL.md": "1d8a8f2f827bffef43eaf4e0685af403efd8015cfa36f1c5b1541a788ebb088b",
+        "evaluate-cholecystitis-risk/SKILL.md": "84008af1e21110ac0848dbe2422ef732436ce4e2885136ffabcd983b4584758b",
+        "interpret-duodenal-perforation/SKILL.md": "77ac46c9cc3e0951bfff1efa59f051923157ff04ab7120301f6cfe5654e12e16",
+        "interpret-negative-appendix-ct/SKILL.md": "2a3b38220a16602ecd26140041cfcb193eb61cc225316eb67f4c92d1d66817e2",
+        "prevent-epiploic-without-imaging/SKILL.md": "5e28bead564e3203b242af20df1c562d1dbae53816b1d4bbf4b6169d8435444e",
+        "request-lab-for-pancreatitis/SKILL.md": "4e2edd7571033587b1591beb6e94087648e2cbd4d38f639ce3464b9c5f9efcf5",
+        "verify-bile-leak-ct/SKILL.md": "40aeafadd41f72970fa57a66816b8ec975b1303a3e2472ce44a11d2e32d516f4"
+      },
+      "schema_version": 1,
+      "tree_sha256": "94e8a7d1c8e30d34aa41602c0ab67c02d2eae1235d7fab961826911fb50ba249"
+    },
+    "v85": {
+      "files": {
+        "avoid-epiploic-misdiagnosis/SKILL.md": "cc031fa8f14d49abdc17049b33f619d9afd3eb8f8cfd52c9b4d715e19f477cd7",
+        "avoid-epiploic-sigmoid/SKILL.md": "ab908ae3bfc43e53415c3a1134adffe8908579a3a0dc438acd2b069f02ea3b59",
+        "confirm-duodenal-leak-ct/SKILL.md": "c9249100d5a175792f87a1dbb1e3f2caa5e3173bf4b0895a747f7d6932480a55",
+        "confirm-obstruction-ct/SKILL.md": "50691551db56bb6b828694f12e3fc10f8e33a2607e84b8ecf8806eba09734d10",
+        "confirm-perforation-ct/SKILL.md": "3242e78c61af6876545f1fce705c9b9f921629d2f752807e5007e11d6de0e1db",
+        "diagnose-mirizzi-syndrome/SKILL.md": "6408d515566f98e32932094a2c2e78aa3360b2e9b9d95ee03dc444876d15ecb4",
+        "diagnose-pancreatitis-contrast/SKILL.md": "f745db3284dcc0df24cd9e5170500e19503c3295a3a21a09620be6725e120259",
+        "differentiate-perforation-abscess/SKILL.md": "0e7a27889944d42dca737bd45e2fc37413e9c10d36389fb1dd991476058ebed1",
+        "evaluate-cholecystitis-risk/SKILL.md": "fd456897036308732550c739014e4bda9a4d105754004fbbd4bff286ae77a012",
+        "require-imaging-for-cholecystitis/SKILL.md": "226478e65c2855a46d2b0b379d2f1c8a21f901519805ace4a848c27bea4bf010",
+        "validate-imaging-availability/SKILL.md": "341d4d0fecbd9237e67395a9f5875f3136f3c10d5d254e991c9be362e9a202e0",
+        "verify-bile-leak-ct/SKILL.md": "40aeafadd41f72970fa57a66816b8ec975b1303a3e2472ce44a11d2e32d516f4"
+      },
+      "schema_version": 1,
+      "tree_sha256": "d01e0a46b461db0238c0df93eb50ca18227e25bfb11e6c01f3665bf17a2762e0"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+---
+name: avoid-epiploic-misdiagnosis
+description: "Do not apply the 'confirm-epiploic-appendagitis-ct' skill when CT shows a rim-enhancing pelvic fluid collection with communication to the sigmoid colon and vagina, air in the vagina, and thickened vaginal wall. If such findings are present, diagnose rectovaginal fistula with abscess, not epiploic appendagitis. Use this skill to prevent misdiagnosis of pelvic abscesses and fistulas as benign epiploic appendagitis."
+---
+
+When a CT of the abdomen with contrast shows a rim-enhancing pelvic fluid collection that is directly connected to the sigmoid colon and vagina, with air within the vagina and thickened vaginal wall, do not consider epiploic appendagitis as a differential. These findings are specific to rectovaginal fistula with abscess, not epiploic appendagitis. The presence of bowel-vaginal communication and air in the vagina rules out epiploic appendagitis. Prioritize diagnosing rectovaginal fistula with abscess and initiate surgical and infectious disease consultation. Use this guidance before applying any diagnosis involving epiploic appendagitis, particularly when pelvic fluid collections are identified with complex features.

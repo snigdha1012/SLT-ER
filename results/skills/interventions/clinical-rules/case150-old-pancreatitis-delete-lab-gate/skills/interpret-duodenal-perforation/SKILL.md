@@ -1,0 +1,6 @@
+---
+name: interpret-duodenal-perforation
+description: "Do not apply this skill when CT is without contrast. The presence of peripheral enhancement and air in a diverticulum must be confirmed on contrast-enhanced CT. Use this skill only after verifying that the CT included intravenous contrast and was interpreted as showing enhancing rim and extraluminal air."
+---
+
+Do not apply the 'interpret-duodenal-perforation' skill when the CT scan was performed without intravenous contrast. The diagnosis of duodenal perforation with abscess relies on the presence of a non-contiguous enhancing rim and air within a diverticulum, both of which require contrast enhancement for accurate detection. If the CT report explicitly states 'without contrast' or 'non-contrast', reject the application of this skill. Instead, consider alternative diagnoses such as pancreatitis, fluid collection from trauma, or post-procedural changes. Prioritize the imaging modality when interpreting findings. Only if the CT includes contrast and shows both air in a duodenal diverticulum and a peripheral enhancing rim should the diagnosis be considered. Use this skill to prevent false-positive diagnoses based on non-contrast imaging, which can mimic enhancement and air in fluid collections.

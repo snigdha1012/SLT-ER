@@ -192,6 +192,10 @@ preserve the separate trajectories.
 
 For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
 
+The remaining clinical-rule tests are [predeclared here](results/clinical-rule-interventions.md):
+remove/restore the appendix document and separate two pancreatitis instructions.
+Results are pending; the historical declines alone do not identify their causes.
+
 A separate [frozen-library mechanism test](results/context-factorial.md) finds
 that 16K→32K diagnosis context improves the final correctness-only Learning run 2
 library from **84.917% to 88.083%** over three inference seeds. Removing three

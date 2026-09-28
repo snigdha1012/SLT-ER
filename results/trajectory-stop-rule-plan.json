@@ -52,11 +52,8 @@
     }
   ],
   "eligibility": {
-    "wait_for": "Both trajectory-only self-update supplementary50/150 queues completed",
-    "require_free_gpu_ids": [
-      0,
-      1
-    ],
+    "wait_for": "Each assigned GPU waits for its own trajectory-only supplementary50/150 queue to complete",
+    "require_free_gpu_ids": "Each worker verifies only its assigned GPU is free before starting",
     "minimum_allocation_headroom_seconds": 7200,
     "may_overlap": "Existing uniform32K queue on GPU2",
     "stronger_updater_launch_waits_for": "This probe to finish or be explicitly deferred"
@@ -72,5 +69,12 @@
     "configs/learning.toml": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
     "splits/train1000-holdout400-seed42.json": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
     "src/clinical_skill_loop/agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde"
+  },
+  "scheduling_amendment": {
+    "declared_unix": 1790624068.513868,
+    "before_any_probe_predictions": true,
+    "change": "Allow GPU0 intact controls to start after learning1 supplementary completion, and GPU1 deletion controls after learning2 supplementary completion. Each worker retains seed0 then seed1.",
+    "unchanged": "Frozen libraries, patient order, model revision, prompts, metric, agent and server budgets, inference seeds, GPU assignments and all four evaluations.",
+    "reason": "Avoid idling a released GPU while the other supplementary queue finishes."
   }
 }

@@ -50,8 +50,13 @@ result even if deletion does not help.
 
 ## Scheduling and records
 
-Start only after **both** self-update supplementary queues at 50/150 cases have
-completed, GPUs 0/1 are free, and at least two hours remain in the allocation.
+**Scheduling amendment, before any probe predictions:** each worker starts after
+its own self-update supplementary queue at 50/150 cases completes, its assigned
+GPU is free, and at least two hours remain in the allocation. GPU 0 waits for
+Learning run 1; GPU 1 waits for Learning run 2. This replaces the original rule
+requiring both queues to finish first, avoiding idle time on the earlier GPU.
+The four evaluations, GPU assignments, seed order and scientific settings stay
+unchanged; the machine-readable plan records the amendment time.
 GPU 2 may continue its existing uniform-32K queue. This fills a potential gap
 between queues without displacing their declared evaluations. The later
 stronger-updater experiment waits for this probe to finish or be explicitly deferred.

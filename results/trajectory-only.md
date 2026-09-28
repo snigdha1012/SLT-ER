@@ -49,6 +49,19 @@ would overstate how consistently the collapse appears early.
 
 ## Learning run 1: waiting for unavailable tests becomes the answer
 
+The restriction predates case 73. At **case 50**, step `0049`, **v24→v25**, a
+completed diagnosis is **correct under private scoring**, but the updater never
+sees that score. Its reason for changing the library says:
+
+> The submitted answer correctly acknowledged missing labs but still committed to a diagnosis.
+
+It adds [`halt-diagnosis-when-labs-unavailable`](skills/self-update-trajectory-only-learning1/v25/skills/halt-diagnosis-when-labs-unavailable/SKILL.md),
+which says not to reach any diagnostic conclusion even when clinical and imaging
+findings are highly suggestive. This is a concrete self-reinforcement failure:
+compliance with an earlier skill becomes the standard for the next update, and
+an answer that the evaluator accepts motivates a stricter stopping rule.
+It does not measure this single update's effect on holdout accuracy.
+
 At training case **73**, step `0072`, **v37→v38**, the updater adds
 [`halt-after-missing-lab-acknowledgment`](skill-history/trajectory-only-learning1-case73-halt.md).
 It writes this exact response into the skill:

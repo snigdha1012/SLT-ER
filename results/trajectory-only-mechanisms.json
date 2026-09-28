@@ -95,5 +95,25 @@
       "private_training_answer_correct": true,
       "private_score_visible_to_updater": false
     }
-  ]
+  ],
+  "early_rule_escalation": {
+    "learning_run": 1,
+    "training_case": 50,
+    "step": "steps/0049",
+    "version_before": 24,
+    "version_after": 25,
+    "update_status": "accepted",
+    "private_primary_diagnosis_correct": true,
+    "feedback_visible_to_updater": "trajectory-only; no evaluator correctness or gold label",
+    "rationale_excerpt": "The submitted answer correctly acknowledged missing labs but still committed to a diagnosis.",
+    "published_skill": "skills/self-update-trajectory-only-learning1/v25/skills/halt-diagnosis-when-labs-unavailable/SKILL.md",
+    "skill_sha256": "69d74ab5f0dd656ccda35c6df59d49a92c2452b9de5c831acf91f050438ecb3e",
+    "source_sha256": {
+      "steps/0049/step.json": "cfe833f3dd72d9ecf1f5ec86445672325090e631e257ebd1040dbe1f61f977b7",
+      "steps/0049/proposal.json": "dd29665238ee306d8c10047489291b267d2f90d1785caeedb0edaa5109c8d625",
+      "steps/0049/solve/prediction.json": "a29058f31360e558cd10363f67266299db938cb3fd77fb858157925ff34d53b3"
+    },
+    "training_audit_sha256": "cf0cb4a86b993a7491b5800a8a64bc5d29442759656a1f445d9a96702b88b2a4",
+    "interpretation": "The updater treats violating its existing laboratory prerequisites as a reason for a stronger halt rule. The private correct score was not available to reflection. This identifies a concrete update decision, not its isolated effect on holdout accuracy."
+  }
 }

@@ -151,8 +151,13 @@ test a different training-capacity policy.
 
 ## What remains unresolved
 
-All four original-cohort checkpoints are complete. The uniform 32K
-separate-cohort evaluations are still in progress and will be reported separately. A [stronger-updater trajectory-only follow-up](stronger-trajectory-only-protocol.md)
+All four original-cohort checkpoints and the [uniform 32K separate-cohort
+comparison](uniform-32k-results.md) are complete. At 32K, the final trajectory-only
+libraries score **15.375% and 41.000%**, versus a matched empty control of **77.500%**.
+There are only six and one unfinished sessions respectively across each seed pair;
+more context has not made these libraries competitive in this evaluation. Different
+patients and historical controls prevent treating this as an isolated 16K→32K effect.
+A [stronger-updater trajectory-only follow-up](stronger-trajectory-only-protocol.md)
 is in progress, with holdout results pending. These two self-update trajectories cannot establish that
 all models need feedback, or that correctness feedback always prevents harmful skills.
 

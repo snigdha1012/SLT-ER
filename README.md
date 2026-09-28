@@ -72,8 +72,8 @@ We test two ways to update its skills:
   ([training records](results/trajectory-only-training.json)). Both inference
   seeds at 100/250 cases are complete on the original holdouts;
   [results and learned stop rules](results/trajectory-only.md). Supplementary
-  50/150 checkpoints are also complete; uniform 32K separate-cohort evaluations
-  are in progress.
+  50/150 checkpoints and the [uniform 32K comparison](#uniform-32k-follow-up-on-the-same-separate-cohort)
+  are also complete.
 
   The corresponding **stronger-updater trajectory-only** condition is now
   training its first empty-start trajectory after a successful three-case pilot.
@@ -251,7 +251,8 @@ The diagnosis and update model, ordered patients and budgets match self-update.
 diagnosis context. Empty skills score 80.750%. All 16 evaluations passed artifact audits;
 all failures remain incorrect. The 50/150 checkpoints are supplementary;
 [per-seed results](results/trajectory-only-supplementary-results.md).
-The uniform 32K separate-cohort comparison is pending.*
+The [uniform 32K separate-cohort comparison](#uniform-32k-follow-up-on-the-same-separate-cohort)
+is reported separately below.*
 
 **Both runs finish far below baseline, but the timing differs.** The second run
 is near baseline at 100 cases before declining. Concrete skills prescribe waiting
@@ -387,6 +388,33 @@ all four comparisons, but only self-update Learning run 1's paired 95% interval
 excludes zero. The other three intervals include zero; these two learning
 repetitions do not establish a universally better feedback method or updater.
 See the [figure, per-seed failures, class counts and all paired intervals](results/new-patient-confirmation.md).
+
+### Uniform 32K follow-up on the same separate cohort
+
+All final libraries above, plus both trajectory-only self-update libraries, were
+reevaluated with **32K diagnosis context** on the **same separate 400 patients**.
+No skills were updated. The new empty-skill control is **77.500%**; each cell
+again averages inference seeds 0 and 1.
+
+| Skill updater | Learning run | GT | Correctness-only | Trajectory-only |
+| --- | ---: | ---: | ---: | ---: |
+| Self-update | 1 | [88.875%](results/skills/self-update-gold/v67) | [75.750%](results/skills/self-update-correctness-only/v85) | [15.375%](results/skills/self-update-trajectory-only-learning1/v100) |
+| Self-update | 2 | [84.875%](results/skills/self-update-gold-r02/v47) | [87.125%](results/skills/self-update-correctness-only-r02/v91) | [41.000%](results/skills/self-update-trajectory-only-learning2/v99) |
+| Qwen3.8-27B update | 1 | [87.750%](results/skills/qwen38-editor/v58) | [85.000%](results/skills/qwen38-editor-correctness-only/v26) | Pending |
+| Qwen3.8-27B update | 2 | [87.750%](results/skills/qwen38-editor-gold-run2/v57) | [86.750%](results/skills/qwen38-editor-correctness-only-run2/v55) | Pending |
+
+*All 22 evaluations passed audits; 21/8,800 sessions were unfinished
+(19 step-limit failures, two `max-tokens` endings) and counted incorrect. These are repeated evaluations of 400 patients. Pending cells belong
+to the separate stronger-updater learning study and are not included in those counts.
+[Per-seed scores, failures, class counts and all paired intervals](results/uniform-32k-results.md).*
+
+Trajectory-only remains far below its matched empty control in both learning runs.
+There is still no uniform winner between GT and correctness-only or between
+updaters: self-update Learning run 2 now favors correctness-only by 2.250 points,
+but its paired interval includes zero. The stronger updater's correctness-only
+advantage over self-update is **9.250 points** in run 1 (95% interval **5.625–12.875**)
+and **−0.375** in run 2 (**−3.125–2.375**). These comparisons use matching 32K
+settings; changes from the earlier 16K table are not fresh paired context controls.
 
 ### Case knowledge base: retrieval baseline
 

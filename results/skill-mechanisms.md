@@ -47,7 +47,11 @@ The [new-patient confirmation](new-patient-confirmation.md) evaluates all eight
 final libraries without selecting checkpoints. Seven beat its new empty baseline;
 GT leads numerically in all four feedback comparisons, but only self-update
 Learning run 1 has a paired interval excluding zero. It tests transfer of the
-final libraries, not the individual mechanisms below.
+final libraries, not the individual mechanisms below. In the subsequent
+[uniform 32K comparison](uniform-32k-results.md) on that same separate cohort,
+self-update Learning run 2 instead favors correctness-only by 2.250 points,
+with a paired interval including zero. Feedback rankings are not invariant to
+these evaluation settings.
 
 A separate [trajectory-only comparison](trajectory-only.md) shows another failure
 mode: without evaluator correctness or GT, the updater can judge answers by

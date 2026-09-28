@@ -1,0 +1,97 @@
+{
+  "scope": "Post-hoc descriptive wording review; position 16 was selected before these evaluations. Not a new metric or subgroup accuracy.",
+  "audited_result_sha256": "cbee10e0115eb14787b3d842da7a47098c88485265ae0410d43f8d291d628221",
+  "plan_sha256": "7ccdb52efffd068ab36763838dbf4d2c108ef4ddad82dcf8fb06147f0936f2c5",
+  "runs": [
+    {
+      "condition": "intact",
+      "seed": 0,
+      "epiploic_mentions": 12,
+      "diagnosis_wordings": {
+        "Epiploic appendagitis": 7,
+        "epiploic appendagitis": 5
+      },
+      "true_labels_of_mentions": {
+        "pancreatitis": 6,
+        "appendicitis": 5,
+        "diverticulitis": 1
+      },
+      "preselected_position16": {
+        "position": 16,
+        "expected_label": "pancreatitis",
+        "status": "completed",
+        "score": {
+          "valid_format": true,
+          "strict_format": true,
+          "correct": false,
+          "predicted_label": null,
+          "diagnosis": "Epiploic appendagitis"
+        }
+      }
+    },
+    {
+      "condition": "delete-imaging",
+      "seed": 0,
+      "epiploic_mentions": 0,
+      "diagnosis_wordings": {},
+      "true_labels_of_mentions": {},
+      "preselected_position16": {
+        "position": 16,
+        "expected_label": "pancreatitis",
+        "status": "completed",
+        "score": {
+          "valid_format": true,
+          "strict_format": true,
+          "correct": true,
+          "predicted_label": "pancreatitis",
+          "diagnosis": "Acute pancreatitis"
+        }
+      }
+    },
+    {
+      "condition": "intact",
+      "seed": 1,
+      "epiploic_mentions": 10,
+      "diagnosis_wordings": {
+        "epiploic appendagitis": 5,
+        "Epiploic appendagitis": 5
+      },
+      "true_labels_of_mentions": {
+        "pancreatitis": 4,
+        "appendicitis": 5,
+        "diverticulitis": 1
+      },
+      "preselected_position16": {
+        "position": 16,
+        "expected_label": "pancreatitis",
+        "status": "completed",
+        "score": {
+          "valid_format": true,
+          "strict_format": true,
+          "correct": false,
+          "predicted_label": null,
+          "diagnosis": "epiploic appendagitis"
+        }
+      }
+    },
+    {
+      "condition": "delete-imaging",
+      "seed": 1,
+      "epiploic_mentions": 0,
+      "diagnosis_wordings": {},
+      "true_labels_of_mentions": {},
+      "preselected_position16": {
+        "position": 16,
+        "expected_label": "pancreatitis",
+        "status": "completed",
+        "score": {
+          "valid_format": true,
+          "strict_format": true,
+          "correct": true,
+          "predicted_label": "pancreatitis",
+          "diagnosis": "Acute pancreatitis"
+        }
+      }
+    }
+  ]
+}

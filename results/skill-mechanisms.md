@@ -19,10 +19,11 @@
   48 more pancreatitis answers are correct, but 24 fewer cholecystitis answers
   are correct. Deleting the lab gate alone does not recover pancreatitis.
   [Controlled comparisons](#correctness-only-100150-the-pancreatitis-rule-becomes-restrictive).
-- **Early skills can reinforce a mistaken diagnosis.** In learning run 2, an
-  answer marked incorrect becomes a new diagnostic rule; later safeguards
-  still fail on a traced patient in both seeds. The 50-case library is
-  **5.25 points below baseline**. [Creation, repair and error](#at-50-cases-an-early-diagnostic-preference-survives-attempted-repair).
+- **Fixing one diagnostic preference does not repair the whole library.**
+  Deleting the early imaging rule removes all 22 epiploic-appendagitis answers
+  and fixes the traced patient in both seeds. But overall accuracy only moves
+  **72.250%→74.750%**, with an interval including zero, and pancreatitis still
+  loses four correct answers. [Creation, deletion and the remaining errors](#at-50-cases-an-early-diagnostic-preference-survives-attempted-repair).
 - **Procedural instructions can make context limits more costly.** In a three-seed
   frozen-library test, increasing diagnosis context from 16K to 32K improves
   accuracy **84.917%→88.083%**. Removing three procedural skills helps at 16K,
@@ -378,10 +379,24 @@ repair to a repeated holdout error:
 and [both holdout traces' selected evidence](below-baseline-examples.json) make
 this chain inspectable. Another v20
 [integration skill](skills/self-update-correctness-only-r02/v20/skills/imaging-interpretation-integration/SKILL.md)
-also says to avoid unrelated rules. **A plausible early bias is a salient
-diagnostic template being applied outside its conditions, despite added
-warnings.** Deleting this skill has not been tested; this selected patient does
-not explain all 42 net lost correct answers at 50.
+also says to avoid unrelated rules. The diagnostic template is applied outside
+its conditions despite those warnings.
+
+**The deletion test removes that specific behavior, but does not rescue the
+whole library.** In fresh evaluations, epiploic-appendagitis answers fall
+**22→0**, and the previously selected patient at position 16 becomes correct
+in **both seeds**. However, mean accuracy changes **72.250%→74.750%** with a
+paired 95% interval for the gain of **−0.750 to +5.750 points**; both conditions
+have 15 unfinished sessions. The intact document was successfully loaded in
+434/800 sessions.
+
+The net gain comes mainly from cholecystitis (**+22 correct answers**), while
+pancreatitis falls **77→73**. Eliminating one wrong diagnostic preference can
+fix a concrete patient without improving that disease overall. The new intact
+score also differs from the historical 75.500%; the fresh control is used for
+the intervention, and the original curve is not overwritten. **This does not
+establish the document as the explanation for the whole 50-case deficit.**
+[Exact deletion, full results and the audited patient comparison](early-imaging-intervention.md).
 
 ### At 100 cases: inferred labels and competing diagnostic templates
 
@@ -545,17 +560,17 @@ The 32K extension was selected after the 16K result, and both use reused holdout
 
 ## What remains to be tested
 
-The appendix restoration and pancreatitis comparisons are now complete;
-the [early-imaging deletion](early-imaging-intervention.md) is running. Remaining
-limits are narrower: document deletion/restoration changes both instructions and
-context use, and these post-hoc tests reuse the original holdout patients. They
-do not establish a universal skill-retention policy or validate the medical
-content. The separate new-patient study evaluates whole final libraries, not
-these edited variants.
+The appendix, pancreatitis and early-imaging interventions are now complete.
+The [appendix transfer follow-up](appendix-transfer.md) tests the same restoration
+on the separate patient cohort; results are pending. Remaining limits are
+narrower: document deletion/restoration changes both instructions and context
+use. These tests do not establish a universal skill-retention policy or validate
+the medical content. The whole-library confirmation remains distinct from
+interventions on individual documents.
 
 The analysis uses all 12 adjacent checkpoint comparisons, five initial deletion/control
 runs, the 12-evaluation context × procedural-skill grid, eight stop-instruction/context
-evaluations and 14 clinical-rule interventions; quoted cases and justifications are selected examples. Two learning runs,
+evaluations, 14 clinical-rule interventions and four early-imaging evaluations; quoted cases and justifications are selected examples. Two learning runs,
 reused holdouts, differing evaluation batching and one seed per initial deletion condition
 limit effect-size and generalization claims. The first run's 50/150 checkpoints
 were retrospective. All quoted clinical statements are model-generated and can

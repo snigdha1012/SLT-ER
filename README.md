@@ -200,7 +200,8 @@ deleting the associated lab-request document improves
 **80.500%→84.125%**, but gains pancreatitis diagnoses at the expense of cholecystitis.
 These post-hoc edits remain separate from the learning curves; the appendix
 restoration uses 13 frozen skills. A separate [early-imaging deletion](results/early-imaging-intervention.md)
-tests Learning run 2's weak 50-case library; its results are pending.
+removes a specific wrong diagnosis but has an uncertain overall gain
+(**72.250%→74.750%**; paired interval for the change includes zero).
 The [appendix transfer follow-up](results/appendix-transfer.md) will test the same
 restoration on the separate patient cohort; its results are also pending.
 

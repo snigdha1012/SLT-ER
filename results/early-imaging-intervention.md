@@ -1,6 +1,6 @@
 # Does the early imaging skill hurt diagnosis?
 
-**Status: fixed protocol; results pending.** This follow-up tests the specific
+**Status: all four evaluations completed and passed artifact audits.** This follow-up tests the specific
 [early-bias candidate](skill-mechanisms.md#at-50-cases-an-early-diagnostic-preference-survives-attempted-repair)
 in correctness-only self-update Learning run 2, at 50 training cases (v20).
 
@@ -9,6 +9,54 @@ to create `classic-imaging-interpretation`. Later edits add safeguards, but the
 50-case library still reads it and answers epiploic appendagitis for a selected
 pancreatitis patient in both seeds. This is a trace-based candidate, not proof
 that the document caused the whole 5.250-point historical deficit.
+
+## Result: a specific error disappears, but the library remains weak
+
+Deleting the document improves the fresh two-seed mean **72.250%→74.750%**
+(**+2.500 points; paired 95% interval −0.750 to +5.750**). The interval includes
+zero, so this does not establish an overall accuracy benefit. Both conditions
+have 15 unfinished sessions across 800 attempts, all counted as incorrect.
+
+| Frozen library | Seed 0 | Seed 1 | Mean | Unfinished / 800 |
+| --- | ---: | ---: | ---: | ---: |
+| [Intact v20](skills/interventions/early-imaging/intact) | 73.50% | 71.00% | 72.250% | 15 |
+| [Delete imaging document](skills/interventions/early-imaging/delete-imaging) | 74.50% | 75.00% | 74.750% | 15 |
+
+The intact control is lower than the historical 75.500% for this same library.
+The original learning curve is unchanged; this intervention uses the fresh
+control above. The patients repeat across seeds, so these are 400 patients,
+not 800 independent observations. Intact failures comprise 11 step-budget and
+four `max-tokens` endings; deletion has 14 and one respectively.
+
+**The specific diagnostic preference is responsive to deletion.** The intact
+library answers epiploic appendagitis in **22 attempts (12/10 by seed)**; the
+deletion library does so in **zero**. These 22 answers occur on ten pancreatitis,
+ten appendicitis and two diverticulitis attempts. The previously selected
+holdout position 16 changes from wrong epiploic appendagitis to correct acute
+pancreatitis in **both** seeds. The intact document was successfully loaded in
+434/800 sessions. These are descriptive observations after the planned overall
+comparison, not a newly selected accuracy subgroup.
+
+| Across both seeds | Intact | Delete document | Net correct change |
+| --- | ---: | ---: | ---: |
+| Appendicitis / 356 | 327 | 327 | 0 |
+| Cholecystitis / 162 | 110 | 132 | +22 |
+| Diverticulitis / 92 | 64 | 66 | +2 |
+| Pancreatitis / 190 | 77 | 73 | −4 |
+
+**Eliminating that diagnosis preference does not recover pancreatitis overall.**
+The net accuracy increase comes mainly from cholecystitis, while pancreatitis
+loses four correct answers. A repaired example therefore cannot explain the
+whole early learning-curve decline. Other instructions, their interactions and
+execution remain plausible contributors; this experiment does not isolate them.
+Deletion also changes the catalog and context consumption, not only clinical
+wording. Mean cumulative input falls 50,674→48,536 tokens while mean steps rise
+9.32→10.07; fewer tokens alone do not imply better reasoning.
+
+[Complete per-seed outcomes, confusion tables, transitions and audit hashes](early-imaging-results.json) ·
+[Audited wording counts and the prespecified patient](early-imaging-prediction-review.json) ·
+[Wording-review code](../scripts/evaluation/review_early_imaging_predictions.py) ·
+[Protocol committed before evaluation](https://github.com/jiaweixu98/skillLearningLoop/blob/2686f9265d7791b78d87687c83dfc1298fea3917/results/early-imaging-intervention.md).
 
 ## Exact test
 

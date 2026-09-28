@@ -32,6 +32,15 @@ additional evaluations separately. Compare each trajectory with existing GT and
 correctness-only trajectories using the corresponding training seed. Existing
 comparators are historical runs, not simultaneously rerun controls.
 
+**Information contrast:** trajectory-only versus correctness-only removes the
+correctness bit from the same submitted-answer/status allowlist and history
+interface. The historical GT condition exposes the full evaluator record,
+including the gold diagnosis, formatting checks and runtime metadata. It is a
+richer feedback package, not an otherwise byte-identical payload with only the
+GT name added. This distinction follows the
+[recorded feedback implementation](../src/clinical_skill_loop/learning/feedback.py)
+and was checked against the original model-visible training messages.
+
 Audit the actual initial reflection messages and every history/case tool response
 against an explicit allowlist. Test isolation through real Harness/MCP sessions
 before learning. Audit published libraries, patient separation, immutable source,

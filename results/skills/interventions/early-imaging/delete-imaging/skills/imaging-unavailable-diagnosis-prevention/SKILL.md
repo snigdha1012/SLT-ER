@@ -1,0 +1,6 @@
+---
+name: imaging-unavailable-diagnosis-prevention
+description: "When clinical suspicion exists for a condition requiring imaging confirmation (e.g., acute cholecystitis), but the requested imaging (e.g., CT abdomen with contrast) returns no report, do not make a diagnosis based on symptoms and labs alone. Instead, acknowledge the absence of imaging evidence and recommend awaiting results before finalizing diagnosis."
+---
+
+When a patient presents with clinical features suggestive of a diagnosis that requires imaging confirmation (e.g., acute cholecystitis, appendicitis, intra-abdominal abscess), and the imaging study has been ordered but no report is returned (status: 'No further report available'), do not assign the diagnosis. The absence of a report means the imaging findings are unknown. In such cases, the diagnostic process must pause. The agent should state: 'Imaging has been requested but no report is available. A definitive diagnosis cannot be made until the imaging results are received.' This prevents overdiagnosis in the absence of objective evidence. The rule applies to all imaging-dependent conditions. Do not infer pathology from labs or symptoms alone when imaging is missing. Wait for the report before making a diagnosis. If the imaging status remains unavailable after multiple attempts, escalate to a clinician for follow-up.

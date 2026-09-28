@@ -194,7 +194,9 @@ For the mechanisms behind these curves, see [what the learned skills actually ch
 
 The remaining clinical-rule tests are [predeclared here](results/clinical-rule-interventions.md):
 remove/restore the appendix document and separate two pancreatitis instructions.
-Results are pending; the historical declines alone do not identify their causes.
+A separate [early-imaging deletion](results/early-imaging-intervention.md) tests
+the second learning run’s weak 50-case library. Results are pending; historical
+declines alone do not identify their causes.
 
 A separate [frozen-library mechanism test](results/context-factorial.md) finds
 that 16K→32K diagnosis context improves the final correctness-only Learning run 2

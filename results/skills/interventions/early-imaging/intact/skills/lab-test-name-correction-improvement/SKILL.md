@@ -1,0 +1,6 @@
+---
+name: lab-test-name-correction-improvement
+description: "When a lab test request fails with 'Not available or name not recognized,' use the first exact suggested name immediately and do not retry with other variants. This applies to all lab tests and prevents redundant calls."
+---
+
+When a laboratory test request fails with 'Not available or name not recognized,' examine the 'catalog_suggestions' field in the response. Use the first exact suggested name from the list to resubmit the test request immediately. Do not make additional failed attempts with variations unless explicitly required. If the first suggested name has already been tried once and failed, do not re-submit it. Instead, proceed to the next diagnostic step (e.g., imaging) without further lab attempts. This ensures efficient and reliable test processing while avoiding redundant tool calls. Use the exact string from the first suggestion without modification or rephrasing, even if the name appears redundant or partially matching. This rule applies to all lab test requests, including CRP, LFTs, and others. Never retry the test with a different variant after the first suggestion has been tried once. If the first suggestion fails, do not attempt any other variant—proceed immediately to the next diagnostic step.

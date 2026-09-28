@@ -1,0 +1,6 @@
+---
+name: imaging-interpretation-integration
+description: "After a CT abdomen/pelvis report is received, directly interpret the findings for the target condition (e.g., appendicitis, cholecystitis, abscess) before applying any diagnostic skills. Do not invoke skills like 'classic-imaging-interpretation' unless their specific imaging features (e.g., fat-containing lesion with stranding) are present. Only use skills when their criteria are met; otherwise, rely on standard interpretation of the imaging report."
+---
+
+After receiving a CT abdomen/pelvis report, first analyze the findings for the primary clinical suspicion (e.g., appendicitis, cholecystitis, abscess). Use standard clinical imaging interpretation to determine if the report confirms or rules out the suspected diagnosis. Only if the imaging findings match the exact criteria of a specific diagnostic skill (e.g., 'classic-imaging-interpretation' for epiploic appendagitis) should that skill be invoked. If the findings are consistent with a different condition (e.g., appendicitis), do not invoke unrelated skills. This prevents misapplication of skills based on incorrect assumptions about imaging content. Always let the imaging report guide the diagnosis, not the skill library alone.

@@ -37,6 +37,9 @@ def main():
         "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
         "status": "running",
     }
+    # The observer may start before the baseline creates its output directory.
+    # Only the directory is created here; the baseline remains its sole writer.
+    args.run.mkdir(parents=True, exist_ok=True)
     target = args.run / "timing.json"
     if target.exists():
         raise FileExistsError(target)

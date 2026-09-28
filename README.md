@@ -73,6 +73,11 @@ After each training case, it receives feedback. We test two ways to update its s
   ([training records](results/trajectory-only-training.json)); holdout evaluations
   are in progress. Results are pending.
 
+  The corresponding **stronger-updater trajectory-only** condition has a
+  [fixed follow-up protocol](results/stronger-trajectory-only-protocol.md), but
+  has not started. It uses two empty-start 250-case learning runs and retains
+  the existing model budgets.
+
 - [ ] **Gold diagnosis with explanation** — explain the decisive evidence and
   the error, where a reliable explanation is available.
 

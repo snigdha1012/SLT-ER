@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status_at_declaration": "planned_not_started",
+  "motivation": "Follow-up informed by ongoing trajectory-only self-update results; no stronger-updater trajectory-only predictions yet",
+  "training": {
+    "engine_seeds": [
+      1,
+      2
+    ],
+    "stop_after": 250,
+    "save_checkpoints": [
+      50,
+      100,
+      150,
+      250
+    ],
+    "feedback_mode": "trajectory-only",
+    "diagnosis_config": "configs/learning.toml",
+    "reflection_config": "configs/feedback-qwen38-trajectory-only-64k.toml",
+    "split": "splits/train1000-holdout400-seed42.json",
+    "start": "empty_skills",
+    "library_max_skills": 12,
+    "library_max_bytes": 32000,
+    "run_names": [
+      "qwen_no_feedback_01",
+      "qwen_no_feedback_02"
+    ]
+  },
+  "evaluation": {
+    "engine_seeds": [
+      0,
+      1
+    ],
+    "workers_per_endpoint": 4,
+    "primary_original": {
+      "checkpoints": [
+        100,
+        250
+      ],
+      "split": "splits/train1000-holdout400-seed42.json",
+      "config": "configs/learning.toml",
+      "partition": "holdout"
+    },
+    "primary_separate": {
+      "checkpoints": [
+        250
+      ],
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "partition": "holdout"
+    },
+    "supplementary_original": {
+      "checkpoints": [
+        50,
+        150
+      ],
+      "split": "splits/train1000-holdout400-seed42.json",
+      "config": "configs/learning.toml",
+      "after_all_primary": true,
+      "minimum_allocation_headroom_hours": 2
+    },
+    "primary_runs": 12,
+    "supplementary_runs": 8,
+    "bootstrap": {
+      "unit": "patient_with_both_inference_seeds",
+      "stratified_by": "disease",
+      "resamples": 5000,
+      "seed": 20260924
+    }
+  },
+  "candidate_deployment": {
+    "diagnosis_gpu_ids": [
+      0
+    ],
+    "reflection_gpu_ids": [
+      1,
+      2
+    ],
+    "reflection_tensor_parallel_size": 2,
+    "requires_current_node_pilot": true,
+    "start_after": "Current feedback-value primary and supplementary queues complete"
+  },
+  "frozen_files_sha256": {
+    "configs/learning.toml": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+    "configs/feedback-qwen38-trajectory-only-64k.toml": "1e975c0fa3c5433652dc697b9ce6c805180b58d612dd93b667e7566954936a2e",
+    "configs/diagnosis-32k-probe.toml": "c4e3a9677887eab27564f478cc31111d93e463a0fa2f55ed517d84f25c21a80c",
+    "splits/train1000-holdout400-seed42.json": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+    "splits/confirmation400-matchedmix-seed20260924.json": "48ad15c9971ef607bd2d80a8716fa280141b3911d11043dc370bf1e05b87a24c",
+    "src/clinical_skill_loop/agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde",
+    "src/clinical_skill_loop/agent/prompts/reflection-trajectory-only.md": "03ddd634e9c60040b18a0f6639b86ed8d8a95b444ad86f1deee1fe9a001e4469",
+    "results/feedback-value-plan.json": "dd495f6a92966a7302924f4dd996bc0da9f74ee570a2695bc8e8a936cbe7e7b1"
+  }
+}

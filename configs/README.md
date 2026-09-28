@@ -187,8 +187,9 @@ Both configurations retain 64K reflection context, 4,096 output tokens, 20 steps
 and 900 seconds. The stronger model retains its recorded `low` reasoning setting.
 Configuration availability is not an experiment result: the current
 [feedback-value protocol](../results/feedback-value-protocol.md) runs
-trajectory-only **self-update**; a stronger-updater run requires a separately
-recorded protocol and deployment validation before launch.
+trajectory-only **self-update**. The
+[stronger-updater follow-up](../results/stronger-trajectory-only-protocol.md)
+is planned separately and requires deployment validation before launch.
 
 ## Independent skill-update model
 

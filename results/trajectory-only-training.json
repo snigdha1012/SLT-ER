@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "scope": "Two completed trajectory-only self-update trajectories, intentionally stopped at the predeclared 250-case prefix of the 1000-patient training pool. Holdout evaluations are pending.",
+  "feedback": "trajectory-only",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "plan_sha256": "dd495f6a92966a7302924f4dd996bc0da9f74ee570a2695bc8e8a936cbe7e7b1",
+  "notes": [
+    "Private evaluator scores remain outside model-visible reflection and history interfaces. Clinical observations and the submitted answer remain visible.",
+    "Training and artifact audits verify execution and feedback isolation, not clinical correctness of skills.",
+    "Expanded step logs and every skill version are retained locally in scratch. No patient identifiers or clinical traces are included here."
+  ],
+  "runs": [
+    {
+      "learning_run": 1,
+      "training_engine_seed": 1,
+      "training_cases": 250,
+      "source_commit": "b34a27c8aec0ab0a40b2bc045263b6fec0e63e18",
+      "manifest_sha256": "3945ecb13af472f2be8767b1b97f913e2bbc1c42314e2f2d72668798a61c55fc",
+      "audit_sha256": "cf0cb4a86b993a7491b5800a8a64bc5d29442759656a1f445d9a96702b88b2a4",
+      "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+      "solve_prompt_sha256": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde",
+      "reflection_prompt_sha256": "03ddd634e9c60040b18a0f6639b86ed8d8a95b444ad86f1deee1fe9a001e4469",
+      "final_version": 100,
+      "final_library_sha256": "df41b44e3d8fe7eca0fbf21ff216fc921a89b98bb3a6f573dbfae561c4996779",
+      "updates": {
+        "unchanged": 131,
+        "accepted": 100,
+        "rejected": 19
+      },
+      "solve_statuses": {
+        "completed": 250
+      },
+      "feedback_isolation": {
+        "training_cases": 250,
+        "initial_messages": 250,
+        "read_case_results": 1087,
+        "history_results": 42,
+        "unstarted_reflections": 0,
+        "unstarted_positions": []
+      },
+      "expanded_files_verified": 37609,
+      "checkpoints": [
+        {
+          "training_cases": 50,
+          "version": 25,
+          "tree_sha256": "07f90640504fd9df05ca21cd9cd1b60b8455544819ee1f741f6560a5c612b8fb",
+          "evaluate": true
+        },
+        {
+          "training_cases": 100,
+          "version": 51,
+          "tree_sha256": "fbbb2efb59eb30f0c74422d5a575b00daf8b416b96476819b4a4adfe36c7642b",
+          "evaluate": true
+        },
+        {
+          "training_cases": 150,
+          "version": 61,
+          "tree_sha256": "251f1c9e41e59e6b108b32bbf452aa86b15d4c28f6465b658eefbc50f8de660c",
+          "evaluate": true
+        },
+        {
+          "training_cases": 250,
+          "version": 100,
+          "tree_sha256": "df41b44e3d8fe7eca0fbf21ff216fc921a89b98bb3a6f573dbfae561c4996779",
+          "evaluate": true
+        }
+      ]
+    },
+    {
+      "learning_run": 2,
+      "training_engine_seed": 2,
+      "training_cases": 250,
+      "source_commit": "b34a27c8aec0ab0a40b2bc045263b6fec0e63e18",
+      "manifest_sha256": "aefab521ee1ad3100635bcb10e2fa6152cd6a828efe8167575ee98f9d3490681",
+      "audit_sha256": "792e20824db72ba2234de5a49dfc95175510d1f8004ccbe48685f199f0ed25e9",
+      "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+      "solve_prompt_sha256": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde",
+      "reflection_prompt_sha256": "03ddd634e9c60040b18a0f6639b86ed8d8a95b444ad86f1deee1fe9a001e4469",
+      "final_version": 99,
+      "final_library_sha256": "0d5c8b76b78943b3850110c07173f515cef0809a07dbbaeaaa10b3b83f01d131",
+      "updates": {
+        "unchanged": 139,
+        "rejected": 12,
+        "accepted": 99
+      },
+      "solve_statuses": {
+        "completed": 247,
+        "error": 2,
+        "incomplete": 1
+      },
+      "feedback_isolation": {
+        "training_cases": 250,
+        "initial_messages": 250,
+        "read_case_results": 1329,
+        "history_results": 40,
+        "unstarted_reflections": 0,
+        "unstarted_positions": []
+      },
+      "expanded_files_verified": 37917,
+      "checkpoints": [
+        {
+          "training_cases": 50,
+          "version": 18,
+          "tree_sha256": "b110ea2679cad944fd8e718ac24d8011b18ff6592fb2322fc61ada16a7fab0b3",
+          "evaluate": true
+        },
+        {
+          "training_cases": 100,
+          "version": 37,
+          "tree_sha256": "5b9b831bf2aa631e4c4f35ca158b6f270de32a8544f095410ca1efcf026c2317",
+          "evaluate": true
+        },
+        {
+          "training_cases": 150,
+          "version": 56,
+          "tree_sha256": "1253ba0d6180e21762c48b612fa6b3e65bf6fc824b18c93d98bd99da8d10d57c",
+          "evaluate": true
+        },
+        {
+          "training_cases": 250,
+          "version": 99,
+          "tree_sha256": "0d5c8b76b78943b3850110c07173f515cef0809a07dbbaeaaa10b3b83f01d131",
+          "evaluate": true
+        }
+      ]
+    }
+  ]
+}

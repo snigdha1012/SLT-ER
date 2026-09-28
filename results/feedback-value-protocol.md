@@ -1,6 +1,11 @@
 # Does external feedback improve skill learning?
 
-Protocol fixed before the new learning runs and evaluations. Results are pending.
+Protocol fixed before the new learning runs and evaluations. Both 250-case
+learning runs are complete; holdout results are pending. The
+[training audit summary](trajectory-only-training.json) records final versions,
+checkpoint hashes, update outcomes and feedback-isolation checks. Across the two
+runs, those checks cover 500 initial reflection messages, 2,416 case-read results
+and 82 history-read results.
 [Machine-readable plan](feedback-value-plan.json) · [Existing results](../README.md#feedback-comparison)
 
 The current experiment compares correctness feedback with correctness plus the

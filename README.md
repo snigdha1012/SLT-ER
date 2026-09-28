@@ -68,7 +68,10 @@ After each training case, it receives feedback. We test two ways to update its s
 - [ ] **Trajectory-only self-update** — retain the agent's answer and clinical
   trajectory, but provide neither correctness nor GT, including in history.
   A [fixed follow-up protocol](results/feedback-value-protocol.md) specifies two
-  250-case runs and uniform 32K evaluation of all final libraries. Results are pending.
+  250-case runs and uniform 32K evaluation of all final libraries. **Both learning
+  runs have completed 250 cases and passed feedback-isolation audits**
+  ([training records](results/trajectory-only-training.json)); holdout evaluations
+  are in progress. Results are pending.
 
 - [ ] **Gold diagnosis with explanation** — explain the decisive evidence and
   the error, where a reliable explanation is available.

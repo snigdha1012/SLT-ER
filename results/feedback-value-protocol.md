@@ -84,3 +84,24 @@ browsable. Write growing experiment records and backups to scratch, with node-lo
 runtime working files. Archive copies supplement expanded records; they never
 replace them. Capacity pilots are separate from formal experiments, and servers
 restart after pilot traffic before recorded inference seeds are used.
+
+## Reproduce the aggregate comparisons
+
+After the declared evaluations pass their audits, collect both inference seeds
+with the [reporting script](../scripts/evaluation/collect_feedback_value.py):
+
+```bash
+python -m scripts.evaluation.collect_feedback_value \
+  --control-root /path/to/experiment-control \
+  --durable-root /path/to/archive-backups \
+  --historical-runs /path/to/runs \
+  --output-dir /path/to/new-report-directory
+```
+
+The collector rechecks archived prediction/event hashes, the frozen patient
+order, selected libraries, actual inference settings and committed plan. It also
+rechecks trajectory-only feedback isolation in the expanded training records.
+Historical original-holdout comparisons must match the exact manifest, audit
+and score already published in `feedback-replications-data.json`.
+`--section original` or `--section uniform` can collect a complete section
+without waiting for the other; neither permits an incomplete seed pair.

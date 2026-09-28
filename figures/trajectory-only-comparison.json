@@ -1,12 +1,15 @@
 {
   "inputs": {
     "trajectory-only-original400-results.json": "a4ff4da0ab85e0de0469c819a696dd7de6525770df1fe122624480266e207e66",
+    "trajectory-only-supplementary-results.json": "b0afc3aa91682ada3e09385c7644a39572a1367136a73d80b2eae964dabb5c36",
     "skill-mechanisms-data.json": "43f0f645cd45c3c35aaa835860b810c3ca72270993129aac48f9541357f42d94"
   },
   "matplotlib_version": "3.10.1",
   "checkpoints": [
+    50,
     100,
+    150,
     250
   ],
-  "script_sha256": "e16c97cbb69261c1a67f2694e519adbf7fa2f142c112c4b98a6a583ffe608b84"
+  "script_sha256": "10f74ba71a52cb0d4d3db64681ab128f6ae36fe312e9618d012c66764546159d"
 }

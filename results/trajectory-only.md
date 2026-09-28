@@ -7,13 +7,14 @@ at every checkpoint in both runs.
 
 [Fixed protocol](feedback-value-protocol.md) ·
 [Training and feedback-isolation audits](trajectory-only-training.json) ·
-[Full statistics](trajectory-only-original400-results.md) ·
+[Primary statistics](trajectory-only-original400-results.md) ·
+[Supplementary 50/150 statistics](trajectory-only-supplementary-results.md) ·
 [Aggregate data](trajectory-only-original400-results.json) ·
 [Skill changes and matching-answer evidence](trajectory-only-mechanisms.json)
 
 ## The feedback comparison
 
-![Two independent learning runs compare GT, correctness-only and trajectory-only self-update at 100 and 250 cases.](../figures/trajectory-only-comparison.png)
+![Two independent learning runs compare GT, correctness-only and trajectory-only self-update at 50, 100, 150 and 250 cases.](../figures/trajectory-only-comparison.png)
 
 *Teal: GT; orange: correctness-only; gray: trajectory-only. Both panels use the
 same 0–100% scale. Bars show two-inference-seed means, not confidence intervals.
@@ -28,15 +29,20 @@ training history. The empty-skill baseline is **80.750%**.
 
 | Learning run | Training cases | Gold diagnosis feedback | Correctness-only | Trajectory-only |
 | --- | ---: | ---: | ---: | ---: |
+| 1 | 50 | [83.750%](skills/self-update-gold/v19) | [85.625%](skills/self-update-correctness-only/v22) | [10.125%](skills/self-update-trajectory-only-learning1/v25) |
 | 1 | 100 | [85.875%](skills/self-update-gold/v35) | [86.375%](skills/self-update-correctness-only/v35) | [10.250%](skills/self-update-trajectory-only-learning1/v51) |
+| 1 | 150 | [91.500%](skills/self-update-gold/v44) | [81.500%](skills/self-update-correctness-only/v48) | [2.500%](skills/self-update-trajectory-only-learning1/v61) |
 | 1 | 250 | [91.625%](skills/self-update-gold/v67) | [79.125%](skills/self-update-correctness-only/v85) | [14.000%](skills/self-update-trajectory-only-learning1/v100) |
+| 2 | 50 | [86.375%](skills/self-update-gold-r02/v12) | [75.500%](skills/self-update-correctness-only-r02/v20) | [68.250%](skills/self-update-trajectory-only-learning2/v18) |
 | 2 | 100 | [89.500%](skills/self-update-gold-r02/v21) | [78.000%](skills/self-update-correctness-only-r02/v40) | [79.125%](skills/self-update-trajectory-only-learning2/v37) |
+| 2 | 150 | [89.625%](skills/self-update-gold-r02/v28) | [88.250%](skills/self-update-correctness-only-r02/v55) | [79.250%](skills/self-update-trajectory-only-learning2/v56) |
 | 2 | 250 | [87.000%](skills/self-update-gold-r02/v47) | [84.125%](skills/self-update-correctness-only-r02/v91) | [35.375%](skills/self-update-trajectory-only-learning2/v99) |
 
 *Each cell averages inference seeds 0 and 1 on the same 400 patients. GT and
 correctness-only are historical comparators with matching training seeds. GT
-contains richer evaluator metadata, not only the diagnosis name. All eight new
-original-cohort evaluations passed artifact audits; failures count as incorrect.*
+contains richer evaluator metadata, not only the diagnosis name. All 16 new
+original-cohort evaluations passed artifact audits; failures count as incorrect.
+The 100/250 checkpoints are primary; 50/150 are supplementary.*
 
 At 250 cases, correctness feedback exceeds trajectory-only by **65.125 points**
 in Learning run 1 (paired 95% interval **61.000–69.375**) and **48.750 points**
@@ -104,6 +110,13 @@ workflow efficiency, not correcting a diagnosis. The [audited update reasons and
 version provenance](trajectory-only-mechanisms.json) show how the rule propagates;
 they do not isolate the accuracy effect of either edit.
 
+At 150 cases, **753/800 final responses contain the waiting statement verbatim**
+(378 and 375 across seeds), each after a successful read of a document containing
+it. Accuracy is **2.500% in both seeds**, with **zero unfinished sessions**.
+This is completed but unhelpful behavior, rather than a score collapse caused by
+sessions running out of budget. It remains descriptive evidence: the separate
+deletion experiment below targets Learning run 2's tool-stop document.
+
 ## Learning run 2: a mistaken tool call becomes a reason to stop
 
 At training case **235**, step `0234`, **v94→v95**, the updater revises
@@ -130,9 +143,8 @@ is now running; results remain pending.
 
 ## What remains unresolved
 
-The original-cohort primary comparison is complete. Supplementary 50/150 checkpoints
-and the uniform 32K separate-cohort evaluations are still in progress; they will be
-reported separately. A [stronger-updater trajectory-only follow-up](stronger-trajectory-only-protocol.md)
+All four original-cohort checkpoints are complete. The uniform 32K
+separate-cohort evaluations are still in progress and will be reported separately. A [stronger-updater trajectory-only follow-up](stronger-trajectory-only-protocol.md)
 is planned, not yet run. These two self-update trajectories cannot establish that
 all models need feedback, or that correctness feedback always prevents harmful skills.
 

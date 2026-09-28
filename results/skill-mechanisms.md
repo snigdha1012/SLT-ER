@@ -49,6 +49,13 @@ GT leads numerically in all four feedback comparisons, but only self-update
 Learning run 1 has a paired interval excluding zero. It tests transfer of the
 final libraries, not the individual mechanisms below.
 
+A separate [trajectory-only comparison](trajectory-only.md) shows another failure
+mode: without evaluator correctness or GT, the updater can judge answers by
+compliance with its own earlier skills. At case 50 in Learning run 1, a privately
+scored correct diagnosis motivates a stricter rule against diagnosing when
+requested tests are unavailable. Later edits spread the stopping instruction to
+more documents.
+
 ## Stronger-updater example: a clearer tool-use guide
 
 The two original skills below address failed clinical-tool requests.

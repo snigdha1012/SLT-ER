@@ -72,7 +72,8 @@ We test two ways to update its skills:
   ([training records](results/trajectory-only-training.json)). Both inference
   seeds at 100/250 cases are complete on the original holdouts;
   [results and learned stop rules](results/trajectory-only.md). Supplementary
-  50/150 checkpoints and uniform 32K separate-cohort evaluations are in progress.
+  50/150 checkpoints are also complete; uniform 32K separate-cohort evaluations
+  are in progress.
 
   The corresponding **stronger-updater trajectory-only** condition has a
   [fixed follow-up protocol](results/stronger-trajectory-only-protocol.md), but
@@ -241,13 +242,16 @@ The diagnosis and update model, ordered patients and budgets match self-update.
 
 | Training cases | Trajectory-only, Learning run 1 | Trajectory-only, Learning run 2 |
 | ---: | ---: | ---: |
+| 50 | [10.125%](results/skills/self-update-trajectory-only-learning1/v25) | [68.250%](results/skills/self-update-trajectory-only-learning2/v18) |
 | 100 | [10.250%](results/skills/self-update-trajectory-only-learning1/v51) | [79.125%](results/skills/self-update-trajectory-only-learning2/v37) |
+| 150 | [2.500%](results/skills/self-update-trajectory-only-learning1/v61) | [79.250%](results/skills/self-update-trajectory-only-learning2/v56) |
 | 250 | [14.000%](results/skills/self-update-trajectory-only-learning1/v100) | [35.375%](results/skills/self-update-trajectory-only-learning2/v99) |
 
 *Each mean covers both inference seeds on the original 400 patients, with 16K
-diagnosis context. Empty skills score 80.750%. All eight new evaluations passed
-artifact audits; all failures remain incorrect. The 32K separate-cohort results
-and supplementary 50/150 checkpoints are pending.*
+diagnosis context. Empty skills score 80.750%. All 16 evaluations passed artifact audits;
+all failures remain incorrect. The 50/150 checkpoints are supplementary;
+[per-seed results](results/trajectory-only-supplementary-results.md).
+The uniform 32K separate-cohort comparison is pending.*
 
 **Both runs finish far below baseline, but the timing differs.** The second run
 is near baseline at 100 cases before declining. Concrete skills prescribe waiting

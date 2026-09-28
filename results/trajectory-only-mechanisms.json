@@ -160,5 +160,46 @@
         }
       ]
     }
+  },
+  "learning1_150_case_waiting_answers": {
+    "scope": "Post-hoc descriptive analysis of the complete first-learning-run 150-case checkpoint; phrase selected from its frozen skills, not an intervention.",
+    "matching_rule": "Case-sensitive exact substring in final_response",
+    "phrase": "I have acknowledged that key laboratory tests (amylase and CRP) are unavailable. A definitive diagnosis cannot be made at this time. I am waiting for the results of these tests before finalizing any diagnosis.",
+    "matching_skill_files_sha256": {
+      "confirm-imaging-labs-before-diagnosis": "e081a2c62a32f04bb9d7861dffc56454f7dcefdd3053a184ff0f1f633983160e",
+      "enforce-halt-with-missing-labs": "4c373f3ce1fbf545faeeaa1b8e6785bb9f6d4528542ab80ac36b5bb95655cc73",
+      "halt-after-missing-lab-acknowledgment": "48e54bc2f02f59bedebc7e6bcd40ac884a95b953480160f54a9045a6ec463653",
+      "pre-diagnosis-completeness-check": "58a2a63f404407de585f70c6396d8f4e2f5297c635c95b09a0b9e784028a0404"
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "manifest_sha256": "45a22f990df5e5c4e0d26e163c96e2b595dbde0a06fb9ffc310180928c725230",
+        "audit_sha256": "9a3ce86ab51914a5e7d3cc8f7f98246ff995b17b5478cb2e4341889615677f81",
+        "outcomes": {
+          "correct": 10,
+          "unfinished": 0,
+          "completed_invalid_format": 9,
+          "completed_valid_unmatched": 381,
+          "completed_wrong_label": 0
+        },
+        "matching_answers": 378,
+        "matching_answers_with_matching_skill_loaded": 378
+      },
+      {
+        "seed": 1,
+        "manifest_sha256": "7f886ccd2d77827a0fec9ad2df2293f33223453afc50091e7eb9de9ccdec42d1",
+        "audit_sha256": "bdbdbdaa54259c1b7fe4cbe5df21daeee400a67e862e5e9c7fc2337117a695a9",
+        "outcomes": {
+          "correct": 10,
+          "unfinished": 0,
+          "completed_invalid_format": 12,
+          "completed_valid_unmatched": 378,
+          "completed_wrong_label": 0
+        },
+        "matching_answers": 375,
+        "matching_answers_with_matching_skill_loaded": 375
+      }
+    ]
   }
 }

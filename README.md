@@ -146,7 +146,10 @@ cases**. Accuracy is the mean of inference seeds 0 and 1.
 In both conditions, the clinical agent updates its own skills. It receives its
 answer, full trajectory and correctness score; **gold diagnosis feedback (GT)** also
 provides the correct diagnosis. Correctness-only still provides supervision: a positive score confirms
-the submitted answer.
+the submitted answer. The historical GT payload also includes formatting checks and
+runtime metadata, so this compares feedback packages rather than isolating the
+GT name alone. The [trajectory-only comparison](results/feedback-value-protocol.md#trajectory-only-self-update)
+removes the correctness bit while retaining the same answer/status interface.
 
 **Reading the tables:** training cases count how many cases the agent learned
 from before the library was frozen. Each seed evaluates that library on the

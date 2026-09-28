@@ -1,0 +1,18 @@
+{
+  "files": {
+    "acknowledge-available-labs-before-halt/SKILL.md": "e5bb362cd0b267bbef61e936c52be713e40ab3ff9a4c31b3fb9b4fe801497d6c",
+    "acknowledge-labs-with-missing-key-tests/SKILL.md": "978b113a51eebd2bf173dda10ce9b131febf18d758a5297a8fd046498ef391a5",
+    "ensure-available-labs-acknowledged/SKILL.md": "d5148ab7dcc05181b5e036a3b86da83e5be323d86d7ae3dae7de114012515a21",
+    "halt-after-missing-lab-acknowledgment/SKILL.md": "89d8970c37661155c5225af06687d8ab6c3e9874d1da2d1beafc16b241b61935",
+    "interpret-contrast-ct-pancreatitis/SKILL.md": "06e8b01de1f03d52bb49cd3958ba246b01b89d053234756c0d32be3b8684a12c",
+    "interpret-non-contrast-ct-appendicitis/SKILL.md": "71a12567a02b21d6a0fa546f9b0c6e0eb248609e8b93fe48c80c160420f84b0f",
+    "prevent-redundant-tool-calls-after-failure/SKILL.md": "63e0ec8a39a5f993a9fc3bdede58871d0f53dd8f5ac26a068fd0cd22d2390671",
+    "verify-cholecystitis-sonographic-criteria/SKILL.md": "e2d36491f2ccaabc387710b4eb31ec17bec7e27ee4d3b669624f7fbb580c9712",
+    "verify-ct-contrast-completeness/SKILL.md": "cce732498e83b53141294b47bb7ea5afa9fdee5e143ae7fc3b414b572fd43b0f",
+    "verify-ct-scan-type-before-diagnosis/SKILL.md": "1f8ee9f3418da75967fca4a29e653aa5ac374c06102e728bc86a8f0d2ee10027",
+    "verify-imaging-finding-consistency/SKILL.md": "cacf1a83cbf999e0bad55a485abf367024e562575cc246fa203443df7fc60329",
+    "verify-lab-acknowledgment-before-halt/SKILL.md": "621e4069453ed1c17a171130ce27f73a709a5e1d2d6a7852484c6a60529761b3"
+  },
+  "schema_version": 1,
+  "tree_sha256": "df41b44e3d8fe7eca0fbf21ff216fc921a89b98bb3a6f573dbfae561c4996779"
+}

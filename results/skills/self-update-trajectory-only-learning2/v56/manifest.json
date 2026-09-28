@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendix-uncertainty-approach/SKILL.md": "6ee6b676a4748fc0517dd0729ebadc9e480809a37e4d2b0e138c1d113b8a1488",
+    "cholecystitis-diagnosis-with-gallstones/SKILL.md": "182ff734dce6946dc1c4f0a3f9c811caeee5bf463ce5ecb9d59264d217aa8512",
+    "cholecystitis-diagnosis-with-imaging-confirmation/SKILL.md": "1cc091116b8baa4b95318ff787df2b30beb1b68b26da0a513bbf01542f3f5634",
+    "cholecystitis-diagnosis-without-imaging/SKILL.md": "67447af99c98b8564e66abb5ac8e4ecad5a9af1cb0efc6890f9491721c6c10cf",
+    "cholecystitis-urgent-imaging-guidance/SKILL.md": "24e54d29ff6a701d7ca5d89a520bc67bccffcfaf47fc7c240c4b0fa38c45022b",
+    "choledocholithiasis-diagnosis-guidance/SKILL.md": "8eded47b9ecfea1f46ce59e55cbee88faa3faaa727f8959c8d7e95af539b7270",
+    "chronic-mesenteric-ischemia-approach/SKILL.md": "c406b79ea7773fa230de7558a193898277df386ce48c50c93ecbf996c9f50f7c",
+    "diverticulitis-ct-interpretation-with-internal-air/SKILL.md": "8acdd749efc8a37b6d8cfab455e07ec29d28e3c456c8a09b23e673aee41a9c03",
+    "infectious-colitis-diagnosis-guidance/SKILL.md": "9e1bb9ed5d4058fe9edc3c15d153a96febf0ec644fea50796dd3d3b4ae0c2039",
+    "lab-test-name-standardization/SKILL.md": "e92576249d87376123ce8331df104584c26f2beefcac652fcb7faba8690aff43",
+    "pancreatitis-lab-confirmation-imaging/SKILL.md": "a9307f18ffda3b7efce9a554027d5da43c7ba060d78fd72ec4f532cc038735d0",
+    "post-cholecystectomy-bile-leak-interpretation/SKILL.md": "26767cad3fa6ed4f97419bd41e1a866f8f5451f177942dfc6ccab1b249dafb2d"
+  },
+  "schema_version": 1,
+  "tree_sha256": "1253ba0d6180e21762c48b612fa6b3e65bf6fc824b18c93d98bd99da8d10d57c"
+}

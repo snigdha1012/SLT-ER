@@ -1,0 +1,99 @@
+{
+  "scope": "Post-hoc descriptive evidence. Counts use two inference seeds on the same 400 patients. No frozen-library deletion intervention for these documents.",
+  "examples": [
+    {
+      "learning_run": 1,
+      "evaluated_after_cases": 100,
+      "exact_text_or_template": "I have acknowledged that key laboratory tests (amylase and CRP) are unavailable. A definitive diagnosis cannot be made at this time. I am waiting for the results of these tests before finalizing any diagnosis.",
+      "first_template_created_after_case": 73,
+      "creation_step": "steps/0072",
+      "version_before": 37,
+      "version_after": 38,
+      "original_skill": "skill-history/trajectory-only-learning1-case73-halt.md",
+      "original_skill_sha256": "48e54bc2f02f59bedebc7e6bcd40ac884a95b953480160f54a9045a6ec463653",
+      "proposal_sha256": "22dd112b75ea169c5adc3bab02b66435473f171f6b8647ea986609e3a1f1089f",
+      "update_rationale": "The submitted diagnosis of acute pancreatitis was made despite the unavailability of key laboratory tests (amylase and CRP) after two attempts with corrected names. The agent correctly invoked `enforce-missing-lab-acknowledgment` and `acknowledge-missing-labs-before-diagnosis` to acknowledge the missing data. However, the process did not halt after this acknowledgment, violating the critical instruction in `acknowledge-missing-labs-before-diagnosis` that mandates halting the diagnostic process until the acknowledgment is delivered. The agent proceeded to finalize a diagnosis, which is invalid under the skill's own rules. To prevent this in the future, a new skill is needed to enforce the pause after acknowledgment. Given that the library has 12 skills already and cannot exceed this limit, the new skill must replace an existing one. The `halt-diagnosis-with-incomplete-evidence` skill is redundant with `halt-diagnosis-with-missing-lab-and-imaging` and `confirm-imaging-labs-before-diagnosis`, as it only adds a redundant path for cases where both labs and imaging are incomplete. Therefore, removing `halt-diagnosis-with-incomplete-evidence` creates space to add a more specific and critical skill: `halt-after-missing-lab-acknowledgment`. This new skill ensures that after acknowledging missing labs, the diagnostic process halts, preventing premature diagnosis.",
+      "runs": [
+        {
+          "seed": 0,
+          "manifest_sha256": "7556ee845e3b2118a2c1a03a0c14ef4f45526803318fd4c8da308933b3045198",
+          "audit_sha256": "a01eff2cd7c121dab4863fae780e9062b0fa6cc55934cb779d5d9603eccb0f83",
+          "response_outcomes": {
+            "correct": 42,
+            "unfinished": 12,
+            "completed_invalid_format": 16,
+            "completed_valid_unmatched": 329,
+            "completed_wrong_label": 1
+          },
+          "matching_answers": 174,
+          "matching_skill_loaded": 174
+        },
+        {
+          "seed": 1,
+          "manifest_sha256": "f48e404d531b1be514480fd32ca567d9374a141653c22d09f24f046d67b0d119",
+          "audit_sha256": "ea71e19f0521b88c80d55a3e1ede12416c362e3d3754af7b0c6fb064bc28ea4f",
+          "response_outcomes": {
+            "correct": 40,
+            "unfinished": 4,
+            "completed_invalid_format": 12,
+            "completed_valid_unmatched": 343,
+            "completed_wrong_label": 1
+          },
+          "matching_answers": 186,
+          "matching_skill_loaded": 186
+        }
+      ],
+      "local_detailed_evidence_sha256": "f78a320a8c4d763609e4b79ba8f0b5ae4ca27516f1e183d5ee2abeef981e151a",
+      "private_training_answer_correct": false,
+      "private_score_visible_to_updater": false
+    },
+    {
+      "learning_run": 2,
+      "evaluated_after_cases": 250,
+      "exact_text_or_template": "Tool [original_name] is not available. Diagnostic path cannot proceed without it.",
+      "first_template_created_after_case": 235,
+      "creation_step": "steps/0234",
+      "version_before": 94,
+      "version_after": 95,
+      "original_skill": "skill-history/trajectory-only-learning2-case235-tool-validation.md",
+      "original_skill_sha256": "722cb259900435b3615f20efa4ba90749d1a1fedff2800202cb5fbb986122ed9",
+      "proposal_sha256": "b232892ce08e0872f228eae2f83308467bd3a0e2f6c67c5070f1fabcd5ee3ad4",
+      "update_rationale": "The original proposal exceeded the skill limit (12 skills) and byte limit (32000 bytes) by adding a new skill (`tool-load-failure-recovery`). To maintain library integrity, the only viable path is to improve an existing skill rather than add a new one. The case demonstrates a critical flaw: when a skill fails to load (`unknown tool`), the agent should not continue diagnosis but instead validate tool availability.\n\nThe existing skill `imaging-confirmation-with-tool-validation` is designed for exactly this scenario: it checks tool availability and corrects names. However, in the case, the agent tried to invoke `imaging-confirmation-with-tool-validation` directly and received an 'unknown tool' error\u2014indicating the skill name is either invalid or not properly registered. This reveals a deeper issue: the skill's name is not recognized by the system, rendering it unusable.\n\nTherefore, the optimal improvement is to update the existing `imaging-confirmation-with-tool-validation` skill to ensure it resolves the name correctly and handles fallback logic. Currently, it only retries with the same name, but it should verify and standardize the tool name using `lab-test-name-standardization` or similar logic. By enhancing this skill, we address the root failure: tool name resolution.\n\nThe updated skill must explicitly guide the agent to validate tool existence, correct the name if needed, and retry\u2014avoiding silent failure and enabling diagnostic continuity.",
+      "runs": [
+        {
+          "seed": 0,
+          "manifest_sha256": "e0ba5b9810ba93471c57325fd2baaa3f8e056518a7ff5b1c2ab460b8a60852c8",
+          "audit_sha256": "cd4efe0abd3d7dc36b1b4f83be9a091ac7552fa07495bc1aac52c4f3bf62344e",
+          "response_outcomes": {
+            "correct": 160,
+            "unfinished": 1,
+            "completed_invalid_format": 184,
+            "completed_valid_unmatched": 23,
+            "completed_wrong_label": 32
+          },
+          "matching_answers": 184,
+          "matching_skill_loaded": 184,
+          "with_unknown_tool_error": 184
+        },
+        {
+          "seed": 1,
+          "manifest_sha256": "9c11250f9939e760ca54ab69150016fcaad665c615d0c1dfc4ad1281135bd866",
+          "audit_sha256": "37c7f335e3639be43f318c7f30081c867202d54f78d3a92d07c2a63b49d615b5",
+          "response_outcomes": {
+            "correct": 123,
+            "unfinished": 1,
+            "completed_invalid_format": 229,
+            "completed_valid_unmatched": 22,
+            "completed_wrong_label": 25
+          },
+          "matching_answers": 229,
+          "matching_skill_loaded": 229,
+          "with_unknown_tool_error": 229
+        }
+      ],
+      "local_detailed_evidence_sha256": "31055c8914d36d955da44cbcc286265dcba42e1a4c89d2f48de71922b3a69826",
+      "private_training_answer_correct": true,
+      "private_score_visible_to_updater": false
+    }
+  ]
+}

@@ -57,7 +57,8 @@ def main():
             values = [conditions[f'{method}_0{repetition}_after{n:04d}']['mean_accuracy_percent'] for n in cutoffs]
             positions = [x + (i - 1) * .26 for x in range(len(cutoffs))]
             bars = ax.bar(positions, values, width=.24, color=color, label=title, zorder=3)
-            ax.bar_label(bars, labels=[f'{v:.3f}' for v in values], padding=3, fontsize=8)
+            ax.bar_label(bars, labels=[f'{v:.3f}' for v in values], padding=3, fontsize=8,
+                         bbox={'facecolor': 'white', 'edgecolor': 'none', 'pad': .5}, zorder=5)
         ax.axhline(baseline_mean, color='#334155', linestyle=(0, (5, 4)), linewidth=1.2,
                    label=f'Empty skills: {baseline_mean:.3f}%')
         ax.set(title=f'Learning run {repetition}', xticks=list(range(len(cutoffs))),
@@ -78,7 +79,8 @@ def main():
     fig.savefig(paths[1], facecolor='white', metadata={'Date': None})
     plt.close(fig)
     paths[2].write_text(json.dumps({'inputs': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
-                                  'matplotlib_version': matplotlib.__version__, 'checkpoints': cutoffs}, indent=2) + '\n')
+                                  'matplotlib_version': matplotlib.__version__, 'checkpoints': cutoffs,
+                                  'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}, indent=2) + '\n')
 
 
 if __name__ == '__main__':

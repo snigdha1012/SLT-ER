@@ -1,0 +1,18 @@
+{
+  "files": {
+    "acknowledge-normal-labs-with-missing-key-tests/SKILL.md": "62926ab17930077ca1ddcbed2e06e4acb71e949641ed55379c1cb4f41fb462e3",
+    "confirm-imaging-labs-before-diagnosis/SKILL.md": "e081a2c62a32f04bb9d7861dffc56454f7dcefdd3053a184ff0f1f633983160e",
+    "enforce-halt-with-missing-labs/SKILL.md": "4c373f3ce1fbf545faeeaa1b8e6785bb9f6d4528542ab80ac36b5bb95655cc73",
+    "halt-after-missing-lab-acknowledgment/SKILL.md": "48e54bc2f02f59bedebc7e6bcd40ac884a95b953480160f54a9045a6ec463653",
+    "halt-diagnosis-with-missing-lab-and-imaging/SKILL.md": "a9fa3a6b5d741139f1cdf918807c1c084622d785916a67007868539c52aab06f",
+    "interpret-contrast-ct-pancreatitis/SKILL.md": "06e8b01de1f03d52bb49cd3958ba246b01b89d053234756c0d32be3b8684a12c",
+    "interpret-non-contrast-ct-appendicitis/SKILL.md": "71a12567a02b21d6a0fa546f9b0c6e0eb248609e8b93fe48c80c160420f84b0f",
+    "pre-diagnosis-completeness-check/SKILL.md": "58a2a63f404407de585f70c6396d8f4e2f5297c635c95b09a0b9e784028a0404",
+    "verify-cholecystitis-sonographic-criteria/SKILL.md": "eb8179f6e7255a912ce32e698443d2bda68b84906d2a94183856c3e33d554855",
+    "verify-ct-contrast-completeness/SKILL.md": "cce732498e83b53141294b47bb7ea5afa9fdee5e143ae7fc3b414b572fd43b0f",
+    "verify-ct-scan-type-before-diagnosis/SKILL.md": "1f8ee9f3418da75967fca4a29e653aa5ac374c06102e728bc86a8f0d2ee10027",
+    "verify-imaging-finding-consistency/SKILL.md": "cacf1a83cbf999e0bad55a485abf367024e562575cc246fa203443df7fc60329"
+  },
+  "schema_version": 1,
+  "tree_sha256": "251f1c9e41e59e6b108b32bbf452aa86b15d4c28f6465b658eefbc50f8de660c"
+}

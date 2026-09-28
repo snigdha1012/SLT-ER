@@ -1,7 +1,9 @@
 # Does external feedback improve skill learning?
 
 Protocol fixed before the new learning runs and evaluations. Both 250-case
-learning runs are complete; holdout results are pending. The
+learning runs and the primary 100/250-case original-cohort evaluations are complete;
+see [results and skill examples](trajectory-only.md). Uniform 32K separate-cohort
+evaluations and supplementary 50/150 checkpoints remain in progress. The
 [training audit summary](trajectory-only-training.json) records final versions,
 checkpoint hashes, update outcomes and feedback-isolation checks. Across the two
 runs, those checks cover 500 initial reflection messages, 2,416 case-read results

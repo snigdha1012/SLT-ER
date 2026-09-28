@@ -38,7 +38,8 @@ base of accumulated training cases.
 
 In the learning experiments, the **clinical agent** uses
 **Qwen3-30B-A3B** (`Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`) to diagnose patients.
-After each training case, it receives feedback. We test two ways to update its skills:
+After each training case, it reviews its trajectory and any provided feedback.
+We test two ways to update its skills:
 
 | Who updates the skills? | What happens? |
 | --- | --- |
@@ -63,20 +64,22 @@ After each training case, it receives feedback. We test two ways to update its s
   - [x] **Self-update:** two independent learning repetitions, each evaluated with both seeds at 50, 100, 150 and 250 training cases.
   - [x] **Stronger-model update:** both learning runs have both seeds at 50, 100, 150 and 250 cases. See [results, failures and recovery provenance](results/qwen38-feedback.md).
 
-### Additional feedback to test
-
-- [ ] **Trajectory-only self-update** — retain the agent's answer and clinical
+- [x] **Trajectory-only self-update** — retain the agent's answer and clinical
   trajectory, but provide neither correctness nor GT, including in history.
   A [fixed follow-up protocol](results/feedback-value-protocol.md) specifies two
   250-case runs and uniform 32K evaluation of all final libraries. **Both learning
   runs have completed 250 cases and passed feedback-isolation audits**
-  ([training records](results/trajectory-only-training.json)); holdout evaluations
-  are in progress. Results are pending.
+  ([training records](results/trajectory-only-training.json)). Both inference
+  seeds at 100/250 cases are complete on the original holdouts;
+  [results and learned stop rules](results/trajectory-only.md). Supplementary
+  50/150 checkpoints and uniform 32K separate-cohort evaluations are in progress.
 
   The corresponding **stronger-updater trajectory-only** condition has a
   [fixed follow-up protocol](results/stronger-trajectory-only-protocol.md), but
   has not started. It uses two empty-start 250-case learning runs and retains
   the existing model budgets.
+
+### Additional feedback to test
 
 - [ ] **Gold diagnosis with explanation** — explain the decisive evidence and
   the error, where a reliable explanation is available.
@@ -229,6 +232,30 @@ library from **84.917% to 88.083%** over three inference seeds. Removing three
 procedural skills helps at 16K but not consistently at 32K. These post-hoc budget
 probes are separate from the fixed-16K learning curves above; failure counts and
 the exact four-condition comparison are in the linked report.
+
+### Learning without evaluator feedback
+
+An empty library does not test learning without feedback. Here the agent still
+reflects and updates skills, but sees neither evaluator correctness nor GT.
+The diagnosis and update model, ordered patients and budgets match self-update.
+
+| Training cases | Trajectory-only, Learning run 1 | Trajectory-only, Learning run 2 |
+| ---: | ---: | ---: |
+| 100 | [10.250%](results/skills/self-update-trajectory-only-learning1/v51) | [79.125%](results/skills/self-update-trajectory-only-learning2/v37) |
+| 250 | [14.000%](results/skills/self-update-trajectory-only-learning1/v100) | [35.375%](results/skills/self-update-trajectory-only-learning2/v99) |
+
+*Each mean covers both inference seeds on the original 400 patients, with 16K
+diagnosis context. Empty skills score 80.750%. All eight new evaluations passed
+artifact audits; all failures remain incorrect. The 32K separate-cohort results
+and supplementary 50/150 checkpoints are pending.*
+
+**Both runs finish far below baseline, but the timing differs.** The second run
+is near baseline at 100 cases before declining. Concrete skills prescribe waiting
+for unavailable laboratory tests or stopping after an unknown-tool error. Their
+specified responses recur in **360/800 sessions** at Learning run 1's 100-case
+checkpoint and **413/800** at Learning run 2's 250-case checkpoint, with verified
+skill loads. These are descriptive mechanisms, not deletion-intervention results.
+See the [three-feedback comparison, original skills and update reasons](results/trajectory-only.md).
 
 ### Stronger model for skill updates
 

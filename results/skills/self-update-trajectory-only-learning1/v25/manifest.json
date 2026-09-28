@@ -1,0 +1,18 @@
+{
+  "files": {
+    "acknowledge-missing-labs-before-diagnosis/SKILL.md": "834df98eae5ff9bfd75b47d8d3681fecec42d727b11d270afad974e08bf0a773",
+    "confirm-imaging-labs-before-diagnosis/SKILL.md": "32c49da803848fbacb97157359a955ca698b5f678ee3c82d5278f6e05b072b2f",
+    "enforce-diagnosis-halt-with-missing-data/SKILL.md": "34e4d2a4d8e58a26beed0e23e3532ea9042a1701478be3dc3ce925f54d3e4085",
+    "halt-diagnosis-when-labs-unavailable/SKILL.md": "69d74ab5f0dd656ccda35c6df59d49a92c2452b9de5c831acf91f050438ecb3e",
+    "halt-diagnosis-with-partial-evidence/SKILL.md": "705b72b7c16b8ed642d58e366763004c9ddf98d67cfe940c5c853af3e318376d",
+    "handle-lab-test-failure/SKILL.md": "62c4c6cdd050164b028a194a86a9881b640ec87cd1fa52d0bf64e56a46156fbd",
+    "interpret-contrast-ct-pancreatitis/SKILL.md": "06e8b01de1f03d52bb49cd3958ba246b01b89d053234756c0d32be3b8684a12c",
+    "interpret-non-contrast-ct-appendicitis/SKILL.md": "71a12567a02b21d6a0fa546f9b0c6e0eb248609e8b93fe48c80c160420f84b0f",
+    "prevent-diagnosis-with-missing-labs/SKILL.md": "07c8e2d0525333f00ed069da2b28f63f1ec371a897be520a56232a130b9666eb",
+    "require-imaging-availability-before-diagnosis/SKILL.md": "5c039c3cbe10a109ff8be57dc75a9eb208955044ea90854ab07b30480ab9124d",
+    "verify-imaging-finding-consistency/SKILL.md": "cacf1a83cbf999e0bad55a485abf367024e562575cc246fa203443df7fc60329",
+    "verify-labs-before-diagnosis/SKILL.md": "46ee63c5748b90529ed1212d73d3057aeb34a61eea0c16ba3ecb9008e803a06b"
+  },
+  "schema_version": 1,
+  "tree_sha256": "07f90640504fd9df05ca21cd9cd1b60b8455544819ee1f741f6560a5c612b8fb"
+}

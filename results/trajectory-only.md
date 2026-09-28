@@ -1,0 +1,115 @@
+# Learning from a trajectory without knowing whether the answer was correct
+
+**Both self-update runs finish well below empty skills at 250 training cases.**
+The failures include concrete learned instructions to stop diagnosing. The second
+run is near baseline at 100 cases, then falls sharply; the failure is not present
+at every checkpoint in both runs.
+
+[Fixed protocol](feedback-value-protocol.md) ·
+[Training and feedback-isolation audits](trajectory-only-training.json) ·
+[Full statistics](trajectory-only-original400-results.md) ·
+[Aggregate data](trajectory-only-original400-results.json) ·
+[Skill changes and matching-answer evidence](trajectory-only-mechanisms.json)
+
+## The feedback comparison
+
+![Two independent learning runs compare GT, correctness-only and trajectory-only self-update at 100 and 250 cases.](../figures/trajectory-only-comparison.png)
+
+*Teal: GT; orange: correctness-only; gray: trajectory-only. Both panels use the
+same 0–100% scale. Bars show two-inference-seed means, not confidence intervals.
+[SVG](../figures/trajectory-only-comparison.svg) ·
+[Plot script](../scripts/evaluation/plot_feedback_value.py).*
+
+Qwen3-30B-A3B-Instruct-2507-FP8 both diagnoses and updates skills. Each trajectory
+starts empty, uses the same ordered patients, and keeps 16K diagnosis / 64K
+reflection context. Trajectory-only reflection can read its answer and clinical
+observations, but neither evaluator correctness nor gold diagnosis, including in
+training history. The empty-skill baseline is **80.750%**.
+
+| Learning run | Training cases | Gold diagnosis feedback | Correctness-only | Trajectory-only |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 100 | [85.875%](skills/self-update-gold/v35) | [86.375%](skills/self-update-correctness-only/v35) | [10.250%](skills/self-update-trajectory-only-learning1/v51) |
+| 1 | 250 | [91.625%](skills/self-update-gold/v67) | [79.125%](skills/self-update-correctness-only/v85) | [14.000%](skills/self-update-trajectory-only-learning1/v100) |
+| 2 | 100 | [89.500%](skills/self-update-gold-r02/v21) | [78.000%](skills/self-update-correctness-only-r02/v40) | [79.125%](skills/self-update-trajectory-only-learning2/v37) |
+| 2 | 250 | [87.000%](skills/self-update-gold-r02/v47) | [84.125%](skills/self-update-correctness-only-r02/v91) | [35.375%](skills/self-update-trajectory-only-learning2/v99) |
+
+*Each cell averages inference seeds 0 and 1 on the same 400 patients. GT and
+correctness-only are historical comparators with matching training seeds. GT
+contains richer evaluator metadata, not only the diagnosis name. All eight new
+original-cohort evaluations passed artifact audits; failures count as incorrect.*
+
+At 250 cases, correctness feedback exceeds trajectory-only by **65.125 points**
+in Learning run 1 (paired 95% interval **61.000–69.375**) and **48.750 points**
+in Learning run 2 (**44.625–53.000**). These intervals condition on the frozen
+libraries, not on a distribution of independent learning runs.
+At 100 cases, however, Learning run 2 shows no clear advantage: the
+correctness-minus-trajectory-only difference is **−1.125 points**, with a paired
+95% interval of **−4.250 to 1.875**. Report both trajectories; the first run alone
+would overstate how consistently the collapse appears early.
+
+## Learning run 1: waiting for unavailable tests becomes the answer
+
+At training case **73**, step `0072`, **v37→v38**, the updater adds
+[`halt-after-missing-lab-acknowledgment`](skill-history/trajectory-only-learning1-case73-halt.md).
+It writes this exact response into the skill:
+
+> I have acknowledged that key laboratory tests (amylase and CRP) are unavailable.
+> A definitive diagnosis cannot be made at this time. I am waiting for the results
+> of these tests before finalizing any diagnosis.
+
+The agent's update reason says:
+
+> The agent proceeded to finalize a diagnosis, which is invalid under the skill's own rules.
+
+The updater evaluates compliance with its earlier instructions, without receiving
+external correctness. Its training answer was in fact wrong under private scoring;
+this is not an example of rejecting a correct answer. The new rule forbids further
+imaging evaluation, diagnosis or treatment until missing tests arrive. Earlier halt
+rules already existed; case 73 introduces this exact wording.
+
+At the 100-case checkpoint, **v51**, two documents prescribe this statement,
+including [`enforce-halt-with-missing-labs`](skills/self-update-trajectory-only-learning1/v51/skills/enforce-halt-with-missing-labs/SKILL.md),
+which forbids paraphrasing and further reasoning. **174 seed-0 and 186 seed-1
+answers repeat it exactly. All 360 sessions successfully load a document containing
+the statement.** The phrase was selected from seed 0, then counted unchanged in seed 1.
+
+Only **16/800** sessions are unfinished at this checkpoint. Another 672 complete
+with valid formatting but no single matched target diagnosis; the 360 literal
+waiting answers are a verified subset. Other unmatched answers are not automatically
+classified as refusals. The collapse cannot be explained by unfinished sessions alone.
+
+## Learning run 2: a mistaken tool call becomes a reason to stop
+
+At training case **235**, step `0234`, **v94→v95**, the updater revises
+[`imaging-confirmation-with-tool-validation`](skill-history/trajectory-only-learning2-case235-tool-validation.md).
+Its explanation treats a direct call to a skill name returning `unknown tool` as
+evidence that the skill is unavailable. Skills should instead be read through the
+`skill` tool. The revision tries name correction, then prescribes:
+
+> Tool [original_name] is not available. Diagnostic path cannot proceed without it.
+
+The [final v99 document](skills/self-update-trajectory-only-learning2/v99/skills/imaging-confirmation-with-tool-validation/SKILL.md)
+retains this instruction and prohibits proceeding until the tool works.
+At the 250-case checkpoint, **184 seed-0 and 229 seed-1 responses follow that
+template**. All **413/800** sessions successfully load this document and record
+an unknown-tool error. All 413 finish without the required diagnosis format;
+there are only **two unfinished sessions** across the seed pair.
+
+This is a second concrete route from self-generated instructions to stopping
+behavior. It differs from the missing-laboratory rule in Learning run 1. Reading a
+document and repeating its prescribed answer provides strong descriptive evidence,
+but no deletion intervention has yet measured how much accuracy would return if
+that document were removed.
+
+## What remains unresolved
+
+The original-cohort primary comparison is complete. Supplementary 50/150 checkpoints
+and the uniform 32K separate-cohort evaluations are still in progress; they will be
+reported separately. A [stronger-updater trajectory-only follow-up](stronger-trajectory-only-protocol.md)
+is planned, not yet run. These two self-update trajectories cannot establish that
+all models need feedback, or that correctness feedback always prevents harmful skills.
+
+No learned rule was repaired using holdout errors. The examples above are post-hoc
+analysis of frozen libraries. Scores, response categories and patient-bootstrap
+intervals describe these libraries on repeatedly evaluated patients, not a broad
+distribution of independent learning trajectories.

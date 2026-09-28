@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendix-uncertainty-approach/SKILL.md": "6ee6b676a4748fc0517dd0729ebadc9e480809a37e4d2b0e138c1d113b8a1488",
+    "cautious-appendix-ct-interpretation/SKILL.md": "6acd1ea164e0b2b6f2ec1c76690a829b5e7624ca9d868754c6cc40383d6a2652",
+    "cholecystitis-diagnosis-caution/SKILL.md": "b72c1ec6e8bd1b3a7abfd95d0fb317567ec80b825b19ecf19bf725e32f7280ab",
+    "cholecystitis-diagnosis-with-gallstones/SKILL.md": "36036f6724022fa3854c9335df339ecd7de57ca6bee46eb90b12043835a78d3e",
+    "cholecystitis-diagnosis-with-imaging-confirmation/SKILL.md": "1cc091116b8baa4b95318ff787df2b30beb1b68b26da0a513bbf01542f3f5634",
+    "cholecystitis-diagnosis-without-imaging/SKILL.md": "67447af99c98b8564e66abb5ac8e4ecad5a9af1cb0efc6890f9491721c6c10cf",
+    "chronic-mesenteric-ischemia-approach/SKILL.md": "9500814952a0a6bee26ed558154344b5ebb7f9b8259abd1a876741c557b5a827",
+    "chronic-post-op-pain-evaluation/SKILL.md": "a888130ecbead228bcd6d71ae7cc4f25219cbf7fc2e543fcdc0d744c7f541b44",
+    "diverticulitis-perforation-ct-interpretation/SKILL.md": "b4ae87c1ac9ae05447d8a6e255386bf72c40c68d358436f9013000968f1d2736",
+    "hepatocellular-injury-workup/SKILL.md": "b092097621e465a71b3a17202c61f39fa9f7f8eb92dffb0c58e7e7b66d750527",
+    "imaging-confirmation-enforcement/SKILL.md": "a439e99aefe7c6dda2fb05a31c1d5329380b67f688761ffff60791b2065da430",
+    "resilient-lab-request-implementation/SKILL.md": "3087a1a1149bbb5f022887f0bd285473b6521f9b3693782f3eecebac61c86943"
+  },
+  "schema_version": 1,
+  "tree_sha256": "b110ea2679cad944fd8e718ac24d8011b18ff6592fb2322fc61ada16a7fab0b3"
+}

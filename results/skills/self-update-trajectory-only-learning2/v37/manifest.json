@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendix-perforation-ct-interpretation/SKILL.md": "9791ce9fb8178a501992d0bf2dfee13bec3747a8f1aa544f2f3a5a9420085cba",
+    "appendix-uncertainty-approach/SKILL.md": "6ee6b676a4748fc0517dd0729ebadc9e480809a37e4d2b0e138c1d113b8a1488",
+    "cholecystitis-diagnosis-with-gallstones/SKILL.md": "089730bdef36e0fd5328c2b90edd69db69d02f19e9424af0610351be8cbaf387",
+    "cholecystitis-diagnosis-with-imaging-confirmation/SKILL.md": "1cc091116b8baa4b95318ff787df2b30beb1b68b26da0a513bbf01542f3f5634",
+    "cholecystitis-diagnosis-without-gallstones/SKILL.md": "34ac14e86efa961745740a70e58974a096f1401c82c5bf5d0e4b64d4dc2dae3a",
+    "cholecystitis-diagnosis-without-imaging/SKILL.md": "67447af99c98b8564e66abb5ac8e4ecad5a9af1cb0efc6890f9491721c6c10cf",
+    "choledocholithiasis-diagnosis-guidance/SKILL.md": "813fc3382d744b8d87bf31ccfbe10d9f19a06562171682707869597b151cbd90",
+    "chronic-mesenteric-ischemia-approach/SKILL.md": "c406b79ea7773fa230de7558a193898277df386ce48c50c93ecbf996c9f50f7c",
+    "diverticulitis-perforation-ct-interpretation/SKILL.md": "8a69f081f487682d8a890202c5c476f24331684eba13fdacd0a889f5335076bd",
+    "hepatocellular-injury-workup/SKILL.md": "b092097621e465a71b3a17202c61f39fa9f7f8eb92dffb0c58e7e7b66d750527",
+    "pancreatitis-lab-confirmation-imaging/SKILL.md": "b91e06a0cf960066a751cf76ea940f3809a3ab7333ef0f0d6544fe318115f88f",
+    "resilient-lab-request-implementation/SKILL.md": "b0a6963c3b9fc31322591438b8909ddda08d9a983ea8509fbcf7e95a1187040e"
+  },
+  "schema_version": 1,
+  "tree_sha256": "5b9b831bf2aa631e4c4f35ca158b6f270de32a8544f095410ca1efcf026c2317"
+}

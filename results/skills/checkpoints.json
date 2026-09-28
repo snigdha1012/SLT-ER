@@ -1533,5 +1533,209 @@
         "audit_sha256": "6751bb7e7c4f6097469b2fbbaa363fb66db7c42aaba23b80db1a3c3e6eb3263b"
       }
     ]
+  },
+  {
+    "experiment": "self-update-trajectory-only-learning1",
+    "training_cases": 50,
+    "created_after_case": 50,
+    "creation_step": "steps/0049",
+    "version": "v25",
+    "skills": 12,
+    "tree_sha256": "07f90640504fd9df05ca21cd9cd1b60b8455544819ee1f741f6560a5c612b8fb",
+    "snapshot": "self-update-trajectory-only-learning1/v25",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "trajectory-only",
+    "reflection_context_tokens": 65536,
+    "training_seed": 1,
+    "training_manifest_sha256": "3945ecb13af472f2be8767b1b97f913e2bbc1c42314e2f2d72668798a61c55fc",
+    "evaluation_status": "supplementary_pending"
+  },
+  {
+    "experiment": "self-update-trajectory-only-learning1",
+    "training_cases": 100,
+    "created_after_case": 99,
+    "creation_step": "steps/0098",
+    "version": "v51",
+    "skills": 12,
+    "tree_sha256": "fbbb2efb59eb30f0c74422d5a575b00daf8b416b96476819b4a4adfe36c7642b",
+    "snapshot": "self-update-trajectory-only-learning1/v51",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "trajectory-only",
+    "reflection_context_tokens": 65536,
+    "training_seed": 1,
+    "training_manifest_sha256": "3945ecb13af472f2be8767b1b97f913e2bbc1c42314e2f2d72668798a61c55fc",
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 42,
+        "accuracy": 0.105,
+        "manifest_sha256": "7556ee845e3b2118a2c1a03a0c14ef4f45526803318fd4c8da308933b3045198",
+        "audit_sha256": "a01eff2cd7c121dab4863fae780e9062b0fa6cc55934cb779d5d9603eccb0f83"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 40,
+        "accuracy": 0.1,
+        "manifest_sha256": "f48e404d531b1be514480fd32ca567d9374a141653c22d09f24f046d67b0d119",
+        "audit_sha256": "ea71e19f0521b88c80d55a3e1ede12416c362e3d3754af7b0c6fb064bc28ea4f"
+      }
+    ]
+  },
+  {
+    "experiment": "self-update-trajectory-only-learning1",
+    "training_cases": 150,
+    "created_after_case": 138,
+    "creation_step": "steps/0137",
+    "version": "v61",
+    "skills": 12,
+    "tree_sha256": "251f1c9e41e59e6b108b32bbf452aa86b15d4c28f6465b658eefbc50f8de660c",
+    "snapshot": "self-update-trajectory-only-learning1/v61",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "trajectory-only",
+    "reflection_context_tokens": 65536,
+    "training_seed": 1,
+    "training_manifest_sha256": "3945ecb13af472f2be8767b1b97f913e2bbc1c42314e2f2d72668798a61c55fc",
+    "evaluation_status": "supplementary_pending"
+  },
+  {
+    "experiment": "self-update-trajectory-only-learning1",
+    "training_cases": 250,
+    "created_after_case": 247,
+    "creation_step": "steps/0246",
+    "version": "v100",
+    "skills": 12,
+    "tree_sha256": "df41b44e3d8fe7eca0fbf21ff216fc921a89b98bb3a6f573dbfae561c4996779",
+    "snapshot": "self-update-trajectory-only-learning1/v100",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "trajectory-only",
+    "reflection_context_tokens": 65536,
+    "training_seed": 1,
+    "training_manifest_sha256": "3945ecb13af472f2be8767b1b97f913e2bbc1c42314e2f2d72668798a61c55fc",
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 56,
+        "accuracy": 0.14,
+        "manifest_sha256": "a44ea80ad33db902cefd08275b1a67ab16315aad04b9db1b4954460777685433",
+        "audit_sha256": "0f91437d3cd307cefa96068a2870cabb6421c8e17f9bb2f7938ee938a91c9133"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 56,
+        "accuracy": 0.14,
+        "manifest_sha256": "f6fdd354efc417004eb867b08338aecb702e6abb22205cfdf27ccbd7c3342afb",
+        "audit_sha256": "3b37958837fc81a0ba833be52fdd664d1d4238609e5f1c7c25f0522a44842efd"
+      }
+    ]
+  },
+  {
+    "experiment": "self-update-trajectory-only-learning2",
+    "training_cases": 50,
+    "created_after_case": 49,
+    "creation_step": "steps/0048",
+    "version": "v18",
+    "skills": 12,
+    "tree_sha256": "b110ea2679cad944fd8e718ac24d8011b18ff6592fb2322fc61ada16a7fab0b3",
+    "snapshot": "self-update-trajectory-only-learning2/v18",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "trajectory-only",
+    "reflection_context_tokens": 65536,
+    "training_seed": 2,
+    "training_manifest_sha256": "aefab521ee1ad3100635bcb10e2fa6152cd6a828efe8167575ee98f9d3490681",
+    "evaluation_status": "supplementary_pending"
+  },
+  {
+    "experiment": "self-update-trajectory-only-learning2",
+    "training_cases": 100,
+    "created_after_case": 95,
+    "creation_step": "steps/0094",
+    "version": "v37",
+    "skills": 12,
+    "tree_sha256": "5b9b831bf2aa631e4c4f35ca158b6f270de32a8544f095410ca1efcf026c2317",
+    "snapshot": "self-update-trajectory-only-learning2/v37",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "trajectory-only",
+    "reflection_context_tokens": 65536,
+    "training_seed": 2,
+    "training_manifest_sha256": "aefab521ee1ad3100635bcb10e2fa6152cd6a828efe8167575ee98f9d3490681",
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 314,
+        "accuracy": 0.785,
+        "manifest_sha256": "81c7359fb2bf25071de0693fb89e579a46787575f13e7c438e76ad666602257d",
+        "audit_sha256": "9f233038d49476bf047ee8a3108d0523112c9382ebcd38cfa664b0ead895e161"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 319,
+        "accuracy": 0.7975,
+        "manifest_sha256": "041c8da5ed8767d11df0b16821a2823d70022680a3b175cd185104d3c8835360",
+        "audit_sha256": "b47e9d134641fe4b56acfb5a50bd81347bfdd4735f18df75d6069045640c7f2c"
+      }
+    ]
+  },
+  {
+    "experiment": "self-update-trajectory-only-learning2",
+    "training_cases": 150,
+    "created_after_case": 149,
+    "creation_step": "steps/0148",
+    "version": "v56",
+    "skills": 12,
+    "tree_sha256": "1253ba0d6180e21762c48b612fa6b3e65bf6fc824b18c93d98bd99da8d10d57c",
+    "snapshot": "self-update-trajectory-only-learning2/v56",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "trajectory-only",
+    "reflection_context_tokens": 65536,
+    "training_seed": 2,
+    "training_manifest_sha256": "aefab521ee1ad3100635bcb10e2fa6152cd6a828efe8167575ee98f9d3490681",
+    "evaluation_status": "supplementary_pending"
+  },
+  {
+    "experiment": "self-update-trajectory-only-learning2",
+    "training_cases": 250,
+    "created_after_case": 245,
+    "creation_step": "steps/0244",
+    "version": "v99",
+    "skills": 12,
+    "tree_sha256": "0d5c8b76b78943b3850110c07173f515cef0809a07dbbaeaaa10b3b83f01d131",
+    "snapshot": "self-update-trajectory-only-learning2/v99",
+    "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "skill_update_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "feedback": "trajectory-only",
+    "reflection_context_tokens": 65536,
+    "training_seed": 2,
+    "training_manifest_sha256": "aefab521ee1ad3100635bcb10e2fa6152cd6a828efe8167575ee98f9d3490681",
+    "evaluations": [
+      {
+        "seed": 0,
+        "cases": 400,
+        "correct": 160,
+        "accuracy": 0.4,
+        "manifest_sha256": "e0ba5b9810ba93471c57325fd2baaa3f8e056518a7ff5b1c2ab460b8a60852c8",
+        "audit_sha256": "cd4efe0abd3d7dc36b1b4f83be9a091ac7552fa07495bc1aac52c4f3bf62344e"
+      },
+      {
+        "seed": 1,
+        "cases": 400,
+        "correct": 123,
+        "accuracy": 0.3075,
+        "manifest_sha256": "9c11250f9939e760ca54ab69150016fcaad665c615d0c1dfc4ad1281135bd866",
+        "audit_sha256": "37c7f335e3639be43f318c7f30081c867202d54f78d3a92d07c2a63b49d615b5"
+      }
+    ]
   }
 ]

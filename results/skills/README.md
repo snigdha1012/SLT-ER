@@ -8,6 +8,27 @@ rules; publication does not endorse their clinical content. These selected files
 were reviewed for patient identifiers before sharing. Raw patient records and
 agent traces are not included.
 
+## Trajectory-only self-update
+
+Neither correctness nor gold diagnosis is provided during reflection. Both models
+in the loop are Qwen3-30B-A3B-Instruct-2507-FP8. The 100/250 results below use the
+original 400 patients and 16K diagnosis context; 50/150 evaluations are pending.
+[Results and concrete skill examples](../trajectory-only.md).
+
+| Learning run | Training cases | Library | Created after case | Mean accuracy |
+| --- | ---: | --- | ---: | ---: |
+| 1 | 50 | [v25](self-update-trajectory-only-learning1/v25) | 50 | Pending |
+| 1 | 100 | [v51](self-update-trajectory-only-learning1/v51) | 99 | 10.250% |
+| 1 | 150 | [v61](self-update-trajectory-only-learning1/v61) | 138 | Pending |
+| 1 | 250 | [v100](self-update-trajectory-only-learning1/v100) | 247 | 14.000% |
+| 2 | 50 | [v18](self-update-trajectory-only-learning2/v18) | 49 | Pending |
+| 2 | 100 | [v37](self-update-trajectory-only-learning2/v37) | 95 | 79.125% |
+| 2 | 150 | [v56](self-update-trajectory-only-learning2/v56) | 149 | Pending |
+| 2 | 250 | [v99](self-update-trajectory-only-learning2/v99) | 245 | 35.375% |
+
+Each library contains 12 skills. The [checkpoint map](checkpoints.json) records
+creation steps separately from evaluation cutoffs and retains file/tree hashes.
+
 ## Qwen3.8 skill updates
 
 | Evaluated after training cases | Library | Created after case | Skills | Seed 0 | Seed 1 | Mean |

@@ -38,3 +38,25 @@ class FeedbackModeTests(unittest.TestCase):
                 reader.read_case(2)
             with self.assertRaises(ValueError):
                 FeedbackReader({'feedback_mode': 'unknown'}, root/'access.jsonl')
+
+    def test_trajectory_only_hides_score_and_gold_in_current_and_past_cases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); cases = []
+            for i in range(2):
+                case = root / str(i); case.mkdir(); cases.append(str(case))
+                private = {"position": i, "status": "completed", "final_response": "Own answer",
+                           "expected_label": "SECRET", "score": {"correct": i == 0},
+                           "future_evaluator_explanation": "SECRET"}
+                (case / "prediction.json").write_text(json.dumps(private))
+                (case / "trajectory.json").write_text("Observation. " * 1000)
+            reader = FeedbackReader({"cases": cases, "library": str(root),
+                "feedback_mode": "trajectory-only"}, root / "access.jsonl")
+            self.assertEqual(reader.list_history(), [{"position": 0}, {"position": 1}])
+            for i in range(2):
+                offset = 0; full = ""
+                while offset is not None:
+                    page = reader.read_case(i, offset)
+                    self.assertEqual(page["prediction"], {"position": i, "status": "completed", "final_response": "Own answer"})
+                    full += page["trajectory"]; offset = page["next_offset"]
+                self.assertEqual(full, "Observation. " * 1000)
+                self.assertIn("score", json.loads((Path(cases[i]) / "prediction.json").read_text()))

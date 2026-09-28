@@ -668,7 +668,7 @@ document's isolated effect.
 A successful read requires returned file content; descriptions are also visible
 before reading. Exposure does not establish faithful application. Unfinished
 means status other than `completed`; all attempts remain in score denominators.
-The ongoing Qwen3.8-editor experiment is separate from these MoE curves.
+The completed Qwen3.8-editor experiments are separate from these self-update curves.
 
 ```bash
 # From published checkpoint data and skill snapshots; no GPU needed.

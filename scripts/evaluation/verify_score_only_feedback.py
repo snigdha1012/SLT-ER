@@ -18,7 +18,8 @@ def verify_unstarted_reflection(folder, indexed_step):
     assert step['reflection_status'] == 'error' and step['update_status'] == 'rejected'
     assert step['version_before'] == step['version_after']
 
-def verify(root, limit=None, recorded_root=None):
+def verify(root, limit=None, recorded_root=None, feedback_mode="score-only-trajectory"):
+    assert feedback_mode in {"score-only-trajectory", "trajectory-only"}
     root=Path(root);manifest=json.loads((root/'manifest.json').read_text());steps=json.loads((root/'steps.json').read_text())
     recorded_root = Path(recorded_root).resolve() if recorded_root else root.resolve()
     if limit is not None:
@@ -26,7 +27,7 @@ def verify(root, limit=None, recorded_root=None):
         steps = steps[:limit]
     ancestor = manifest
     while True:
-        assert ancestor['feedback'] == 'score-only-trajectory'
+        assert ancestor['feedback'] == feedback_mode
         if 'parent' not in ancestor:
             break
         ancestor = ancestor['parent']['manifest']
@@ -37,7 +38,7 @@ def verify(root, limit=None, recorded_root=None):
     assert all('expected_label' in p for p in private)
     for i in range(len(steps)):
         folder=root/'steps'/f'{i:04d}'/'reflection';context=json.loads((folder/'context.json').read_text())
-        assert context['feedback_mode']=='score-only-trajectory'
+        assert context['feedback_mode']==feedback_mode
         case_root, ancestor = recorded_root, manifest
         while 'parent' in ancestor and i < ancestor['parent']['training_cases']:
             case_root = Path(ancestor['parent']['path'])
@@ -56,7 +57,7 @@ def verify(root, limit=None, recorded_root=None):
                 for b in d['content']:
                     if b.get('type')=='text' and b.get('text','').startswith('Reflect on completed training case at position'):
                         text=b['text'];value=json.loads(text[text.index('{'):])
-                        assert value==visible_prediction(private[i],'score-only-trajectory')
+                        assert value==visible_prediction(private[i],feedback_mode)
                         counts['initial_messages']+=1;initial+=1
             elif e['type']=='tool/call':
                 args=d['arguments'];calls[d['callId']]=(d['name'],json.loads(args) if isinstance(args,str) else args)
@@ -76,10 +77,13 @@ def verify(root, limit=None, recorded_root=None):
                         payload=json.loads(text)
                     if name.endswith('read_case'):
                         j=args['position'];assert 0<=j<=i
-                        assert payload['prediction']==visible_prediction(private[j],'score-only-trajectory')
+                        assert payload['prediction']==visible_prediction(private[j],feedback_mode)
                         counts['read_case_results']+=1
                     else:
-                        assert payload==[{'position':j,'score':{'correct':private[j]['score']['correct']}} for j in range(i+1)]
+                        expected = [{'position': j} for j in range(i+1)]
+                        if feedback_mode == 'score-only-trajectory':
+                            expected = [{'position':j,'score':{'correct':private[j]['score']['correct']}} for j in range(i+1)]
+                        assert payload == expected
                         counts['history_results']+=1
         assert initial==1
     return counts
@@ -90,5 +94,7 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int, help="Check this completed training prefix")
     parser.add_argument("--recorded-root", type=Path,
                         help="Original run path for relocated, unchanged artifacts")
+    parser.add_argument("--feedback-mode", choices=["score-only-trajectory", "trajectory-only"],
+                        default="score-only-trajectory")
     args = parser.parse_args()
-    print(json.dumps(verify(args.run, args.limit, args.recorded_root), indent=2))
+    print(json.dumps(verify(args.run, args.limit, args.recorded_root, args.feedback_mode), indent=2))

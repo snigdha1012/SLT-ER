@@ -34,7 +34,9 @@ def reflect(root: Path, endpoint: str, settings: HarnessSettings, prompt: str,
     prediction = json.loads((cases[-1] / "prediction.json").read_text())
     prediction = visible_prediction(prediction, feedback_mode)
     introduction = ("The correctness feedback follows; no gold diagnosis is provided:\n"
-                    if feedback_mode == "score-only-trajectory" else "The score and gold diagnosis follow:\n")
+                    if feedback_mode == "score-only-trajectory" else
+                    "Your submitted answer and execution status follow; no correctness score or gold diagnosis is provided:\n"
+                    if feedback_mode == "trajectory-only" else "The score and gold diagnosis follow:\n")
     message = (f"Reflect on completed training case at position {len(cases) - 1}. "
                "First read its full trajectory and the current library using the feedback tools. "
                "Library limits: 12 skills, 32000 UTF-8 bytes total. "

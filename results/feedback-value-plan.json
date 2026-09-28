@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "training": {
+    "feedback_mode": "trajectory-only",
+    "engine_seeds": [
+      1,
+      2
+    ],
+    "stop_after": 250,
+    "save_checkpoints": [
+      50,
+      100,
+      150,
+      250
+    ],
+    "priority_evaluation_checkpoints": [
+      100,
+      250
+    ],
+    "split": "splits/train1000-holdout400-seed42.json",
+    "diagnosis_config": "configs/learning.toml",
+    "reflection_config": "configs/feedback-trajectory-only-64k.toml"
+  },
+  "evaluation": {
+    "engine_seeds": [
+      0,
+      1
+    ],
+    "workers_per_endpoint": 4,
+    "context": 32768,
+    "config": "configs/diagnosis-32k-probe.toml",
+    "split": "splits/confirmation400-matchedmix-seed20260924.json",
+    "split_sha256": "48ad15c9971ef607bd2d80a8716fa280141b3911d11043dc370bf1e05b87a24c",
+    "cells": [
+      {
+        "name": "empty",
+        "snapshot": null,
+        "tree_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "name": "self_gt_01",
+        "snapshot": "results/skills/self-update-gold/v67",
+        "tree_sha256": "d3a6afead016892560b807cd0cf060fecef4a47e72a34f16c99b646ba79a6f8c"
+      },
+      {
+        "name": "self_gt_02",
+        "snapshot": "results/skills/self-update-gold-r02/v47",
+        "tree_sha256": "b98f675ded473edfd113e865c7a67852099ce6e5c05b89c180eb59618ad23113"
+      },
+      {
+        "name": "self_correct_only_01",
+        "snapshot": "results/skills/self-update-correctness-only/v85",
+        "tree_sha256": "d01e0a46b461db0238c0df93eb50ca18227e25bfb11e6c01f3665bf17a2762e0"
+      },
+      {
+        "name": "self_correct_only_02",
+        "snapshot": "results/skills/self-update-correctness-only-r02/v91",
+        "tree_sha256": "e9b48041e1184b82f6ee1db282e5a361d62bcc94325c8860fc42094887299489"
+      },
+      {
+        "name": "qwen_gt_01",
+        "snapshot": "results/skills/qwen38-editor/v58",
+        "tree_sha256": "0535df84fb382e3c81574545a4dbd6461f1d90b86ebf8a350a9571bee31c0d02"
+      },
+      {
+        "name": "qwen_gt_02",
+        "snapshot": "results/skills/qwen38-editor-gold-run2/v57",
+        "tree_sha256": "b9253150f04197242a77de4aba8fe3dcfa6760379c499321ff59e069f0a6f353"
+      },
+      {
+        "name": "qwen_correct_only_01",
+        "snapshot": "results/skills/qwen38-editor-correctness-only/v26",
+        "tree_sha256": "d6759de71fc84e5bc49d89d46264cc8d7f020a2a003f852e8051eb514ead1b71"
+      },
+      {
+        "name": "qwen_correct_only_02",
+        "snapshot": "results/skills/qwen38-editor-correctness-only-run2/v55",
+        "tree_sha256": "f6fc964e84acfa22e2f74eabb49e6dcb4d7c4234da84e07aee315f6d58002a16"
+      }
+    ],
+    "additional_cells": "Both trajectory-only final 250-case libraries, if complete; no outcome-based selection."
+  }
+}

@@ -20,6 +20,9 @@ class ReflectionIntegrationTests(unittest.TestCase):
     def test_score_only_hides_gold_from_initial_message_and_both_feedback_tools(self):
         self.run_reflection("score-only-trajectory")
 
+    def test_trajectory_only_hides_score_and_gold_from_real_model_requests(self):
+        self.run_reflection("trajectory-only")
+
     def run_reflection(self, feedback_mode):
         requests = []
         proposal = {"rationale": "Synthetic reusable lesson", "changes": [
@@ -78,10 +81,15 @@ class ReflectionIntegrationTests(unittest.TestCase):
                 self.assertEqual(json.loads((attempts / "attempt-0002/validation.json").read_text())["status"], "passed")
                 self.assertEqual(json.loads((root / "reflection/selected.json").read_text())["validation_id"], "attempt-0002")
                 self.assertIn("Reflection must explain its decision", json.dumps(requests))
-                if feedback_mode == "score-only-trajectory":
+                if feedback_mode != "score-gold-trajectory":
                     self.assertNotIn("SECRET_GOLD_SENTINEL", json.dumps(requests))
                     self.assertNotIn("expected_label", json.dumps(requests))
                     self.assertIn("My own diagnosis", json.dumps(requests))
+                    if feedback_mode == "trajectory-only":
+                        # Check field names in every actual HTTP request, including escaped tool JSON.
+                        wire = json.dumps(requests).replace(chr(92), "")
+                        self.assertNotIn('"correct"', wire)
+                        self.assertNotIn('"score"', wire)
                 else:
                     self.assertIn("SECRET_GOLD_SENTINEL", json.dumps(requests))
                 self.assertEqual(json.loads((case / "prediction.json").read_text()), original)

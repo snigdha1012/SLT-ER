@@ -1,0 +1,86 @@
+# Does external feedback improve skill learning?
+
+Protocol fixed before the new learning runs and evaluations. Results are pending.
+[Machine-readable plan](feedback-value-plan.json) · [Existing results](../README.md#feedback-comparison)
+
+The current experiment compares correctness feedback with correctness plus the
+gold diagnosis. Neither is an unsupervised control. An empty library also removes
+experience accumulation, so it cannot isolate the contribution of feedback.
+
+## Trajectory-only self-update
+
+Start two empty skill libraries, using training engine seeds 1 and 2 and the same
+ordered first 250 patients as the existing self-update experiments. Both diagnosis
+and reflection use Qwen3-30B-A3B-Instruct-2507-FP8 at the recorded revision.
+Reflection sees its own submitted answer, execution status, clinical observations,
+and complete action trajectory. It receives **neither evaluator correctness nor
+the gold diagnosis**, including when reviewing earlier training cases. Its own
+answer is not independently confirmed. The private evaluator still records scores
+for analysis; it cannot be accessed through the reflection tools.
+
+Keep diagnosis context at 16K, reflection at 64K from case one, 4,096 tokens per
+call, 20 steps and 900 seconds per session, thinking off, and the 12-skill /
+32,000-byte capacity. Keep diagnosis prompts, clinical tools, skill validation,
+patient order and sequential publication unchanged. The new reflection prompt
+changes only passages that assume evaluator feedback is available.
+
+Preserve every step and library version. Save checkpoints at 50, 100, 150 and
+250 cases; prioritize original-400 holdout evaluation at **100 and 250**, with
+inference seeds 0 and 1 and the original 16K diagnosis settings. This is eight
+runs of 400 cases. Evaluate 50/150 only after the primary queue and report such
+additional evaluations separately. Compare each trajectory with existing GT and
+correctness-only trajectories using the corresponding training seed. Existing
+comparators are historical runs, not simultaneously rerun controls.
+
+Audit the actual initial reflection messages and every history/case tool response
+against an explicit allowlist. Test isolation through real Harness/MCP sessions
+before learning. Audit published libraries, patient separation, immutable source,
+and private scoring as in previous experiments. A visible clinical observation
+or the agent's own diagnosis can contain disease names; withholding evaluator
+labels does not mean removing clinical evidence from the trajectory.
+
+## Uniform 32K evaluation of final libraries
+
+Evaluate **all eight existing final 250-case libraries plus empty skills** with
+32K diagnosis context, seeds 0 and 1, on the fixed separate 400-patient cohort.
+The plan records exact library tree hashes before any predictions. Use the same
+model, output/step/time limits, tools and scoring. Each run starts a fresh server
+at its recorded seed, single-GPU TP=1, up to four independent cases in flight.
+No skill is changed, selected or removed for this comparison.
+
+If the two trajectory-only runs reach 250, evaluate both final libraries on this
+same cohort at 32K with both seeds, adding four evaluations. This eligibility rule
+depends on completion, never on measured accuracy. The total 32K queue is therefore
+18 required existing-library evaluations plus four completion-dependent runs.
+
+This cohort is patient-disjoint from training and the original holdouts, but has
+already been used for 16K evaluation and an appendix intervention. It is **not a
+never-used test set**. The question is whether method rankings persist under a
+uniform larger diagnosis budget. Historical 16K scores are descriptive references;
+without fresh paired 16K controls, their differences are not clean causal context
+effects. This test also does not remove the 16K diagnosis budget during learning.
+
+## Analysis and execution
+
+Report each seed, the two-seed mean, unfinished cases and reasons, disease-level
+correct counts, tool/skill usage, tokens and wall time. Failed sessions remain in
+the 400-case denominator. Primary comparisons are GT versus correctness-only
+within updater and training seed; stronger versus self updater within feedback
+and training seed; each library versus empty; and trajectory-only versus the
+matched self-update conditions. Report 95% paired patient-bootstrap intervals,
+stratified by disease with both inference seeds kept together (5,000 resamples,
+bootstrap seed 20260924). These intervals condition on the learned libraries;
+400 patients times two seeds are not 800 independent patients. Two learning
+trajectories do not establish a universally best feedback method.
+
+Use two GPUs for the two independent sequential learning runs and the third for
+the existing-library 32K queue. After learning, use the freed GPUs for checkpoint
+holdouts and the additional final-library evaluations. Do not shrink budgets to
+fit a deadline. Stop learning at a committed case boundary if allocation headroom
+runs low; preserve incomplete queues and resume without restarting training.
+
+Keep expanded per-case solve/reflection/evaluation traces and all skill versions
+browsable. Write growing experiment records and backups to scratch, with node-local
+runtime working files. Archive copies supplement expanded records; they never
+replace them. Capacity pilots are separate from formal experiments, and servers
+restart after pilot traffic before recorded inference seeds are used.

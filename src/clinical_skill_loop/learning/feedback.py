@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 PAGE_SIZE = 6000
-FEEDBACK_MODES = ("score-gold-trajectory", "score-only-trajectory")
+FEEDBACK_MODES = ("score-gold-trajectory", "score-only-trajectory", "trajectory-only")
 
 
 def visible_prediction(prediction: dict, mode: str) -> dict:
@@ -17,7 +17,8 @@ def visible_prediction(prediction: dict, mode: str) -> dict:
     # An allowlist also excludes future evaluator fields that might reveal gold.
     visible = {key: prediction[key] for key in ("position", "status", "final_response")
                if key in prediction}
-    visible["score"] = {"correct": prediction["score"]["correct"]}
+    if mode == "score-only-trajectory":
+        visible["score"] = {"correct": prediction["score"]["correct"]}
     return visible
 
 
@@ -65,6 +66,8 @@ class FeedbackReader:
                 for p in sorted(Path(self.context["library"]).glob("*/SKILL.md"))}
 
     def list_history(self) -> list[dict]:
+        if self.mode == "trajectory-only":
+            return [{"position": i} for i in range(len(self.context["cases"]))]
         if self.mode == "score-only-trajectory":
             return [{"position": i, "score": {"correct": record["score"]["correct"]}}
                     for i, directory in enumerate(self.context["cases"])
@@ -102,7 +105,11 @@ def main() -> None:
     @mcp.tool(description=("Read a completed training case's submitted answer, correctness, and full trajectory. "
                           "No gold diagnosis is provided. Continue at next_offset until null. "
                           "Positions are zero-based; no future or holdout cases are accessible."
-                          if reader.mode == "score-only-trajectory" else None))
+                          if reader.mode == "score-only-trajectory" else
+                          "Read a completed training case's submitted answer, execution status, and full trajectory. "
+                          "No correctness score or gold diagnosis is provided. Continue at next_offset until null. "
+                          "Positions are zero-based; no future or holdout cases are accessible."
+                          if reader.mode == "trajectory-only" else None))
     def read_case(position: int, offset: int = 0) -> dict:
         """Read a completed training case's score, gold diagnosis, and full trajectory.
         Continue at next_offset until null to read all actions and observations.

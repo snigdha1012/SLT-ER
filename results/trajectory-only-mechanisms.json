@@ -115,5 +115,50 @@
     },
     "training_audit_sha256": "cf0cb4a86b993a7491b5800a8a64bc5d29442759656a1f445d9a96702b88b2a4",
     "interpretation": "The updater treats violating its existing laboratory prerequisites as a reason for a stronger halt rule. The private correct score was not available to reflection. This identifies a concrete update decision, not its isolated effect on holdout accuracy."
+  },
+  "halt_rule_propagation": {
+    "scope": "Audited training edits; descriptive evidence, not an isolated intervention.",
+    "edits": [
+      {
+        "skill": "confirm-imaging-labs-before-diagnosis",
+        "phrase_first_after_case": 107,
+        "version_before": 51,
+        "version_after": 52,
+        "skill_sha256": "3365baef7478710646d9fe9035690ccafe4a24adaa263bb8214ae351a4409fd5",
+        "proposal_sha256": "c36b5fd89553557dc74b73294dd28357997cd7710c2a0800d6cfaf013a133ff7",
+        "rationale": "The submitted answer correctly delays diagnosis due to missing key labs (amylase and CRP). However, the agent failed to invoke the `enforce-halt-with-missing-labs` skill directly after the second failed attempt; instead, it attempted to call a non-existent tool, then reloaded the skill. The skill exists and is actionable. The agent should use `enforce-halt-with-missing-labs` immediately upon confirming two failed attempts to obtain critical labs, without redundant tool calls. The current skill `confirm-imaging-labs-before-diagnosis` lacks explicit instruction to check for failed lab attempts or to trigger a halt, which is critical. A reusable improvement: strengthen `confirm-imaging-labs-before-diagnosis` to include a direct halt when key labs are missing after two failed attempts. This prevents redundant tool calls and ensures diagnostic restraint."
+      },
+      {
+        "skill": "pre-diagnosis-completeness-check",
+        "phrase_first_after_case": 112,
+        "version_before": 54,
+        "version_after": 55,
+        "skill_sha256": "e8c081e377a6790072f181a277ffbb7f977ea2e7d0f497f4e6e5b63601405ccd",
+        "proposal_sha256": "10031b99f2ef40339dc967a1dd793ea25f9c4d4e9ba1c557aabc516c4e71a907",
+        "rationale": "The submitted answer correctly acknowledges the absence of key labs (amylase, CRP) and halts diagnosis, but the sequence of actions reveals inefficiency. The `pre-diagnosis-completeness-check` skill was invoked first, correctly flagging missing labs. However, the agent then attempted to order labs and imaging multiple times without recognizing that two failed attempts trigger a mandatory halt. The `confirm-imaging-labs-before-diagnosis` skill was the correct next step but was not prioritized after the first failure. The `enforce-halt-with-missing-labs` skill was correctly invoked last, delivering the verbatim halt message. However, the skill `pre-diagnosis-completeness-check` should be enhanced to explicitly instruct: 'After two failed attempts to order a key test, immediately invoke `confirm-imaging-labs-before-diagnosis` to enforce diagnostic restraint.' This avoids redundant attempts and streamlines the halt process. The current skill set lacks a clear path from failure to immediate halt. A single, focused skill ensuring immediate halt after two failures would prevent wasted effort."
+      }
+    ],
+    "verification": {
+      "verified_unix": 1790625006.308808,
+      "training_audit_sha256": "cf0cb4a86b993a7491b5800a8a64bc5d29442759656a1f445d9a96702b88b2a4",
+      "records": [
+        {
+          "case": 107,
+          "artifacts": {
+            "steps/0106/proposal.json": "c36b5fd89553557dc74b73294dd28357997cd7710c2a0800d6cfaf013a133ff7",
+            "steps/0106/step.json": "147e68a324bea6adc3c72be8688253fb3204fde62f191e36be672bd3703a10c4"
+          },
+          "skill_sha256": "3365baef7478710646d9fe9035690ccafe4a24adaa263bb8214ae351a4409fd5"
+        },
+        {
+          "case": 112,
+          "artifacts": {
+            "steps/0111/proposal.json": "10031b99f2ef40339dc967a1dd793ea25f9c4d4e9ba1c557aabc516c4e71a907",
+            "steps/0111/step.json": "1b87271db068ad854fe414fac66e7eac2fed577cd32bba25cb89f05cc034bb1d"
+          },
+          "skill_sha256": "e8c081e377a6790072f181a277ffbb7f977ea2e7d0f497f4e6e5b63601405ccd"
+        }
+      ]
+    }
   }
 }

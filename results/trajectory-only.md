@@ -91,6 +91,19 @@ with valid formatting but no single matched target diagnosis; the 360 literal
 waiting answers are a verified subset. Other unmatched answers are not automatically
 classified as refusals. The collapse cannot be explained by unfinished sessions alone.
 
+The same wording then spreads to two other skills: at **case 107, v51→v52**,
+`confirm-imaging-labs-before-diagnosis`, and at **case 112, v54→v55**,
+`pre-diagnosis-completeness-check`. The latter update explains:
+
+> This avoids redundant attempts and streamlines the halt process.
+
+The [150-case library](skills/self-update-trajectory-only-learning1/v61/skills)
+therefore contains four documents prescribing the same waiting response.
+These edits make the stopping procedure more consistent; their stated aim is
+workflow efficiency, not correcting a diagnosis. The [audited update reasons and
+version provenance](trajectory-only-mechanisms.json) show how the rule propagates;
+they do not isolate the accuracy effect of either edit.
+
 ## Learning run 2: a mistaken tool call becomes a reason to stop
 
 At training case **235**, step `0234`, **v94→v95**, the updater revises

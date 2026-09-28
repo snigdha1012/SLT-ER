@@ -7,10 +7,25 @@ from pathlib import Path
 import unittest
 from clinical_skill_loop.agent.settings import render_prompt
 from clinical_skill_loop.experiments.config import load_config
-from scripts.evaluation.collect_feedback_value import published_reference, validate_condition
+from scripts.evaluation.collect_feedback_value import published_reference, validate_condition, response_outcomes
 
 
 class FeedbackValueReportTests(unittest.TestCase):
+    def test_response_outcomes_partition_without_relabeling_unmatched_answers(self):
+        base = {'status': 'completed', 'correct': False, 'valid_format': True,
+                'prediction': None, 'label': 'pancreatitis'}
+        rows = [dict(base, correct=True, prediction='pancreatitis'),
+                dict(base, status='error'), dict(base, valid_format=False),
+                dict(base), dict(base, prediction='cholecystitis')]
+        counts = response_outcomes(rows)
+        self.assertEqual(set(counts.values()), {1})
+        self.assertEqual(sum(counts.values()), len(rows))
+        self.assertEqual(counts['completed_valid_unmatched'], 1)
+        for row in [dict(base, correct=True), dict(base, prediction='pancreatitis'),
+                    dict(base, valid_format=False, prediction='cholecystitis')]:
+            with self.assertRaises(ValueError):
+                response_outcomes([row])
+
     def fixture(self):
         config = load_config(Path(__file__).resolve().parents[1] / 'configs/diagnosis-32k-probe.toml')
         flags = {'--max-model-len': '32768', '--max-num-seqs': '4', '--tensor-parallel-size': '1',

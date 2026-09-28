@@ -98,7 +98,25 @@ def render(data, section, source_name):
                      f'{pair[0]["failed"]} / {pair[1]["failed"]} |')
     lines += ['', 'Each mean covers two inference seeds on the same 400 patients, not 800 independent '
               'patients. Unfinished sessions count as incorrect. A completed wrong answer also counts '
-              'as incorrect; zero unfinished sessions does not imply zero diagnostic errors.', '',
+              'as incorrect; zero unfinished sessions does not imply zero diagnostic errors.', '']
+    if all('response_outcomes' in summary for pair in summaries.values() for summary in pair):
+        lines += ['<details>', '<summary>Why sessions receive an incorrect score</summary>', '',
+                  'Counts sum both inference seeds (800 sessions per condition). These are disjoint '
+                  'score categories. A valid-format unmatched answer can name another disease, give '
+                  'a differential or negation, or withhold a diagnosis; this column does **not** '
+                  'classify all such answers as abstentions.', '',
+                  '| Condition | Wrong target disease | Valid format, unmatched diagnosis | Invalid format | Unfinished |',
+                  '| --- | ---: | ---: | ---: | ---: |']
+        keys = ['completed_wrong_label', 'completed_valid_unmatched', 'completed_invalid_format', 'unfinished']
+        for name, pair in summaries.items():
+            for summary in pair:
+                outcomes = summary['response_outcomes']
+                if sum(outcomes.values()) != 400 or outcomes['correct'] != summary['correct'] or outcomes['unfinished'] != summary['failed']:
+                    raise ValueError(f'Inconsistent response partition: {name}')
+            values = [str(sum(s['response_outcomes'][key] for s in pair)) for key in keys]
+            lines.append('| ' + label(name) + ' | ' + ' | '.join(values) + ' |')
+        lines += ['', '</details>', '']
+    lines += [
               '## Where the answers change', '',
               'Correct answers by disease, shown as seed 0 / seed 1. Denominators are patients per seed.', '',
               '| Condition | Appendicitis | Cholecystitis | Diverticulitis | Pancreatitis |',

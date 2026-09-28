@@ -81,7 +81,7 @@ class SkillMechanismMetricsTests(unittest.TestCase):
         prediction = {
             "position": 0,
             "expected_label": "appendicitis",
-            "score": {"correct": False, "predicted_label": None},
+            "score": {"correct": False, "predicted_label": None, "valid_format": False},
             "status": "incomplete",
             "finish_reason": "max-tokens",
             "steps": 5,

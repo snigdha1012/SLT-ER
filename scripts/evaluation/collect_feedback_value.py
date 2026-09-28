@@ -4,6 +4,7 @@ Run with python -m scripts.evaluation.collect_feedback_value. Output contains
 aggregate results and provenance, never patient identifiers or clinical text.
 """
 import argparse
+from collections import Counter
 from dataclasses import dataclass
 import hashlib
 import json
@@ -42,6 +43,29 @@ def published_reference(published, run, repetition, cutoff, seed, feedback):
     require(matches[0]['correct'] == run['summary']['correct'] and matches[0]['audit_sha256'] == run['audit_sha256'],
             'Published comparator score or audit differs')
     return matches[0]
+
+
+def response_outcomes(rows):
+    """Partition recorded scores without treating unmatched answers as abstentions."""
+    counts = Counter({key: 0 for key in ['correct', 'unfinished',
+        'completed_invalid_format', 'completed_valid_unmatched', 'completed_wrong_label']})
+    for row in rows:
+        if row['status'] != 'completed':
+            require(not row['correct'], 'Unfinished answers cannot be correct')
+            key = 'unfinished'
+        elif row['correct']:
+            require(row['valid_format'] and row['prediction'] == row['label'], 'Inconsistent correct answer')
+            key = 'correct'
+        elif not row['valid_format']:
+            require(row['prediction'] is None, 'Invalid-format answer has a matched diagnosis')
+            key = 'completed_invalid_format'
+        elif row['prediction'] is None:
+            key = 'completed_valid_unmatched'
+        else:
+            require(row['prediction'] != row['label'], 'Matched correct label was marked wrong')
+            key = 'completed_wrong_label'
+        counts[key] += 1
+    return dict(counts)
 
 
 @dataclass
@@ -114,6 +138,7 @@ class Collector:
                                                        manifest['source_commit']], cwd=self.repo))
             require(commit_time <= run['timing']['started_at_unix'] + 1, 'Source commit postdates the run')
             rows[seed] = run['rows']
+            run['summary']['response_outcomes'] = response_outcomes(run['rows'])
             records.append({'seed': seed, 'summary': run['summary'], 'timing': run['timing'],
                 'manifest_sha256': run['manifest_sha256'], 'audit_sha256': run['audit_sha256'],
                 'archive_index_sha256': run['archive_index_sha256'], 'source_commit': manifest['source_commit'],
@@ -173,6 +198,7 @@ class Collector:
                         require(manifest['serving']['engine_seed'] == seed, 'Wrong historical inference seed')
                         published_reference(published, old, repetition, cutoff, seed, label)
                         history[seed] = old['rows']
+                        old['summary']['response_outcomes'] = response_outcomes(old['rows'])
                         records.append({'seed': seed, 'summary': old['summary'],
                             'manifest_sha256': old['manifest_sha256'], 'audit_sha256': old['audit_sha256']})
                     conditions[f'{directory}_after{cutoff:04d}'] = {'runs': records, 'historical': True,

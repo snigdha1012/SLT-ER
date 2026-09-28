@@ -35,7 +35,7 @@ class ContextFactorialMetricsTests(unittest.TestCase):
             paired_contrast([], [])
 
     def fixture(self, folder):
-        prediction = {'position': 0, 'expected_label': 'pancreatitis', 'score': {'correct': False, 'predicted_label': None},
+        prediction = {'position': 0, 'expected_label': 'pancreatitis', 'score': {'correct': False, 'predicted_label': None, 'valid_format': False},
                       'status': 'failed', 'finish_reason': 'max_tokens', 'steps': 2, 'elapsed_seconds': 9,
                       'usage': {'inputTokens': 26000, 'outputTokens': 1}, 'tool_calls': {'skill': 2}}
         events = [{'type': 'assistant/message', 'data': {'usage': {'inputTokens': 13000, 'outputTokens': 1}}}]

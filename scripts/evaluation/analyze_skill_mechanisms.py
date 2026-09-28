@@ -58,6 +58,8 @@ def case_metrics(p):
         "label": r["expected_label"],
         "correct": r["score"]["correct"],
         "prediction": r["score"]["predicted_label"],
+        "valid_format": r["score"]["valid_format"],
+        "strict_format": r["score"].get("strict_format", False),
         "status": r["status"],
         "finish_reason": r["finish_reason"],
         "error_type": r.get("error_type"),

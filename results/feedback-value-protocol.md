@@ -78,7 +78,12 @@ effects. This test also does not remove the 16K diagnosis budget during learning
 
 Report each seed, the two-seed mean, unfinished cases and reasons, disease-level
 correct counts, tool/skill usage, tokens and wall time. Failed sessions remain in
-the 400-case denominator. Primary comparisons are GT versus correctness-only
+the 400-case denominator. The report also partitions completed incorrect answers
+by the existing scorer: invalid format, valid format with no single matched target
+diagnosis, or a matched but incorrect target disease. Unmatched answers can include
+other diseases, differentials, negation or abstention; this category alone does not
+identify refusal to diagnose. This reporting detail does not change any score.
+Primary comparisons are GT versus correctness-only
 within updater and training seed; stronger versus self updater within feedback
 and training seed; each library versus empty; and trajectory-only versus the
 matched self-update conditions. Report 95% paired patient-bootstrap intervals,

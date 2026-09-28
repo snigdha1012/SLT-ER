@@ -1,6 +1,8 @@
 # Does deleting the learned tool-stop document recover diagnosis?
 
-**Planned; no predictions yet.** This post-hoc intervention follows the
+**In progress; results pending.** The fresh intact control has started. The
+deleted-library worker waits for its assigned GPU to finish the preceding
+supplementary queue. This post-hoc intervention follows the
 [trajectory-only results](trajectory-only.md#learning-run-2-a-mistaken-tool-call-becomes-a-reason-to-stop).
 At 250 cases, Learning run 2 scores 35.375%; 413 of 800 responses repeat a
 tool-unavailable stop template. Every matching response follows a successful read

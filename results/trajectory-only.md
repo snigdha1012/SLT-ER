@@ -113,7 +113,7 @@ behavior. It differs from the missing-laboratory rule in Learning run 1. Reading
 document and repeating its prescribed answer provides strong descriptive evidence,
 but no deletion intervention has yet measured how much accuracy would return if
 that document were removed. A [fixed fresh-control deletion test](trajectory-stop-rule-protocol.md)
-is now planned; results remain pending.
+is now running; results remain pending.
 
 ## What remains unresolved
 

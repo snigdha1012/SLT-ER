@@ -54,7 +54,10 @@ mode: without evaluator correctness or GT, the updater can judge answers by
 compliance with its own earlier skills. At case 50 in Learning run 1, a privately
 scored correct diagnosis motivates a stricter rule against diagnosing when
 requested tests are unavailable. Later edits spread the stopping instruction to
-more documents.
+more documents. In Learning run 2, a [fresh-control deletion of a tool-stop document](trajectory-stop-rule-results.md)
+improves **40.500%→76.000%**, eliminating its prescribed stop answers. This is a
+separate intervention on the final no-feedback library, not an edit to the GT or
+correctness-only curves below.
 
 ## Stronger-updater example: a clearer tool-use guide
 

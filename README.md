@@ -258,7 +258,11 @@ is near baseline at 100 cases before declining. Concrete skills prescribe waitin
 for unavailable laboratory tests or stopping after an unknown-tool error. Their
 specified responses recur in **360/800 sessions** at Learning run 1's 100-case
 checkpoint and **413/800** at Learning run 2's 250-case checkpoint, with verified
-skill loads. These are descriptive mechanisms, not deletion-intervention results.
+skill loads. A subsequent [fresh-control deletion experiment](results/trajectory-stop-rule-results.md)
+improves the second run's final library **40.500%→76.000%** by removing just the
+tool-stop document (paired gain: **35.500 points**, 95% interval **31.250–39.500**).
+The prescribed stop answers fall **378/800→0/800**, while unfinished sessions rise
+**6→20**. This supports a harmful document, with other limitations still remaining.
 See the [three-feedback comparison, original skills and update reasons](results/trajectory-only.md).
 
 ### Stronger model for skill updates

@@ -134,12 +134,20 @@ template**. All **413/800** sessions successfully load this document and record
 an unknown-tool error. All 413 finish without the required diagnosis format;
 there are only **two unfinished sessions** across the seed pair.
 
-This is a second concrete route from self-generated instructions to stopping
-behavior. It differs from the missing-laboratory rule in Learning run 1. Reading a
-document and repeating its prescribed answer provides strong descriptive evidence,
-but no deletion intervention has yet measured how much accuracy would return if
-that document were removed. A [fixed fresh-control deletion test](trajectory-stop-rule-protocol.md)
-is now running; results remain pending.
+A [fresh-control deletion test](trajectory-stop-rule-results.md) now measures this
+document's contribution. Removing only this document improves **40.500%→76.000%**
+across two inference seeds, a **+35.500-point** change (paired 95% interval
+**31.250–39.500**). The stop-template count falls **378/800→0/800**. All four
+diseases improve, with appendicitis contributing 175 of 284 additional correct
+answers. This is intervention evidence of a harmful document in this library,
+beyond the historical skill-read association.
+
+It does not repair the entire library. Unfinished sessions rise **6→20**, all 20
+ending at the step limit after deletion; accuracy remains below the historical
+empty-skill mean. The fresh intact score is 40.500%, not the historical 35.375%,
+and is the appropriate control. Deleting the whole document changes both its
+instructions and context cost; the experiment does not isolate one sentence or
+test a different training-capacity policy.
 
 ## What remains unresolved
 

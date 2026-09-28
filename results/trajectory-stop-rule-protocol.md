@@ -1,7 +1,8 @@
 # Does deleting the learned tool-stop document recover diagnosis?
 
-**In progress; results pending.** Both the fresh intact control and the
-deleted-library condition have started on their assigned GPUs. This post-hoc intervention follows the
+**Complete.** All four evaluations passed artifact audits and expanded-copy
+checks. Deletion improves **40.500%→76.000%** against fresh two-seed controls
+([results and paired interval](trajectory-stop-rule-results.md)). This post-hoc intervention follows the
 [trajectory-only results](trajectory-only.md#learning-run-2-a-mistaken-tool-call-becomes-a-reason-to-stop).
 At 250 cases, Learning run 2 scores 35.375%; 413 of 800 responses repeat a
 tool-unavailable stop template. Every matching response follows a successful read

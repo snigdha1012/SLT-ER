@@ -50,7 +50,10 @@ def main():
     if not (snapshot/'config.json').exists():
         raise ValueError('Pinned model snapshot is missing')
     args.output.mkdir(parents=True, exist_ok=False)
-    command = [str(root/'.venv-serving/bin/python'), str(root/'.venv-serving/bin/vllm'), 'serve', str(snapshot),
+    # Resolve a node-local environment before Python builds sys.path. Traversing
+    # a shared-filesystem symlink for every import can dominate cold startup.
+    serving_environment = (root / '.venv-serving').resolve(strict=True)
+    command = [str(serving_environment/'bin/python'), str(serving_environment/'bin/vllm'), 'serve', str(snapshot),
                '--served-model-name', model, '--revision', revision, '--host', '127.0.0.1', '--port', str(args.port),
                '--tensor-parallel-size', str(len(args.gpu_ids.split(','))), '--max-model-len', str(context),
                '--max-num-seqs', str(args.max_num_seqs), '--max-num-batched-tokens', '1024',
@@ -69,7 +72,7 @@ def main():
                VLLM_WORKER_MULTIPROC_METHOD='spawn', TOKENIZERS_PARALLELISM='false')
     cache_root = args.cache.parent / 'kernel-cache'
     env.update(VLLM_CACHE_ROOT=str(cache_root/'vllm'), TRITON_CACHE_DIR=str(cache_root/'triton'))
-    env['PATH'] = str(root/'.venv-serving/bin') + ':' + env['PATH']
+    env['PATH'] = str(serving_environment/'bin') + ':' + env['PATH']
     with (args.output/'server.log').open('w') as log:
         process = subprocess.Popen(command, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     record = {'pid': process.pid, 'argv': command, 'gpu_ids': args.gpu_ids,

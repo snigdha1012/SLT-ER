@@ -153,7 +153,7 @@ test a different training-capacity policy.
 
 All four original-cohort checkpoints are complete. The uniform 32K
 separate-cohort evaluations are still in progress and will be reported separately. A [stronger-updater trajectory-only follow-up](stronger-trajectory-only-protocol.md)
-is planned, not yet run. These two self-update trajectories cannot establish that
+is in progress, with holdout results pending. These two self-update trajectories cannot establish that
 all models need feedback, or that correctness feedback always prevents harmful skills.
 
 No learned rule was repaired using holdout errors. The examples above are post-hoc

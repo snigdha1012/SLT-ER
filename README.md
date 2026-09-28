@@ -75,10 +75,10 @@ We test two ways to update its skills:
   50/150 checkpoints are also complete; uniform 32K separate-cohort evaluations
   are in progress.
 
-  The corresponding **stronger-updater trajectory-only** condition has a
-  [fixed follow-up protocol](results/stronger-trajectory-only-protocol.md), but
-  has not started. It uses two empty-start 250-case learning runs and retains
-  the existing model budgets.
+  The corresponding **stronger-updater trajectory-only** condition is now
+  training its first empty-start trajectory after a successful three-case pilot.
+  Its [fixed protocol](results/stronger-trajectory-only-protocol.md) specifies
+  two 250-case learning runs with the existing budgets; holdout results are pending.
 
 ### Additional feedback to test
 

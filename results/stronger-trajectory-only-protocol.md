@@ -1,8 +1,13 @@
 # Can a stronger updater learn useful skills without evaluator feedback?
 
-**Planned; not started.** This protocol is fixed after observing the ongoing
-trajectory-only self-update study, and before any stronger-updater trajectory-only
-predictions. It is a follow-up, not an independently proposed replication.
+**In progress; holdout results pending.** Learning run 1 has started from empty
+skills with training seed 1. The separate three-case pilot passed capacity,
+skill-publication and feedback-isolation checks; its skills are not reused.
+The current node passed approximately 14K-token diagnosis and 60K-token reflection
+input tests with the declared 16K/64K contexts.
+
+This protocol was fixed after observing the trajectory-only self-update study,
+and before any stronger-updater trajectory-only predictions. It is a follow-up, not an independently proposed replication.
 [Machine-readable plan](stronger-trajectory-only-plan.json) ·
 [Self-update protocol](feedback-value-protocol.md)
 

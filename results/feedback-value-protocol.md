@@ -115,6 +115,21 @@ and score already published in `feedback-replications-data.json`.
 `--section original` or `--section uniform` can collect a complete section
 without waiting for the other; neither permits an incomplete seed pair.
 
+Render a complete collected section as a reviewable Markdown report:
+
+```bash
+python -m scripts.evaluation.render_feedback_value \
+  /path/to/new-report-directory/uniform-32k-results.json \
+  --section uniform \
+  --output /path/to/new-report-directory/uniform-32k-results.md
+```
+
+Use `--section original` for the primary original-400 report and
+`--section supplementary` for the separately collected 50/150 checkpoints.
+The renderer checks seed pairs, denominators, means and contrast directions;
+the collector remains responsible for artifact and protocol audits. Review
+the report's interpretation before publication.
+
 
 ## Supplementary checkpoints: scheduling amendment, September 28
 

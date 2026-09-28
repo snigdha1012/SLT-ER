@@ -167,6 +167,29 @@ libraries; it does not resume training or update skills. Evaluation directories
 use the case that created the library, which may precede the requested milestone
 when intervening cases left the library unchanged.
 
+## Reflection without evaluator feedback
+
+Pass **both** `--feedback-mode trajectory-only` and the appropriate
+`--feedback-config` to the sequential learning command:
+
+| Skill updater | Feedback configuration |
+| --- | --- |
+| Qwen3-30B-A3B-Instruct-2507-FP8 | `configs/feedback-trajectory-only-64k.toml` |
+| Qwen3.8-27B-FP8 | `configs/feedback-qwen38-trajectory-only-64k.toml` |
+
+The mode hides correctness and gold labels in the current case and readable
+training history; the configuration supplies a prompt that does not assume
+those signals are available. Changing only the prompt does **not** hide feedback.
+Private scoring is retained for analysis. The stronger updater still needs its
+own endpoint and serving manifest, as described below.
+
+Both configurations retain 64K reflection context, 4,096 output tokens, 20 steps
+and 900 seconds. The stronger model retains its recorded `low` reasoning setting.
+Configuration availability is not an experiment result: the current
+[feedback-value protocol](../results/feedback-value-protocol.md) runs
+trajectory-only **self-update**; a stronger-updater run requires a separately
+recorded protocol and deployment validation before launch.
+
 ## Independent skill-update model
 
 Keep `learning.toml` for diagnosis and use `feedback-qwen38-64k.toml` for the

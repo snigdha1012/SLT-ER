@@ -192,11 +192,15 @@ preserve the separate trajectories.
 
 For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
 
-The remaining clinical-rule tests are [predeclared here](results/clinical-rule-interventions.md):
-remove/restore the appendix document and separate two pancreatitis instructions.
-A separate [early-imaging deletion](results/early-imaging-intervention.md) tests
-the second learning run’s weak 50-case library. Results are pending; historical
-declines alone do not identify their causes.
+[Controlled clinical-rule interventions](results/clinical-rule-interventions.md)
+now support part of the mechanism: restoring the discarded appendix document
+improves the final correctness-only Learning run 1 library **79.500%→85.500%**
+with fresh two-seed controls. Restoring the earlier pancreatitis document and
+deleting the associated lab-request document improves
+**80.500%→84.125%**, but gains pancreatitis diagnoses at the expense of cholecystitis.
+These post-hoc edits remain separate from the learning curves; the appendix
+restoration uses 13 frozen skills. A separate [early-imaging deletion](results/early-imaging-intervention.md)
+tests Learning run 2's weak 50-case library; its results are pending.
 
 A separate [frozen-library mechanism test](results/context-factorial.md) finds
 that 16K→32K diagnosis context improves the final correctness-only Learning run 2

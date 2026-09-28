@@ -1,10 +1,81 @@
 # Do the clinical rules explain the correctness-only decline?
 
-**Status: protocol fixed before these evaluations; results pending.** These
+**Status: all 14 evaluations completed and passed artifact audits.** These
 post-hoc interventions test two candidates from [the mechanism report](skill-mechanisms.md).
 They are frozen-library evaluations, not new learning trajectories or replacements
 for the original learning curves. All sources are from correctness-only self-update,
 Learning run 1. The diagnosis model is Qwen3-30B-A3B-Instruct-2507-FP8.
+
+## What the intervention establishes
+
+**Restoring the appendix document improves the 250-case library by 6.000 points.**
+The fresh intact control scores **79.500%**; adding back the exact removed
+v48 document scores **85.500%**, with a paired 95% interval for the gain of
+**3.250–8.750 points**. Appendicitis contributes **37 of 48** additional correct
+answers across both seeds. Among true appendicitis cases, diverticulitis answers
+fall **33→6**. Unfinished sessions rise **5→7**, so fewer failures do not explain
+the improvement. The restored document is successfully loaded in **351/800**
+sessions. This supports a useful contribution in the later library; it does not
+assign all historical decline to the case-154 deletion or prove that removing
+the training capacity limit would prevent it.
+
+Removing the same document at 150 cases lowers accuracy **80.500%→78.625%**
+and loses 21 appendicitis answers. The overall interval, **−4.750 to +1.000
+points**, includes zero. The restoration evidence is stronger than this removal
+comparison; neither establishes a benefit in every possible library.
+
+**The pancreatitis changes reveal a diagnostic tradeoff, not a uniformly better rule.**
+Restoring the earlier diagnostic document alone scores **83.375%**; deleting the
+mandatory-lab document alone scores **81.500%**; doing both scores **84.125%**,
+versus **80.500%** intact. Only the combined edit's overall interval excludes
+zero (**+3.625 points; 0.625–6.750**). It gains **48 pancreatitis** answers but
+loses **24 cholecystitis** answers across both seeds. Cholecystitis patients
+answered as pancreatitis increase **7→60**.
+
+The older document explicitly prioritizes biliary pancreatitis and rejects
+cholecystitis without specified imaging signs; both old and new documents
+require elevated lipase. Thus this is not a clean test of removing the lipase
+requirement. Nor is mandatory testing independently shown harmful: deleting
+that document alone loses **11 pancreatitis** answers. The diagnostic document
+shifts the balance between diseases; these comparisons do not establish which
+individual sentence causes the shift.
+
+## Accuracy and disease tradeoffs
+
+| Frozen library | Seed 0 | Seed 1 | Mean | Unfinished / 800 | Appendicitis correct / 356 | Pancreatitis correct / 190 | Cholecystitis correct / 162 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [150-case intact](skills/interventions/clinical-rules/case150-intact) | 80.00% | 81.00% | 80.500% | 3 | 336 | 131 | 100 |
+| [Delete appendix document](skills/interventions/clinical-rules/case150-delete-appendix) | 76.75% | 80.50% | 78.625% | 0 | 315 | 135 | 102 |
+| [250-case intact](skills/interventions/clinical-rules/case250-intact) | 78.50% | 80.50% | 79.500% | 5 | 299 | 143 | 122 |
+| [Restore appendix document](skills/interventions/clinical-rules/case250-restore-appendix) | 85.50% | 85.50% | **85.500%** | 7 | 336 | 149 | 128 |
+| [150-case: earlier pancreatitis document](skills/interventions/clinical-rules/case150-old-pancreatitis) | 83.75% | 83.00% | 83.375% | 3 | 343 | 174 | 75 |
+| [150-case: delete mandatory-lab document](skills/interventions/clinical-rules/case150-delete-lab-gate) | 81.25% | 81.75% | 81.500% | 2 | 344 | 120 | 113 |
+| [150-case: both pancreatitis edits](skills/interventions/clinical-rules/case150-old-pancreatitis-delete-lab-gate) | 85.00% | 83.25% | **84.125%** | 0 | 343 | 179 | 76 |
+
+*Each mean uses two seeds on the same 400 patients. Counts span 800 attempts,
+not 800 independent patients. All 20 unfinished sessions across the 5,600
+attempts count as incorrect: 18 step-budget failures and two `max-tokens`
+endings. Historical means are not substituted for these fresh controls.*
+
+| Prespecified change versus control | Accuracy change (points) | Paired 95% interval |
+| --- | ---: | ---: |
+| Delete appendix at 150 versus intact at 150 | −1.875 | [−4.750, +1.000] |
+| Restore appendix at 250 versus intact at 250 | +6.000 | [+3.250, +8.750] |
+| Earlier pancreatitis document versus intact at 150 | +2.875 | [−0.125, +6.000] |
+| Delete mandatory-lab document versus intact at 150 | +1.000 | [−1.375, +3.250] |
+| Both pancreatitis edits versus intact at 150 | +3.625 | [+0.625, +6.750] |
+| Both edits versus earlier pancreatitis document alone | +0.750 | [−1.125, +2.750] |
+| Both edits versus mandatory-lab deletion alone | +2.625 | [−0.500, +5.625] |
+
+Intervals use 5,000 class-stratified patient bootstrap draws, keeping both seeds
+together. They are exploratory and unadjusted for multiple comparisons. The
+appendix restoration uses 13 skills rather than 12; no learned version or
+historical curve is overwritten. The pancreatitis comparison shares the fresh
+150-case intact control with the appendix removal.
+
+[All disease counts, confusion tables, execution costs, transitions and audit hashes](clinical-rule-results.json) ·
+[Collector](../scripts/evaluation/collect_clinical_rule_interventions.py) ·
+[Protocol as committed before evaluation](https://github.com/jiaweixu98/skillLearningLoop/blob/a04f7f12cef32809b4afe67e79ed76cb0510f927/results/clinical-rule-interventions.md).
 
 ## Questions and exact interventions
 

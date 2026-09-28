@@ -14,9 +14,11 @@
   [`lab-test-name-correction`](#qwen3-30b-a3b-instruct-2507-fp8-complete-original-comparison-skill)
   repeats its rule in a paragraph. These illustrate skill design, not an
   isolated model-quality effect.
-- **Some skills have measurable value.** Removing the GT lipase rule reduces
-  accuracy **91.25%→86.75%** in a single-seed experiment with a fresh intact control.
-  [Intervention evidence](#gt-a-pancreatitis-priority-rule-becomes-more-explicit).
+- **Diagnostic rules shift errors between diseases.** Reverting the later
+  pancreatitis document and removing its lab gate improves **80.500%→84.125%**:
+  48 more pancreatitis answers are correct, but 24 fewer cholecystitis answers
+  are correct. Deleting the lab gate alone does not recover pancreatitis.
+  [Controlled comparisons](#correctness-only-100150-the-pancreatitis-rule-becomes-restrictive).
 - **Early skills can reinforce a mistaken diagnosis.** In learning run 2, an
   answer marked incorrect becomes a new diagnostic rule; later safeguards
   still fail on a traced patient in both seeds. The 50-case library is
@@ -33,10 +35,11 @@
   rise **11→36**. At 32K, deletion improves accuracy **82.375%→87.000%** with only
   one unfinished session. Increasing context without deleting the rule barely
   changes accuracy. [Controlled comparison](#a-stop-rule-and-context-headroom-have-different-effects).
-- **Learning can forget useful guidance.** A full correctness-only library deletes
-  an appendix rule to make room; appendicitis then loses **48 correct answers**
-  across two seeds. The deletion is a concrete candidate, not yet an isolated
-  cause. [Case 154 and the later error](#a-full-library-trades-away-an-appendix-rule).
+- **Restoring discarded guidance can help.** Adding back the deleted appendix
+  document improves the 250-case library **79.500%→85.500%** in a fresh two-seed
+  comparison; appendicitis contributes 37 of 48 additional correct answers.
+  This supports the document's value, not a claim that raising the training
+  capacity would prevent regressions. [Deletion, restoration and evidence](#a-full-library-trades-away-an-appendix-rule).
 
 The [new-patient confirmation](new-patient-confirmation.md) evaluates all eight
 final libraries without selecting checkpoints. Seven beat its new empty baseline;
@@ -273,10 +276,27 @@ A [new lab-request skill](skills/self-update-correctness-only/v48/skills/request
 reinforces this requirement. The feedback establishes that the submitted answer
 was wrong; the agent supplies its own explanation and generalizes it into a gate.
 
-This is a concrete candidate for the lost pancreatitis behavior, not a completed
-causal attribution. The older rule also required elevated lipase, and this
-interval includes two additions, two removals and six edited files. We have not
-yet tested whether restoring the old rule recovers those lost patients.
+**A subsequent frozen-library intervention recovers pancreatitis, with a tradeoff.**
+The new intact control scores **80.500%**. Replacing only the diagnostic document
+with its exact v35 predecessor scores **83.375%**; deleting only the new
+lab-request document scores **81.500%**; doing both scores **84.125%**.
+The combined gain is **3.625 points [paired 95% interval: 0.625, 6.750]**.
+
+| Across both seeds | Intact v48 | Earlier diagnostic document only | Delete lab-request document only | Both edits |
+| --- | ---: | ---: | ---: | ---: |
+| Correct pancreatitis answers / 190 | 131 | 174 | 120 | 179 |
+| Correct cholecystitis answers / 162 | 100 | 75 | 113 | 76 |
+| Cholecystitis answered as pancreatitis / 162 | 7 | 62 | 3 | 60 |
+| Unfinished sessions / 800 | 3 | 3 | 2 | 0 |
+
+The earlier document does more than soften wording: it prioritizes **biliary
+pancreatitis** and explicitly rejects cholecystitis without specified imaging
+signs. Both versions still require elevated lipase. Restoring it shifts decisions
+toward pancreatitis, rescuing that class while creating more pancreatitis answers
+on cholecystitis patients. **Mandatory lab requesting is not independently shown
+harmful**: its deletion alone loses 11 pancreatitis answers. This tests whole
+documents, not the contribution of one sentence or every historical edit.
+[All seven conditions, per-seed results, exact files and intervals](clinical-rule-interventions.md).
 
 ### A full library trades away an appendix rule
 
@@ -303,15 +323,24 @@ decision; the agent's redundancy judgment discards the appendix-specific cue.
 | **Later: holdout position 170** | Both **100-case v35** seeds correctly answer appendicitis; both **250-case v85** seeds answer diverticulitis. The seed-0 traces receive the **same CT: a 12-mm appendix with surrounding stranding and no organized collection**. |
 | **Different guidance read** | Earlier: [appendix rule](skills/self-update-correctness-only/v35/skills/interpret-negative-appendix-ct/SKILL.md). Later: [sigmoid-diverticulitis rule](skills/self-update-correctness-only/v85/skills/avoid-epiploic-sigmoid/SKILL.md), followed by “sigmoid diverticulitis with abscess,” unsupported by those CT findings. [Trace excerpts](skill-mechanisms-examples.json). |
 
-**The insight is selective forgetting under a capacity limit:** a locally
-reasonable addition can displace guidance used successfully on another patient.
-The paired case is **100 versus 250**, while the class-level loss is **150 versus
-250**; these are distinct comparisons. Seven removals, seven additions and two
-edits occur in the latter interval. Restoring only the appendix document is the
-unperformed test needed to attribute an effect to that deletion.
+**The restoration test now supports a useful contribution from this document.**
+With fresh two-seed controls, adding the exact v48 appendix document to the
+250-case library improves **79.500%→85.500%**, a **6.000-point gain [paired 95%
+interval: 3.250, 8.750]**. Correct appendicitis answers rise **299→336**;
+appendicitis patients answered as diverticulitis fall **33→6**. Unfinished
+sessions increase **5→7**, so fewer failures do not explain the improvement.
 
-We have not tested a larger skill-count limit; removing that limit is not an
-established remedy for these regressions.
+The reverse test at 150 cases—delete the document—scores **80.500%→78.625%**
+and loses 21 appendicitis answers, but its overall interval includes zero.
+Restoration at 250 supplies the stronger evidence. It uses **13 frozen skills**
+so that no other document must be removed; learning itself remains capped at 12.
+This does not test whether a larger learning capacity would prevent regressions.
+
+The traced patient above compares **100 versus 250**, while the historical
+class-level loss compares **150 versus 250**. Seven removals, seven additions
+and two edits occur in the latter interval. The intervention supports the
+restored document's value in the later library, not attribution of the entire
+historical decline to its deletion. [Exact libraries and complete results](clinical-rule-interventions.md).
 
 The old document is not uniformly sound: it also overstates when perforation
 is confirmed. Its observed use in a correct primary diagnosis does not validate
@@ -516,15 +545,17 @@ The 32K extension was selected after the 16K result, and both use reused holdout
 
 ## What remains to be tested
 
-The most direct unresolved test is **restoring the removed appendix rule in the
-250-case library**, alongside restoring the earlier pancreatitis rule in a
-separate condition. The current evidence motivates these interventions; the
-observational changes do not substitute for them. Likewise, fixing execution
-costs must be evaluated separately from preserving diagnostic accuracy.
+The appendix restoration and pancreatitis comparisons are now complete;
+the [early-imaging deletion](early-imaging-intervention.md) is running. Remaining
+limits are narrower: document deletion/restoration changes both instructions and
+context use, and these post-hoc tests reuse the original holdout patients. They
+do not establish a universal skill-retention policy or validate the medical
+content. The separate new-patient study evaluates whole final libraries, not
+these edited variants.
 
 The analysis uses all 12 adjacent checkpoint comparisons, five initial deletion/control
-runs, the 12-evaluation context × procedural-skill grid, and eight stop-instruction/context
-evaluations; quoted cases and justifications are selected examples. Two learning runs,
+runs, the 12-evaluation context × procedural-skill grid, eight stop-instruction/context
+evaluations and 14 clinical-rule interventions; quoted cases and justifications are selected examples. Two learning runs,
 reused holdouts, differing evaluation batching and one seed per initial deletion condition
 limit effect-size and generalization claims. The first run's 50/150 checkpoints
 were retrospective. All quoted clinical statements are model-generated and can

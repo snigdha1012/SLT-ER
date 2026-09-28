@@ -202,8 +202,10 @@ These post-hoc edits remain separate from the learning curves; the appendix
 restoration uses 13 frozen skills. A separate [early-imaging deletion](results/early-imaging-intervention.md)
 removes a specific wrong diagnosis but has an uncertain overall gain
 (**72.250%→74.750%**; paired interval for the change includes zero).
-The [appendix transfer follow-up](results/appendix-transfer.md) will test the same
-restoration on the separate patient cohort; its results are also pending.
+The [appendix transfer follow-up](results/appendix-transfer.md) reproduces the
+restoration benefit on the separate 400-patient cohort: **75.500%→80.750%**
+(**+5.250 points; paired 95% interval 2.500–8.000**). This cohort was previously
+used for whole-library evaluation; it is not a never-used test set.
 
 A separate [frozen-library mechanism test](results/context-factorial.md) finds
 that 16K→32K diagnosis context improves the final correctness-only Learning run 2

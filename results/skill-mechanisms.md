@@ -36,11 +36,12 @@
   rise **11→36**. At 32K, deletion improves accuracy **82.375%→87.000%** with only
   one unfinished session. Increasing context without deleting the rule barely
   changes accuracy. [Controlled comparison](#a-stop-rule-and-context-headroom-have-different-effects).
-- **Restoring discarded guidance can help.** Adding back the deleted appendix
-  document improves the 250-case library **79.500%→85.500%** in a fresh two-seed
-  comparison; appendicitis contributes 37 of 48 additional correct answers.
-  This supports the document's value, not a claim that raising the training
-  capacity would prevent regressions. [Deletion, restoration and evidence](#a-full-library-trades-away-an-appendix-rule).
+- **Discarded guidance retains value on both patient cohorts.** Restoring the
+  appendix document improves **79.500%→85.500%** on the original holdouts and
+  **75.500%→80.750%** on the separate cohort, with fresh two-seed controls.
+  This supports this document's value, not a larger-capacity training policy.
+  [Deletion and restoration](#a-full-library-trades-away-an-appendix-rule) ·
+  [Transfer and its limits](appendix-transfer.md).
 
 The [new-patient confirmation](new-patient-confirmation.md) evaluates all eight
 final libraries without selecting checkpoints. Seven beat its new empty baseline;
@@ -343,6 +344,14 @@ and two edits occur in the latter interval. The intervention supports the
 restored document's value in the later library, not attribution of the entire
 historical decline to its deletion. [Exact libraries and complete results](clinical-rule-interventions.md).
 
+**The gain also transfers to the separate 400-patient cohort:** fresh controls
+score **75.500%→80.750%** after the same restoration (**+5.250 points; paired
+95% interval 2.500, 8.000**). Appendicitis contributes **41 of 42** additional
+correct answers; unfinished attempts increase 8→9. This cohort was already used
+for whole-library evaluation, and this follow-up was selected after the original
+restoration result. It supports the edit on another patient cohort, not a
+never-used-test-set claim. [Transfer protocol and full results](appendix-transfer.md).
+
 The old document is not uniformly sound: it also overstates when perforation
 is confirmed. Its observed use in a correct primary diagnosis does not validate
 every instruction it contains.
@@ -558,19 +567,25 @@ from this specific instruction, not an explanation for every historical error.
 The 32K extension was selected after the 16K result, and both use reused holdouts.
 [Per-seed results, provenance, budgets and all paired contrasts](tool-recovery-protocol.md#results-context-and-deletion-together).
 
-## What remains to be tested
+## Scope and remaining limits
 
-The appendix, pancreatitis and early-imaging interventions are now complete.
-The [appendix transfer follow-up](appendix-transfer.md) tests the same restoration
-on the separate patient cohort; results are pending. Remaining limits are
-narrower: document deletion/restoration changes both instructions and context
-use. These tests do not establish a universal skill-retention policy or validate
-the medical content. The whole-library confirmation remains distinct from
-interventions on individual documents.
+The appendix, pancreatitis and early-imaging interventions are complete, as is
+the [appendix transfer follow-up](appendix-transfer.md). They separate three
+findings: restoring one discarded document helps across two patient cohorts;
+changing the pancreatitis guidance shifts errors between diseases; removing an
+early diagnostic preference fixes specific errors without establishing overall
+library recovery.
+
+Document deletion/restoration changes both instructions and context use. These
+tests do not establish a universal skill-retention policy or validate the medical
+content. Transfer of the appendix edit comes from one learned library; the
+separate cohort was previously used for whole-library evaluation. The whole-library
+confirmation remains distinct from interventions on individual documents.
 
 The analysis uses all 12 adjacent checkpoint comparisons, five initial deletion/control
 runs, the 12-evaluation context × procedural-skill grid, eight stop-instruction/context
-evaluations, 14 clinical-rule interventions and four early-imaging evaluations; quoted cases and justifications are selected examples. Two learning runs,
+evaluations, 14 clinical-rule interventions, four early-imaging evaluations and four
+appendix-transfer evaluations; quoted cases and justifications are selected examples. Two learning runs,
 reused holdouts, differing evaluation batching and one seed per initial deletion condition
 limit effect-size and generalization claims. The first run's 50/150 checkpoints
 were retrospective. All quoted clinical statements are model-generated and can

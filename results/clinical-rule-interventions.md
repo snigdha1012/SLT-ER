@@ -77,8 +77,11 @@ historical curve is overwritten. The pancreatitis comparison shares the fresh
 [Collector](../scripts/evaluation/collect_clinical_rule_interventions.py) ·
 [Protocol as committed before evaluation](https://github.com/jiaweixu98/skillLearningLoop/blob/a04f7f12cef32809b4afe67e79ed76cb0510f927/results/clinical-rule-interventions.md).
 
-A [fixed transfer follow-up](appendix-transfer.md) will test the same appendix
-restoration on the separate 400-patient cohort with fresh controls; results are pending.
+The [completed transfer follow-up](appendix-transfer.md) reproduces the appendix
+restoration benefit on the separate 400-patient cohort: **75.500%→80.750%**
+(**+5.250 points; paired interval 2.500–8.000**), with fresh two-seed controls.
+That cohort was already used for whole-library evaluation; it is not a never-used
+test set. Historical curve cells remain unchanged.
 
 ## Questions and exact interventions
 

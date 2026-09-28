@@ -1,10 +1,58 @@
 # Does restored appendix guidance transfer to different patients?
 
-**Status: protocol fixed before these four evaluations; results pending.**
+**Status: all four evaluations completed and passed artifact audits.**
 The [original-holdout intervention](clinical-rule-interventions.md) found that
 adding the removed appendix document to the 250-case correctness-only library
 improves accuracy from 79.500% to 85.500%. This follow-up tests the **same edit**
 on the separate [400-patient cohort](new-patient-confirmation.md).
+
+## Result: the restoration benefit transfers
+
+The fresh intact library scores **75.500%**; restoring the exact appendix
+document scores **80.750%**. The paired gain is **5.250 points**, with a 95%
+patient-bootstrap interval of **2.500–8.000 points**. Both seeds improve.
+
+| Frozen library | Seed 0 | Seed 1 | Mean accuracy | Unfinished / 800 |
+| --- | ---: | ---: | ---: | ---: |
+| [Intact v85](skills/interventions/clinical-rules/case250-intact) | 76.25% | 74.75% | 75.500% | 8 |
+| [Restore appendix document](skills/interventions/clinical-rules/case250-restore-appendix) | 81.25% | 80.25% | **80.750%** | 9 |
+
+*These are fresh two-seed evaluations on the separate 400-patient cohort, not
+updates to the original learning curve. The historical 75.375% for v85 is not
+substituted for the fresh control. All 17 unfinished attempts are step-budget
+failures and remain incorrect in the denominator. The same 400 patients repeat
+across seeds; they are not 800 independent patients.*
+
+| Correct answers across both seeds | Intact | Restored | Change |
+| --- | ---: | ---: | ---: |
+| Appendicitis / 356 | 288 | 329 | **+41** |
+| Cholecystitis / 162 | 97 | 94 | −3 |
+| Diverticulitis / 92 | 71 | 72 | +1 |
+| Pancreatitis / 190 | 148 | 151 | +3 |
+| All attempts / 800 | 604 | 646 | **+42** |
+
+Appendicitis supplies 41 of the 42 additional correct answers. The document is
+successfully loaded in **326/800 sessions** (163 in each seed). Mean cumulative
+input increases slightly, **43,590→44,078 tokens**, while mean steps stay
+**9.77→9.76** and unfinished attempts increase **8→9**. The gain is therefore
+not explained by fewer unfinished attempts or lower cumulative token use.
+
+| Cohort, with fresh controls | Intact | Restored | Gain | Paired 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Original 400 holdouts | 79.500% | 85.500% | +6.000 points | [+3.250, +8.750] |
+| Separate 400 patients | 75.500% | 80.750% | +5.250 points | [+2.500, +8.000] |
+
+**This supports the usefulness of this discarded document in this final library
+on both patient cohorts.** It does not establish that every deleted document
+should be retained, that a larger training capacity would prevent the decline,
+or that all instructions in the document are medically valid. The same single
+learning trajectory supplies both comparisons. This follow-up was selected
+after the original result, and the separate cohort was already used for
+whole-library evaluation; it is not a never-used test set.
+
+[All per-seed outcomes, disease confusion, paired transitions, timing and audit hashes](appendix-transfer-results.json) ·
+[Collector](../scripts/evaluation/collect_appendix_transfer.py) ·
+[Protocol committed before transfer evaluation](https://github.com/jiaweixu98/skillLearningLoop/blob/be90d882099886698d11f852622b845dd2267499/results/appendix-transfer.md).
 
 ## Selection and fixed comparison
 

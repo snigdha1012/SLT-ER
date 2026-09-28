@@ -74,7 +74,10 @@ interaction. Historical GT also includes evaluator metadata beyond the gold name
 ## Deployment and records
 
 Finish the current self-update and uniform-budget primary/supplementary queues
-before reallocating GPUs. The candidate deployment is one GPU for diagnosis and
+before reallocating GPUs. A separately declared
+[tool-stop deletion probe](trajectory-stop-rule-protocol.md) may use GPUs 0/1
+after their supplementary queues; wait for that probe to finish or be deferred
+before starting these three-GPU services. The candidate deployment is one GPU for diagnosis and
 two GPUs for the updater (TP=2, 64K, one reflection at a time), as used on the prior
 node. Verify model hashes and current-node capacity, then run a separate clinical
 pilot with two endpoints and audit feedback isolation. Restart services at the

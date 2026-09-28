@@ -1,0 +1,17 @@
+{
+  "files": {
+    "anastomotic-strictures-post-op/SKILL.md": "977b11c4ca8f64862a9fe886aaad1ad9dcdc1fb9bc90aa8011d476d789b02277",
+    "aortic-dissection-urgent-approach/SKILL.md": "68c2ed79d6f607bb239f3857c007f680098533c304cea5351250c498d81baeb4",
+    "appendicitis-ct-interpretation/SKILL.md": "aa758a67168fadacf48d933abe1df62bf1892799c67520a9b8a3abb351e5670a",
+    "cholecystitis-diagnosis-with-imaging-only/SKILL.md": "7b728c2b7ad89e7ae4d3b4139d1f93fda5a2e45b5b6cabecffdb076d6a6a4168",
+    "cholecystitis-diagnosis-with-stones-and-distension/SKILL.md": "fb9a955ddcc814549bc3d086be4488bb680262bc44deb6b2bc9036dc92ebf52b",
+    "choledocholithiasis-diagnosis-guidance/SKILL.md": "8304f257075e47bfdad1dcd4fa2c469de30ebb0276ee6019ce6cf303d7128d3f",
+    "chronic-mesenteric-ischemia-approach/SKILL.md": "c406b79ea7773fa230de7558a193898277df386ce48c50c93ecbf996c9f50f7c",
+    "infectious-colitis-diagnosis-guidance/SKILL.md": "9e1bb9ed5d4058fe9edc3c15d153a96febf0ec644fea50796dd3d3b4ae0c2039",
+    "lab-test-name-resolution/SKILL.md": "bcdab89f4b53be76f2b47343fd831e4bdcd24a525e889c63fefa344abfd76a8f",
+    "lab-test-name-standardization/SKILL.md": "1150bbaa6b11ac29f577173d7a6ba94c5c3d89e73b94c8418227bb1187c5d662",
+    "pancreatitis-lab-confirmation-imaging/SKILL.md": "bccc8b54da2a8293453e54811beea14591bc2adabdce8ef84739a82ac4abe1a5"
+  },
+  "schema_version": 1,
+  "tree_sha256": "ed04e1fb67d6617f3080088a7fc7c3e45e09a373c7f37a942eae6db4ca288d16"
+}

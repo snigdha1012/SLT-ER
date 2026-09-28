@@ -99,7 +99,8 @@ This is a second concrete route from self-generated instructions to stopping
 behavior. It differs from the missing-laboratory rule in Learning run 1. Reading a
 document and repeating its prescribed answer provides strong descriptive evidence,
 but no deletion intervention has yet measured how much accuracy would return if
-that document were removed.
+that document were removed. A [fixed fresh-control deletion test](trajectory-stop-rule-protocol.md)
+is now planned; results remain pending.
 
 ## What remains unresolved
 

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status_at_declaration": "planned_not_started",
+  "scope": "Post-hoc frozen-document deletion motivated by the already observed 250-case outcomes. No training or holdout-guided skill repair.",
+  "diagnosis_model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "diagnosis_revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+  "config": "configs/learning.toml",
+  "split": "splits/train1000-holdout400-seed42.json",
+  "partition": "holdout",
+  "context_tokens": 16384,
+  "server_capacity_tokens": 32768,
+  "workers_per_endpoint": 4,
+  "engine_seeds": [
+    0,
+    1
+  ],
+  "conditions": {
+    "intact": {
+      "snapshot": "results/skills/self-update-trajectory-only-learning2/v99",
+      "tree_sha256": "0d5c8b76b78943b3850110c07173f515cef0809a07dbbaeaaa10b3b83f01d131",
+      "skills": 12
+    },
+    "delete_tool_stop": {
+      "snapshot": "results/skills/interventions/trajectory-only-learning2-v99-delete-tool-stop",
+      "tree_sha256": "ed04e1fb67d6617f3080088a7fc7c3e45e09a373c7f37a942eae6db4ca288d16",
+      "skills": 11
+    }
+  },
+  "removed_file": "imaging-confirmation-with-tool-validation/SKILL.md",
+  "removed_file_sha256": "faa28663226b5dcc923ff68e72d69f75381c87879c88038d06cfb1254c97b959",
+  "other_files_byte_identical": true,
+  "tasks": [
+    {
+      "condition": "intact",
+      "seed": 0,
+      "gpu": 0
+    },
+    {
+      "condition": "delete_tool_stop",
+      "seed": 0,
+      "gpu": 1
+    },
+    {
+      "condition": "intact",
+      "seed": 1,
+      "gpu": 0
+    },
+    {
+      "condition": "delete_tool_stop",
+      "seed": 1,
+      "gpu": 1
+    }
+  ],
+  "eligibility": {
+    "wait_for": "Both trajectory-only self-update supplementary50/150 queues completed",
+    "require_free_gpu_ids": [
+      0,
+      1
+    ],
+    "minimum_allocation_headroom_seconds": 7200,
+    "may_overlap": "Existing uniform32K queue on GPU2",
+    "stronger_updater_launch_waits_for": "This probe to finish or be explicitly deferred"
+  },
+  "bootstrap": {
+    "unit": "patient_with_both_inference_seeds",
+    "stratified_by": "disease",
+    "resamples": 5000,
+    "seed": 20260924
+  },
+  "literal_stop_regex": "Tool .+ is not available\\. Diagnostic path cannot proceed without it\\.",
+  "frozen_files_sha256": {
+    "configs/learning.toml": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+    "splits/train1000-holdout400-seed42.json": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+    "src/clinical_skill_loop/agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde"
+  }
+}

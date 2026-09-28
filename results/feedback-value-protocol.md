@@ -105,3 +105,22 @@ Historical original-holdout comparisons must match the exact manifest, audit
 and score already published in `feedback-replications-data.json`.
 `--section original` or `--section uniform` can collect a complete section
 without waiting for the other; neither permits an incomplete seed pair.
+
+
+## Supplementary checkpoints: scheduling amendment, September 28
+
+The original protocol reserved 50/150-case evaluations until after the primary
+queue. Before any of these supplementary predictions, the
+[supplementary plan](feedback-value-supplementary-plan.json) now permits each
+training GPU to begin them once **its own** 100/250-case original-holdout and
+final-library separate-cohort evaluations have all passed audits. The other GPU
+may continue the existing-library 32K queue. This uses otherwise idle GPUs;
+no primary evaluation is displaced.
+
+Evaluate both 50 and 150 cases from each trajectory-only learning run, using
+original-400 holdouts, 16K diagnosis context and both inference seeds. The
+checkpoints were already saved by the original plan. Eligibility depends on
+completion and at least two hours of allocation headroom, never on accuracy.
+Reuse an already audited identical library under matching evaluation settings;
+otherwise run a fresh evaluation. These eight possible runs are supplementary
+and will be reported separately from the predeclared 100/250 primary comparison.

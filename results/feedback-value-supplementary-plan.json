@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "declared_unix": 1790607779.39735,
+  "primary_plan_sha256": "dd495f6a92966a7302924f4dd996bc0da9f74ee570a2695bc8e8a936cbe7e7b1",
+  "condition": "trajectory-only",
+  "training_repetitions": [
+    1,
+    2
+  ],
+  "checkpoints": [
+    50,
+    150
+  ],
+  "inference_seeds": [
+    0,
+    1
+  ],
+  "split": "splits/train1000-holdout400-seed42.json",
+  "config": "configs/learning.toml",
+  "workers_per_endpoint": 4,
+  "gpus": {
+    "1": 0,
+    "2": 1
+  },
+  "eligibility": "For each learning repetition, its 250-case training audit and all six primary evaluations must complete before its supplementary worker starts. Its GPU must be released. Other GPUs may still execute primary tasks.",
+  "minimum_allocation_headroom_seconds": 7200,
+  "selection": "Both checkpoints for both learning repetitions, irrespective of accuracy or skill contents; reuse an already audited identical library under the same configuration, cohort and inference seed.",
+  "scope": "Prospective scheduling amendment for supplementary checkpoints; original primary plan and scientific settings unchanged."
+}

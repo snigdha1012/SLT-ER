@@ -93,9 +93,14 @@ class Collector:
             run_name = f'{name}_seed{seed}'
             stage = self.control / 'evaluations' / run_name
             require((stage / 'completed.json').exists(), f'Unverified evaluation: {run_name}')
-            run = read_audited_run(self.durable / 'evaluations' / run_name)
+            delivery = read(stage / 'completed.json')
+            source_name = delivery.get('reuse_of', run_name)
+            require(Path(source_name).name == source_name, 'Invalid reuse reference')
+            source_stage = self.control / 'evaluations' / source_name
+            require((source_stage / 'completed.json').exists(), 'Reuse source was not audited')
+            run = read_audited_run(self.durable / 'evaluations' / source_name)
             manifest = run['manifest']
-            require(read(stage / 'mapping.json')['gpu'] == gpu, 'GPU assignment differs from protocol')
+            require(read(source_stage / 'mapping.json')['gpu'] == gpu, 'GPU assignment differs from protocol')
             stable = validate_condition(manifest, config, digest(config_path), frozen,
                                         read(split)['holdout'], digest(split), seed, gpu)
             if self.stable is None:
@@ -113,7 +118,7 @@ class Collector:
                 'manifest_sha256': run['manifest_sha256'], 'audit_sha256': run['audit_sha256'],
                 'archive_index_sha256': run['archive_index_sha256'], 'source_commit': manifest['source_commit'],
                 'library_sha256': frozen['tree_sha256'] if frozen else hashlib.sha256(b'{}').hexdigest(),
-                'gpu': gpu})
+                'gpu': gpu, 'evaluation_name': source_name, 'reused': source_name != run_name})
         return rows, {'runs': records, 'mean_accuracy_percent': sum(r['summary']['accuracy_percent'] for r in records) / 2}
 
     def uniform(self):
@@ -147,12 +152,12 @@ class Collector:
                       'All declared pairwise intervals are reported without multiplicity adjustment.',
                       'Historical 16K results are not fresh controls for a causal context-effect claim.']}
 
-    def original(self):
+    def original(self, cutoffs=(100, 250)):
         published = read(self.repo / 'results/feedback-replications-data.json')['evaluations']
         conditions, contrasts = {}, {}
         for repetition in [1, 2]:
             name = f'no_feedback_0{repetition}'
-            for cutoff in [100, 250]:
+            for cutoff in cutoffs:
                 fresh, result = self.group(f'{name}_after{cutoff:04d}_16k', self.split_path,
                     'learning.toml', self.snapshot(repetition, cutoff), repetition - 1)
                 conditions[f'{name}_after{cutoff:04d}'] = result
@@ -174,11 +179,39 @@ class Collector:
                         'mean_accuracy_percent': sum(r['summary']['accuracy_percent'] for r in records) / 2}
                     contrasts[f'{feedback}_{repetition}_minus_no_feedback_after{cutoff:04d}'] = paired_seeds(fresh, history, 5000)
         return {'schema_version': 1, 'scope': 'Trajectory-only versus published historical self-update GT/correctness-only, at the original 16K diagnosis budget.',
-            'plan_sha256': digest(self.plan_path), 'conditions': conditions, 'contrasts': contrasts,
+            'plan_sha256': digest(self.plan_path), 'training_checkpoints': list(cutoffs),
+            'conditions': conditions, 'contrasts': contrasts,
             'notes': ['Training engine seeds and patient order match; historical comparators were not simultaneously rerun.',
                       '400 patients recur across seeds and checkpoints; unfinished sessions remain incorrect.',
                       'Intervals condition on the learned libraries and do not measure training-trajectory variability.',
                       'All declared pairwise intervals are reported without multiplicity adjustment.']}
+
+    def supplementary(self):
+        amendment_path = self.repo / 'results/feedback-value-supplementary-plan.json'
+        amendment = read(amendment_path)
+        require(amendment['primary_plan_sha256'] == digest(self.plan_path), 'Supplement refers to a different primary plan')
+        declaration_times = {}
+        for repetition in amendment['training_repetitions']:
+            saved = read(self.control / 'supplementary' / f'no_feedback_0{repetition}' / 'plan.json')
+            require(saved['plan'] == amendment and saved['plan_sha256'] == digest(amendment_path),
+                    'Supplementary execution plan differs from publication')
+            committed = subprocess.check_output(['git', 'show',
+                f"{saved['declaration_commit']}:results/feedback-value-supplementary-plan.json"], cwd=self.repo)
+            require(hashlib.sha256(committed).hexdigest() == digest(amendment_path), 'Supplementary plan was not committed')
+            declaration_times[repetition] = int(subprocess.check_output(
+                ['git', 'show', '-s', '--format=%ct', saved['declaration_commit']], cwd=self.repo))
+        result = self.original(tuple(amendment['checkpoints']))
+        for name, condition in result['conditions'].items():
+            if name.startswith('no_feedback_'):
+                for run in condition['runs']:
+                    # Reused primary predictions may predate this amendment; no new prediction is claimed.
+                    if not run['reused']:
+                        repetition = int(name.split('_after')[0].split('_')[-1])
+                        require(run['timing']['started_at_unix'] >= max(amendment['declared_unix'], declaration_times[repetition]) - 1,
+                                'Supplementary prediction predates its plan')
+        result['scope'] = 'Supplementary original-400 checkpoints at 50/150, with historical self-update comparators.'
+        result['supplementary_plan_sha256'] = digest(amendment_path)
+        return result
 
 
 def main():
@@ -187,12 +220,13 @@ def main():
     parser.add_argument('--durable-root', required=True, type=Path)
     parser.add_argument('--historical-runs', required=True, type=Path)
     parser.add_argument('--output-dir', required=True, type=Path)
-    parser.add_argument('--section', choices=['all', 'uniform', 'original'], default='all')
+    parser.add_argument('--section', choices=['all', 'uniform', 'original', 'supplementary'], default='all')
     args = parser.parse_args()
     collector = Collector(Path(__file__).resolve().parents[2], args.control_root, args.durable_root, args.historical_runs)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    for section, filename in [('uniform', 'uniform-32k-results.json'), ('original', 'trajectory-only-original400-results.json')]:
-        if args.section in ['all', section]:
+    for section, filename in [('uniform', 'uniform-32k-results.json'), ('original', 'trajectory-only-original400-results.json'),
+                              ('supplementary', 'trajectory-only-supplementary-results.json')]:
+        if args.section == section or (args.section == 'all' and section != 'supplementary'):
             result = getattr(collector, section)()
             with (args.output_dir / filename).open('x') as stream:
                 stream.write(json.dumps(result, indent=2) + '\n')

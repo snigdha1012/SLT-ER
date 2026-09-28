@@ -1,12 +1,15 @@
 import copy
 from dataclasses import asdict
 import hashlib
+import json
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 import unittest
 
 from clinical_skill_loop.agent.settings import render_prompt
 from clinical_skill_loop.experiments.config import load_config
-from scripts.evaluation.compare_audited_pairs import compare, validate_reference
+from scripts.evaluation.compare_audited_pairs import compare, validate_reference, read_reference
 
 
 class AuditedPairComparisonTests(unittest.TestCase):
@@ -60,6 +63,38 @@ class AuditedPairComparisonTests(unittest.TestCase):
             self.validate(run, record)
         del run['manifest']['skill_manifest']
         self.validate(run, record)
+
+    def test_expanded_records_are_verified_without_archiving(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def write(name, value):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(value))
+                return hashlib.sha256(path.read_bytes()).hexdigest()
+            manifest_hash = write('manifest.json', {'cases': [{'pathology': 'appendicitis'}] * 400})
+            summary_hash = write('summary.json', dict(cases=400, correct=400,
+                skill_changes=0, manifest_sha256=manifest_hash))
+            hashes = {}
+            for i in range(400):
+                for filename in ['prediction.json', 'events.jsonl']:
+                    name = f'cases/{i:04d}/{filename}'
+                    hashes[name] = write(name, {'synthetic': i})
+            write('audit.json', dict(verified_cases=400, unique_sessions=400,
+                patient_overlap=0, skill_changes=0, manifest_sha256=manifest_hash,
+                artifact_sha256=hashes))
+            write('timing.json', dict(status='completed', summary_sha256=summary_hash))
+            with patch('scripts.evaluation.compare_audited_pairs.case_metrics',
+                       side_effect=lambda p: {'position': int(p.name), 'label': 'appendicitis'}), \
+                 patch('scripts.evaluation.compare_audited_pairs.condition_summary',
+                       side_effect=lambda rows: {'correct': len(rows)}):
+                result = read_reference(root)
+                self.assertEqual(len(result['rows']), 400)
+                self.assertIsNone(result['archive_index_sha256'])
+                self.assertFalse((root / 'archives').exists())
+                (root / 'cases/0000/events.jsonl').write_text('changed')
+                with self.assertRaisesRegex(ValueError, 'audited bytes'):
+                    read_reference(root)
 
     def test_unavailable_history_retains_contrast_without_interval(self):
         spec = dict(schema_version=1, bootstrap=dict(resamples=5000, seed=20260924),

@@ -15,7 +15,8 @@ was evaluated on all 400 holdouts with both engine seeds:
 | --- | --- | --- | --- | --- | --- |
 | 100 | v23 | 89.25% (357/400) | 91.25% (365/400) | 90.25% | +9.75 pp |
 
-Both evaluations passed artifact audits. Each had one failed or incomplete
+Both evaluations passed artifact audits; their expanded logs were subsequently
+[rechecked against the exact original audit hashes](stronger-editor-original100-reference.json). Each had one failed or incomplete
 session, counted as incorrect in the full 400-case denominator. Training produced
 23 published updates, 68 validated no-change decisions, and 9 rejected reflections;
 all nine stopped at the per-call 4,096-token output limit. Cumulative training-case

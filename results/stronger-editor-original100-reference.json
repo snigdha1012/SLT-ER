@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "condition": "Qwen3.8-27B-FP8 GT updater, learning run 1, original 400 patients, 100 training cases",
+  "scope": "Both expanded 400-case records re-read against audited prediction/event digests, matching fixed v23 and published 357/365 scores. No archives created.",
+  "verified_unix": 1790629289.6115692,
+  "diagnosis_context": 16384,
+  "snapshot": "skills/qwen38-editor/v23",
+  "runs": [
+    {
+      "seed": 0,
+      "manifest_sha256": "2b7b2eddf4f2985ddb1ff6c9ca56be8f292f0a6a99b9dc60d6d56de15935c504",
+      "audit_sha256": "a497faf6ff3e57b0353c2ad9a2ff30165375bc385aeddd8996236d0651b98362",
+      "library_sha256": "4f9bae0e2a20b488fb1b24024169a0a7231d9c1522fe5e7ab4db3ba9f767b045",
+      "correct": 357
+    },
+    {
+      "seed": 1,
+      "manifest_sha256": "6de38a270b52654ed9d70a064af143a6ce1d601e6c745ee8996947156c0eebdf",
+      "audit_sha256": "f535413db283b1aebfe7528deb4b373844e24121970097f305f21f68ccd8e73b",
+      "library_sha256": "4f9bae0e2a20b488fb1b24024169a0a7231d9c1522fe5e7ab4db3ba9f767b045",
+      "correct": 365
+    }
+  ]
+}

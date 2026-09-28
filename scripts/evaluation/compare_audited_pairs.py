@@ -13,7 +13,41 @@ from pathlib import Path
 from clinical_skill_loop.agent.settings import render_prompt
 from clinical_skill_loop.experiments.config import load_config
 from scripts.evaluation.collect_confirmation import paired_seeds
-from scripts.evaluation.collect_context_factorial import read, digest, read_audited_run, require
+from scripts.evaluation.collect_context_factorial import (read, digest, read_audited_run, require,
+    case_metrics, condition_summary)
+
+
+def read_reference(root):
+    """Accept expanded-only historical records without creating archives."""
+    if (root / 'archive-index.json').exists():
+        return read_audited_run(root)
+    manifest, raw, audit = (read(root / name) for name in
+                            ['manifest.json', 'summary.json', 'audit.json'])
+    require(len(manifest['cases']) == raw['cases'] == audit['verified_cases']
+            == audit['unique_sessions'] == 400, 'Incomplete expanded evaluation')
+    require(audit['patient_overlap'] == audit['skill_changes'] == raw['skill_changes'] == 0,
+            'Patient isolation or frozen-library audit failed')
+    require(raw['manifest_sha256'] == audit['manifest_sha256'] == digest(root / 'manifest.json'),
+            'Expanded manifest differs from audit')
+    rows = []
+    for position in range(400):
+        relative = f'cases/{position:04d}'
+        folder = root / relative
+        for filename in ['prediction.json', 'events.jsonl']:
+            require(digest(folder / filename) == audit['artifact_sha256'][relative + '/' + filename],
+                    'Expanded case differs from audited bytes')
+        row = case_metrics(folder)
+        require(row['position'] == position
+                and row['label'] == manifest['cases'][position]['pathology'], 'Case order changed')
+        rows.append(row)
+    summary = condition_summary(rows)
+    require(summary['correct'] == raw['correct'], 'Expanded summary score mismatch')
+    timing = read(root / 'timing.json')
+    require(timing['status'] == 'completed'
+            and timing['summary_sha256'] == digest(root / 'summary.json'), 'Timing mismatch')
+    return {'manifest': manifest, 'rows': rows, 'summary': summary, 'timing': timing,
+            'manifest_sha256': digest(root / 'manifest.json'),
+            'audit_sha256': digest(root / 'audit.json'), 'archive_index_sha256': None}
 
 
 def validate_reference(run, record, config, cases, split_hash, archive_hash, scorer_hash):
@@ -69,7 +103,7 @@ def compare(specification, repo):
         cases = split['holdout']
         rows, provenance = {}, []
         for record in records:
-            run = read_audited_run(Path(record['path']))
+            run = read_reference(Path(record['path']))
             validate_reference(run, record, config, cases, group['split_sha256'],
                 split['archive_sha256'], digest(repo / 'src/clinical_skill_loop/evaluation/diagnosis.py'))
             rows[record['seed']] = run['rows']

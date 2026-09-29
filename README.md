@@ -81,8 +81,8 @@ We test two ways to update its skills:
   preserve the existing budgets and both runs' reflection failures. Holdout
   evaluation and aggregate verification are complete for all 12 primary runs.
   [Results and the comparison across both updaters](results/stronger-trajectory-only-results.md)
-  are available. All eight supplementary 50/150 evaluations have also passed
-  individual audits; aggregate verification and publication remain. [Primary paired
+  are available, including all eight [supplementary 50/150 evaluations](results/stronger-trajectory-only-supplementary-results.md)
+  and their verified aggregate results. [Primary paired
   comparisons](results/stronger-trajectory-only-paired-results.md) are available.
 
 ### Active budget follow-up
@@ -288,15 +288,19 @@ remains Qwen3-30B-A3B-Instruct-2507-FP8.
 
 | Training cases | Qwen3.8 trajectory-only, Learning run 1 | Qwen3.8 trajectory-only, Learning run 2 |
 | ---: | ---: | ---: |
+| 50 | [84.375%](results/skills/qwen38-editor-trajectory-only-learning1/v16) | [83.625%](results/skills/qwen38-editor-trajectory-only-learning2/v15) |
 | 100 | [78.500%](results/skills/qwen38-editor-trajectory-only-learning1/v25) | [85.125%](results/skills/qwen38-editor-trajectory-only-learning2/v18) |
+| 150 | [77.750%](results/skills/qwen38-editor-trajectory-only-learning1/v35) | [84.250%](results/skills/qwen38-editor-trajectory-only-learning2/v18) |
 | 250 | [84.500%](results/skills/qwen38-editor-trajectory-only-learning1/v51) | [85.375%](results/skills/qwen38-editor-trajectory-only-learning2/v19) |
 
 *Original 400 patients, 16K diagnosis, two inference seeds per cell. Learning run 1
-has 35 unfinished attempts at 100 cases and five at 250; Learning run 2 has none.
+has 35 unfinished attempts at 100 cases and five at 250; Learning run 2 has none
+at those two checkpoints. At 50/150, the counts are 3/14 for run 1 and 1/2 for
+run 2. Run 2 uses the same v18 at 100 and 150; its score difference is a fresh
+inference repeat, not changed skills.
 All count as incorrect. Training also has substantial reflection failures:
 82/250 and 68/250 hit the 4,096-token output cap; run 2 has another 40 step-limit
-failures. Supplementary 50/150 evaluations have passed individual audits;
-aggregate verification remains. [Primary paired contrasts](results/stronger-trajectory-only-paired-results.md) are available.
+failures. All 20 evaluations and both aggregate reports passed verification. [Primary paired contrasts](results/stronger-trajectory-only-paired-results.md) are available.
 [Full results, four-panel comparison and limitations](results/stronger-trajectory-only-results.md).*
 
 ### Stronger model for skill updates

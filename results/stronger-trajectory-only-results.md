@@ -1,6 +1,6 @@
 # Stronger skill updates without evaluator feedback
 
-**Both empty-start 250-case learning runs and all 12 primary evaluations are complete.** Training artifacts, feedback isolation, frozen evaluation libraries and durable copies passed verification. All eight supplementary 50/150 evaluations have passed individual audits; their aggregate verification remains. [Primary paired comparisons](stronger-trajectory-only-paired-results.md) are complete wherever historical patient-level records are available.
+**Both empty-start 250-case learning runs and all 12 primary evaluations are complete.** Training artifacts, feedback isolation, frozen evaluation libraries and durable copies passed verification. All eight [supplementary 50/150 evaluations](stronger-trajectory-only-supplementary-results.md) and their aggregate report also passed verification. [Primary paired comparisons](stronger-trajectory-only-paired-results.md) are complete wherever historical patient-level records are available.
 
 Qwen3.8-27B-FP8 updates skills; Qwen3-30B-A3B-Instruct-2507-FP8 diagnoses in every condition. Reflection sees the submitted answer and clinical trajectory, but neither evaluator correctness nor gold diagnosis, including in readable history. [Fixed protocol](stronger-trajectory-only-protocol.md) · [Audited aggregate data](stronger-trajectory-only-results.json).
 
@@ -29,7 +29,9 @@ All four stronger-updater final-library results are numerically above their matc
 
 ![Feedback comparison across two updaters and two learning runs.](../figures/feedback-updaters-original400.png)
 
-*Teal: GT; orange: correctness-only; gray: trajectory-only. Every panel uses the original 400 holdouts and the same axes. Stronger-updater trajectory-only currently shows the completed primary 100/250 checkpoints; supplementary 50/150 results will be added when verified. GT includes additional evaluator metadata. Historical controls were not run simultaneously. [SVG](../figures/feedback-updaters-original400.svg) · [Plot source](../scripts/evaluation/plot_feedback_updaters.py).*
+*Teal: GT; orange: correctness-only; gray: trajectory-only. Every panel uses the original 400 holdouts and the same axes. Stronger-updater trajectory-only includes all four checkpoints. Learning run 2 retains the same v18 at 100 and 150; the difference comes from fresh evaluation, not a skill change. GT includes additional evaluator metadata. Historical controls were not run simultaneously. [SVG](../figures/feedback-updaters-original400.svg) · [Plot source](../scripts/evaluation/plot_feedback_updaters.py).*
+
+The supplementary points show that stronger updates are not uniformly stable: Learning run 1 scores **84.375% → 78.500% → 77.750% → 84.500%** at 50/100/150/250 cases. Learning run 2 scores **83.625% → 85.125% → 84.250% → 85.375%**, with unchanged skills at its middle two points. The eight supplementary evaluations contain **20/3,200 unfinished sessions**: 18 output/context endings labelled `max-tokens`, one step-limit failure and one other error. [Per-seed counts and exact libraries](stronger-trajectory-only-supplementary-results.md).
 
 ## A concrete difference in the instructions
 

@@ -2,6 +2,7 @@
   "inputs": {
     "results/stronger-trajectory-only-results.json": "cc7d90c7123a99a6c99e25bbfdc5496a4ca761f1256fd7af1c78713249ba90b8",
     "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/stronger-trajectory-only-plan.json": "12794cf33ffb0c48b737536d39200dd498106e879d70ec3c76044084abac402d",
+    "/scratch/11164/jiaweixu98/skillLearningLoop/control/stronger-no-feedback-20260928/publication-supplementary-001/stronger-trajectory-only-supplementary-results.json": "c783840edafc33eac73e4038269274b7dd8d0288a9121d0f5d091d8f8615a028",
     "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/trajectory-only-original400-results.json": "a4ff4da0ab85e0de0469c819a696dd7de6525770df1fe122624480266e207e66",
     "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/trajectory-only-supplementary-results.json": "b0afc3aa91682ada3e09385c7644a39572a1367136a73d80b2eae964dabb5c36",
     "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/qwen38-feedback.json": "a6221ffca6f5854908910eb3aefd610e476d1e6744d040d1563c41bc0db42cd5",
@@ -89,8 +90,16 @@
       "feedback": "trajectory",
       "points": [
         {
+          "training_cases": 50,
+          "accuracy_percent": 84.375
+        },
+        {
           "training_cases": 100,
           "accuracy_percent": 78.5
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 77.75
         },
         {
           "training_cases": 250,
@@ -173,8 +182,16 @@
       "feedback": "trajectory",
       "points": [
         {
+          "training_cases": 50,
+          "accuracy_percent": 83.625
+        },
+        {
           "training_cases": 100,
           "accuracy_percent": 85.125
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 84.25
         },
         {
           "training_cases": 250,

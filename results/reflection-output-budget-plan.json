@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "study": "reflection-output-budget",
+  "status_at_declaration": "Prepared; no new-budget predictions started",
+  "feedback": "trajectory-only",
+  "training": {
+    "cases": 100,
+    "engine_seeds": [
+      1,
+      2
+    ],
+    "starts_empty": true,
+    "ordered_split": "splits/train1000-holdout400-seed42.json",
+    "checkpoints": [
+      50,
+      100
+    ],
+    "diagnosis_config": "configs/learning.toml",
+    "reflection_config": "configs/feedback-qwen38-trajectory-only-output16k.toml",
+    "changed_field": "agent.max_tokens",
+    "historical_reference_value": 4096,
+    "new_value": 16384,
+    "minimum_evaluation_reserve_hours": 6
+  },
+  "historical_4k_references": [
+    {
+      "learning_seed": 1,
+      "training_cases": 100,
+      "version": 25,
+      "tree_sha256": "34cb1f341b613669f323657a818ec73f509e8d5bd4575a406574d8cb9ce98a52",
+      "training_manifest_sha256": "748cf1d9a92245bf6030336c02a443bd7b5020305c10e6bf214bb5c089249062",
+      "snapshot": "results/skills/qwen38-editor-trajectory-only-learning1/v25",
+      "original_mean_accuracy_percent": 78.5
+    },
+    {
+      "learning_seed": 2,
+      "training_cases": 100,
+      "version": 18,
+      "tree_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+      "training_manifest_sha256": "940768a69fb90ce106c0553ece77dcd7d6185dcad7eb1f8e32cc2bb78917740b",
+      "snapshot": "results/skills/qwen38-editor-trajectory-only-learning2/v18",
+      "original_mean_accuracy_percent": 85.125
+    }
+  ],
+  "evaluation": {
+    "engine_seeds": [
+      0,
+      1
+    ],
+    "primary_runs": 12,
+    "original": {
+      "training_cases": 100,
+      "new_libraries": 2,
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "runs": 4
+    },
+    "separate": {
+      "training_cases": 100,
+      "new_libraries": 2,
+      "fresh_historical_library_controls": 2,
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "runs": 8
+    },
+    "supplementary": {
+      "training_cases": 50,
+      "runs": 4,
+      "minimum_remaining_hours": 2,
+      "after_primary_only": true
+    },
+    "bootstrap": {
+      "resamples": 5000,
+      "seed": 20260924,
+      "unit": "Patient within pathology, both inference seeds together"
+    }
+  },
+  "frozen_files_sha256": {
+    "configs/learning.toml": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+    "configs/diagnosis-32k-probe.toml": "c4e3a9677887eab27564f478cc31111d93e463a0fa2f55ed517d84f25c21a80c",
+    "configs/feedback-qwen38-trajectory-only-64k.toml": "1e975c0fa3c5433652dc697b9ce6c805180b58d612dd93b667e7566954936a2e",
+    "configs/feedback-qwen38-trajectory-only-output16k.toml": "1c95fc7fe3d2ec9707c2813521c7ef517776b1aece4a8a6d3c83feac7a9dc91c",
+    "splits/train1000-holdout400-seed42.json": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+    "splits/confirmation400-matchedmix-seed20260924.json": "48ad15c9971ef607bd2d80a8716fa280141b3911d11043dc370bf1e05b87a24c",
+    "src/clinical_skill_loop/agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde",
+    "src/clinical_skill_loop/agent/prompts/reflection-trajectory-only.md": "03ddd634e9c60040b18a0f6639b86ed8d8a95b444ad86f1deee1fe9a001e4469",
+    "src/clinical_skill_loop/learning/feedback.py": "58d777f594843ba267eb6ef8e6dbfee664130cf6d85b2e5838a681f0db450e41",
+    "src/clinical_skill_loop/learning/validation.py": "d742032b3770912e55836bb5ba7e59d121c689d2d8700cf8e3bb2c52eef49e26",
+    "src/clinical_skill_loop/evaluation/diagnosis.py": "aff3400b6d0ab57a72d82c8634c4195315ce1adf572931a56bca7eca87e0191e",
+    "results/reflection-output-budget-protocol.md": "42694c6a49c68794d9c04a82699849122125663ee0bfdb9ec09ae40608d2b741"
+  }
+}

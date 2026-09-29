@@ -1,6 +1,6 @@
 # Stronger skill updates without evaluator feedback
 
-**Both empty-start 250-case learning runs and all 12 primary evaluations are complete.** Training artifacts, feedback isolation, frozen evaluation libraries and durable copies passed verification. Supplementary 50/150 evaluations and paired method comparisons are still in progress.
+**Both empty-start 250-case learning runs and all 12 primary evaluations are complete.** Training artifacts, feedback isolation, frozen evaluation libraries and durable copies passed verification. All eight supplementary 50/150 evaluations have passed individual audits; their aggregate verification remains. [Primary paired comparisons](stronger-trajectory-only-paired-results.md) are complete wherever historical patient-level records are available.
 
 Qwen3.8-27B-FP8 updates skills; Qwen3-30B-A3B-Instruct-2507-FP8 diagnoses in every condition. Reflection sees the submitted answer and clinical trajectory, but neither evaluator correctness nor gold diagnosis, including in readable history. [Fixed protocol](stronger-trajectory-only-protocol.md) · [Audited aggregate data](stronger-trajectory-only-results.json).
 
@@ -23,7 +23,9 @@ Each mean uses inference seeds 0 and 1 on the same 400 patients; failed or incom
 
 **The severe trajectory-only self-update decline does not reproduce with the stronger updater.** On the original holdouts at 250 cases, self-update scores 14.000% and 35.375%; Qwen3.8-updated skills score 84.500% and 85.375%. On the separate cohort at 32K, self-update scores 15.375% and 41.000%, versus 80.750% and 84.250% for the stronger updater. This argues against extending the self-update failure to both models. It does not establish that external feedback is unnecessary or that stronger updates always win.
 
-All four stronger-updater final-library results are numerically above their matched empty-skill control. GT and correctness-only also numerically exceed trajectory-only in both stronger-updater repetitions at 250 cases on each cohort. Patient-paired uncertainty is still being calculated; do not interpret these numerical orderings as established general effects. Two learning trajectories do not measure broad training variability.
+All four stronger-updater final-library results are numerically above their matched empty-skill control. GT and correctness-only also numerically exceed trajectory-only in both stronger-updater repetitions at 250 cases on each cohort. On the separate cohort, the stronger trajectory-only libraries exceed empty skills by **3.250 points (paired 95% interval 0.250–6.375)** and **6.750 points (3.622–10.000)**. GT exceeds them by **7.000 points (4.250–9.750)** and **3.500 points (0.625–6.250)**. Thus learning without evaluator feedback can help here, while GT adds further value in these fixed-library comparisons. Correctness-only exceeds trajectory-only by 4.250 points in run 1 (1.500–7.000), but the run-2 difference of 2.500 points has an interval crossing zero (−0.500–5.375).
+
+[All 38 declared contrasts](stronger-trajectory-only-paired-results.md) are retained, including two unavailable comparisons. Intervals keep both inference seeds together per patient and condition on the learned libraries; they are not adjusted for multiple comparisons. Two learning trajectories do not measure broad training variability.
 
 ![Feedback comparison across two updaters and two learning runs.](../figures/feedback-updaters-original400.png)
 
@@ -62,7 +64,7 @@ The two runs therefore have substantial failed update attempts, not just deliber
 | Qwen3.8-27B-FP8 update | 1 | 51 | 117 | 82 |
 | Qwen3.8-27B-FP8 update | 2 | 19 | 118 | 113 |
 
-**Updater choice also changes how often learning succeeds within the fixed budget.** The stronger updater publishes fewer changes. Its better final accuracy could reflect instruction content, fewer opportunities to accumulate harmful changes, or both; these observations do not separate those explanations. The [reflection-output comparison](reflection-output-budget.md) measures both update completion and holdout accuracy, since more successful updates need not improve diagnosis. Its independent pilot is running; formal learning results are pending. [Self-update training records](trajectory-only-training.json) · [Stronger-updater training records](stronger-trajectory-only-results.json).
+**Updater choice also changes how often learning succeeds within the fixed budget.** The stronger updater publishes fewer changes. Its better final accuracy could reflect instruction content, fewer opportunities to accumulate harmful changes, or both; these observations do not separate those explanations. The [reflection-output comparison](reflection-output-budget.md) measures both update completion and holdout accuracy, since more successful updates need not improve diagnosis. Its independent pilot passed and the first formal learning run has started; results are pending. [Self-update training records](trajectory-only-training.json) · [Stronger-updater training records](stronger-trajectory-only-results.json).
 
 Learning run 2 keeps **v18 at both 100 and 150 cases**, created after training case 67. Any fresh evaluation difference at those checkpoints cannot be attributed to changed skills. The final v19 was created after case 227. [All checkpoint creation cases and exact files](skills/README.md#qwen38-trajectory-only-updates).
 

@@ -82,8 +82,8 @@ We test two ways to update its skills:
   evaluation and aggregate verification are complete for all 12 primary runs.
   [Results and the comparison across both updaters](results/stronger-trajectory-only-results.md)
   are available. All eight supplementary 50/150 evaluations have also passed
-  individual audits; aggregate verification and publication remain. Primary paired
-  comparisons are computed and awaiting publication.
+  individual audits; aggregate verification and publication remain. [Primary paired
+  comparisons](results/stronger-trajectory-only-paired-results.md) are available.
 
 ### Active budget follow-up
 
@@ -296,7 +296,7 @@ has 35 unfinished attempts at 100 cases and five at 250; Learning run 2 has none
 All count as incorrect. Training also has substantial reflection failures:
 82/250 and 68/250 hit the 4,096-token output cap; run 2 has another 40 step-limit
 failures. Supplementary 50/150 evaluations have passed individual audits;
-aggregate verification remains. Primary paired contrasts await publication.
+aggregate verification remains. [Primary paired contrasts](results/stronger-trajectory-only-paired-results.md) are available.
 [Full results, four-panel comparison and limitations](results/stronger-trajectory-only-results.md).*
 
 ### Stronger model for skill updates
@@ -441,7 +441,7 @@ passed audits. Across these 26 runs, 21/10,400 sessions were unfinished
 (19 step-limit failures, two `max-tokens` endings), all in the original 22 runs.
 These are repeated evaluations of 400 patients.
 [Original per-seed results and paired intervals](results/uniform-32k-results.md) ·
-[Added trajectory-only results; paired intervals pending](results/stronger-trajectory-only-results.md).*
+[Added trajectory-only results and paired intervals](results/stronger-trajectory-only-results.md).*
 
 Trajectory-only **self-update** remains far below its matched empty control in both learning runs.
 With Qwen3.8 updating skills, both trajectory-only libraries instead score above

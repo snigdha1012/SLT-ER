@@ -62,6 +62,11 @@ This shows more completed updates at higher cost in one learning repetition,
 model startup and audit/copy time. Learning continues without changing budgets.
 [Audited usage, outcomes and artifact hashes](reflection-output-budget-first50-training.json).
 
+The new first run retains [v26 at 50 cases](skills/qwen38-trajectory-only-output16k-learning1/v26)
+and [v47 at 100 cases](skills/qwen38-trajectory-only-output16k-learning1/v47),
+created after cases 48 and 95 respectively. Each contains four skills; evaluation
+is pending. [Snapshot provenance](skills/reflection-output-budget-provenance.json).
+
 ## Historical 4K references at the matching 100-case cutoff
 
 | Learning run | Retained library | Published updates | Validated no-change | Rejected reflections | Original-holdout accuracy |

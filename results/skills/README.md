@@ -150,4 +150,17 @@ Learning run 2 retains the **same v18 library at 100 and 150 cases**. Its creati
 
 Every original skill file and manifest matches the saved training snapshot byte for byte. The [provenance map](stronger-trajectory-only-provenance.json) records creation-step and library hashes; each folder links the complete Markdown instructions. These generated rules are not validated clinical guidance.
 
-The 12 primary evaluations and aggregate source verification are complete; [primary accuracy and failure counts](../stronger-trajectory-only-results.md) are available. Paired comparisons are still running. The eight supplementary 50/150 evaluations are underway. See the [fixed protocol and training outcomes](../stronger-trajectory-only-protocol.md).
+The 12 primary evaluations and aggregate source verification are complete; [primary accuracy and failure counts](../stronger-trajectory-only-results.md) are available. Primary paired comparisons and all eight supplementary 50/150 evaluations are complete; [supplementary results and paired comparisons](../stronger-trajectory-only-supplementary-results.md). See the [fixed protocol and training outcomes](../stronger-trajectory-only-protocol.md).
+
+## Qwen3.8 trajectory-only updates with 16K reflection output
+
+These are new empty-start trajectories, separate from the historical 4K-output
+runs above. **Holdout evaluations are pending.**
+
+| Learning run | Retained after training cases | Library | Created after case | Skills |
+| ---: | ---: | --- | ---: | ---: |
+| 1 | 50 | [v26](qwen38-trajectory-only-output16k-learning1/v26) | 48 | 4 |
+| 1 | 100 | [v47](qwen38-trajectory-only-output16k-learning1/v47) | 95 | 4 |
+
+[Audited creation records and exact hashes](reflection-output-budget-provenance.json) ·
+[Output-budget study](../reflection-output-budget.md).

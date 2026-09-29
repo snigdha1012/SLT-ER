@@ -1,0 +1,10 @@
+{
+  "files": {
+    "cholecystitis-vs-biliary-colic/SKILL.md": "02ca1849a94fb96531ec42dbc6d134df8d731b7a5660cf69cec782b0b701eceb",
+    "gi-foreign-body-management/SKILL.md": "cf935bede6f174aac3e4dd0e34f3c1028c2f71b83f98a4d1f08f1e41e1a36482",
+    "imaging-localization-interpretation/SKILL.md": "cf5f11ef267e13e3be4072af019d93abbb5399d938337683fd9769f32f22df2f",
+    "mcp-clinical-tool-conventions/SKILL.md": "31c8d2b05750e0951d59ea31d32e743e21e58f2ff45f76273703d0ae50cc3456"
+  },
+  "schema_version": 1,
+  "tree_sha256": "376f6c99b30903f5fa15d13d8450e6550777870efcb524850aa950d0e066f3d0"
+}

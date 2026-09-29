@@ -150,4 +150,4 @@ Learning run 2 retains the **same v18 library at 100 and 150 cases**. Its creati
 
 Every original skill file and manifest matches the saved training snapshot byte for byte. The [provenance map](stronger-trajectory-only-provenance.json) records creation-step and library hashes; each folder links the complete Markdown instructions. These generated rules are not validated clinical guidance.
 
-The 12 primary evaluations have completed individual run audits and copy verification; aggregate reporting and paired comparisons are still running. The eight supplementary 50/150 evaluations are underway. See the [fixed protocol and training outcomes](../stronger-trajectory-only-protocol.md).
+The 12 primary evaluations and aggregate source verification are complete; [primary accuracy and failure counts](../stronger-trajectory-only-results.md) are available. Paired comparisons are still running. The eight supplementary 50/150 evaluations are underway. See the [fixed protocol and training outcomes](../stronger-trajectory-only-protocol.md).

@@ -79,10 +79,9 @@ We test two ways to update its skills:
   both empty-start 250-case trajectories and passed artifact and feedback-isolation
   audits. The [fixed protocol and training records](results/stronger-trajectory-only-protocol.md)
   preserve the existing budgets and both runs' reflection failures. Holdout
-  evaluation has completed all 12 primary runs with individual audits; aggregate
-  reporting and paired comparisons are in progress. The eight supplementary
-  50/150 evaluations are underway. [Exact checkpoint skills and creation cases](results/skills/README.md#qwen38-trajectory-only-updates)
-  are available; accuracy tables await the aggregate report.
+  evaluation and aggregate verification are complete for all 12 primary runs.
+  [Results and the comparison across both updaters](results/stronger-trajectory-only-results.md)
+  are available; supplementary 50/150 evaluations and paired comparisons are in progress.
 
 ### Additional feedback to test
 
@@ -270,6 +269,22 @@ The prescribed stop answers fall **378/800→0/800**, while unfinished sessions 
 **6→20**. This supports a harmful document, with other limitations still remaining.
 See the [three-feedback comparison, original skills and update reasons](results/trajectory-only.md).
 
+**The stronger updater does not reproduce this severe trajectory-only decline.**
+Qwen3.8-27B-FP8 updates skills without correctness or GT; the diagnosis model
+remains Qwen3-30B-A3B-Instruct-2507-FP8.
+
+| Training cases | Qwen3.8 trajectory-only, Learning run 1 | Qwen3.8 trajectory-only, Learning run 2 |
+| ---: | ---: | ---: |
+| 100 | [78.500%](results/skills/qwen38-editor-trajectory-only-learning1/v25) | [85.125%](results/skills/qwen38-editor-trajectory-only-learning2/v18) |
+| 250 | [84.500%](results/skills/qwen38-editor-trajectory-only-learning1/v51) | [85.375%](results/skills/qwen38-editor-trajectory-only-learning2/v19) |
+
+*Original 400 patients, 16K diagnosis, two inference seeds per cell. Learning run 1
+has 35 unfinished attempts at 100 cases and five at 250; Learning run 2 has none.
+All count as incorrect. Training also has substantial reflection failures:
+82/250 and 68/250 hit the 4,096-token output cap; run 2 has another 40 step-limit
+failures. Supplementary 50/150 evaluations and paired contrasts are in progress.
+[Full results, four-panel comparison and limitations](results/stronger-trajectory-only-results.md).*
+
 ### Stronger model for skill updates
 
 **Every row in this table uses score + gold diagnosis + full trajectory (GT).**
@@ -404,15 +419,19 @@ again averages inference seeds 0 and 1.
 | --- | ---: | ---: | ---: | ---: |
 | Self-update | 1 | [88.875%](results/skills/self-update-gold/v67) | [75.750%](results/skills/self-update-correctness-only/v85) | [15.375%](results/skills/self-update-trajectory-only-learning1/v100) |
 | Self-update | 2 | [84.875%](results/skills/self-update-gold-r02/v47) | [87.125%](results/skills/self-update-correctness-only-r02/v91) | [41.000%](results/skills/self-update-trajectory-only-learning2/v99) |
-| Qwen3.8-27B update | 1 | [87.750%](results/skills/qwen38-editor/v58) | [85.000%](results/skills/qwen38-editor-correctness-only/v26) | Pending |
-| Qwen3.8-27B update | 2 | [87.750%](results/skills/qwen38-editor-gold-run2/v57) | [86.750%](results/skills/qwen38-editor-correctness-only-run2/v55) | Pending |
+| Qwen3.8-27B update | 1 | [87.750%](results/skills/qwen38-editor/v58) | [85.000%](results/skills/qwen38-editor-correctness-only/v26) | [80.750%](results/skills/qwen38-editor-trajectory-only-learning1/v51) |
+| Qwen3.8-27B update | 2 | [87.750%](results/skills/qwen38-editor-gold-run2/v57) | [86.750%](results/skills/qwen38-editor-correctness-only-run2/v55) | [84.250%](results/skills/qwen38-editor-trajectory-only-learning2/v19) |
 
-*All 22 evaluations passed audits; 21/8,800 sessions were unfinished
-(19 step-limit failures, two `max-tokens` endings) and counted incorrect. These are repeated evaluations of 400 patients. Pending cells belong
-to the separate stronger-updater learning study and are not included in those counts.
-[Per-seed scores, failures, class counts and all paired intervals](results/uniform-32k-results.md).*
+*The original 22 evaluations plus four stronger-updater trajectory-only evaluations
+passed audits. Across these 26 runs, 21/10,400 sessions were unfinished
+(19 step-limit failures, two `max-tokens` endings), all in the original 22 runs.
+These are repeated evaluations of 400 patients.
+[Original per-seed results and paired intervals](results/uniform-32k-results.md) ·
+[Added trajectory-only results; paired intervals pending](results/stronger-trajectory-only-results.md).*
 
-Trajectory-only remains far below its matched empty control in both learning runs.
+Trajectory-only **self-update** remains far below its matched empty control in both learning runs.
+With Qwen3.8 updating skills, both trajectory-only libraries instead score above
+that control, although below their GT and correctness-only counterparts numerically.
 There is still no uniform winner between GT and correctness-only or between
 updaters: self-update Learning run 2 now favors correctness-only by 2.250 points,
 but its paired interval includes zero. The stronger updater's correctness-only

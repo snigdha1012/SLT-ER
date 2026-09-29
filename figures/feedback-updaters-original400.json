@@ -1,0 +1,270 @@
+{
+  "inputs": {
+    "results/stronger-trajectory-only-results.json": "cc7d90c7123a99a6c99e25bbfdc5496a4ca761f1256fd7af1c78713249ba90b8",
+    "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/stronger-trajectory-only-plan.json": "12794cf33ffb0c48b737536d39200dd498106e879d70ec3c76044084abac402d",
+    "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/trajectory-only-original400-results.json": "a4ff4da0ab85e0de0469c819a696dd7de6525770df1fe122624480266e207e66",
+    "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/trajectory-only-supplementary-results.json": "b0afc3aa91682ada3e09385c7644a39572a1367136a73d80b2eae964dabb5c36",
+    "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/qwen38-feedback.json": "a6221ffca6f5854908910eb3aefd610e476d1e6744d040d1563c41bc0db42cd5",
+    "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/qwen38-correctness-only-run2.json": "bcbcbd0bf3259c6f7ded5465e4c3c632ab2f1eb044d737ef44a4832e240311bb",
+    "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/stronger-editor-original100-reference.json": "6986f9f7cc9571935f620b928b05fd3478babc74689b9da6f2eceaf250b68ca4",
+    "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/skill-mechanisms-data.json": "43f0f645cd45c3c35aaa835860b810c3ca72270993129aac48f9541357f42d94",
+    "/work/11164/jiaweixu98/ls6/skillLearningLoop/results/stronger-editor.md": "d82fec322aa64d0ad90b7fee7029e3c99ff300b62d24d91c2b477de3ae7f3772"
+  },
+  "script_sha256": "a410b9601026de78bd00cde75e9e3630f7de1c1d477416a7e8fb34d28cf143e5",
+  "matplotlib_version": "3.10.1",
+  "baseline_percent": 80.75,
+  "series": [
+    {
+      "updater": "self",
+      "repetition": 1,
+      "feedback": "gt",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 83.75
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 85.875
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 91.5
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 91.625
+        }
+      ]
+    },
+    {
+      "updater": "self",
+      "repetition": 1,
+      "feedback": "correctness",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 85.625
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 86.375
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 81.5
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 79.125
+        }
+      ]
+    },
+    {
+      "updater": "self",
+      "repetition": 1,
+      "feedback": "trajectory",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 10.125
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 10.25
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 2.5
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 14.0
+        }
+      ]
+    },
+    {
+      "updater": "qwen",
+      "repetition": 1,
+      "feedback": "trajectory",
+      "points": [
+        {
+          "training_cases": 100,
+          "accuracy_percent": 78.5
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 84.5
+        }
+      ]
+    },
+    {
+      "updater": "self",
+      "repetition": 2,
+      "feedback": "gt",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 86.375
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 89.5
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 89.625
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 87.0
+        }
+      ]
+    },
+    {
+      "updater": "self",
+      "repetition": 2,
+      "feedback": "correctness",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 75.5
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 78.0
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 88.25
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 84.125
+        }
+      ]
+    },
+    {
+      "updater": "self",
+      "repetition": 2,
+      "feedback": "trajectory",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 68.25
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 79.125
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 79.25
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 35.375
+        }
+      ]
+    },
+    {
+      "updater": "qwen",
+      "repetition": 2,
+      "feedback": "trajectory",
+      "points": [
+        {
+          "training_cases": 100,
+          "accuracy_percent": 85.125
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 85.375
+        }
+      ]
+    },
+    {
+      "updater": "qwen",
+      "repetition": 1,
+      "feedback": "gt",
+      "points": [
+        {
+          "training_cases": 100,
+          "accuracy_percent": 90.25
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 86.75
+        }
+      ]
+    },
+    {
+      "updater": "qwen",
+      "repetition": 2,
+      "feedback": "gt",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 80.375
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 77.75
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 82.125
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 87.75
+        }
+      ]
+    },
+    {
+      "updater": "qwen",
+      "repetition": 1,
+      "feedback": "correctness",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 87.0
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 87.5
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 87.75
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 87.125
+        }
+      ]
+    },
+    {
+      "updater": "qwen",
+      "repetition": 2,
+      "feedback": "correctness",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 88.25
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 82.125
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 87.875
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 90.5
+        }
+      ]
+    }
+  ]
+}

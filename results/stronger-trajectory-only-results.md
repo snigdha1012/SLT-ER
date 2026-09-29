@@ -1,0 +1,52 @@
+# Stronger skill updates without evaluator feedback
+
+**Both empty-start 250-case learning runs and all 12 primary evaluations are complete.** Training artifacts, feedback isolation, frozen evaluation libraries and durable copies passed verification. Supplementary 50/150 evaluations and paired method comparisons are still in progress.
+
+Qwen3.8-27B-FP8 updates skills; Qwen3-30B-A3B-Instruct-2507-FP8 diagnoses in every condition. Reflection sees the submitted answer and clinical trajectory, but neither evaluator correctness nor gold diagnosis, including in readable history. [Fixed protocol](stronger-trajectory-only-protocol.md) · [Audited aggregate data](stronger-trajectory-only-results.json).
+
+## Primary results
+
+| Learning run | Training cases | Patients / diagnosis context | Seed 0 | Seed 1 | Mean accuracy | Unfinished, seed 0 / 1 |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | 100 | Original 400 / 16K | 79.000% | 78.000% | [78.500%](skills/qwen38-editor-trajectory-only-learning1/v25) | 16 / 19 |
+| 1 | 250 | Original 400 / 16K | 85.500% | 83.500% | [84.500%](skills/qwen38-editor-trajectory-only-learning1/v51) | 4 / 1 |
+| 1 | 250 | Separate 400 / 32K | 82.250% | 79.250% | [80.750%](skills/qwen38-editor-trajectory-only-learning1/v51) | 0 / 0 |
+| 2 | 100 | Original 400 / 16K | 84.750% | 85.500% | [85.125%](skills/qwen38-editor-trajectory-only-learning2/v18) | 0 / 0 |
+| 2 | 250 | Original 400 / 16K | 85.750% | 85.000% | [85.375%](skills/qwen38-editor-trajectory-only-learning2/v19) | 0 / 0 |
+| 2 | 250 | Separate 400 / 32K | 85.000% | 83.500% | [84.250%](skills/qwen38-editor-trajectory-only-learning2/v19) | 0 / 0 |
+
+Each mean uses inference seeds 0 and 1 on the same 400 patients; failed or incomplete attempts count as incorrect. The matched empty-skill controls are **80.750%** for the original cohort at 16K and **77.500%** for the separate cohort at 32K. Both cohorts have been used previously. Differences between cohorts are not controlled context effects.
+
+**Failure accounting:** 40 of 4,800 primary evaluation sessions are unfinished: 37 `max-tokens` endings, two step-limit failures and one other incomplete error. All occur in Learning run 1 on the original cohort: 35 at 100 cases and five at 250. Both separate-cohort evaluations and all Learning run 2 evaluations complete every session.
+
+## What this adds
+
+**The severe trajectory-only self-update decline does not reproduce with the stronger updater.** On the original holdouts at 250 cases, self-update scores 14.000% and 35.375%; Qwen3.8-updated skills score 84.500% and 85.375%. On the separate cohort at 32K, self-update scores 15.375% and 41.000%, versus 80.750% and 84.250% for the stronger updater. This argues against extending the self-update failure to both models. It does not establish that external feedback is unnecessary or that stronger updates always win.
+
+All four stronger-updater final-library results are numerically above their matched empty-skill control. GT and correctness-only also numerically exceed trajectory-only in both stronger-updater repetitions at 250 cases on each cohort. Patient-paired uncertainty is still being calculated; do not interpret these numerical orderings as established general effects. Two learning trajectories do not measure broad training variability.
+
+![Feedback comparison across two updaters and two learning runs.](../figures/feedback-updaters-original400.png)
+
+*Teal: GT; orange: correctness-only; gray: trajectory-only. Every panel uses the original 400 holdouts and the same axes. Stronger-updater trajectory-only currently shows the completed primary 100/250 checkpoints; supplementary 50/150 results will be added when verified. GT includes additional evaluator metadata. Historical controls were not run simultaneously. [SVG](../figures/feedback-updaters-original400.svg) · [Plot source](../scripts/evaluation/plot_feedback_updaters.py).*
+
+## Reflection failures and unchanged checkpoints
+
+The reflection context remains 64K, output cap 4,096 tokens per call, and session limits 20 steps / 900 seconds. No budget changed during these runs. Learning run 1 publishes 51 updates, retains skills intentionally 117 times and rejects 82 reflections. All 82 rejections end at exactly 4,096 output tokens. Learning run 2 publishes 19 updates, retains skills intentionally 118 times and rejects 113 reflections: 68 output-cap endings, 40 step-limit failures and five completed sessions without a validated proposal.
+
+The two runs therefore have substantial failed update attempts, not just deliberate no-change decisions. Larger reflection output could improve completion, but its effect on learned skills and holdout accuracy has not been tested. [Learning run 1 usage](stronger-trajectory-only-reflection-budget.json) · [Learning run 2 usage](stronger-trajectory-only-learning2-reflection-budget.json).
+
+Learning run 2 keeps **v18 at both 100 and 150 cases**, created after training case 67. Any fresh evaluation difference at those checkpoints cannot be attributed to changed skills. The final v19 was created after case 227. [All checkpoint creation cases and exact files](skills/README.md#qwen38-trajectory-only-updates).
+
+## Reproduction and limitations
+
+The aggregate collector verifies the declared plan, all audited training artifacts, reflection-visible feedback, ordered patients, model settings, frozen skill hashes and both full evaluation seeds. Its JSON retains per-seed disease counts, failure categories, response outcomes, token usage, timing and audit/manifest hashes. Full per-case records and intermediate skill versions remain expanded locally.
+
+Historical Qwen3.8 GT Learning run 1 at 250 cases has a published aggregate but its seed-0 raw evaluation record is unavailable locally. That comparison can appear descriptively in the figure; it cannot supply a new patient-paired interval. Historical 50/150 GT evaluations for that learning run were never performed. Reused holdouts, historical controls and two learning trajectories limit causal and generalization claims.
+
+```bash
+python -m scripts.evaluation.collect_stronger_trajectory \
+  --control-root /path/to/control --durable-root /path/to/backups \
+  --section primary --output /path/to/new-results.json
+python -m scripts.evaluation.plot_feedback_updaters \
+  results/stronger-trajectory-only-results.json --output-prefix /path/to/new-figure
+```

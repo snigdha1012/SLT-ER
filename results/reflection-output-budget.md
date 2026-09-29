@@ -22,6 +22,12 @@ reflection calls generated 2,266, 3,468 and 3,300 tokens respectively, so this
 verifies the workflow with the configured 16K allowance, not generation of a
 full 16K response. Pilot skills are excluded from both formal learning runs.
 
+In the first eight committed formal cases, the configured request headers retain
+16K output and 64K context. Case 8 includes a **5,067-token reflection call** and
+a validated published update, confirming that the new allowance is used beyond
+the old 4,096-token cap. This is an execution check, not evidence of improved
+holdout accuracy. [Prefix usage and event hashes](reflection-output-budget-prefix-check.json).
+
 ## Historical 4K references at the matching 100-case cutoff
 
 | Learning run | Retained library | Published updates | Validated no-change | Rejected reflections | Original-holdout accuracy |

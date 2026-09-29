@@ -1,0 +1,63 @@
+{
+  "observed_unix": 1790708568.0484052,
+  "scope": "Committed prefix only; not the completed training audit or holdout results",
+  "cases": 8,
+  "rows": [
+    {
+      "position": 0,
+      "update_status": "accepted",
+      "max_call_output": 2521,
+      "calls_above_4096": 0,
+      "events_sha256": "33ee34a433d69b5d149ecf884bd72e6e19f382a1c3c639bb68d4d9fbab780bd8"
+    },
+    {
+      "position": 1,
+      "update_status": "accepted",
+      "max_call_output": 2751,
+      "calls_above_4096": 0,
+      "events_sha256": "2ed48bf512a1a7b497a640520dd79f4e9d8ea84825e8377e841291dccc21973b"
+    },
+    {
+      "position": 2,
+      "update_status": "accepted",
+      "max_call_output": 2703,
+      "calls_above_4096": 0,
+      "events_sha256": "8841ff818eac7177b4a9e6c0f2f0f9e59e9d53ba115c7f2467315955edd2cb48"
+    },
+    {
+      "position": 3,
+      "update_status": "unchanged",
+      "max_call_output": 1436,
+      "calls_above_4096": 0,
+      "events_sha256": "8d4b678310cb9e8298a1f360d592df7631b427cd0f1e2b88933ea82e97ad5e25"
+    },
+    {
+      "position": 4,
+      "update_status": "unchanged",
+      "max_call_output": 1806,
+      "calls_above_4096": 0,
+      "events_sha256": "3aee427ed4e75086b9dae26d310652de9a380c3c2529767d4b42c2cdc187dd6f"
+    },
+    {
+      "position": 5,
+      "update_status": "unchanged",
+      "max_call_output": 1878,
+      "calls_above_4096": 0,
+      "events_sha256": "374be42ad87284b4e96fdf969e4c037b8bac426f93a531de900f79173bcd24b8"
+    },
+    {
+      "position": 6,
+      "update_status": "unchanged",
+      "max_call_output": 3863,
+      "calls_above_4096": 0,
+      "events_sha256": "96325cc5e74c95a39da092b0b1f2f003e3df8bd4b2f7c7debb7a76ebb666ff9d"
+    },
+    {
+      "position": 7,
+      "update_status": "accepted",
+      "max_call_output": 5067,
+      "calls_above_4096": 1,
+      "events_sha256": "c44a5bfcf044b49f36136c74bc96fd87587bda17410e0da36435be66bc735180"
+    }
+  ]
+}

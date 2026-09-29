@@ -1,7 +1,7 @@
 # Reflection output budget: 4K versus 16K
 
-**Learning run 1 has passed its 50-case audit and is continuing to 100.
-The second learning run and holdout evaluations remain pending.** The preceding 250-case study's 20 evaluations have completed
+**Learning run 1 has completed all 100 cases and passed its audits.
+Learning run 2 has started; holdout evaluations remain pending.** The preceding 250-case study's 20 evaluations have completed
 individual audits. This follow-up has separate run directories, frozen settings
 and a fixed evaluation plan.
 
@@ -21,6 +21,28 @@ their records passed artifact and feedback-isolation checks. Their longest
 reflection calls generated 2,266, 3,468 and 3,300 tokens respectively, so this
 verifies the workflow with the configured 16K allowance, not generation of a
 full 16K response. Pilot skills are excluded from both formal learning runs.
+
+## Completed training: 100 cases, learning run 1
+
+| Reflection output cap | Published updates | Validated no-change | Rejected reflections | Cumulative case time |
+| --- | ---: | ---: | ---: | ---: |
+| Historical 4K | 25 | 42 | 33 | 175.38 min |
+| New 16K | 47 | 52 | 1 | 253.75 min |
+
+The new run completes 99 reflections; the remaining one ends with `max-tokens`.
+No call reaches the configured 16,384-token cap: 56 calls exceed 4,096 tokens,
+and the longest outputs **14,313**. The rejected reflection ends with a one-token
+final call. Its termination label does not show that it exhausted the configured
+per-call output cap.
+Diagnosis completes in 98/100 new training cases versus 97/100 historically;
+these are training execution counts, not holdout accuracy.
+
+Feedback-isolation checks cover all 100 reflections, and all **7,582 expanded
+files** pass copy verification. The larger allowance permits more published
+updates at **44.7% greater cumulative case time** in this repetition. Whether
+those updates improve diagnosis remains unanswered until evaluation. The second
+empty-start learning run is now active, with the same fixed settings.
+[Audited outcomes, usage and artifact hashes](reflection-output-budget-first100-training.json).
 
 ## Interim execution check: first 50 cases, learning run 1
 

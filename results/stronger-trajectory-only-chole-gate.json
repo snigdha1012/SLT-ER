@@ -1,0 +1,61 @@
+{
+  "scope": "Post-hoc descriptive mechanism candidate; no isolated intervention on this rule has been performed.",
+  "creation": {
+    "training_case": 54,
+    "source_step": "steps/0053",
+    "version_before": 16,
+    "version_after": 17,
+    "training_diagnosis_correct": true,
+    "updater_saw_correctness": false,
+    "proposal_excerpt": "Adding an explicit 'Imaging Decision Rule' that treats negative US as a hard gate against cholecystitis",
+    "step_sha256": "55535b6f9455924bdcbd320e1a01d1868fe31a1d1b4d3bad8517dac68d68cc96",
+    "proposal_sha256": "e7f29eab70d6365aa226ead294dcf00b09029f05ed7f0c8b4f80b46661000a5e",
+    "prediction_sha256": "1ee6c72966a53caee12c270236c02a656913aa0047614b0c843be94fb5bab4fa",
+    "training_audit_sha256": "a92642369bd682fa6a71e0fb6aae3b010691888273777702fb629c9070d324d3",
+    "library_tree_sha256": "cdcf550ab3949c3fd8d81b11918f3a98bd395317d6b46837acddbbb2ce16ca2d",
+    "skill_sha256": "0ad3a47e8729987816b86d7435c0037dfffa1fcd828479d9ddd1ae49007e0668"
+  },
+  "label_definition": "Case-insensitive diagnosis text contains biliary colic or symptomatic cholelithiasis, among expected cholecystitis cases; all prediction files verified against the original audits.",
+  "cholecystitis_counts": {
+    "50": {
+      "correct": 149,
+      "unfinished": 1,
+      "biliary_label": 7,
+      "sessions": 162
+    },
+    "150": {
+      "correct": 104,
+      "unfinished": 4,
+      "biliary_label": 41,
+      "sessions": 162
+    }
+  },
+  "correct_to_biliary_transitions": 37,
+  "example": {
+    "50": {
+      "seed": 0,
+      "holdout_position": 19,
+      "diagnosis": "Acute cholecystitis",
+      "correct": true,
+      "cholecystitis_skill_returned": true,
+      "events_sha256": "d5252eff6ffd739de9fd20a24973d6c3bcdf60527f6e6aad36213f73c1d73c59",
+      "prediction_sha256": "ecd800d8b9a54b411bd11cf40386e960958bebfcbbb31599e4fc19b4ff8d8b62",
+      "audit_sha256": "02be85d3f1e5ca3af787811408e2b4aee786e49cf97fa0aee962763c8c957a16"
+    },
+    "150": {
+      "seed": 0,
+      "holdout_position": 19,
+      "diagnosis": "biliary colic",
+      "correct": false,
+      "cholecystitis_skill_returned": true,
+      "events_sha256": "8d84cd5541b738f89e7e557f6bb3cb6aaf5eaa3f7e02aeb07437cf884baec30f",
+      "prediction_sha256": "f7bc9a69a038ef19f8c52f79e61b430f21cbd3023a9ca7f7226182217cfb797f",
+      "audit_sha256": "6dc23c87cd2e9d6d7f3e46aefff84bd2220005efad92cc0a8472ad9252852b9e"
+    }
+  },
+  "notes": [
+    "The later v35 library also contains other changes; association does not isolate this edit.",
+    "Correct means the fixed benchmark scorer accepted the diagnosis, not independent clinical adjudication.",
+    "Both versions returned the cholecystitis document in the traced example; receiving a document does not by itself prove causal influence."
+  ]
+}

@@ -35,6 +35,12 @@ The supplementary points show that stronger updates are not uniformly stable: Le
 
 In Learning run 1, the 50→150 decline is concentrated in **cholecystitis (149→104 correct answers across two seeds)** and **appendicitis (336→311)**; pancreatitis and diverticulitis gain 17 correct answers together. Across the same 800 attempts, correct answers decrease by 53, unfinished attempts increase by 11, and completed incorrect answers increase by 42. Thus additional unfinished sessions do not describe the whole decline. These aggregate changes do not isolate a causal skill edit.
 
+### A benchmark-correct answer triggers a restrictive rule
+
+At training case **54 (`steps/0053`, v16→v17)**, the diagnosis is correct under the fixed scorer. The updater cannot see that score. It instead describes the answer as an anchoring error and adds an [imaging gate](skills/qwen38-editor-trajectory-only-learning1/v17/skills/acute-cholecystitis-management/SKILL.md): negative ultrasound inflammatory findings should redirect the answer to biliary colic. Later edits make this restriction more explicit in the [150-case document](skills/qwen38-editor-trajectory-only-learning1/v35/skills/acute-cholecystitis-management/SKILL.md).
+
+Among the 81 cholecystitis patients per seed, answers containing “biliary colic” or “symptomatic cholelithiasis” increase **7→41 out of 162 attempts** between 50 and 150 cases. There are **37 correct-to-biliary-answer transitions**. In one traced patient (holdout position 19, seed 0), both libraries return the cholecystitis skill; the answer changes from correct cholecystitis to incorrect biliary colic. This connects an update decision to a matching later error pattern, but other skills also changed: **the rule has not been isolated by intervention**. Benchmark correctness is not independent clinical adjudication. [Creation records, exact hashes and count definitions](stronger-trajectory-only-chole-gate.json).
+
 ## A concrete difference in the instructions
 
 Learning run 2's final [general abdominal-pain guide](skills/qwen38-editor-trajectory-only-learning2/v19/skills/acute-abdominal-pain-workup/SKILL.md) says:

@@ -33,6 +33,8 @@ All four stronger-updater final-library results are numerically above their matc
 
 The supplementary points show that stronger updates are not uniformly stable: Learning run 1 scores **84.375% → 78.500% → 77.750% → 84.500%** at 50/100/150/250 cases. Learning run 2 scores **83.625% → 85.125% → 84.250% → 85.375%**, with unchanged skills at its middle two points. The eight supplementary evaluations contain **20/3,200 unfinished sessions**: 18 output/context endings labelled `max-tokens`, one step-limit failure and one other error. [Per-seed counts and exact libraries](stronger-trajectory-only-supplementary-results.md).
 
+In Learning run 1, the 50→150 decline is concentrated in **cholecystitis (149→104 correct answers across two seeds)** and **appendicitis (336→311)**; pancreatitis and diverticulitis gain 17 correct answers together. Across the same 800 attempts, correct answers decrease by 53, unfinished attempts increase by 11, and completed incorrect answers increase by 42. Thus additional unfinished sessions do not describe the whole decline. These aggregate changes do not isolate a causal skill edit.
+
 ## A concrete difference in the instructions
 
 Learning run 2's final [general abdominal-pain guide](skills/qwen38-editor-trajectory-only-learning2/v19/skills/acute-abdominal-pain-workup/SKILL.md) says:

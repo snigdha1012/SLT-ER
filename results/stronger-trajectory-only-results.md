@@ -25,7 +25,7 @@ Each mean uses inference seeds 0 and 1 on the same 400 patients; failed or incom
 
 All four stronger-updater final-library results are numerically above their matched empty-skill control. GT and correctness-only also numerically exceed trajectory-only in both stronger-updater repetitions at 250 cases on each cohort. On the separate cohort, the stronger trajectory-only libraries exceed empty skills by **3.250 points (paired 95% interval 0.250–6.375)** and **6.750 points (3.622–10.000)**. GT exceeds them by **7.000 points (4.250–9.750)** and **3.500 points (0.625–6.250)**. Thus learning without evaluator feedback can help here, while GT adds further value in these fixed-library comparisons. Correctness-only exceeds trajectory-only by 4.250 points in run 1 (1.500–7.000), but the run-2 difference of 2.500 points has an interval crossing zero (−0.500–5.375).
 
-[All 38 declared contrasts](stronger-trajectory-only-paired-results.md) are retained, including two unavailable comparisons. Intervals keep both inference seeds together per patient and condition on the learned libraries; they are not adjusted for multiple comparisons. Two learning trajectories do not measure broad training variability.
+[All 38 primary contrasts](stronger-trajectory-only-paired-results.md) and [24 supplementary contrasts](stronger-trajectory-only-supplementary-paired-results.md) are retained, including two and four unavailable comparisons respectively. Intervals keep both inference seeds together per patient and condition on the learned libraries; they are not adjusted for multiple comparisons. Two learning trajectories do not measure broad training variability.
 
 ![Feedback comparison across two updaters and two learning runs.](../figures/feedback-updaters-original400.png)
 

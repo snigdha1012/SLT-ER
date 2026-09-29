@@ -12,3 +12,5 @@ Both inference seeds on the original 400 patients; 16K diagnosis context. All fa
 Learning run 2 retains exactly the same v18 library at 100 and 150 cases, created after case 67. The fresh evaluation difference is inference variation, not a skill update.
 
 [Audited aggregate data](stronger-trajectory-only-supplementary-results.json). Both cohorts and these learning trajectories have been examined before; these results do not independently confirm a selected best checkpoint.
+
+[All 24 declared supplementary paired comparisons](stronger-trajectory-only-supplementary-paired-results.md) are available: 20 computed and four unavailable because the historical GT Learning run 1 lacks evaluations at these checkpoints.

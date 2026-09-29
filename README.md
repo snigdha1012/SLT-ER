@@ -79,7 +79,10 @@ We test two ways to update its skills:
   both empty-start 250-case trajectories and passed artifact and feedback-isolation
   audits. The [fixed protocol and training records](results/stronger-trajectory-only-protocol.md)
   preserve the existing budgets and both runs' reflection failures. Holdout
-  evaluation is underway; accuracy results are pending.
+  evaluation has completed all 12 primary runs with individual audits; aggregate
+  reporting and paired comparisons are in progress. The eight supplementary
+  50/150 evaluations are underway. [Exact checkpoint skills and creation cases](results/skills/README.md#qwen38-trajectory-only-updates)
+  are available; accuracy tables await the aggregate report.
 
 ### Additional feedback to test
 

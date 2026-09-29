@@ -11,19 +11,20 @@ agent traces are not included.
 ## Trajectory-only self-update
 
 Neither correctness nor gold diagnosis is provided during reflection. Both models
-in the loop are Qwen3-30B-A3B-Instruct-2507-FP8. The 100/250 results below use the
-original 400 patients and 16K diagnosis context; 50/150 evaluations are pending.
+in the loop are Qwen3-30B-A3B-Instruct-2507-FP8. All results below use the
+original 400 patients and 16K diagnosis context. All four checkpoints are complete.
+[Supplementary 50/150 results and audits](../trajectory-only-supplementary-results.md).
 [Results and concrete skill examples](../trajectory-only.md).
 
 | Learning run | Training cases | Library | Created after case | Mean accuracy |
 | --- | ---: | --- | ---: | ---: |
-| 1 | 50 | [v25](self-update-trajectory-only-learning1/v25) | 50 | Pending |
+| 1 | 50 | [v25](self-update-trajectory-only-learning1/v25) | 50 | 10.125% |
 | 1 | 100 | [v51](self-update-trajectory-only-learning1/v51) | 99 | 10.250% |
-| 1 | 150 | [v61](self-update-trajectory-only-learning1/v61) | 138 | Pending |
+| 1 | 150 | [v61](self-update-trajectory-only-learning1/v61) | 138 | 2.500% |
 | 1 | 250 | [v100](self-update-trajectory-only-learning1/v100) | 247 | 14.000% |
-| 2 | 50 | [v18](self-update-trajectory-only-learning2/v18) | 49 | Pending |
+| 2 | 50 | [v18](self-update-trajectory-only-learning2/v18) | 49 | 68.250% |
 | 2 | 100 | [v37](self-update-trajectory-only-learning2/v37) | 95 | 79.125% |
-| 2 | 150 | [v56](self-update-trajectory-only-learning2/v56) | 149 | Pending |
+| 2 | 150 | [v56](self-update-trajectory-only-learning2/v56) | 149 | 79.250% |
 | 2 | 250 | [v99](self-update-trajectory-only-learning2/v99) | 245 | 35.375% |
 
 Each library contains 12 skills. The [checkpoint map](checkpoints.json) records
@@ -129,3 +130,24 @@ local to each run. See [results, protocol and deployment](../feedback-replicatio
 [Delete the tool-stop sentence from Qwen3.8 correctness-only Learning run 2, v31](interventions/qwen38-correctness-only-run2-v31-delete-stop)
 contains the exact two-skill variant used in the 16K/32K mechanism comparison.
 It is a manually defined deletion, not a new learned checkpoint.
+
+## Qwen3.8 trajectory-only updates
+
+Both learning runs start empty and receive neither evaluator correctness nor gold diagnosis during reflection. Qwen3.8-27B-FP8 updates the skills; Qwen3-30B-A3B-Instruct-2507-FP8 diagnoses.
+
+| Learning run | Retained after training cases | Library | Created after case | Skills |
+| ---: | ---: | --- | ---: | ---: |
+| 1 | 50 | [v16](qwen38-editor-trajectory-only-learning1/v16) | 50 | 5 |
+| 1 | 100 | [v25](qwen38-editor-trajectory-only-learning1/v25) | 74 | 6 |
+| 1 | 150 | [v35](qwen38-editor-trajectory-only-learning1/v35) | 150 | 7 |
+| 1 | 250 | [v51](qwen38-editor-trajectory-only-learning1/v51) | 250 | 8 |
+| 2 | 50 | [v15](qwen38-editor-trajectory-only-learning2/v15) | 35 | 1 |
+| 2 | 100 | [v18](qwen38-editor-trajectory-only-learning2/v18) | 67 | 2 |
+| 2 | 150 | [v18](qwen38-editor-trajectory-only-learning2/v18) | 67 | 2 |
+| 2 | 250 | [v19](qwen38-editor-trajectory-only-learning2/v19) | 227 | 2 |
+
+Learning run 2 retains the **same v18 library at 100 and 150 cases**. Its creation at case 67 is distinct from the checkpoints at which it is evaluated. A fresh evaluation of unchanged skills can vary without any learning change.
+
+Every original skill file and manifest matches the saved training snapshot byte for byte. The [provenance map](stronger-trajectory-only-provenance.json) records creation-step and library hashes; each folder links the complete Markdown instructions. These generated rules are not validated clinical guidance.
+
+The 12 primary evaluations have completed individual run audits and copy verification; aggregate reporting and paired comparisons are still running. The eight supplementary 50/150 evaluations are underway. See the [fixed protocol and training outcomes](../stronger-trajectory-only-protocol.md).

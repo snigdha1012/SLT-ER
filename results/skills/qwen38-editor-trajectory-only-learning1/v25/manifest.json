@@ -1,0 +1,12 @@
+{
+  "files": {
+    "acute-cholecystitis-management/SKILL.md": "92234d210e6027149f6d7f43d4ce5519c4262af8d7005a2b4673a2ca3a9d451d",
+    "acute-pancreatitis-management/SKILL.md": "dbae1b23f54986b99cfa84417f3c0ad848a709033353dd6401ff6a210fb2ab10",
+    "gi-foreign-body-evaluation/SKILL.md": "a72af4cd3285f664d9da54114315153cc3a80ecc28f99893b28b6f0cc9338ea6",
+    "retry-tool-suggestions/SKILL.md": "b44080b0811a653d95f23fb1c4869adb154f29948f10f83ef420a3ab128243ff",
+    "stable-chronic-vs-acute-new-pathology/SKILL.md": "f5d235722ec1c17be560cb662a7c2ec2b1d66589fd7877f466d741bd57d1b88f",
+    "trust-imaging-over-classic-presentation/SKILL.md": "1a16a31cfd72273c5632c2c73bcbb1be71eb8aa1f2fd68c6c208559838f56bec"
+  },
+  "schema_version": 1,
+  "tree_sha256": "34cb1f341b613669f323657a818ec73f509e8d5bd4575a406574d8cb9ce98a52"
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "Exact checkpoint libraries and creation-step provenance; evaluation results are reported separately.",
+  "checkpoints": [
+    {
+      "learning_run": 1,
+      "checkpoint_cases": 50,
+      "version": 16,
+      "created_after_training_case": 50,
+      "source_step": "steps/0049",
+      "source_step_sha256": "f335a32928bf9b742c82eb125df7dbffa6115154aa1e11edef9c25a8d5c4a739",
+      "tree_sha256": "046a19abdbce5e79a00dc409852b7120028dbe860c95bd502a0b633297ad8c92",
+      "snapshot": "qwen38-editor-trajectory-only-learning1/v16",
+      "skills": 5
+    },
+    {
+      "learning_run": 1,
+      "checkpoint_cases": 100,
+      "version": 25,
+      "created_after_training_case": 74,
+      "source_step": "steps/0073",
+      "source_step_sha256": "fc21a10e3c3ac6a71afd01cedb203ad19bd5c08d0ef3c4d5fe9c028ff4f78d28",
+      "tree_sha256": "34cb1f341b613669f323657a818ec73f509e8d5bd4575a406574d8cb9ce98a52",
+      "snapshot": "qwen38-editor-trajectory-only-learning1/v25",
+      "skills": 6
+    },
+    {
+      "learning_run": 1,
+      "checkpoint_cases": 150,
+      "version": 35,
+      "created_after_training_case": 150,
+      "source_step": "steps/0149",
+      "source_step_sha256": "10d79bcf48fdd88adad55e775f554e34201a62708b8167fe72cf71ca2d93bafb",
+      "tree_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e",
+      "snapshot": "qwen38-editor-trajectory-only-learning1/v35",
+      "skills": 7
+    },
+    {
+      "learning_run": 1,
+      "checkpoint_cases": 250,
+      "version": 51,
+      "created_after_training_case": 250,
+      "source_step": "steps/0249",
+      "source_step_sha256": "4728e45224d86a03a4ef02ce3d9fed5e121b7f2160cea9b339b44c03d0a9ad10",
+      "tree_sha256": "6d1474e3ab07b11ddef0eeff41c5f25d89b7e097dbb2dff5a002677b22ee58f0",
+      "snapshot": "qwen38-editor-trajectory-only-learning1/v51",
+      "skills": 8
+    },
+    {
+      "learning_run": 2,
+      "checkpoint_cases": 50,
+      "version": 15,
+      "created_after_training_case": 35,
+      "source_step": "steps/0034",
+      "source_step_sha256": "5d3f660417d5294298be3aa85dcbc618cb96a6a90b63c6b6c1dadfdda8db868f",
+      "tree_sha256": "34e94b6c50150a9bf25020b2e7cdc7154347d0320e38d3341f7e6380f7a87c3c",
+      "snapshot": "qwen38-editor-trajectory-only-learning2/v15",
+      "skills": 1
+    },
+    {
+      "learning_run": 2,
+      "checkpoint_cases": 100,
+      "version": 18,
+      "created_after_training_case": 67,
+      "source_step": "steps/0066",
+      "source_step_sha256": "1d833f028fe6131df5a6d2edf81e500efb6e66845f79904b64caf895b2f839a2",
+      "tree_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+      "snapshot": "qwen38-editor-trajectory-only-learning2/v18",
+      "skills": 2
+    },
+    {
+      "learning_run": 2,
+      "checkpoint_cases": 150,
+      "version": 18,
+      "created_after_training_case": 67,
+      "source_step": "steps/0066",
+      "source_step_sha256": "1d833f028fe6131df5a6d2edf81e500efb6e66845f79904b64caf895b2f839a2",
+      "tree_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+      "snapshot": "qwen38-editor-trajectory-only-learning2/v18",
+      "skills": 2
+    },
+    {
+      "learning_run": 2,
+      "checkpoint_cases": 250,
+      "version": 19,
+      "created_after_training_case": 227,
+      "source_step": "steps/0226",
+      "source_step_sha256": "dee3c69087b8006a2c316b34f24c21a17c24be921f3c184a9748441b99fcc267",
+      "tree_sha256": "235a56007d3bc1b4e59cf235773be37efc6b05507afa0902f7e0017a783c2f9a",
+      "snapshot": "qwen38-editor-trajectory-only-learning2/v19",
+      "skills": 2
+    }
+  ]
+}

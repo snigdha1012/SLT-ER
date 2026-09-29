@@ -1,0 +1,14 @@
+{
+  "files": {
+    "acute-appendicitis-management/SKILL.md": "9141a9f16d4425b83f7f7dcb184b058a42dcb165d943062ad25f210ffdd4c139",
+    "acute-cholecystitis-management/SKILL.md": "c63b877cc7e791f1f97562456081bd820d128ccd0090eda1690719795d1ec595",
+    "acute-pancreatitis-management/SKILL.md": "f65a6f07bd7921d9ae3e9c657ed2ee0331f94c44cc121eb056d10e6b930a4a80",
+    "diverticulitis-management/SKILL.md": "366163d352e362a9d24bb9a61dba3369dea47f2e56706409a59e84f778890109",
+    "febrile-neutropenia-recognition/SKILL.md": "3de72797619a54d8f583222e2cd7fa5542ad7a9b9508dc68b34c8d09b085ebed",
+    "gi-foreign-body-evaluation/SKILL.md": "a72af4cd3285f664d9da54114315153cc3a80ecc28f99893b28b6f0cc9338ea6",
+    "stable-chronic-vs-acute-new-pathology/SKILL.md": "f5d235722ec1c17be560cb662a7c2ec2b1d66589fd7877f466d741bd57d1b88f",
+    "trust-imaging-over-classic-presentation/SKILL.md": "8b6db1f7ea66ad8835a50807ece4681f6b6e7680bb2821a0f51dc4a1a5affda3"
+  },
+  "schema_version": 1,
+  "tree_sha256": "6d1474e3ab07b11ddef0eeff41c5f25d89b7e097dbb2dff5a002677b22ee58f0"
+}

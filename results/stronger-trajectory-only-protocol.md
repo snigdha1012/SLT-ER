@@ -1,6 +1,12 @@
 # Can a stronger updater learn useful skills without evaluator feedback?
 
-**Both training runs complete; holdout evaluation underway.** Learning runs 1
+**Both training runs and all 12 primary evaluations complete.**
+Primary runs passed individual artifact audits, backup verification and expanded-copy
+checks. Aggregate source verification and paired comparisons are in progress;
+the eight supplementary 50/150 evaluations are underway.
+[Exact skill snapshots and creation cases](skills/README.md#qwen38-trajectory-only-updates).
+
+Learning runs 1
 and 2 each completed 250 cases from empty skills with training seeds 1 and 2.
 Both passed artifact and feedback-isolation audits. The separate three-case pilot passed capacity,
 skill-publication and feedback-isolation checks; its skills are not reused.

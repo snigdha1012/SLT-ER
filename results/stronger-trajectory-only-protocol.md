@@ -3,8 +3,10 @@
 **Both training runs and all 12 primary evaluations complete.**
 Primary runs passed individual artifact audits, backup verification and expanded-copy
 checks. [The aggregate results](stronger-trajectory-only-results.md) also passed
-source verification. Paired comparisons and the eight supplementary 50/150
-evaluations are in progress.
+source verification. [Primary paired comparisons](stronger-trajectory-only-paired-results.md)
+are available, with missing historical records explicitly retained as unavailable.
+All eight supplementary 50/150 evaluations passed individual audits; their
+aggregate verification and publication remain.
 [Exact skill snapshots and creation cases](skills/README.md#qwen38-trajectory-only-updates).
 
 Learning runs 1

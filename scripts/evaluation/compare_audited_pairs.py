@@ -18,8 +18,13 @@ from scripts.evaluation.collect_context_factorial import (read, digest, read_aud
 
 
 def read_reference(root):
-    """Accept expanded-only historical records without creating archives."""
-    if (root / 'archive-index.json').exists():
+    """Prefer audited expanded records, including restored historical runs.
+
+    Restored directories can retain an archive index after the archive copies
+    have moved. Expanded predictions and events still have to match every
+    original audit hash; partial or corrupted expansions are never accepted.
+    """
+    if not (root / 'cases/0000/prediction.json').exists() and (root / 'archive-index.json').exists():
         return read_audited_run(root)
     manifest, raw, audit = (read(root / name) for name in
                             ['manifest.json', 'summary.json', 'audit.json'])

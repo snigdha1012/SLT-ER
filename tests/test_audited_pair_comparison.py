@@ -92,9 +92,21 @@ class AuditedPairComparisonTests(unittest.TestCase):
                 self.assertEqual(len(result['rows']), 400)
                 self.assertIsNone(result['archive_index_sha256'])
                 self.assertFalse((root / 'archives').exists())
+                # A restored run may retain pointers to absent archive copies.
+                write('archive-index.json', {'cases/0000': {'archive': 'archives/missing.tar.gz'}})
+                self.assertEqual(len(read_reference(root)['rows']), 400)
                 (root / 'cases/0000/events.jsonl').write_text('changed')
                 with self.assertRaisesRegex(ValueError, 'audited bytes'):
                     read_reference(root)
+
+    def test_archive_only_records_keep_the_archive_verification_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'archive-index.json').write_text('{}')
+            with patch('scripts.evaluation.compare_audited_pairs.read_audited_run',
+                       return_value={'verified': True}) as reader:
+                self.assertEqual(read_reference(root), {'verified': True})
+                reader.assert_called_once_with(root)
 
     def test_unavailable_history_retains_contrast_without_interval(self):
         spec = dict(schema_version=1, bootstrap=dict(resamples=5000, seed=20260924),

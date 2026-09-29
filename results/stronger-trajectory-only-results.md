@@ -29,6 +29,25 @@ All four stronger-updater final-library results are numerically above their matc
 
 *Teal: GT; orange: correctness-only; gray: trajectory-only. Every panel uses the original 400 holdouts and the same axes. Stronger-updater trajectory-only currently shows the completed primary 100/250 checkpoints; supplementary 50/150 results will be added when verified. GT includes additional evaluator metadata. Historical controls were not run simultaneously. [SVG](../figures/feedback-updaters-original400.svg) · [Plot source](../scripts/evaluation/plot_feedback_updaters.py).*
 
+## A concrete difference in the instructions
+
+Learning run 2's final [general abdominal-pain guide](skills/qwen38-editor-trajectory-only-learning2/v19/skills/acute-abdominal-pain-workup/SKILL.md) says:
+
+> If two attempts with suggested names fail, proceed without that test. Do not spend more than 2 retry attempts on a single optional test
+
+This tells the agent to stop retrying an optional test and continue the diagnosis.
+The harmful self-update document instead says the diagnostic path cannot proceed
+without the unavailable tool; [deleting that document](trajectory-stop-rule-results.md)
+substantially improves the self-updated library.
+
+The stronger-updated guide is actually read in **795/800** original-cohort
+sessions at 250 cases, and all 800 sessions complete. Its text is byte-identical
+at the 100- and 250-case checkpoints; the intervening accepted update changes
+the separate transplant document. This makes a bounded retry instruction a
+concrete candidate for investigation, **not an isolated explanation of the
+model difference**: the guide contains many other instructions and has not been
+ablated. [Exact excerpt, file hash and exposure counts](stronger-trajectory-only-skill-example.json).
+
 ## Reflection failures and unchanged checkpoints
 
 The reflection context remains 64K, output cap 4,096 tokens per call, and session limits 20 steps / 900 seconds. No budget changed during these runs. Learning run 1 publishes 51 updates, retains skills intentionally 117 times and rejects 82 reflections. All 82 rejections end at exactly 4,096 output tokens. Learning run 2 publishes 19 updates, retains skills intentionally 118 times and rejects 113 reflections: 68 output-cap endings, 40 step-limit failures and five completed sessions without a validated proposal.

@@ -1,0 +1,12 @@
+{
+  "scope": "Descriptive instruction and observed exposure; no deletion experiment or isolated causal effect.",
+  "aggregate_sha256": "cc7d90c7123a99a6c99e25bbfdc5496a4ca761f1256fd7af1c78713249ba90b8",
+  "checkpoint": "learning2_after0250_original400",
+  "skill": "acute-abdominal-pain-workup",
+  "skill_file_sha256": "1f5f240d83976af924cb2d3fe5d576c96809b0d142970886bb0f81bed6351327",
+  "same_file_at_100_and_250": true,
+  "exact_excerpt": "If two attempts with suggested names fail, proceed without that test. Do not spend more than 2 retry attempts on a single optional test",
+  "sessions_reading_document": 795,
+  "sessions": 800,
+  "unfinished": 0
+}

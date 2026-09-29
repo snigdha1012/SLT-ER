@@ -75,10 +75,11 @@ We test two ways to update its skills:
   50/150 checkpoints and the [uniform 32K comparison](#uniform-32k-follow-up-on-the-same-separate-cohort)
   are also complete.
 
-  The corresponding **stronger-updater trajectory-only** condition is now
-  training its first empty-start trajectory after a successful three-case pilot.
-  Its [fixed protocol](results/stronger-trajectory-only-protocol.md) specifies
-  two 250-case learning runs with the existing budgets; holdout results are pending.
+  The corresponding **stronger-updater trajectory-only** condition has completed
+  its first 250-case trajectory and passed artifact and feedback-isolation audits.
+  The second empty-start trajectory is running. Its
+  [fixed protocol and training status](results/stronger-trajectory-only-protocol.md)
+  specify two 250-case runs with the existing budgets; holdout results are pending.
 
 ### Additional feedback to test
 

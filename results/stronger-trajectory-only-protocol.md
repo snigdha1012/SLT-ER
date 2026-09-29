@@ -1,10 +1,20 @@
 # Can a stronger updater learn useful skills without evaluator feedback?
 
-**In progress; holdout results pending.** Learning run 1 has started from empty
-skills with training seed 1. The separate three-case pilot passed capacity,
+**In progress; holdout results pending.** Learning run 1 completed 250 cases
+from empty skills with training seed 1; Learning run 2 is running from empty
+skills with seed 2. The separate three-case pilot passed capacity,
 skill-publication and feedback-isolation checks; its skills are not reused.
 The current node passed approximately 14K-token diagnosis and 60K-token reflection
 input tests with the declared 16K/64K contexts.
+
+Learning run 1 retained **v51**: 51 published updates, 117 unchanged decisions
+and 82 rejected reflections. Of its 250 training diagnoses, 242 completed and
+eight were incomplete. Cumulative case processing took 7.36 hours. The artifact
+audit verified all 250 cases and 500 unique agent sessions; feedback isolation
+covered 250 initial reflection messages and 1,493 case-read responses. All
+21,445 retained expanded files passed copy verification. These are training and
+retention results, **not holdout accuracy**. The training manifest hash is
+`748cf1d9a92245bf6030336c02a443bd7b5020305c10e6bf214bb5c089249062`.
 
 This protocol was fixed after observing the trajectory-only self-update study,
 and before any stronger-updater trajectory-only predictions. It is a follow-up, not an independently proposed replication.

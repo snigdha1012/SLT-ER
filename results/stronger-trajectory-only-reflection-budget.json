@@ -1,0 +1,841 @@
+{
+  "checked_unix": 1790655278.7534502,
+  "scope": "All 250 committed cases of stronger trajectory-only learning run 1; rejected reflections; assistant/message usage only; no experiment settings changed.",
+  "updates": {
+    "accepted": 51,
+    "rejected": 82,
+    "unchanged": 117
+  },
+  "solve_status": {
+    "completed": 242,
+    "incomplete": 8
+  },
+  "finish_reasons": {
+    "max-tokens": 82
+  },
+  "last_output_4096_count": 82,
+  "rows": [
+    {
+      "training_case": 2,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 9509,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 9509,
+      "events_sha256": "48a4a25ab7e1598dd9d828a44bd2ce181dc57bff891a0dac79f0984dbda82438"
+    },
+    {
+      "training_case": 8,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 11079,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 11079,
+      "events_sha256": "41a8b8da4a6c0ef6aa089bd0c50e4635f36ec7493515a1caba228b9060dcf39a"
+    },
+    {
+      "training_case": 10,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 9293,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 9293,
+      "events_sha256": "3b207c65f1b01ca9395d97aae12877972d733b5189143a6f15a7b9a461bd6837"
+    },
+    {
+      "training_case": 20,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 12888,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 12888,
+      "events_sha256": "96fc9b069fbfa9e8fb52539f280f54135f9c1480bf5a026f6c4b7a89c14b9f26"
+    },
+    {
+      "training_case": 29,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 13630,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 13630,
+      "events_sha256": "ad5d620aa7b77fa07a1710d860b6da5d4d31bec00bd919a573f3edbb7cadf55a"
+    },
+    {
+      "training_case": 31,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 16270,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 16270,
+      "events_sha256": "a64eaca4a9a4fc6f1205171f3382cd58f9f82f618b877e1f33d381a0551766f1"
+    },
+    {
+      "training_case": 38,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 19527,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 19527,
+      "events_sha256": "0d1444f3ae556e4553a1d481add783f7189784a303eda087957772248b913f46"
+    },
+    {
+      "training_case": 40,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 17176,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 17176,
+      "events_sha256": "0bc143f43d20e7ec2d4961162cef91386d9dfca26c7ba01d6252e5aca161d4e2"
+    },
+    {
+      "training_case": 42,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 17170,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 17170,
+      "events_sha256": "c2fb8806388a8ae65e4a1cefef2a6c08c4c130c9121233f336c467fedea2330c"
+    },
+    {
+      "training_case": 46,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 18948,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 18948,
+      "events_sha256": "7cac2eb6e572222289c9f2a7588b1cd7af8688a13f72cda478fc0677e49c6fe5"
+    },
+    {
+      "training_case": 51,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 19958,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 19958,
+      "events_sha256": "ac86ba018d6156ca79228f4c6cc3711eee24c8875898671e7817836270ae1343"
+    },
+    {
+      "training_case": 52,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 16561,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 16561,
+      "events_sha256": "b45752d066c2d5a3298974b8ce973dd0b9e77f047216a5cccaa3abe6f71935ac"
+    },
+    {
+      "training_case": 53,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 17507,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 17507,
+      "events_sha256": "612301709628e22967f07eb921f46de7ef8d6785c6837df9f2519e38b8982d6b"
+    },
+    {
+      "training_case": 55,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 19308,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 19308,
+      "events_sha256": "b20afc35f651638ce00455805adc52dad9d85d49df6637a8f240ceb0631e9a53"
+    },
+    {
+      "training_case": 62,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 25701,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 25701,
+      "events_sha256": "eb339371c20cf69d52ab5e35f2a3436af66dbcf0ff4124be047cf530c734b341"
+    },
+    {
+      "training_case": 63,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 20783,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 20783,
+      "events_sha256": "f600b028202a423384743a6918dc2365b73dae976d6d9f9236c37ec779a546a9"
+    },
+    {
+      "training_case": 68,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 20533,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 20533,
+      "events_sha256": "d3d8559b981536e102802a9cc1c336fca8f07f5fab9d5321b71c8f9d1858a48d"
+    },
+    {
+      "training_case": 71,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 24011,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 24011,
+      "events_sha256": "12c69aff529eafd34a48534ec17eb7ba33189ba728b5fac4ed0e7407657d55d1"
+    },
+    {
+      "training_case": 72,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 27061,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 27061,
+      "events_sha256": "68ed48fa4b7544993515e1f27d1c4bdf438f3fab50ad009f6dd39f18dbfbf637"
+    },
+    {
+      "training_case": 75,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 20524,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 20524,
+      "events_sha256": "af444299ae03ce845e9b3cf9eb0ee98c8ff3680ce0e471f0a35cbdf2c3842a17"
+    },
+    {
+      "training_case": 76,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 24332,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 24332,
+      "events_sha256": "e62a1098e46ca1f5ad3178c0826b8a6b7bd31c4f8646950db003086add5c9edd"
+    },
+    {
+      "training_case": 78,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21248,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21248,
+      "events_sha256": "cbe565bd707b81c278469c49b2f204cb25ad5a69deb4a6f3131f695b0b7f8c04"
+    },
+    {
+      "training_case": 80,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21797,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21797,
+      "events_sha256": "4f065165d6d6200628614d82f0d0f553486a6b84b49c720b8c5e5da7862a25c8"
+    },
+    {
+      "training_case": 84,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 24598,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 24598,
+      "events_sha256": "84eb939549ac40b5a0d0f552f1f4898e8aad4e6ead71fd6c482a9ca287d5d3e5"
+    },
+    {
+      "training_case": 85,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 23047,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 23047,
+      "events_sha256": "0c915ede2d3f08209b8aea1ed023bd7cbc464561ba648cf70dff3663224159d1"
+    },
+    {
+      "training_case": 86,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 27572,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 27572,
+      "events_sha256": "f18433d1bcccf838ef534f8ef38961e37436bb8f758be6e8d052e365b446254b"
+    },
+    {
+      "training_case": 88,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 28655,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 28655,
+      "events_sha256": "da46a83764419b7741cc75750a2f203633e9b233340dffb8be4f0bb13358d8f1"
+    },
+    {
+      "training_case": 89,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 24343,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 24343,
+      "events_sha256": "1e74db2a7ef731deaaea1b9aa80cc929fe1345acc4d8bf1069a4dd1c0abe6378"
+    },
+    {
+      "training_case": 93,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 30688,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 30688,
+      "events_sha256": "f5c527bc75c05f0d9003de5c8bae96cefbef19f1b9269dbeb5c03bfbdc1675cb"
+    },
+    {
+      "training_case": 95,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21847,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21847,
+      "events_sha256": "a97e4e7355296d227090df934c0f56343e162fb0bebcd9a852fe26c12a86e710"
+    },
+    {
+      "training_case": 96,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 15771,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 15771,
+      "events_sha256": "fbf498a4d5a440b578da2431edd656e47caec14633865bf5c88a63aff40c5f4b"
+    },
+    {
+      "training_case": 99,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21165,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21165,
+      "events_sha256": "a15b9e657673735f3cc22e5cec3818ac151217f950f9bc7a412536e28bf0dd3c"
+    },
+    {
+      "training_case": 100,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21722,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21722,
+      "events_sha256": "3f7d2398e570e3de8037c9957abdac692cd8ee4912fef5ea35410fc8ba0b3c3c"
+    },
+    {
+      "training_case": 101,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 23151,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 23151,
+      "events_sha256": "132be4991f60a5d8791c7f69f74488194ef2a72241d1449d18660688a677ed3d"
+    },
+    {
+      "training_case": 103,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 25925,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 25925,
+      "events_sha256": "92d3ca02259fb7c27f64041d6bda10ea775de270f39ede2c2c2f0ac0df13b8f4"
+    },
+    {
+      "training_case": 112,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 26736,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 26736,
+      "events_sha256": "4a3e00cfd39574596484c562a79c74ca090ac4b129ec34c3839878513d810772"
+    },
+    {
+      "training_case": 118,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 19884,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 19884,
+      "events_sha256": "77f75cc077751e0b1f0db2a793dc6660f258d432ac19809588d1cc1e495d8e98"
+    },
+    {
+      "training_case": 121,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21972,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21972,
+      "events_sha256": "7697840f0fc318f1189157821e02098e654d82bf458b15f6a60c5b047029b0f2"
+    },
+    {
+      "training_case": 123,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 27629,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 27629,
+      "events_sha256": "a22ec2540e746caa5c17742ad85d555cc21a72b3c0b0bbf1db06cdf99485dae3"
+    },
+    {
+      "training_case": 124,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 28281,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 28281,
+      "events_sha256": "af92704c7d4359b22f5117d3b9e164ff8c126d062ed13665cdb2fb233a5eae6b"
+    },
+    {
+      "training_case": 130,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21421,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21421,
+      "events_sha256": "68b3c7e7d6ce3ddaec39f3441ee8dc86decdedadf2d8baa64c0cf36faf31911f"
+    },
+    {
+      "training_case": 132,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21510,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21510,
+      "events_sha256": "78d300d87b9a97eeb6e2b3ffab6959ee2d7493b813d1922005862bee85188b54"
+    },
+    {
+      "training_case": 134,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 22115,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 22115,
+      "events_sha256": "0d907b6c46be221021a474d42880d363ebceed15301b87cbc3f6f6ab8ec1607d"
+    },
+    {
+      "training_case": 143,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 20629,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 20629,
+      "events_sha256": "735b7f4157b1fd6472d8e9609dbfd50913e65a2114bec0d2905960394fdcde9f"
+    },
+    {
+      "training_case": 144,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 24338,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 24338,
+      "events_sha256": "abe5c39151b66e3ec1e05beabf0fd30992eb867e2c581a47591d598a1acb0146"
+    },
+    {
+      "training_case": 145,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 24159,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 24159,
+      "events_sha256": "d991e86820bbe5469e7b7d6295b30092eebe2606284ebfee74fc8f6efa06a846"
+    },
+    {
+      "training_case": 151,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 26871,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 26871,
+      "events_sha256": "0336ea80c3981537527b741e8abf0d30acccee7ae98475900c08ae609a0d0dba"
+    },
+    {
+      "training_case": 153,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 24079,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 24079,
+      "events_sha256": "73b3f9f98114e5dc3e5a1442cb2e86c5acb66c183a7224dd75bd705cf2611b02"
+    },
+    {
+      "training_case": 156,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 20356,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 20356,
+      "events_sha256": "e50d65414131af73c161651c2000f8855a8b73a1cd3ac205ba535ee41f2fd09a"
+    },
+    {
+      "training_case": 157,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 29069,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 29069,
+      "events_sha256": "5874ac2860c293340639b3c30fa7c8526599f8cbed44f3ce1690c047acaab297"
+    },
+    {
+      "training_case": 158,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21549,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21549,
+      "events_sha256": "59f246798aefd5676259274c830610c70e6a2a9069f652fd3b50f1863878f7b8"
+    },
+    {
+      "training_case": 164,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 18861,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 18861,
+      "events_sha256": "f5a353f6282f8f2f7e00aa7e3f6cc80bc3f2eed2a5dc29fd69f7df5491f26dbd"
+    },
+    {
+      "training_case": 165,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21185,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21185,
+      "events_sha256": "117b42e2d542cb53d87eecca08aac555f91483d426151c7b8032f2a5a4738ab6"
+    },
+    {
+      "training_case": 168,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 19930,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 19930,
+      "events_sha256": "ce42b58f8871190584a7b79fd4df0717e7ea920e9b117addc31472fcdfe54c76"
+    },
+    {
+      "training_case": 169,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 23804,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 23804,
+      "events_sha256": "c0727760ff39b0b783c803c686c4265447de2eaa12148a61de8b66dc8a124d82"
+    },
+    {
+      "training_case": 172,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21439,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21439,
+      "events_sha256": "57fbf88d13e642190059d0fbfdf34d7d9d1ec8097bed879373469a6520212fc6"
+    },
+    {
+      "training_case": 174,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21771,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21771,
+      "events_sha256": "ee69376f7f43c778efe00fc1c62fff222ed6517cccad48a15622e93d1a2ec1ef"
+    },
+    {
+      "training_case": 179,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21978,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21978,
+      "events_sha256": "8dfb50df1d0df85f91c7f491319388ae09738cb4dd709aafc3eb3e5c544d0b10"
+    },
+    {
+      "training_case": 180,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 18358,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 18358,
+      "events_sha256": "d4ef9d4424dacab7205173aaabce77d0c0b9f2a784e340c266f0680ed5f38178"
+    },
+    {
+      "training_case": 182,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 20962,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 20962,
+      "events_sha256": "f2b70705df19a04a13c86e69b170f2c395b220f8eae0ed2572a94b8f5ab6d569"
+    },
+    {
+      "training_case": 183,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 27125,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 27125,
+      "events_sha256": "62574cce219f7ff952ca76512b2e1f9affb3029e96852315bfeea495e7e0db73"
+    },
+    {
+      "training_case": 192,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 20095,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 20095,
+      "events_sha256": "b0d47e979472a7ece271df074fe0522b65d010ff931563eca13a8a62f61dc394"
+    },
+    {
+      "training_case": 197,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 17601,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 17601,
+      "events_sha256": "9f79dfa31127dc7ddbb53ab9688a856c44ef3b2f6b29a9c4a4df26f47523ea34"
+    },
+    {
+      "training_case": 198,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 17687,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 17687,
+      "events_sha256": "2fcd9d319b95a9ec0a0ee29d71263c31efc90ee3d41a7938b86b96c94c25c5b8"
+    },
+    {
+      "training_case": 199,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 24129,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 24129,
+      "events_sha256": "05354da053d78bf33b2dfb851c400d8ad65e4ffdf5c95b3790479a50c2a696c3"
+    },
+    {
+      "training_case": 201,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 23680,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 23680,
+      "events_sha256": "0d45fa85a7434ce055d60950cc0e843e5745cbf9a20b150513c82dd0276b75f0"
+    },
+    {
+      "training_case": 204,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 20392,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 20392,
+      "events_sha256": "5dc01a5df826b325d70b13ba6355bc0392ac5fac2c3c87c5f5748e1cc0a5fc45"
+    },
+    {
+      "training_case": 211,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 21168,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 21168,
+      "events_sha256": "7ae2498c2a00b041330f18f6348e73a7f812c3c137f07b831d8939c021e2dfe9"
+    },
+    {
+      "training_case": 216,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 17633,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 17633,
+      "events_sha256": "8dbb7224df17be62b6de0725aa5a5be422d90c1b0212e92980512df5b12c6eaf"
+    },
+    {
+      "training_case": 222,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 20988,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 20988,
+      "events_sha256": "8f4f8e33b964194ba106eae844ba1f1f87b25cb5c4144d10d40f670efe3bd137"
+    },
+    {
+      "training_case": 223,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 24501,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 24501,
+      "events_sha256": "aec68e3481dd8d4338c4ff25b020ad85507dacf1c671a3ec486f3f47be73387c"
+    },
+    {
+      "training_case": 224,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 26418,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 26418,
+      "events_sha256": "504a2e5f96dae2fe2f0804d015fb731817d9f2ad8abc16f852e88962261cbb88"
+    },
+    {
+      "training_case": 226,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 18612,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 18612,
+      "events_sha256": "daa85ee94ca34e9ac99e7504289a1968fa38d83461451f9c027d6508edc045d0"
+    },
+    {
+      "training_case": 229,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 17862,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 17862,
+      "events_sha256": "0fd4eb89130532e16c0bd33f8ab8a730eb00055f0f1b4fee6d717437a7918a17"
+    },
+    {
+      "training_case": 230,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 28269,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 28269,
+      "events_sha256": "943dfad255d37f9a04b7099bb92f6255ba82c5379e7f1494cbdecb6dc9d27178"
+    },
+    {
+      "training_case": 231,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 28208,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 28208,
+      "events_sha256": "caae8ba5a72f1f242128355517ac52f0929722f673d949d73e3037de5ed8b5e5"
+    },
+    {
+      "training_case": 233,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 23505,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 23505,
+      "events_sha256": "7598ad4bc10850f59420bec2c386fd68c29e88a6bdd508724bda855b9a499aaf"
+    },
+    {
+      "training_case": 234,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 23998,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 23998,
+      "events_sha256": "1d2355cd3aa45c220d65aa2c6927ba06335e9142fae4bf7e800796d120eb2744"
+    },
+    {
+      "training_case": 235,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 19113,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 19113,
+      "events_sha256": "30a6001bff30e0c918beac18f6e730a9a2abeba56e9429f8181ebbb6be48748a"
+    },
+    {
+      "training_case": 236,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 18515,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 18515,
+      "events_sha256": "aa2ee99bc85124764790f2282c23f60b28938964290ae243596a1237223df0d2"
+    },
+    {
+      "training_case": 240,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 26454,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 26454,
+      "events_sha256": "8b9f671bb8385aebed76064b240c652ac6189bbe30c8ba91201e2cb443f9419b"
+    },
+    {
+      "training_case": 247,
+      "status": "incomplete",
+      "finish_reason": "max-tokens",
+      "rejection_reason": "Reflection did not complete",
+      "last_input_tokens": 24662,
+      "last_output_tokens": 4096,
+      "max_input_tokens": 24662,
+      "events_sha256": "9a60347396e5948075b136886c816d7db092c392807da13a2ae872f21b803442"
+    }
+  ],
+  "training_manifest_sha256": "748cf1d9a92245bf6030336c02a443bd7b5020305c10e6bf214bb5c089249062",
+  "interpretation": "Output-cap evidence for rejected reflections only. Not a holdout result or a controlled test of a larger output allowance."
+}

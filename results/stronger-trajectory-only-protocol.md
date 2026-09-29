@@ -16,6 +16,13 @@ covered 250 initial reflection messages and 1,493 case-read responses. All
 retention results, **not holdout accuracy**. The training manifest hash is
 `748cf1d9a92245bf6030336c02a443bd7b5020305c10e6bf214bb5c089249062`.
 
+**Reflection output limit:** all **82/250 rejected reflections (32.8%)** ended
+with `max-tokens`; their final assistant calls each output exactly **4,096 tokens**.
+Those calls had 9,293–30,688 input tokens, below the 64K context window. This
+identifies a per-call output bottleneck, not evidence that larger output would
+improve holdout accuracy. The current study retains its fixed budget; a budget
+comparison must be a separate experiment. [Per-case usage and event hashes](stronger-trajectory-only-reflection-budget.json).
+
 This protocol was fixed after observing the trajectory-only self-update study,
 and before any stronger-updater trajectory-only predictions. It is a follow-up, not an independently proposed replication.
 [Machine-readable plan](stronger-trajectory-only-plan.json) ·

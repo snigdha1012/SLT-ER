@@ -1,0 +1,53 @@
+# Reflection output budget: 4K versus 16K
+
+**The independent 16K-output pilot is running; formal learning results are not
+yet available.** The preceding 250-case study's 20 evaluations have completed
+individual audits. This follow-up has separate run directories, frozen settings
+and a fixed evaluation plan.
+
+The question is whether a larger reflection output allowance helps the updater
+publish useful changes, or also permits more harmful changes. Qwen3.8-27B-FP8
+updates skills without evaluator correctness or GT; Qwen3-30B-A3B-Instruct-2507-FP8
+diagnoses. Two new runs start with empty skills and process the same first
+**100 patients**, using training seeds 1 and 2.
+
+[Fixed protocol](reflection-output-budget-protocol.md) ·
+[Machine-readable plan](reflection-output-budget-plan.json) ·
+[Historical training-reference evidence](reflection-output-budget-reference-training.json).
+The protocol records the status at declaration; this page tracks execution.
+
+## Historical 4K references at the matching 100-case cutoff
+
+| Learning run | Retained library | Published updates | Validated no-change | Rejected reflections | Original-holdout accuracy |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | [v25](skills/qwen38-editor-trajectory-only-learning1/v25) | 25 | 42 | 33 | 78.500% |
+| 2 | [v18](skills/qwen38-editor-trajectory-only-learning2/v18) | 18 | 38 | 44 | 85.125% |
+
+The first run's 33 rejections all end at the 4,096-token output cap. The second
+run has 28 such endings, 14 step-limit errors and two completed reflections
+without a validated proposal. These counts cover **100 training cases per run**,
+not the full 250-case trajectories. Rejected updates are distinct from validated
+decisions to leave the library unchanged. Step records and rejection event/result
+hashes match the original completed training audits.
+
+Accuracy averages inference seeds 0 and 1 on the original 400 patients at 16K
+diagnosis context; unfinished attempts count as incorrect. These are historical
+training and evaluation controls, not newly rerun 4K trajectories.
+
+## Fixed comparison
+
+Only reflection `max_tokens` changes, **4,096 → 16,384**. Reflection context stays
+64K, with `low` reasoning, 20 steps and 900 seconds. Diagnosis remains 16K
+context / 4K output with thinking off; prompts, model revisions, feedback and
+skill capacity stay fixed. Actual output can be shorter or context-clamped.
+
+Each new 100-case library receives two-seed evaluation on the original 400
+patients. Both old and new 100-case libraries also receive fresh two-seed
+evaluations at 32K diagnosis context on the same separate 400-patient cohort:
+**12 primary evaluations in total**. The separate cohort has been used before.
+Report both learning repetitions, failed updates, unfinished diagnoses, accuracy
+and cost; more successful updates alone are not an improvement criterion.
+
+All per-case logs and intermediate libraries remain expanded in scratch.
+Incomplete trajectories retain their committed state for continuation; no
+partial run or unfinished seed pair will be presented as the completed study.

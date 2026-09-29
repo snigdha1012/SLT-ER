@@ -54,6 +54,16 @@ The reflection context remains 64K, output cap 4,096 tokens per call, and sessio
 
 The two runs therefore have substantial failed update attempts, not just deliberate no-change decisions. Larger reflection output could improve completion, but its effect on learned skills and holdout accuracy has not been tested. [Learning run 1 usage](stronger-trajectory-only-reflection-budget.json) · [Learning run 2 usage](stronger-trajectory-only-learning2-reflection-budget.json).
 
+
+| Skill updater | Learning run | Published updates | Validated no-change | Rejected reflections |
+| --- | ---: | ---: | ---: | ---: |
+| Self-update | 1 | 100 | 131 | 19 |
+| Self-update | 2 | 99 | 139 | 12 |
+| Qwen3.8-27B-FP8 update | 1 | 51 | 117 | 82 |
+| Qwen3.8-27B-FP8 update | 2 | 19 | 118 | 113 |
+
+**Updater choice also changes how often learning succeeds within the fixed budget.** The stronger updater publishes fewer changes. Its better final accuracy could reflect instruction content, fewer opportunities to accumulate harmful changes, or both; these observations do not separate those explanations. A separate reflection-output comparison should measure both update completion and holdout accuracy, since more successful updates need not improve diagnosis. [Self-update training records](trajectory-only-training.json) · [Stronger-updater training records](stronger-trajectory-only-results.json).
+
 Learning run 2 keeps **v18 at both 100 and 150 cases**, created after training case 67. Any fresh evaluation difference at those checkpoints cannot be attributed to changed skills. The final v19 was created after case 227. [All checkpoint creation cases and exact files](skills/README.md#qwen38-trajectory-only-updates).
 
 ## Reproduction and limitations

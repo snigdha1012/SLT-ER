@@ -62,6 +62,9 @@ more documents. In Learning run 2, a [fresh-control deletion of a tool-stop docu
 improves **40.500%→76.000%**, eliminating its prescribed stop answers. This is a
 separate intervention on the final no-feedback library, not an edit to the GT or
 correctness-only curves below.
+The [stronger-updater trajectory-only study](stronger-trajectory-only-results.md)
+does not reproduce this collapse at 250 cases; this failure should not be
+generalized to both skill-update models.
 
 ## Stronger-updater example: a clearer tool-use guide
 

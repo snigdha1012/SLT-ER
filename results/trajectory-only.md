@@ -5,6 +5,10 @@ The failures include concrete learned instructions to stop diagnosing. The secon
 run is near baseline at 100 cases, then falls sharply; the failure is not present
 at every checkpoint in both runs.
 
+This finding is specific to self-update. The [stronger-updater follow-up](stronger-trajectory-only-results.md)
+finishes at 84.500% and 85.375% on the same original holdouts, without reproducing
+that severe decline.
+
 [Fixed protocol](feedback-value-protocol.md) ·
 [Training and feedback-isolation audits](trajectory-only-training.json) ·
 [Primary statistics](trajectory-only-original400-results.md) ·

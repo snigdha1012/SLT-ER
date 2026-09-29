@@ -121,8 +121,9 @@ We test two ways to update its skills:
 
 - **Evaluate:** freeze a library and run the diagnosis loop on all 400 holdouts
   with inference seeds **0 and 1**. The agent can use skills and clinical tools,
-  but receives no feedback and cannot update skills. Identical libraries reuse
-  evaluations; holdout errors never guide skill edits.
+  but receives no feedback and cannot update skills. Identical libraries can reuse
+  matched evaluations; fresh repeats are identified separately. Holdout errors
+  never guide skill edits.
 
 - **Score:** **1 for a correct primary diagnosis, 0 otherwise**, using the
   [fixed scorer](src/clinical_skill_loop/evaluation/diagnosis.py). Failed or
@@ -410,8 +411,8 @@ See the [figure, per-seed failures, class counts and all paired intervals](resul
 
 ### Uniform 32K follow-up on the same separate cohort
 
-All final libraries above, plus both trajectory-only self-update libraries, were
-reevaluated with **32K diagnosis context** on the **same separate 400 patients**.
+The final GT, correctness-only and trajectory-only libraries from both updaters
+were evaluated with **32K diagnosis context** on the **same separate 400 patients**.
 No skills were updated. The new empty-skill control is **77.500%**; each cell
 again averages inference seeds 0 and 1.
 

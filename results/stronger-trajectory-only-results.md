@@ -89,5 +89,7 @@ python -m scripts.evaluation.collect_stronger_trajectory \
   --control-root /path/to/control --durable-root /path/to/backups \
   --section primary --output /path/to/new-results.json
 python -m scripts.evaluation.plot_feedback_updaters \
-  results/stronger-trajectory-only-results.json --output-prefix /path/to/new-figure
+  results/stronger-trajectory-only-results.json \
+  --supplementary results/stronger-trajectory-only-supplementary-results.json \
+  --output-prefix /path/to/new-figure
 ```

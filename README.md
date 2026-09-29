@@ -76,10 +76,10 @@ We test two ways to update its skills:
   are also complete.
 
   The corresponding **stronger-updater trajectory-only** condition has completed
-  its first 250-case trajectory and passed artifact and feedback-isolation audits.
-  The second empty-start trajectory is running. Its
-  [fixed protocol and training status](results/stronger-trajectory-only-protocol.md)
-  specify two 250-case runs with the existing budgets; holdout results are pending.
+  both empty-start 250-case trajectories and passed artifact and feedback-isolation
+  audits. The [fixed protocol and training records](results/stronger-trajectory-only-protocol.md)
+  preserve the existing budgets and both runs' reflection failures. Holdout
+  evaluation is underway; accuracy results are pending.
 
 ### Additional feedback to test
 

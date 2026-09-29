@@ -1,8 +1,8 @@
 # Can a stronger updater learn useful skills without evaluator feedback?
 
-**In progress; holdout results pending.** Learning run 1 completed 250 cases
-from empty skills with training seed 1; Learning run 2 is running from empty
-skills with seed 2. The separate three-case pilot passed capacity,
+**Both training runs complete; holdout evaluation underway.** Learning runs 1
+and 2 each completed 250 cases from empty skills with training seeds 1 and 2.
+Both passed artifact and feedback-isolation audits. The separate three-case pilot passed capacity,
 skill-publication and feedback-isolation checks; its skills are not reused.
 The current node passed approximately 14K-token diagnosis and 60K-token reflection
 input tests with the declared 16K/64K contexts.
@@ -22,6 +22,22 @@ Those calls had 9,293–30,688 input tokens, below the 64K context window. This
 identifies a per-call output bottleneck, not evidence that larger output would
 improve holdout accuracy. The current study retains its fixed budget; a budget
 comparison must be a separate experiment. [Per-case usage and event hashes](stronger-trajectory-only-reflection-budget.json).
+
+Learning run 2 retained **v19**: 19 published updates, 118 unchanged decisions
+and 113 rejected reflections. All 250 training diagnoses completed. Cumulative
+case processing took **12.21 hours**. The artifact audit verified 250 cases and
+500 unique sessions; feedback isolation covered 250 initial messages, 1,592
+case-read responses and one history response. All **11,799 expanded files**
+passed copy verification. The training manifest hash is
+`940768a69fb90ce106c0553ece77dcd7d6185dcad7eb1f8e32cc2bb78917740b`.
+
+Its rejected reflections comprise **68 output-cap endings (27.2% of training
+cases), 40 step-budget failures (16.0%) and five completed sessions without a
+validated proposal (2.0%)**. The 4,096-token cap is therefore not the only
+bottleneck in this repetition. [Per-case outcomes and usage hashes](stronger-trajectory-only-learning2-reflection-budget.json).
+These training outcomes do not measure holdout accuracy or establish whether
+the resulting skills are useful. The audit's planned-case field refers to the
+1,000-patient training pool; this protocol stops each trajectory at 250.
 
 This protocol was fixed after observing the trajectory-only self-update study,
 and before any stronger-updater trajectory-only predictions. It is a follow-up, not an independently proposed replication.

@@ -1,7 +1,7 @@
 # Reflection output budget: 4K versus 16K
 
-**The independent 16K-output pilot is running; formal learning results are not
-yet available.** The preceding 250-case study's 20 evaluations have completed
+**The independent three-case pilot passed, and formal learning run 1 has
+started. Completed learning and holdout results are not yet available.** The preceding 250-case study's 20 evaluations have completed
 individual audits. This follow-up has separate run directories, frozen settings
 and a fixed evaluation plan.
 
@@ -15,6 +15,12 @@ diagnoses. Two new runs start with empty skills and process the same first
 [Machine-readable plan](reflection-output-budget-plan.json) ·
 [Historical training-reference evidence](reflection-output-budget-reference-training.json).
 The protocol records the status at declaration; this page tracks execution.
+
+All three pilot cases completed diagnosis and published validated skill updates;
+their records passed artifact and feedback-isolation checks. Their longest
+reflection calls generated 2,266, 3,468 and 3,300 tokens respectively, so this
+verifies the workflow with the configured 16K allowance, not generation of a
+full 16K response. Pilot skills are excluded from both formal learning runs.
 
 ## Historical 4K references at the matching 100-case cutoff
 

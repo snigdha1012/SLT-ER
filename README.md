@@ -81,7 +81,19 @@ We test two ways to update its skills:
   preserve the existing budgets and both runs' reflection failures. Holdout
   evaluation and aggregate verification are complete for all 12 primary runs.
   [Results and the comparison across both updaters](results/stronger-trajectory-only-results.md)
-  are available; supplementary 50/150 evaluations and paired comparisons are in progress.
+  are available. All eight supplementary 50/150 evaluations have also passed
+  individual audits; aggregate verification and publication remain. Primary paired
+  comparisons are computed and awaiting publication.
+
+### Active budget follow-up
+
+The [reflection output-budget study](results/reflection-output-budget.md) tests
+**4K versus 16K output per reflection call** for Qwen3.8 trajectory-only updates.
+Its three-case pilot passed, and the first of two new empty-start 100-case
+learning runs has started. Reflection context remains 64K; the diagnosis settings
+are unchanged. Historical 4K trajectories provide the training references.
+Two-seed evaluations on the original cohort and fresh 32K evaluations of both
+old and new libraries on the separate cohort are planned; results are pending.
 
 ### Additional feedback to test
 
@@ -148,7 +160,7 @@ cases**. Accuracy is the mean of inference seeds 0 and 1.
 
 ### Skill-learning setup
 
-| Setting | Current skill-learning experiments |
+| Setting | Main learning comparisons reported below |
 | --- | --- |
 | Diagnosis context | 16K tokens |
 | Reflection context | 64K tokens from the first case |
@@ -283,7 +295,8 @@ remains Qwen3-30B-A3B-Instruct-2507-FP8.
 has 35 unfinished attempts at 100 cases and five at 250; Learning run 2 has none.
 All count as incorrect. Training also has substantial reflection failures:
 82/250 and 68/250 hit the 4,096-token output cap; run 2 has another 40 step-limit
-failures. Supplementary 50/150 evaluations and paired contrasts are in progress.
+failures. Supplementary 50/150 evaluations have passed individual audits;
+aggregate verification remains. Primary paired contrasts await publication.
 [Full results, four-panel comparison and limitations](results/stronger-trajectory-only-results.md).*
 
 ### Stronger model for skill updates

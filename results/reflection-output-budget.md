@@ -1,7 +1,7 @@
 # Reflection output budget: 4K versus 16K
 
-**The independent three-case pilot passed, and formal learning run 1 has
-started. Completed learning and holdout results are not yet available.** The preceding 250-case study's 20 evaluations have completed
+**Learning run 1 has passed its 50-case audit and is continuing to 100.
+The second learning run and holdout evaluations remain pending.** The preceding 250-case study's 20 evaluations have completed
 individual audits. This follow-up has separate run directories, frozen settings
 and a fixed evaluation plan.
 
@@ -22,11 +22,23 @@ reflection calls generated 2,266, 3,468 and 3,300 tokens respectively, so this
 verifies the workflow with the configured 16K allowance, not generation of a
 full 16K response. Pilot skills are excluded from both formal learning runs.
 
-In the first eight committed formal cases, the configured request headers retain
-16K output and 64K context. Case 8 includes a **5,067-token reflection call** and
-a validated published update, confirming that the new allowance is used beyond
-the old 4,096-token cap. This is an execution check, not evidence of improved
-holdout accuracy. [Prefix usage and event hashes](reflection-output-budget-prefix-check.json).
+## Interim execution check: first 50 cases, learning run 1
+
+| Reflection output cap | Published updates | Validated no-change | Rejected reflections | Cumulative case time |
+| --- | ---: | ---: | ---: | ---: |
+| Historical 4K | 16 | 24 | 10 | 81.24 min |
+| New 16K | 26 | 24 | 0 | 107.12 min |
+
+All ten historical rejections end with `max-tokens`. In the new run, all 50
+reflections complete; 24 calls output more than 4,096 tokens, with a maximum
+of **10,617**. No call reaches the new 16,384-token cap. All 50 diagnosis
+sessions complete in both runs. Feedback isolation passed for the new prefix,
+and all 3,471 expanded files passed copy verification.
+
+This shows more completed updates at higher cost in one learning repetition,
+**not improved holdout accuracy**. These are cumulative case times, excluding
+model startup and audit/copy time. Learning continues without changing budgets.
+[Audited usage, outcomes and artifact hashes](reflection-output-budget-first50-training.json).
 
 ## Historical 4K references at the matching 100-case cutoff
 

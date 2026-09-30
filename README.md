@@ -100,6 +100,15 @@ skills. Historical 4K training provides the reference; reflection context stays
 changes **84.375%→81.250%** and **83.625%→80.125%**, accompanied by more
 unfinished diagnoses. [Per-seed failures and paired intervals](results/reflection-output-budget.md#supplementary-50-training-cases).
 
+### Active mechanism follow-up
+
+The [stronger-updater cholecystitis-document intervention](results/stronger-chole-intervention.md)
+tests a specific candidate behind its 50→150-case decline. The frozen 150-case
+library is compared with the same library minus one document, using fresh intact
+controls and both inference seeds on each of two cohorts. Eight evaluations are
+planned; results are pending. This tests the whole document, not an isolated
+sentence or the full historical learning-curve change.
+
 ### Additional feedback to test
 
 - [ ] **Gold diagnosis with explanation** — explain the decisive evidence and

@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "declared_unix": 1790748049.3254914,
+  "tasks": [
+    {
+      "cohort": "original400",
+      "seed": 0,
+      "condition": "intact",
+      "gpu": 0,
+      "name": "stronger_chole_intact_original400_seed0",
+      "short": "cg00",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/stronger-chole/intact",
+      "tree_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e"
+    },
+    {
+      "cohort": "original400",
+      "seed": 0,
+      "condition": "delete-chole",
+      "gpu": 1,
+      "name": "stronger_chole_delete-chole_original400_seed0",
+      "short": "cg01",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/stronger-chole/delete-chole",
+      "tree_sha256": "7d6e0275c9453247437d6ff6eea519de398565204a5bd7fb8ab8ac1b41dda1c1"
+    },
+    {
+      "cohort": "original400",
+      "seed": 1,
+      "condition": "intact",
+      "gpu": 2,
+      "name": "stronger_chole_intact_original400_seed1",
+      "short": "cg02",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/stronger-chole/intact",
+      "tree_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e"
+    },
+    {
+      "cohort": "original400",
+      "seed": 1,
+      "condition": "delete-chole",
+      "gpu": 0,
+      "name": "stronger_chole_delete-chole_original400_seed1",
+      "short": "cg03",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/stronger-chole/delete-chole",
+      "tree_sha256": "7d6e0275c9453247437d6ff6eea519de398565204a5bd7fb8ab8ac1b41dda1c1"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 0,
+      "condition": "intact",
+      "gpu": 1,
+      "name": "stronger_chole_intact_separate400_seed0",
+      "short": "cg04",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/stronger-chole/intact",
+      "tree_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 0,
+      "condition": "delete-chole",
+      "gpu": 2,
+      "name": "stronger_chole_delete-chole_separate400_seed0",
+      "short": "cg05",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/stronger-chole/delete-chole",
+      "tree_sha256": "7d6e0275c9453247437d6ff6eea519de398565204a5bd7fb8ab8ac1b41dda1c1"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 1,
+      "condition": "intact",
+      "gpu": 0,
+      "name": "stronger_chole_intact_separate400_seed1",
+      "short": "cg06",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/stronger-chole/intact",
+      "tree_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 1,
+      "condition": "delete-chole",
+      "gpu": 1,
+      "name": "stronger_chole_delete-chole_separate400_seed1",
+      "short": "cg07",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/stronger-chole/delete-chole",
+      "tree_sha256": "7d6e0275c9453247437d6ff6eea519de398565204a5bd7fb8ab8ac1b41dda1c1"
+    }
+  ],
+  "source_selection": "Stronger trajectory-only learning run 1, retained after 150 cases; selected after historical outcomes",
+  "frozen_files_sha256": {
+    "results/stronger-chole-intervention.md": "1f76819d3d40c4f682ee1771b2fd5895d8f30a506a17c6b975c6180bb2d3bb8d",
+    "results/stronger-chole-intervention.json": "78b84d0318ac9cba11801a78404868a43b4a59d4654b22693327b02463b63ea6",
+    "scripts/evaluation/collect_stronger_chole_intervention.py": "01c1757d3747e9fcd49074c6912687e21e098d4471f35f28a916187452883aca",
+    "configs/learning.toml": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+    "splits/train1000-holdout400-seed42.json": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+    "configs/diagnosis-32k-probe.toml": "c4e3a9677887eab27564f478cc31111d93e463a0fa2f55ed517d84f25c21a80c",
+    "splits/confirmation400-matchedmix-seed20260924.json": "48ad15c9971ef607bd2d80a8716fa280141b3911d11043dc370bf1e05b87a24c",
+    "src/clinical_skill_loop/agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde"
+  },
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 20260924
+  },
+  "workers_per_endpoint": 4
+}

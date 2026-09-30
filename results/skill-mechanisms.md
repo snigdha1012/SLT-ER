@@ -65,6 +65,13 @@ correctness-only curves below.
 The [stronger-updater trajectory-only study](stronger-trajectory-only-results.md)
 does not reproduce this collapse at 250 cases; this failure should not be
 generalized to both skill-update models.
+Within the stronger updater's first trajectory, however, a cholecystitis document
+introduces a hard imaging gate after a benchmark-correct training answer. Later
+biliary-colic errors match that instruction. The [fixed deletion experiment](stronger-chole-intervention.md)
+compares the 150-case library with and without that document and fresh intact
+controls; results are pending. This will test the document's contribution rather
+than infer causation from the changing learning curve.
+
 
 ## Stronger-updater example: a clearer tool-use guide
 

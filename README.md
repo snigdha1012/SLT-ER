@@ -34,6 +34,31 @@ base of accumulated training cases.
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
 [Run experiments](#getting-started)
 
+## Main findings
+
+- **Learning changes the agent, but more cases do not guarantee improvement.**
+  With the same diagnosis model, gold-diagnosis feedback and correctness-only
+  feedback produce different trajectories. GT leads at 250 cases in both
+  self-update runs on the original patients; neither feedback wins in every
+  later comparison. [Learning curves](results/skill-mechanisms.md#learning-curves-across-feedback-and-update-models).
+- **Who writes the skills matters.** Without scores or gold diagnoses, self-update
+  deteriorates severely in both runs, while Qwen3.8-updated libraries finish near
+  or above the empty-skill baseline. Different models also extract different
+  lessons from the same training patient; those examples alone do not explain
+  the performance gap. [Updater comparison and skill examples](results/skill-mechanisms.md#without-evaluator-feedback-the-update-model-matters).
+- **Specific edits test why skills help or hurt.** Restoring discarded appendix
+  guidance helps on both patient cohorts. In another library, removing selected
+  instructions works better than deleting the whole skill on the original cohort;
+  transfer of that overall gain remains uncertain. [Restoration](results/skill-mechanisms.md#a-full-library-trades-away-an-appendix-rule)
+  · [Selective deletion](results/skill-mechanisms.md#stronger-updater-a-restrictive-document-shifts-the-diagnosis).
+- **Execution budgets explain some losses, not all of them.** More diagnosis
+  context reduces unfinished answers, but more successful reflection updates
+  do not consistently produce better diagnosis. [Budget evidence](results/skill-mechanisms.md#a-stop-rule-and-context-headroom-have-different-effects).
+
+These findings come from two learning runs per feedback/updater condition and
+repeatedly evaluated patient cohorts. The mechanism edits test selected libraries,
+not a general automatic repair method.
+
 ## Feedback Conditions
 
 In the learning experiments, the **clinical agent** uses

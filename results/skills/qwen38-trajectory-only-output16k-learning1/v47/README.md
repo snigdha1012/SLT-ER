@@ -8,7 +8,7 @@ uses 16,384 output tokens per reflection call, with 65,536 context tokens.
 - Created after **case 95**, in `steps/0094/step.json` (zero-based directories).
 - Library SHA-256: `376f6c99b30903f5fa15d13d8450e6550777870efcb524850aa950d0e066f3d0`.
 - Creation-step SHA-256: `b05779c33c1fc2054c648f8caa11ead058652b726b9cbfc934d2129fa874b1fb`.
-- **Holdout evaluation: pending.** This is not a measured accuracy result.
+- **Holdout evaluation complete:** original 400 / 16K diagnosis **79.625%**; separate 400 / 32K diagnosis **78.875%**, each averaged over inference seeds 0 and 1. All failures count as incorrect.
 
 These are exact generated instructions, not validated clinical guidance.
 Original skill files and manifest are unchanged. Full training records remain

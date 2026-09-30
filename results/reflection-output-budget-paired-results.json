@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "groups": {
+    "output4k_learning1_after0100_original400": {
+      "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+      "config_sha256": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+      "runs": [
+        {
+          "seed": 0,
+          "manifest_sha256": "9712b8a2155e6f2ca3b95f668634bffa11c1302b90d34cccfb9958eff80df939",
+          "audit_sha256": "5355dedbd85dfc5bc5041fcdc997e9ad75f43bdd4d0cd750ffba9d72b4567e54",
+          "library_sha256": "34cb1f341b613669f323657a818ec73f509e8d5bd4575a406574d8cb9ce98a52",
+          "correct": 316
+        },
+        {
+          "seed": 1,
+          "manifest_sha256": "76ee933b577f6fd5d09fa8dc48017183c69869298d5a02bb4a5a742db4b08256",
+          "audit_sha256": "1ef016587951e08dd4fa8be9e9c7f351c6c3db62a6411af27a4b3718d0ecc12f",
+          "library_sha256": "34cb1f341b613669f323657a818ec73f509e8d5bd4575a406574d8cb9ce98a52",
+          "correct": 312
+        }
+      ]
+    },
+    "output16k_learning1_after0100_original400": {
+      "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+      "config_sha256": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+      "runs": [
+        {
+          "seed": 0,
+          "manifest_sha256": "acc622360dbf6d47fdad4db343d0a9b3fd7103beeb26a366ae7ffd5e6d3810a5",
+          "audit_sha256": "732b36ff461ba05228363737e35b304d201cca3e830c7a4b0bc12fc05eaae0c5",
+          "library_sha256": "376f6c99b30903f5fa15d13d8450e6550777870efcb524850aa950d0e066f3d0",
+          "correct": 320
+        },
+        {
+          "seed": 1,
+          "manifest_sha256": "3286795c3a73919269d5e9ed416ed9aa0d4cf4d045228b27f635ec8bf82c411d",
+          "audit_sha256": "8df41c6c29d5a5bdc6effd4347f46e28ce5838f184290fd3e01c38a3bfdeba08",
+          "library_sha256": "376f6c99b30903f5fa15d13d8450e6550777870efcb524850aa950d0e066f3d0",
+          "correct": 317
+        }
+      ]
+    },
+    "output4k_learning1_after0100_separate400": {
+      "split_sha256": "48ad15c9971ef607bd2d80a8716fa280141b3911d11043dc370bf1e05b87a24c",
+      "config_sha256": "c4e3a9677887eab27564f478cc31111d93e463a0fa2f55ed517d84f25c21a80c",
+      "runs": [
+        {
+          "seed": 0,
+          "manifest_sha256": "7a09fd916e8fdc1cc8b5850aea240673d5df384378deae1d2e2348f5aef0f22a",
+          "audit_sha256": "b5ee98376fdfdae2c33f5e28e50e7ab21fed70f386ad586b82a7cda9c6d15a12",
+          "library_sha256": "34cb1f341b613669f323657a818ec73f509e8d5bd4575a406574d8cb9ce98a52",
+          "correct": 317
+        },
+        {
+          "seed": 1,
+          "manifest_sha256": "d4f9d9fcaea1c11a2fc0b3ae7dce5389085b8b29ff7464e4abdec6387f955b20",
+          "audit_sha256": "ac23005bcf87829ef21a85be7a0f7791b34530cc1ff41f6e710c2b377b4d8485",
+          "library_sha256": "34cb1f341b613669f323657a818ec73f509e8d5bd4575a406574d8cb9ce98a52",
+          "correct": 308
+        }
+      ]
+    },
+    "output16k_learning1_after0100_separate400": {
+      "split_sha256": "48ad15c9971ef607bd2d80a8716fa280141b3911d11043dc370bf1e05b87a24c",
+      "config_sha256": "c4e3a9677887eab27564f478cc31111d93e463a0fa2f55ed517d84f25c21a80c",
+      "runs": [
+        {
+          "seed": 0,
+          "manifest_sha256": "70587456a4ff059b11561860c823ff8fa51d24eef1d827d73f64f4dce1447403",
+          "audit_sha256": "8a0607ded84050f8cb1852a789038e1d32c3e66b8d2a588b8c976d73381f76ef",
+          "library_sha256": "376f6c99b30903f5fa15d13d8450e6550777870efcb524850aa950d0e066f3d0",
+          "correct": 314
+        },
+        {
+          "seed": 1,
+          "manifest_sha256": "c22cc99eb8e262cb4475e6a9f9a46600c9fca42daa41380d9a4e725e6f9aa435",
+          "audit_sha256": "ab78704795be7ff347d832afc1627d631c9ac36b658d53025c5124c0623a726e",
+          "library_sha256": "376f6c99b30903f5fa15d13d8450e6550777870efcb524850aa950d0e066f3d0",
+          "correct": 317
+        }
+      ]
+    },
+    "output4k_learning2_after0100_original400": {
+      "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+      "config_sha256": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+      "runs": [
+        {
+          "seed": 0,
+          "manifest_sha256": "16c137dd41db3de24c6f052bd27143fd7e046317a639eba69010bd914190ac63",
+          "audit_sha256": "4eb498653ec5f7dbbb59fe7af41a48a7c87131c2a21071e11429a387b9b947c3",
+          "library_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+          "correct": 339
+        },
+        {
+          "seed": 1,
+          "manifest_sha256": "b9ac08f1cbe20a1ff75ae6a94c711772eb75e0fc4846cd99ff7c6361b5a54c10",
+          "audit_sha256": "472b26e94b149c8d1669aebffb17bc5145e503d54c7244f0ad5a706a950af207",
+          "library_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+          "correct": 342
+        }
+      ]
+    },
+    "output16k_learning2_after0100_original400": {
+      "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+      "config_sha256": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+      "runs": [
+        {
+          "seed": 0,
+          "manifest_sha256": "ed9530b3654090ffbd4ba80aa0714197bb62f74a90fc3690408293107b6a856a",
+          "audit_sha256": "01ecd336449371f2ee52a5b957d05bef87d9207ed1f651b463caf785eddafdbe",
+          "library_sha256": "d43f59a2f500f811cbeab6b999506de7e946908ba9259b1ca40b8cac7edf6ad1",
+          "correct": 331
+        },
+        {
+          "seed": 1,
+          "manifest_sha256": "ce816dc8b76955a823d72a2b35a847c79408b259ef767b4af0f4d6a58d2c3f86",
+          "audit_sha256": "f4f4f03b00262814cdc243e7b255b7e54b2d1ecb8bbf6af1a53dbd8104984a9c",
+          "library_sha256": "d43f59a2f500f811cbeab6b999506de7e946908ba9259b1ca40b8cac7edf6ad1",
+          "correct": 328
+        }
+      ]
+    },
+    "output4k_learning2_after0100_separate400": {
+      "split_sha256": "48ad15c9971ef607bd2d80a8716fa280141b3911d11043dc370bf1e05b87a24c",
+      "config_sha256": "c4e3a9677887eab27564f478cc31111d93e463a0fa2f55ed517d84f25c21a80c",
+      "runs": [
+        {
+          "seed": 0,
+          "manifest_sha256": "39a2fbdaaf6dd6c52dd3541a37eaaa2b55fcff112fb08b7d30be18385cc0c873",
+          "audit_sha256": "3494d2ee359ffce6ed775c765a37aac03cf78f6bda534d1f99cb99952760b7d3",
+          "library_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+          "correct": 331
+        },
+        {
+          "seed": 1,
+          "manifest_sha256": "2ca21656dbcd761a9a1fc865ac2c70c116dbfdd883f72f3e4198a41211c6bc93",
+          "audit_sha256": "0b3c669e6ff96719de04efd9fac887159fd8bbd290c348ac06b34e430e0e49ed",
+          "library_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+          "correct": 337
+        }
+      ]
+    },
+    "output16k_learning2_after0100_separate400": {
+      "split_sha256": "48ad15c9971ef607bd2d80a8716fa280141b3911d11043dc370bf1e05b87a24c",
+      "config_sha256": "c4e3a9677887eab27564f478cc31111d93e463a0fa2f55ed517d84f25c21a80c",
+      "runs": [
+        {
+          "seed": 0,
+          "manifest_sha256": "c668615870164e36a8826ad7385d3c1148dce29abd00a93fb7d2287933471d02",
+          "audit_sha256": "ebb19471b4ca1e4fce0c55ce0f3675391c4e5435c1f431be61e1565fde046649",
+          "library_sha256": "d43f59a2f500f811cbeab6b999506de7e946908ba9259b1ca40b8cac7edf6ad1",
+          "correct": 325
+        },
+        {
+          "seed": 1,
+          "manifest_sha256": "de9804e868a3ba0bdbc2850c6ea91e633339f86b230e96aea2b3071ed4fb928b",
+          "audit_sha256": "15833aab1a2b2091b8a92d3f31d608a7a739b7a5a9ada8f106777157a7b3fabc",
+          "library_sha256": "d43f59a2f500f811cbeab6b999506de7e946908ba9259b1ca40b8cac7edf6ad1",
+          "correct": 322
+        }
+      ]
+    }
+  },
+  "unavailable_groups": {},
+  "contrasts": {
+    "output16k_learning1_after0100_original400_minus_output4k_learning1_after0100_original400": {
+      "status": "complete",
+      "reference": "output4k_learning1_after0100_original400",
+      "candidate": "output16k_learning1_after0100_original400",
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": 1.125,
+      "patient_bootstrap_95_percentile_pp": [
+        -2.25,
+        4.625
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": 1.0,
+          "failed_count_delta": -4,
+          "outcome_transitions": {
+            "correct->correct": 279,
+            "correct->failed": 12,
+            "correct->wrong": 25,
+            "failed->correct": 12,
+            "failed->wrong": 4,
+            "wrong->correct": 29,
+            "wrong->wrong": 39
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": -1,
+              "accuracy_delta_pp": -0.5617977528089888
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -9,
+              "accuracy_delta_pp": -11.11111111111111
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 5,
+              "accuracy_delta_pp": 10.869565217391305
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 9,
+              "accuracy_delta_pp": 9.473684210526315
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": 1.25,
+          "failed_count_delta": -5,
+          "outcome_transitions": {
+            "correct->correct": 274,
+            "correct->failed": 11,
+            "correct->wrong": 27,
+            "failed->correct": 14,
+            "failed->failed": 1,
+            "failed->wrong": 4,
+            "wrong->correct": 29,
+            "wrong->failed": 2,
+            "wrong->wrong": 38
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": -3,
+              "accuracy_delta_pp": -1.6853932584269662
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -7,
+              "accuracy_delta_pp": -8.641975308641975
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 5,
+              "accuracy_delta_pp": 10.869565217391305
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 10,
+              "accuracy_delta_pp": 10.526315789473685
+            }
+          }
+        }
+      }
+    },
+    "output16k_learning1_after0100_separate400_minus_output4k_learning1_after0100_separate400": {
+      "status": "complete",
+      "reference": "output4k_learning1_after0100_separate400",
+      "candidate": "output16k_learning1_after0100_separate400",
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": 0.75,
+      "patient_bootstrap_95_percentile_pp": [
+        -2.5,
+        3.875
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": -0.75,
+          "failed_count_delta": -2,
+          "outcome_transitions": {
+            "correct->correct": 282,
+            "correct->wrong": 35,
+            "failed->correct": 1,
+            "failed->wrong": 1,
+            "wrong->correct": 31,
+            "wrong->wrong": 50
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": -5,
+              "accuracy_delta_pp": -2.808988764044944
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -16,
+              "accuracy_delta_pp": -19.753086419753085
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 7,
+              "accuracy_delta_pp": 15.217391304347826
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 11,
+              "accuracy_delta_pp": 11.578947368421053
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": 2.25,
+          "failed_count_delta": -3,
+          "outcome_transitions": {
+            "correct->correct": 277,
+            "correct->wrong": 31,
+            "failed->correct": 3,
+            "wrong->correct": 37,
+            "wrong->wrong": 52
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": -3,
+              "accuracy_delta_pp": -1.6853932584269662
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -13,
+              "accuracy_delta_pp": -16.049382716049383
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 8,
+              "accuracy_delta_pp": 17.391304347826086
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 17,
+              "accuracy_delta_pp": 17.894736842105264
+            }
+          }
+        }
+      }
+    },
+    "output16k_learning2_after0100_original400_minus_output4k_learning2_after0100_original400": {
+      "status": "complete",
+      "reference": "output4k_learning2_after0100_original400",
+      "candidate": "output16k_learning2_after0100_original400",
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": -2.75,
+      "patient_bootstrap_95_percentile_pp": [
+        -5.875,
+        0.375
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": -2.0,
+          "failed_count_delta": 1,
+          "outcome_transitions": {
+            "correct->correct": 307,
+            "correct->failed": 1,
+            "correct->wrong": 31,
+            "wrong->correct": 24,
+            "wrong->wrong": 37
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": -5,
+              "accuracy_delta_pp": -2.808988764044944
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 11,
+              "accuracy_delta_pp": 13.580246913580247
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -5,
+              "accuracy_delta_pp": -10.869565217391305
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": -9,
+              "accuracy_delta_pp": -9.473684210526315
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": -3.5,
+          "failed_count_delta": 3,
+          "outcome_transitions": {
+            "correct->correct": 306,
+            "correct->failed": 3,
+            "correct->wrong": 33,
+            "wrong->correct": 22,
+            "wrong->wrong": 36
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": -7,
+              "accuracy_delta_pp": -3.932584269662921
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 9,
+              "accuracy_delta_pp": 11.11111111111111
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -6,
+              "accuracy_delta_pp": -13.043478260869565
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": -10,
+              "accuracy_delta_pp": -10.526315789473685
+            }
+          }
+        }
+      }
+    },
+    "output16k_learning2_after0100_separate400_minus_output4k_learning2_after0100_separate400": {
+      "status": "complete",
+      "reference": "output4k_learning2_after0100_separate400",
+      "candidate": "output16k_learning2_after0100_separate400",
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": -2.625,
+      "patient_bootstrap_95_percentile_pp": [
+        -5.625,
+        0.375
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": -1.5,
+          "failed_count_delta": 1,
+          "outcome_transitions": {
+            "correct->correct": 297,
+            "correct->wrong": 34,
+            "wrong->correct": 28,
+            "wrong->failed": 1,
+            "wrong->wrong": 40
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": -4,
+              "accuracy_delta_pp": -2.247191011235955
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 10,
+              "accuracy_delta_pp": 12.345679012345679
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -6,
+              "accuracy_delta_pp": -13.043478260869565
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": -6,
+              "accuracy_delta_pp": -6.315789473684211
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": -3.75,
+          "failed_count_delta": 2,
+          "outcome_transitions": {
+            "correct->correct": 303,
+            "correct->failed": 2,
+            "correct->wrong": 32,
+            "wrong->correct": 19,
+            "wrong->wrong": 44
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": -9,
+              "accuracy_delta_pp": -5.056179775280899
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 2,
+              "accuracy_delta_pp": 2.4691358024691357
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -3,
+              "accuracy_delta_pp": -6.521739130434782
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": -5,
+              "accuracy_delta_pp": -5.2631578947368425
+            }
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Each contrast is candidate minus reference; both seeds remain together per patient.",
+    "Intervals condition on frozen libraries, not independent learning trajectories.",
+    "All specified contrasts are retained; unavailable history has no manufactured interval.",
+    "Historical deployment may differ. No multiplicity adjustment is applied."
+  ],
+  "specification_sha256": "5f6c7111c68d616554d41b8f5e8a26b0731dc7bc839057019cd5e6e5c39a2664"
+}

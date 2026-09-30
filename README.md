@@ -85,15 +85,18 @@ We test two ways to update its skills:
   and their verified aggregate results. [Primary paired
   comparisons](results/stronger-trajectory-only-paired-results.md) are available.
 
-### Active budget follow-up
+### Reflection output-budget follow-up
 
-The [reflection output-budget study](results/reflection-output-budget.md) tests
-**4K versus 16K output per reflection call** for Qwen3.8 trajectory-only updates.
-Both new empty-start 100-case learning runs have completed and passed audits.
-Rejected reflections fall from 33/100 to 1/100 in run 1 and from 44/100 to 2/100
-in run 2. Reflection context remains 64K; diagnosis settings are unchanged.
-Historical 4K trajectories provide the training references. The 12 primary
-holdout evaluations are running across three GPUs; accuracy results are pending.
+The [4K-versus-16K reflection-output study](results/reflection-output-budget.md)
+has completed both new 100-case learning runs and all 12 primary evaluations.
+For Qwen3.8 trajectory-only updates, rejected reflections fall **33→1** and
+**44→2** per 100 cases. Accuracy does not consistently improve: on the original
+holdouts, run 1 changes **78.500%→79.625%** and run 2 **85.125%→82.375%**.
+Fresh separate-cohort comparisons at 32K diagnosis show the same directions
+(**78.125%→78.875%** and **83.500%→80.875%**). All four paired 95% intervals
+include zero. More successful skill publication alone is not evidence of better
+skills. Historical 4K training provides the reference; reflection context stays
+64K. Supplementary 50-case evaluations are running.
 
 ### Additional feedback to test
 

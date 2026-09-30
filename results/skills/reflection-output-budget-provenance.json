@@ -1,5 +1,5 @@
 {
-  "scope": "New 16K reflection-output run, distinct from historical 4K runs; holdout evaluation pending.",
+  "scope": "New 16K reflection-output runs, distinct from historical 4K runs; 100-case evaluations complete, 50-case evaluations pending.",
   "checkpoints": [
     {
       "learning_run": 1,
@@ -27,13 +27,15 @@
       "creation_step_sha256": "b05779c33c1fc2054c648f8caa11ead058652b726b9cbfc934d2129fa874b1fb",
       "tree_sha256": "376f6c99b30903f5fa15d13d8450e6550777870efcb524850aa950d0e066f3d0",
       "path": "results/skills/qwen38-trajectory-only-output16k-learning1/v47",
-      "evaluation_status": "pending",
+      "evaluation_status": "complete: original400 at 16K and separate400 at 32K, inference seeds 0 and 1",
       "files": {
         "cholecystitis-vs-biliary-colic/SKILL.md": "02ca1849a94fb96531ec42dbc6d134df8d731b7a5660cf69cec782b0b701eceb",
         "gi-foreign-body-management/SKILL.md": "cf935bede6f174aac3e4dd0e34f3c1028c2f71b83f98a4d1f08f1e41e1a36482",
         "imaging-localization-interpretation/SKILL.md": "cf5f11ef267e13e3be4072af019d93abbb5399d938337683fd9769f32f22df2f",
         "mcp-clinical-tool-conventions/SKILL.md": "31c8d2b05750e0951d59ea31d32e743e21e58f2ff45f76273703d0ae50cc3456"
-      }
+      },
+      "evaluation_report": "results/reflection-output-budget-results.json",
+      "evaluation_report_sha256": "459170b4168060153cf1f28efca9eee0cf656a72485a85d12d3fe8b96e8ac4d7"
     },
     {
       "learning_run": 2,
@@ -62,7 +64,7 @@
       "creation_step_sha256": "80c94ba7c2d4af4d68bc9b719ddc6734ca23a7b722fa79fd64ccc5503a7b5069",
       "tree_sha256": "d43f59a2f500f811cbeab6b999506de7e946908ba9259b1ca40b8cac7edf6ad1",
       "path": "results/skills/qwen38-trajectory-only-output16k-learning2/v49",
-      "evaluation_status": "pending",
+      "evaluation_status": "complete: original400 at 16K and separate400 at 32K, inference seeds 0 and 1",
       "files": {
         "commit-when-evidence-sufficient/SKILL.md": "e1b94c1b2e89994ace427d27436523a7fba11b352aab0a42e851e1c9637e1637",
         "imaging-contradicts-diagnosis/SKILL.md": "744d682a0638675826e8be681673d5bb0f16132303c02f76611f2823182deb06",
@@ -70,7 +72,9 @@
         "match-treatment-to-current-severity/SKILL.md": "b8206b4d23484d0e03323f23a9c83a1ec4b8118013be3b4fc8fdebc116858c26",
         "prioritize-dominant-acute-process/SKILL.md": "65bfde2647bf7d133210cc3fa37c5b4b19aa8ca4a4fb01e6461ae119e21ab553",
         "retry-unrecognized-lab-names/SKILL.md": "636d08a94318cc016ebb554aab964d66f3d43563954afe3017be863f84364657"
-      }
+      },
+      "evaluation_report": "results/reflection-output-budget-results.json",
+      "evaluation_report_sha256": "459170b4168060153cf1f28efca9eee0cf656a72485a85d12d3fe8b96e8ac4d7"
     }
   ],
   "training_audit_sha256_by_learning_run": {

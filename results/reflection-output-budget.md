@@ -1,8 +1,9 @@
 # Reflection output budget: 4K versus 16K
 
-**Both new 100-case learning runs have completed and passed artifact,
-feedback-isolation and expanded-copy audits. The 12 primary holdout evaluations
-are now running across three GPUs; accuracy results remain pending.**
+**Both 100-case learning runs and all 12 primary holdout evaluations are complete
+and audited. Raising reflection output from 4K to 16K sharply reduces rejected
+updates, but does not consistently improve diagnosis. The four supplementary
+50-case evaluations are running.**
 
 The question is whether a larger reflection output allowance helps the updater
 publish useful changes, or also permits more harmful changes. Qwen3.8-27B-FP8
@@ -54,12 +55,61 @@ created after cases 48 and 95. Each contains four skills. The second run retains
 [v23 at 50 cases](skills/qwen38-trajectory-only-output16k-learning2/v23) and
 [v49 at 100 cases](skills/qwen38-trajectory-only-output16k-learning2/v49),
 created after cases 50 and 96, with five and six skills respectively.
-All holdout results remain pending.
+The 100-case evaluations are complete; 50-case evaluations remain pending.
 
 Earlier audited execution checks remain available:
 [run 1, first 50](reflection-output-budget-first50-training.json),
 [run 1, first 100](reflection-output-budget-first100-training.json), and
 [run 2, first 50](reflection-output-budget-learning2-first50-training.json).
+
+## Accuracy after 100 training cases
+
+**More successful updates do not produce a consistent accuracy gain.** Run 1
+improves slightly on both cohorts; run 2 declines on both. All four paired 95%
+intervals include zero. This does not establish equivalence or prove harm.
+
+| Learning run | Evaluation cohort / diagnosis context | 4K reflection output | 16K reflection output | Change (pp) | Paired 95% interval (pp) | Unfinished, 4K → 16K |
+| ---: | --- | ---: | ---: | ---: | --- | --- |
+| 1 | Original 400 / 16K | [78.500%](skills/qwen38-editor-trajectory-only-learning1/v25) | [79.625%](skills/qwen38-trajectory-only-output16k-learning1/v47) | +1.125 | -2.250 to +4.625 | 35 → 26 |
+| 1 | Separate 400 / 32K | [78.125%](skills/qwen38-editor-trajectory-only-learning1/v25) | [78.875%](skills/qwen38-trajectory-only-output16k-learning1/v47) | +0.750 | -2.500 to +3.875 | 5 → 0 |
+| 2 | Original 400 / 16K | [85.125%](skills/qwen38-editor-trajectory-only-learning2/v18) | [82.375%](skills/qwen38-trajectory-only-output16k-learning2/v49) | -2.750 | -5.875 to +0.375 | 0 → 4 |
+| 2 | Separate 400 / 32K | [83.500%](skills/qwen38-editor-trajectory-only-learning2/v18) | [80.875%](skills/qwen38-trajectory-only-output16k-learning2/v49) | -2.625 | -5.625 to +0.375 | 0 → 3 |
+
+*Each mean uses two inference seeds on the same 400 patients; unfinished counts
+are out of 800 attempts per condition. The output cap in the column headers is
+for reflection during training, not diagnosis. Original-cohort 4K results are
+historical; both conditions receive fresh evaluations on the separate cohort.
+Both cohorts have been used before and are reported separately.*
+
+All 12 new evaluations passed artifact audits and aggregate verification.
+Their 38 unfinished sessions are 30 `max-tokens` endings at 16K diagnosis
+context and eight step-limit failures at 32K; all count as incorrect.
+Patient-stratified bootstrap intervals use 5,000 resamples, keeping both
+inference seeds together. They describe these frozen libraries, not variation
+across new learning trajectories, and are not adjusted for multiple comparisons.
+
+[Per-seed scores, failures, class counts and audit hashes](reflection-output-budget-results.json) ·
+[All four paired contrasts and patient-level outcome transitions](reflection-output-budget-paired-results.json).
+
+### Changes differ by disease
+
+Net changes in correct answers with 16K rather than 4K reflection output,
+summed across the two inference seeds:
+
+| Learning run | Cohort | Appendicitis | Cholecystitis | Diverticulitis | Pancreatitis | Total |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | Original | -4 | -16 | +10 | +19 | +9 |
+| 1 | Separate | -8 | -29 | +15 | +28 | +6 |
+| 2 | Original | -12 | +20 | -11 | -19 | -22 |
+| 2 | Separate | -13 | +12 | -9 | -11 | -21 |
+
+Run 1 gains pancreatitis and diverticulitis answers while losing cholecystitis
+answers on both cohorts. Run 2 gains cholecystitis answers while losing answers
+in the other three classes. These are outcome patterns; this experiment changes
+an entire learning trajectory and does not isolate a particular skill as the cause.
+
+The four supplementary evaluations at 50 training cases are still running.
+They will be reported separately from the primary 100-case comparison.
 
 ## Historical 4K references at the matching 100-case cutoff
 

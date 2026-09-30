@@ -53,7 +53,10 @@ def main():
     fig.tight_layout(rect=(0, .07, 1, .95), h_pad=3)
     args.output_prefix.parent.mkdir(parents=True, exist_ok=True)
     for suffix in ['png', 'svg']:
-        fig.savefig(str(args.output_prefix) + '.' + suffix, dpi=180, bbox_inches='tight')
+        output = Path(str(args.output_prefix) + '.' + suffix)
+        fig.savefig(output, dpi=180, bbox_inches='tight')
+        if suffix == 'svg':
+            output.write_text('\n'.join(line.rstrip() for line in output.read_text().splitlines()) + '\n')
     plt.close(fig)
 
 

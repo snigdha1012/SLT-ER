@@ -6,8 +6,8 @@ from pathlib import Path
 
 CONDITIONS = ('intact', 'restore-13', 'swap-12')
 COHORTS = ('original400', 'separate400')
-LABELS = {'intact': 'Original library\n12 skills', 'restore-13': 'Add appendix guide\n13 skills',
-          'swap-12': 'Replace abscess guide\n12 skills'}
+LABELS = {'intact': 'Original\n12 skills', 'restore-13': 'Add appendix\n13 skills',
+          'swap-12': 'Swap guides\n12 skills'}
 PAIRS = (('intact', 'restore-13'), ('intact', 'swap-12'), ('restore-13', 'swap-12'))
 
 
@@ -47,7 +47,7 @@ def render(data, prefix):
                          'svg.fonttype': 'none', 'svg.hashsalt': 'appendix-capacity',
                          'axes.spines.top': False, 'axes.spines.right': False})
     fig, axes = plt.subplots(2, 2, figsize=(12, 8.5), gridspec_kw={'width_ratios': [1, 1.2]})
-    fig.subplots_adjust(left=.08, right=.95, bottom=.14, top=.83, wspace=.75, hspace=.65)
+    fig.subplots_adjust(left=.08, right=.95, bottom=.19, top=.83, wspace=.75, hspace=.65)
     colors = ['#929FA8', '#775AA6', '#48667C']
     for row, cohort in enumerate(COHORTS):
         a, b = axes[row]
@@ -66,11 +66,12 @@ def render(data, prefix):
             b.annotate(f'{value:+.3f} [{lo:+.3f}, {hi:+.3f}]', (value, 2-i),
                        xytext=(0, 10), textcoords='offset points', ha='center', fontsize=9)
         b.axvline(0, linestyle='--', color='#929FA8')
-        b.set(yticks=[2,1,0], yticklabels=['Add guide − original', 'Replace guide − original', 'Replace − add'],
+        b.set(yticks=[2,1,0], yticklabels=['Add − original', 'Swap − original', 'Swap − add'],
               ylim=(-.5, 2.6), xlabel='Accuracy change (percentage points)', title='Paired differences and 95% intervals')
         b.margins(x=.3)
     fig.text(.08,.955,'Does restoring appendix guidance require a 13th skill?',fontsize=18,weight='bold')
     fig.text(.08,.895,'Same final library; only the declared addition or replacement changes. Fresh controls in every condition.',fontsize=10)
+    fig.text(.08,.115,'Add: restore the appendix guide. Swap: restore it and remove the perforation/abscess guide.',fontsize=10)
     fig.text(.08,.065,'Both cohorts use 16K diagnosis context. Two inference seeds per condition; unfinished answers count as incorrect.',fontsize=10)
     fig.text(.08,.025,'Intervals resample patients with both seeds together. An interval spanning zero does not establish equivalence.',fontsize=10)
     fig.savefig(prefix.with_suffix('.png'),dpi=180,facecolor='white')

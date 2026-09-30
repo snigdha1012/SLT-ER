@@ -8,7 +8,7 @@
 
 ## Executive summary
 
-> [!WARNING]
+> [!IMPORTANT]
 > **What the agent learns matters more than how many skills it accumulates.**
 > Feedback and the update model shape the rules it writes. Those rules can improve
 > later diagnoses, preserve a mistaken explanation, or discard useful guidance.
@@ -447,7 +447,7 @@ decision; the agent's redundancy judgment discards the appendix-specific cue.
 | **Later: holdout position 170** | Both **100-case v35** seeds correctly answer appendicitis; both **250-case v85** seeds answer diverticulitis. The seed-0 traces receive the **same CT: a 12-mm appendix with surrounding stranding and no organized collection**. |
 | **Different guidance read** | Earlier: [appendix rule](skills/self-update-correctness-only/v35/skills/interpret-negative-appendix-ct/SKILL.md). Later: [sigmoid-diverticulitis rule](skills/self-update-correctness-only/v85/skills/avoid-epiploic-sigmoid/SKILL.md), followed by “sigmoid diverticulitis with abscess,” unsupported by those CT findings. [Trace excerpts](skill-mechanisms-examples.json). |
 
-> [!WARNING]
+> [!IMPORTANT]
 > **Restoring discarded guidance improves accuracy on both patient cohorts.**
 > Original patients: **79.500% → 85.500%**. Separate patients: **75.500% → 80.750%**.
 > Both use fresh two-seed controls; both paired gain intervals exclude zero.
@@ -732,7 +732,7 @@ The [retained 150-case document](skills/qwen38-editor-trajectory-only-learning1/
 says negative inflammatory imaging is decisive against cholecystitis, regardless
 of the clinical picture. [Creation and the traced error](stronger-trajectory-only-results.md#a-benchmark-correct-answer-triggers-a-restrictive-rule).
 
-> [!WARNING]
+> [!IMPORTANT]
 > **One skill can contain both useful and harmful instructions.**
 > On the original patients: **78.250% intact → 84.250% after selective removal**;
 > removing the whole document scores **80.500%**. All three use fresh two-seed controls.

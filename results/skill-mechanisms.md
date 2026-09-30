@@ -79,25 +79,39 @@ The original GT-versus-correctness-only comparison sits within a broader set
 of experiments. **The diagnosis model stays the same in every panel; the
 feedback and the model writing skills change.** Model weights stay fixed.
 
-![Three feedback conditions across two skill-update models and two independent learning runs.](../figures/feedback-updaters-original400.png)
+![GT and correctness-only across two skill-update models and two independent learning runs, with a shared 70–95 percent scale.](../figures/feedback-updaters-focused.png)
 
 **How to read the overview.** Top row: Qwen3-30B-A3B-Instruct-2507-FP8 updates
 its own skills. Bottom row: Qwen3.8-27B-FP8 updates skills for that same diagnosis
 agent. Left and right columns are independent learning runs. **Teal = GT;
-orange = correctness-only; gray = no score or gold diagnosis.** Gray still
-learns from its case history, actions, test results and answer; the dashed
-horizontal line is the empty-skill baseline with no learning.
+orange = correctness-only.** The dashed horizontal line is the empty-skill
+baseline with no learning. The shared **70–95% vertical scale** makes the
+differences between these two feedback conditions visible.
 
 Each point averages inference seeds 0 and 1 on the original 400 patients;
-unfinished answers count as incorrect. All panels share 0–100% axes, 16K
+unfinished answers count as incorrect. All panels use 16K
 diagnosis context and 64K reflection context. Lines connect measured points,
 not confidence intervals. Stronger-updater GT run 1 has no 50/150 measurements.
-Stronger-updater gray run 2 uses the same skills at 100 and 150; their score
-difference is a fresh evaluation, not a skill edit. Deployment differences and
+Deployment differences and
 GT's additional evaluator metadata are documented in the linked reports.
-[SVG](../figures/feedback-updaters-original400.svg) ·
-[Plotted values and provenance](../figures/feedback-updaters-original400.json) ·
+[SVG](../figures/feedback-updaters-focused.svg) ·
+[Plotted values and provenance](../figures/feedback-updaters-focused.json) ·
 [Plot code](../scripts/evaluation/plot_feedback_updaters.py).
+
+<details>
+<summary>Full-range comparison including learning without scores or gold diagnoses</summary>
+
+![All three feedback conditions on a shared 0–100 percent scale.](../figures/feedback-updaters-original400.png)
+
+This original overview retains all three conditions on a **0–100% scale**.
+Gray means learning from the case history, actions, test results and answer,
+without receiving a score or gold diagnosis; it is not the no-learning baseline.
+Qwen3.8-27B-FP8's gray curve in learning run 2 uses identical skills at 100 and
+150 cases; those scores come from separate evaluations, not a skill edit.
+[SVG](../figures/feedback-updaters-original400.svg) ·
+[All plotted values and provenance](../figures/feedback-updaters-original400.json).
+
+</details>
 
 Three patterns deserve attention:
 
@@ -117,8 +131,8 @@ Three patterns deserve attention:
   [Separate-patient comparison](new-patient-confirmation.md) ·
   [Failure counts and context test](qwen38-diagnosis-context.md).
 
-- **Stronger updates can still produce a decline and recovery.** The first
-  gray curve in the bottom row goes **84.375%→77.750%→84.500%** at 50→150→250
+- **Stronger updates can still produce a decline and recovery.** Without scores or gold diagnoses,
+  the first stronger-updater run goes **84.375%→77.750%→84.500%** at 50→150→250
   cases. A restrictive cholecystitis rule is traced and tested at 150 cases;
   the full decline and later recovery are not yet explained.
   [Rule, update reason and deletion evidence](#stronger-updater-a-restrictive-document-shifts-the-diagnosis).

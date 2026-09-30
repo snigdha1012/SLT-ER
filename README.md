@@ -500,14 +500,19 @@ and [Learning run 2 protocol and audits](results/feedback-replications.md).
 
 ![Holdout accuracy versus training cases for self-updated skills, stronger-model skill updates, and case retrieval.](figures/method-learning-curves.png)
 
-All curves use the same diagnosis model. **Each self-update feedback condition
-now shows both independent learning runs**: teal is GT and orange is correctness-only;
+All curves use the same diagnosis model. **Both supervised self-update feedback
+conditions show two independent learning runs**: teal is GT and orange is correctness-only;
 solid lines with circles are Learning run 1, dashed lines with squares are Learning run 2.
 All markers are two-inference-seed means. Purple shows both stronger-updater GT
 runs (solid diamonds: run 1; dashed squares: run 2). Brown shows both stronger-updater
 correctness-only runs (solid triangles: run 1; dashed squares: run 2).
 Lines connect measured endpoints. Costs, prompts and knowledge capacity differ across methods.
 [SVG](figures/method-learning-curves.svg) · [Plot script](scripts/evaluation/plot_methods.py).
+
+This overview covers GT, correctness-only and case retrieval. The
+[three-feedback comparison across both updaters](results/stronger-trajectory-only-results.md#what-this-adds)
+also includes learning without evaluator feedback; budget and frozen-library
+interventions are separate experiments.
 
 ### Reflection output-budget follow-up
 

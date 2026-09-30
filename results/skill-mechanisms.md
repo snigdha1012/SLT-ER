@@ -568,12 +568,21 @@ an impacted-gallstone rule so that:
 
 > “neck obstruction overrides pancreatitis diagnoses, even with elevated LFTs.”
 
+The [v38 description](skill-history/gt-learning2-v38-impacted-stone.md) already
+prioritizes cholecystitis in neck obstruction. The [v39 edit](skill-history/gt-learning2-v39-impacted-stone.md)
+reinforces that priority in the description and adds an explicit override at the
+end of the body; the document then remains byte-identical through final v47.
+[Version and case provenance](gt-priority-history.json).
+
 In holdout position 21, both seeds change from correct gallstone pancreatitis
 to incorrect cholecystitis. The later agent reads the
 [impacted-stone rule](skills/self-update-gold-r02/v47/skills/diagnose-cholecystitis-with-impacted-stone/SKILL.md),
 but the returned ultrasound does not describe an impacted neck stone. This is
 consistent with applying the new priority outside its stated condition.
-Other rules also change; the individual effect is not isolated. A [fixed three-condition test](gt-priority-protocol.md) now compares the intact final library, removal of its two explicit priority passages, and removal of the whole document, with fresh controls on both cohorts. Results are pending.
+Other rules also change; the individual effect is not isolated. A
+[fixed three-condition test](gt-priority-protocol.md) now compares the intact
+final library, removal of its two explicit priority passages, and removal of
+the whole document, with fresh controls on both cohorts. Results are pending.
 
 ## A stop rule and context headroom have different effects
 

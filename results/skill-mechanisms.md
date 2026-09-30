@@ -285,8 +285,8 @@ holdout position 79, the 100-case library answers cholecystitis; the 150-case
 library reads the lipase rule and answers pancreatitis, matching the gold label.
 The recorded lipase is 3,123 IU/L, with an upper reference of 60.
 
-**There is intervention evidence for this candidate:** a fresh intact 150-case
-library scores **91.25%**; deleting only the lipase-priority document scores
+**A single-inference-seed intervention supports this candidate:** a fresh intact
+150-case library scores **91.25%**; deleting only the lipase-priority document scores
 **86.75%**. Pancreatitis correct answers fall **83/95→60/95**, while both runs
 have one unfinished case. This supports a useful contribution from that document,
 though it does not assign the entire historical gain to one of the three edits.

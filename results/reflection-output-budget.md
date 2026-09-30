@@ -1,9 +1,8 @@
 # Reflection output budget: 4K versus 16K
 
-**Learning run 1 has completed all 100 cases and passed its audits.
-Learning run 2 has passed its 50-case audit and continues to 100; holdout evaluations remain pending.** The preceding 250-case study's 20 evaluations have completed
-individual audits. This follow-up has separate run directories, frozen settings
-and a fixed evaluation plan.
+**Both new 100-case learning runs have completed and passed artifact,
+feedback-isolation and expanded-copy audits. The 12 primary holdout evaluations
+are now running across three GPUs; accuracy results remain pending.**
 
 The question is whether a larger reflection output allowance helps the updater
 publish useful changes, or also permits more harmful changes. Qwen3.8-27B-FP8
@@ -22,71 +21,42 @@ reflection calls generated 2,266, 3,468 and 3,300 tokens respectively, so this
 verifies the workflow with the configured 16K allowance, not generation of a
 full 16K response. Pilot skills are excluded from both formal learning runs.
 
-## Completed training: 100 cases, learning run 1
+## Completed training: both 100-case runs
 
-| Reflection output cap | Published updates | Validated no-change | Rejected reflections | Cumulative case time |
-| --- | ---: | ---: | ---: | ---: |
-| Historical 4K | 25 | 42 | 33 | 175.38 min |
-| New 16K | 47 | 52 | 1 | 253.75 min |
+| Learning run | Reflection output cap | Published updates | Validated no-change | Rejected reflections | Cumulative case time |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Historical 4K | 25 | 42 | 33 | 175.38 min |
+| 1 | New 16K | 47 | 52 | 1 | 253.75 min |
+| 2 | Historical 4K | 18 | 38 | 44 | 313.71 min |
+| 2 | New 16K | 49 | 49 | 2 | 247.74 min |
 
-The new run completes 99 reflections; the remaining one ends with `max-tokens`.
-No call reaches the configured 16,384-token cap: 56 calls exceed 4,096 tokens,
-and the longest outputs **14,313**. The rejected reflection ends with a one-token
-final call. Its termination label does not show that it exhausted the configured
-per-call output cap.
-Diagnosis completes in 98/100 new training cases versus 97/100 historically;
-these are training execution counts, not holdout accuracy.
+**Both repetitions publish more updates and reject fewer reflections with the
+larger allowance. Cost changes in opposite directions:** cumulative case time
+increases 44.7% in run 1 and decreases 21.0% in run 2. These times exclude model
+startup and audit/copy work; they are not allocated GPU wall time. More published
+updates are not evidence of improved holdout accuracy.
 
-Feedback-isolation checks cover all 100 reflections, and all **7,582 expanded
-files** pass copy verification. The larger allowance permits more published
-updates at **44.7% greater cumulative case time** in this repetition. Whether
-those updates improve diagnosis remains unanswered until evaluation. The second
-empty-start learning run is now active, with the same fixed settings.
-[Audited outcomes, usage and artifact hashes](reflection-output-budget-first100-training.json).
+Run 1 has 56 reflection calls above 4,096 tokens, with a maximum of 14,313 and
+none reaching 16,384. Its one rejected reflection ends with `max-tokens`, but
+its final call outputs only one token. Run 2 has 57 calls above 4,096 and one
+reaching 16,384; its two rejections are one step-limit error and one
+`max-tokens` ending. Completed training diagnoses number 98/100 and 97/100,
+versus 97/100 and 100/100 historically. These are training execution counts.
 
-## Interim execution check: first 50 cases, learning run 1
+Feedback-isolation checks cover all 200 new reflections, including two
+history-tool results in run 2. Expanded-copy verification covers **7,582 files
+in run 1 and 8,203 in run 2**. [Audited per-case usage, outcomes and artifact
+hashes](reflection-output-budget-training-results.json).
 
-| Reflection output cap | Published updates | Validated no-change | Rejected reflections | Cumulative case time |
-| --- | ---: | ---: | ---: | ---: |
-| Historical 4K | 16 | 24 | 10 | 81.24 min |
-| New 16K | 26 | 24 | 0 | 107.12 min |
-
-All ten historical rejections end with `max-tokens`. In the new run, all 50
-reflections complete; 24 calls output more than 4,096 tokens, with a maximum
-of **10,617**. No call reaches the new 16,384-token cap. All 50 diagnosis
-sessions complete in both runs. Feedback isolation passed for the new prefix,
-and all 3,471 expanded files passed copy verification.
-
-This shows more completed updates at higher cost in one learning repetition,
-**not improved holdout accuracy**. These are cumulative case times, excluding
-model startup and audit/copy time. Learning continues without changing budgets.
-[Audited usage, outcomes and artifact hashes](reflection-output-budget-first50-training.json).
-
-## Interim execution check: first 50 cases, learning run 2
-
-| Reflection output cap | Published updates | Validated no-change | Rejected reflections | Cumulative case time |
-| --- | ---: | ---: | ---: | ---: |
-| Historical 4K | 15 | 17 | 18 | 152.82 min |
-| New 16K | 23 | 26 | 1 | 104.38 min |
-
-The historical rejections comprise ten `max-tokens` endings, seven step-limit
-errors and one completed reflection without an accepted proposal. The new
-run's only rejected reflection reaches the step limit. Its 21 calls exceeding
-4,096 tokens have a maximum of **9,772**; none reaches 16,384. Diagnosis completes
-in 49/50 new training cases versus 50/50 historically.
-
-Feedback isolation passed, including two history-tool results; all **3,330
-expanded files** passed copy verification. Training automatically resumed toward
-100 cases. At the matched 50-case cutoff, both learning repetitions publish
-more updates and reject fewer reflections with 16K output, but their cost
-changes have opposite directions: run 1 takes longer, while run 2 takes less
-time. These are execution results, not evidence of better holdout accuracy.
-[Audited usage, outcomes and hashes](reflection-output-budget-learning2-first50-training.json).
-
-The new first run retains [v26 at 50 cases](skills/qwen38-trajectory-only-output16k-learning1/v26)
+The first run retains [v26 at 50 cases](skills/qwen38-trajectory-only-output16k-learning1/v26)
 and [v47 at 100 cases](skills/qwen38-trajectory-only-output16k-learning1/v47),
-created after cases 48 and 95 respectively. Each contains four skills; evaluation
-is pending. [Snapshot provenance](skills/reflection-output-budget-provenance.json).
+created after cases 48 and 95. Each contains four skills. The second run retains
+v23 at 50 cases and v49 at 100. All holdout results remain pending.
+
+Earlier audited execution checks remain available:
+[run 1, first 50](reflection-output-budget-first50-training.json),
+[run 1, first 100](reflection-output-budget-first100-training.json), and
+[run 2, first 50](reflection-output-budget-learning2-first50-training.json).
 
 ## Historical 4K references at the matching 100-case cutoff
 

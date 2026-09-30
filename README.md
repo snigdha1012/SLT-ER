@@ -89,12 +89,11 @@ We test two ways to update its skills:
 
 The [reflection output-budget study](results/reflection-output-budget.md) tests
 **4K versus 16K output per reflection call** for Qwen3.8 trajectory-only updates.
-Its three-case pilot passed, the first empty-start 100-case learning run has
-completed and passed audits, and the second has started. In the first run,
-rejected reflections fall from 33/100 to 1/100. Reflection context remains 64K;
-the diagnosis settings are unchanged. Historical 4K trajectories provide the training references.
-Two-seed evaluations on the original cohort and fresh 32K evaluations of both
-old and new libraries on the separate cohort are planned; results are pending.
+Both new empty-start 100-case learning runs have completed and passed audits.
+Rejected reflections fall from 33/100 to 1/100 in run 1 and from 44/100 to 2/100
+in run 2. Reflection context remains 64K; diagnosis settings are unchanged.
+Historical 4K trajectories provide the training references. The 12 primary
+holdout evaluations are running across three GPUs; accuracy results are pending.
 
 ### Additional feedback to test
 

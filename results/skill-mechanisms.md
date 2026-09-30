@@ -476,6 +476,9 @@ between perforation with peritonitis and perforation with abscess. It deletes
 The accepted proposal replaces that document with
 `differentiate-perforation-abscess`. The new lesson concerns a different
 decision; the agent's redundancy judgment discards the appendix-specific cue.
+The replacement document is revised again at cases **193 (v58)** and **212 (v66)**,
+then remains unchanged through the final v85 library.
+[Original and revised texts, with creation-case hashes](appendix-capacity-history.json).
 
 | Before / change / after | Inspectable evidence |
 | --- | --- |

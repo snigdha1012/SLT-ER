@@ -1,5 +1,4 @@
 {
-  "training_audit_sha256": "827783539df8d0639bc2639782ea752ba2827def689d9950d106247d591a139e",
   "scope": "New 16K reflection-output run, distinct from historical 4K runs; holdout evaluation pending.",
   "checkpoints": [
     {
@@ -35,6 +34,47 @@
         "imaging-localization-interpretation/SKILL.md": "cf5f11ef267e13e3be4072af019d93abbb5399d938337683fd9769f32f22df2f",
         "mcp-clinical-tool-conventions/SKILL.md": "31c8d2b05750e0951d59ea31d32e743e21e58f2ff45f76273703d0ae50cc3456"
       }
+    },
+    {
+      "learning_run": 2,
+      "training_cases": 50,
+      "version": 23,
+      "created_after_case": 50,
+      "creation_step": "steps/0049/step.json",
+      "creation_step_sha256": "b67f71149f82d612361b470806ac96b884517914a7db54cd36b267b24dd7fab5",
+      "tree_sha256": "52ece007a685fba901827a35011056b3270decc75822a6f0a68b66635703f814",
+      "path": "results/skills/qwen38-trajectory-only-output16k-learning2/v23",
+      "evaluation_status": "pending",
+      "files": {
+        "commit-when-evidence-sufficient/SKILL.md": "54db98347d83a67661278a532bb83d97a1a56add75d6db0d7b199f3687f8889f",
+        "imaging-contradicts-diagnosis/SKILL.md": "611b4292909c5fb25f26d9eb5772f6122e6ce014cc5e56f6edebb98f9a7fb38b",
+        "match-treatment-to-current-severity/SKILL.md": "7380c01b8f432b1d139327441b2a9daecc0bd3ded689af08e2c463e33675a04a",
+        "prioritize-dominant-acute-process/SKILL.md": "65bfde2647bf7d133210cc3fa37c5b4b19aa8ca4a4fb01e6461ae119e21ab553",
+        "retry-unrecognized-lab-names/SKILL.md": "636d08a94318cc016ebb554aab964d66f3d43563954afe3017be863f84364657"
+      }
+    },
+    {
+      "learning_run": 2,
+      "training_cases": 100,
+      "version": 49,
+      "created_after_case": 96,
+      "creation_step": "steps/0095/step.json",
+      "creation_step_sha256": "80c94ba7c2d4af4d68bc9b719ddc6734ca23a7b722fa79fd64ccc5503a7b5069",
+      "tree_sha256": "d43f59a2f500f811cbeab6b999506de7e946908ba9259b1ca40b8cac7edf6ad1",
+      "path": "results/skills/qwen38-trajectory-only-output16k-learning2/v49",
+      "evaluation_status": "pending",
+      "files": {
+        "commit-when-evidence-sufficient/SKILL.md": "e1b94c1b2e89994ace427d27436523a7fba11b352aab0a42e851e1c9637e1637",
+        "imaging-contradicts-diagnosis/SKILL.md": "744d682a0638675826e8be681673d5bb0f16132303c02f76611f2823182deb06",
+        "include-acute-complication-in-diagnosis/SKILL.md": "e18310a598091e568df77728b5b644db5986ff4e04060513a86b01bbdc17868f",
+        "match-treatment-to-current-severity/SKILL.md": "b8206b4d23484d0e03323f23a9c83a1ec4b8118013be3b4fc8fdebc116858c26",
+        "prioritize-dominant-acute-process/SKILL.md": "65bfde2647bf7d133210cc3fa37c5b4b19aa8ca4a4fb01e6461ae119e21ab553",
+        "retry-unrecognized-lab-names/SKILL.md": "636d08a94318cc016ebb554aab964d66f3d43563954afe3017be863f84364657"
+      }
     }
-  ]
+  ],
+  "training_audit_sha256_by_learning_run": {
+    "1": "827783539df8d0639bc2639782ea752ba2827def689d9950d106247d591a139e",
+    "2": "51ddbd100cbdd30e657f16ca09ebe1f7649c6ee6160d6ea568e866ddd6baedc4"
+  }
 }

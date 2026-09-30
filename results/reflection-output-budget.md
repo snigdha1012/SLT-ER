@@ -51,7 +51,10 @@ hashes](reflection-output-budget-training-results.json).
 The first run retains [v26 at 50 cases](skills/qwen38-trajectory-only-output16k-learning1/v26)
 and [v47 at 100 cases](skills/qwen38-trajectory-only-output16k-learning1/v47),
 created after cases 48 and 95. Each contains four skills. The second run retains
-v23 at 50 cases and v49 at 100. All holdout results remain pending.
+[v23 at 50 cases](skills/qwen38-trajectory-only-output16k-learning2/v23) and
+[v49 at 100 cases](skills/qwen38-trajectory-only-output16k-learning2/v49),
+created after cases 50 and 96, with five and six skills respectively.
+All holdout results remain pending.
 
 Earlier audited execution checks remain available:
 [run 1, first 50](reflection-output-budget-first50-training.json),

@@ -161,6 +161,8 @@ runs above. **Holdout evaluations are pending.**
 | ---: | ---: | --- | ---: | ---: |
 | 1 | 50 | [v26](qwen38-trajectory-only-output16k-learning1/v26) | 48 | 4 |
 | 1 | 100 | [v47](qwen38-trajectory-only-output16k-learning1/v47) | 95 | 4 |
+| 2 | 50 | [v23](qwen38-trajectory-only-output16k-learning2/v23) | 50 | 5 |
+| 2 | 100 | [v49](qwen38-trajectory-only-output16k-learning2/v49) | 96 | 6 |
 
 [Audited creation records and exact hashes](reflection-output-budget-provenance.json) ·
 [Output-budget study](../reflection-output-budget.md).

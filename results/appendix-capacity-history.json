@@ -1,0 +1,40 @@
+{
+  "source_run": "correctness-only self-update, Learning run 1",
+  "target": "differentiate-perforation-abscess",
+  "changes": [
+    {
+      "training_case": 154,
+      "position": 153,
+      "version_before": 48,
+      "version_after": 49,
+      "published_file": "results/skill-history/correctness-learning1-v49-perforation-abscess.md",
+      "skill_sha256": "c3373f8163fd005df3c47a230806f7abc2af8e428177c6a1f165b4aed3380092",
+      "step_sha256": "1966cd810952ed91d1bf7dc86e643f4a56f01fa438fa87c2f7345d5bad8bad67",
+      "proposal_sha256": "1d4fb1a67039949132217ab84178b68cb90cfc85c2106b12a6ca68f68410c562"
+    },
+    {
+      "training_case": 193,
+      "position": 192,
+      "version_before": 57,
+      "version_after": 58,
+      "published_file": "results/skill-history/correctness-learning1-v58-perforation-abscess.md",
+      "skill_sha256": "e9394b847ce5273d6cabc18c1f710445a2d08fe1e03e3fabbdf2c9c631a4452b",
+      "step_sha256": "0c135450efd90597d851c3d6ddc6939a8fec3989d3fe075b48279531add95bd1",
+      "proposal_sha256": "929c82b7cf18f81169c2cb5272e9fba845aa7c04ac5a0d957a7170f489696378"
+    },
+    {
+      "training_case": 212,
+      "position": 211,
+      "version_before": 65,
+      "version_after": 66,
+      "published_file": "results/skill-history/correctness-learning1-v66-perforation-abscess.md",
+      "skill_sha256": "0e7a27889944d42dca737bd45e2fc37413e9c10d36389fb1dd991476058ebed1",
+      "step_sha256": "08a7336bdef6c9f962df34c6fcc06e5c9e65e6f33f57eb0421cd59cde14642d2",
+      "proposal_sha256": "b946472c0e0ab23086eaa4f331bcbdd6de2ac36c95116565a4287b9e16b3ddeb"
+    }
+  ],
+  "final_checkpoint_training_cases": 250,
+  "final_library_version": 85,
+  "final_file": "results/skills/self-update-correctness-only/v85/skills/differentiate-perforation-abscess/SKILL.md",
+  "interpretation": "The file created at case 154 was subsequently edited twice. Swap-12 removes its final v85 content, not its original v49 text. Other skill changes along the learning trajectory remain."
+}

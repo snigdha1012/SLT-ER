@@ -1,7 +1,8 @@
 # Stronger-updater cholecystitis intervention: delete-chole
 
 Frozen from trajectory-only Learning run 1 at 150 cases, v35.
-Evaluation pending. [Fixed protocol](../../../../stronger-chole-intervention.md).
+Evaluation complete: original 400 / 16K **79.750%**; separate 400 / 32K **80.500%**, each averaged over seeds 0 and 1.
+[Results and limits](../../../../stronger-chole-results.md) · [Fixed protocol](../../../../stronger-chole-intervention.md).
 
 Exact generated instructions; medical validity is not established.
 

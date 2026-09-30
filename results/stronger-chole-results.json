@@ -1,0 +1,1129 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "4a4c94d938860db168b65705b65a6e4e5541037eb54457c5d2350a4070692b03",
+  "conditions": {
+    "original400_intact": [
+      {
+        "seed": 0,
+        "gpu": 0,
+        "run_name": "stronger_chole_intact_original400_seed0",
+        "summary": {
+          "cases": 400,
+          "correct": 322,
+          "failed": 7,
+          "with_successful_skill_load": 399,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 36,
+          "with_unknown_tool": 103,
+          "with_repeated_imaging": 63,
+          "mean_steps": 6.6925,
+          "mean_input_tokens": 33850.4825,
+          "mean_skill_loads": 2.415,
+          "skill_load_cases": {
+            "diverticulitis-management": 159,
+            "acute-cholecystitis-management": 158,
+            "trust-imaging-over-classic-presentation": 264,
+            "acute-pancreatitis-management": 173,
+            "stable-chronic-vs-acute-new-pathology": 137,
+            "gi-foreign-body-evaluation": 14,
+            "febrile-neutropenia-recognition": 19
+          },
+          "unknown_tool_calls": {
+            "laboratory_tests": 24,
+            "physical_examination": 81,
+            "acute-pancreatitis-management": 2,
+            "trust-imaging-over-classic-presentation": 16,
+            "trust_imaging_over_classic_presentation": 1,
+            "imaging": 2,
+            "diverticulitis-management": 1,
+            "febrile-neutropenia-recognition": 1
+          },
+          "accuracy_percent": 80.5,
+          "completed_wrong": 71,
+          "mean_output_tokens": 285.6575,
+          "mean_case_seconds": 13.5911425,
+          "failure_reasons": {
+            "max-tokens": 7
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 156,
+              "accuracy_percent": 87.64044943820225
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 59,
+              "accuracy_percent": 72.8395061728395
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 41,
+              "accuracy_percent": 89.1304347826087
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 66,
+              "accuracy_percent": 69.47368421052632
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 156,
+              "failed": 4,
+              "pancreatitis": 1,
+              "diverticulitis": 15,
+              "unmatched": 1,
+              "cholecystitis": 1
+            },
+            "cholecystitis": {
+              "cholecystitis": 59,
+              "unmatched": 21,
+              "pancreatitis": 1
+            },
+            "diverticulitis": {
+              "diverticulitis": 41,
+              "unmatched": 4,
+              "failed": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 66,
+              "unmatched": 15,
+              "cholecystitis": 12,
+              "failed": 2
+            }
+          },
+          "response_outcomes": {
+            "correct": 322,
+            "unfinished": 7,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 41,
+            "completed_wrong_label": 30
+          }
+        },
+        "timing": {
+          "pid": 1550954,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/splits/train1000-holdout400-seed42.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/stronger-chole-document-20260930/evaluations/stronger_chole_intact_original400_seed0/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/cg00 --endpoints http://127.0.0.1:8000/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/results/skills/interventions/stronger-chole/intact",
+          "started_at_utc": "2026-09-30T06:03:39.470000+00:00",
+          "started_at_unix": 1790748219.47,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788210023,
+          "process_start_ticks": 253819647,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T06:03:40.609604+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T06:26:42.947926+00:00",
+          "finished_at_unix": 1790749602.9479258,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1383.478,
+          "summary_sha256": "db0fdee179f59147a1a39dda4ea14cc26d706fa57d24134b47e8825dc50e596e"
+        },
+        "manifest_sha256": "eeab09782f6843e63267cca1b8138dd39190bb5ea57b743089f23a66ac6e9b82",
+        "audit_sha256": "11d950132d3d9bab35adb519c2c0eee5a251e323a3202323027c235c1b005132",
+        "archive_index_sha256": "14aa74cc74614d684b2506522c5054102446a699bc59e8c489470c9894a8017d"
+      },
+      {
+        "seed": 1,
+        "gpu": 2,
+        "run_name": "stronger_chole_intact_original400_seed1",
+        "summary": {
+          "cases": 400,
+          "correct": 310,
+          "failed": 5,
+          "with_successful_skill_load": 400,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 36,
+          "with_unknown_tool": 71,
+          "with_repeated_imaging": 51,
+          "mean_steps": 6.35,
+          "mean_input_tokens": 31686.0875,
+          "mean_skill_loads": 2.4275,
+          "skill_load_cases": {
+            "diverticulitis-management": 158,
+            "acute-cholecystitis-management": 157,
+            "trust-imaging-over-classic-presentation": 274,
+            "acute-pancreatitis-management": 164,
+            "stable-chronic-vs-acute-new-pathology": 141,
+            "gi-foreign-body-evaluation": 15,
+            "febrile-neutropenia-recognition": 21
+          },
+          "unknown_tool_calls": {
+            "laboratory_tests": 19,
+            "trust_imaging_over_classic_presentation": 1,
+            "physical_examination": 55,
+            "trust-imaging-over-classic-presentation": 12,
+            "diverticulitis-management": 2,
+            "acute-pancreatitis-management": 1
+          },
+          "accuracy_percent": 77.5,
+          "completed_wrong": 85,
+          "mean_output_tokens": 280.4125,
+          "mean_case_seconds": 13.5249575,
+          "failure_reasons": {
+            "max-tokens": 5
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 152,
+              "accuracy_percent": 85.3932584269663
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 53,
+              "accuracy_percent": 65.4320987654321
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 42,
+              "accuracy_percent": 91.30434782608695
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 63,
+              "accuracy_percent": 66.3157894736842
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 152,
+              "diverticulitis": 20,
+              "cholecystitis": 1,
+              "failed": 2,
+              "unmatched": 3
+            },
+            "cholecystitis": {
+              "cholecystitis": 53,
+              "unmatched": 24,
+              "failed": 1,
+              "pancreatitis": 3
+            },
+            "diverticulitis": {
+              "diverticulitis": 42,
+              "unmatched": 4
+            },
+            "pancreatitis": {
+              "pancreatitis": 63,
+              "unmatched": 16,
+              "diverticulitis": 1,
+              "failed": 2,
+              "cholecystitis": 13
+            }
+          },
+          "response_outcomes": {
+            "correct": 310,
+            "unfinished": 5,
+            "completed_invalid_format": 1,
+            "completed_valid_unmatched": 46,
+            "completed_wrong_label": 38
+          }
+        },
+        "timing": {
+          "pid": 1550952,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/splits/train1000-holdout400-seed42.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/stronger-chole-document-20260930/evaluations/stronger_chole_intact_original400_seed1/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/cg02 --endpoints http://127.0.0.1:8002/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/results/skills/interventions/stronger-chole/intact",
+          "started_at_utc": "2026-09-30T06:03:39.420000+00:00",
+          "started_at_unix": 1790748219.42,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788210023,
+          "process_start_ticks": 253819642,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T06:03:40.596007+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T06:26:41.120908+00:00",
+          "finished_at_unix": 1790749601.1209078,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1381.701,
+          "summary_sha256": "d77a418234f611553494edc4e19a1cd5c0f941468d3a7f56b26891e6fe533ef5"
+        },
+        "manifest_sha256": "28b2c6fbb3025b900a7ad5d8b3fa456111bd6e561aa6d774df30e4827c22da20",
+        "audit_sha256": "1120a3b1d51dfff35b1ee1f2d31d167ab8a1a1b6e293a0aa3203e1dc6a412053",
+        "archive_index_sha256": "bcdea2a9e41fc0be525bc9a522439ab0bac6f27537b88caea13c59a51b30b9c4"
+      }
+    ],
+    "original400_delete-chole": [
+      {
+        "seed": 0,
+        "gpu": 1,
+        "run_name": "stronger_chole_delete-chole_original400_seed0",
+        "summary": {
+          "cases": 400,
+          "correct": 316,
+          "failed": 2,
+          "with_successful_skill_load": 397,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 32,
+          "with_unknown_tool": 89,
+          "with_repeated_imaging": 57,
+          "mean_steps": 6.5225,
+          "mean_input_tokens": 29960.335,
+          "mean_skill_loads": 2.55,
+          "skill_load_cases": {
+            "trust-imaging-over-classic-presentation": 344,
+            "diverticulitis-management": 164,
+            "stable-chronic-vs-acute-new-pathology": 158,
+            "acute-pancreatitis-management": 232,
+            "gi-foreign-body-evaluation": 32,
+            "febrile-neutropenia-recognition": 39
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 60,
+            "laboratory_tests": 34,
+            "imaging": 2,
+            "acute-pancreatitis-management": 1,
+            "trust-imaging-over-classic-presentation": 8,
+            "febrile-neutropenia-recognition": 1
+          },
+          "accuracy_percent": 79.0,
+          "completed_wrong": 82,
+          "mean_output_tokens": 294.25,
+          "mean_case_seconds": 13.33512,
+          "failure_reasons": {
+            "max-tokens": 2
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 158,
+              "accuracy_percent": 88.76404494382022
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 67,
+              "accuracy_percent": 82.71604938271605
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 41,
+              "accuracy_percent": 89.1304347826087
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 50,
+              "accuracy_percent": 52.63157894736842
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 158,
+              "failed": 1,
+              "diverticulitis": 15,
+              "cholecystitis": 1,
+              "unmatched": 3
+            },
+            "cholecystitis": {
+              "cholecystitis": 67,
+              "unmatched": 12,
+              "pancreatitis": 2
+            },
+            "diverticulitis": {
+              "diverticulitis": 41,
+              "failed": 1,
+              "unmatched": 4
+            },
+            "pancreatitis": {
+              "pancreatitis": 50,
+              "unmatched": 26,
+              "cholecystitis": 15,
+              "diverticulitis": 4
+            }
+          },
+          "response_outcomes": {
+            "correct": 316,
+            "unfinished": 2,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 45,
+            "completed_wrong_label": 37
+          }
+        },
+        "timing": {
+          "pid": 1550948,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/splits/train1000-holdout400-seed42.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/stronger-chole-document-20260930/evaluations/stronger_chole_delete-chole_original400_seed0/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/cg01 --endpoints http://127.0.0.1:8001/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/results/skills/interventions/stronger-chole/delete-chole",
+          "started_at_utc": "2026-09-30T06:03:39.330000+00:00",
+          "started_at_unix": 1790748219.33,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788210023,
+          "process_start_ticks": 253819633,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T06:03:40.500084+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T06:26:29.051787+00:00",
+          "finished_at_unix": 1790749589.0517871,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1369.722,
+          "summary_sha256": "162cdf57201e804bd824fdb1a7bba953837d6067ca9ac2bc6376fa510375d469"
+        },
+        "manifest_sha256": "de5c1d4a5bf47e2b05fe0f65591f710271f8588c289bc1936f685b287548063d",
+        "audit_sha256": "31eff36172ed2a6dbfe932a3b4e5a11ebe2e185bf6fb175883d1bb0de10a20c4",
+        "archive_index_sha256": "1761ce3ad45f4ccbd73ba762f21c6ec98bbb20e5a0b131f40675c7b110db2e18"
+      },
+      {
+        "seed": 1,
+        "gpu": 0,
+        "run_name": "stronger_chole_delete-chole_original400_seed1",
+        "summary": {
+          "cases": 400,
+          "correct": 322,
+          "failed": 3,
+          "with_successful_skill_load": 400,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 33,
+          "with_unknown_tool": 62,
+          "with_repeated_imaging": 62,
+          "mean_steps": 6.465,
+          "mean_input_tokens": 30034.725,
+          "mean_skill_loads": 2.525,
+          "skill_load_cases": {
+            "stable-chronic-vs-acute-new-pathology": 167,
+            "trust-imaging-over-classic-presentation": 355,
+            "diverticulitis-management": 145,
+            "acute-pancreatitis-management": 220,
+            "gi-foreign-body-evaluation": 33,
+            "febrile-neutropenia-recognition": 39
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 39,
+            "laboratory_tests": 30,
+            "acute-pancreatitis-management": 1,
+            "trust-imaging-over-classic-presentation": 10,
+            "diverticulitis-management": 1
+          },
+          "accuracy_percent": 80.5,
+          "completed_wrong": 75,
+          "mean_output_tokens": 290.23,
+          "mean_case_seconds": 13.50549,
+          "failure_reasons": {
+            "max-tokens": 3
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 159,
+              "accuracy_percent": 89.32584269662921
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 69,
+              "accuracy_percent": 85.18518518518519
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 42,
+              "accuracy_percent": 91.30434782608695
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 52,
+              "accuracy_percent": 54.73684210526316
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 159,
+              "failed": 1,
+              "diverticulitis": 17,
+              "unmatched": 1
+            },
+            "cholecystitis": {
+              "cholecystitis": 69,
+              "unmatched": 11,
+              "pancreatitis": 1
+            },
+            "diverticulitis": {
+              "diverticulitis": 42,
+              "unmatched": 4
+            },
+            "pancreatitis": {
+              "pancreatitis": 52,
+              "unmatched": 24,
+              "diverticulitis": 3,
+              "cholecystitis": 14,
+              "failed": 2
+            }
+          },
+          "response_outcomes": {
+            "correct": 322,
+            "unfinished": 3,
+            "completed_invalid_format": 1,
+            "completed_valid_unmatched": 39,
+            "completed_wrong_label": 35
+          }
+        },
+        "timing": {
+          "pid": 1584256,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/splits/train1000-holdout400-seed42.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/stronger-chole-document-20260930/evaluations/stronger_chole_delete-chole_original400_seed1/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/cg03 --endpoints http://127.0.0.1:8000/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/results/skills/interventions/stronger-chole/delete-chole",
+          "started_at_utc": "2026-09-30T06:28:27.430000+00:00",
+          "started_at_unix": 1790749707.43,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788210023,
+          "process_start_ticks": 253968443,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T06:28:28.402356+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T06:51:26.553471+00:00",
+          "finished_at_unix": 1790751086.5534713,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1379.123,
+          "summary_sha256": "0219b0dabb78d55132a5997ecebc63f33478dc5b1747886bcd09188094204c31"
+        },
+        "manifest_sha256": "a04e91142c7e8302d9ec1e01d6ec2998584989c42ea0441ed609f4aa1dea13d3",
+        "audit_sha256": "630ffa9d5af9af2b38018e888311227a8af093b5717bb965dc5213d9a929f1a1",
+        "archive_index_sha256": "6761840139d2810f1abdb25af95ff7ef0cd41843115d52ccbce2660e4ab8884e"
+      }
+    ],
+    "separate400_intact": [
+      {
+        "seed": 0,
+        "gpu": 1,
+        "run_name": "stronger_chole_intact_separate400_seed0",
+        "summary": {
+          "cases": 400,
+          "correct": 309,
+          "failed": 1,
+          "with_successful_skill_load": 398,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 23,
+          "with_unknown_tool": 84,
+          "with_repeated_imaging": 75,
+          "mean_steps": 6.795,
+          "mean_input_tokens": 34274.4,
+          "mean_skill_loads": 2.375,
+          "skill_load_cases": {
+            "acute-cholecystitis-management": 148,
+            "acute-pancreatitis-management": 167,
+            "trust-imaging-over-classic-presentation": 251,
+            "diverticulitis-management": 168,
+            "stable-chronic-vs-acute-new-pathology": 134,
+            "gi-foreign-body-evaluation": 21,
+            "febrile-neutropenia-recognition": 26
+          },
+          "unknown_tool_calls": {
+            "laboratory_tests": 12,
+            "imaging": 2,
+            "physical_examination": 63,
+            "trust-imaging-over-classic-presentation": 20,
+            "stable-chronic-vs-acute-new-pathology": 1,
+            "acute-pancreatitis-management": 2,
+            "diverticulitis-management": 1,
+            "acute-cholecystitis-management": 1
+          },
+          "accuracy_percent": 77.25,
+          "completed_wrong": 90,
+          "mean_output_tokens": 296.5175,
+          "mean_case_seconds": 13.8078425,
+          "failure_reasons": {
+            "StepBudgetExceeded": 1
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 153,
+              "accuracy_percent": 85.95505617977528
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 46,
+              "accuracy_percent": 56.79012345679013
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 40,
+              "accuracy_percent": 86.95652173913044
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 70,
+              "accuracy_percent": 73.6842105263158
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 153,
+              "unmatched": 5,
+              "diverticulitis": 18,
+              "failed": 1,
+              "pancreatitis": 1
+            },
+            "cholecystitis": {
+              "pancreatitis": 8,
+              "cholecystitis": 46,
+              "unmatched": 27
+            },
+            "diverticulitis": {
+              "diverticulitis": 40,
+              "unmatched": 6
+            },
+            "pancreatitis": {
+              "pancreatitis": 70,
+              "unmatched": 14,
+              "cholecystitis": 11
+            }
+          },
+          "response_outcomes": {
+            "correct": 309,
+            "unfinished": 1,
+            "completed_invalid_format": 1,
+            "completed_valid_unmatched": 51,
+            "completed_wrong_label": 38
+          }
+        },
+        "timing": {
+          "pid": 1584180,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/splits/confirmation400-matchedmix-seed20260924.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/configs/diagnosis-32k-probe.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/stronger-chole-document-20260930/evaluations/stronger_chole_intact_separate400_seed0/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/cg04 --endpoints http://127.0.0.1:8001/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/results/skills/interventions/stronger-chole/intact",
+          "started_at_utc": "2026-09-30T06:28:22.940000+00:00",
+          "started_at_unix": 1790749702.94,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788210023,
+          "process_start_ticks": 253967994,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T06:28:23.961500+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T06:52:08.384881+00:00",
+          "finished_at_unix": 1790751128.3848805,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1425.445,
+          "summary_sha256": "f0e59ab3d05b5b06a2d9d51a017c59ac21d706028c6e7c5122397b2eb0430aed"
+        },
+        "manifest_sha256": "a48820e63a20a6b394536a3212f7442b84fdd13701dbc17886836fb03b5a2db3",
+        "audit_sha256": "39a1f0991fecc28c3e97bd94fbe006d0d05d1556d7faab619be304742c18afa6",
+        "archive_index_sha256": "e4773983648f402a8fa086524a368f934b307c53af51b69142afc7fb036dacfc"
+      },
+      {
+        "seed": 1,
+        "gpu": 0,
+        "run_name": "stronger_chole_intact_separate400_seed1",
+        "summary": {
+          "cases": 400,
+          "correct": 310,
+          "failed": 1,
+          "with_successful_skill_load": 395,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 27,
+          "with_unknown_tool": 102,
+          "with_repeated_imaging": 75,
+          "mean_steps": 6.8075,
+          "mean_input_tokens": 34729.5075,
+          "mean_skill_loads": 2.4025,
+          "skill_load_cases": {
+            "acute-cholecystitis-management": 148,
+            "acute-pancreatitis-management": 162,
+            "trust-imaging-over-classic-presentation": 270,
+            "gi-foreign-body-evaluation": 15,
+            "febrile-neutropenia-recognition": 20,
+            "stable-chronic-vs-acute-new-pathology": 144,
+            "diverticulitis-management": 164
+          },
+          "unknown_tool_calls": {
+            "trust-imaging-over-classic-presentation": 17,
+            "physical_examination": 78,
+            "laboratory_tests": 29,
+            "acute-pancreatitis-management": 5,
+            "imaging": 2,
+            "trust_imaging_over_classic_presentation": 2,
+            "stable-chronic-vs-acute-new-pathology": 1
+          },
+          "accuracy_percent": 77.5,
+          "completed_wrong": 89,
+          "mean_output_tokens": 298.76,
+          "mean_case_seconds": 10.5168475,
+          "failure_reasons": {
+            "StepBudgetExceeded": 1
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 151,
+              "accuracy_percent": 84.8314606741573
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 48,
+              "accuracy_percent": 59.25925925925926
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 40,
+              "accuracy_percent": 86.95652173913044
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 71,
+              "accuracy_percent": 74.73684210526316
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 151,
+              "unmatched": 6,
+              "diverticulitis": 18,
+              "cholecystitis": 1,
+              "pancreatitis": 1,
+              "failed": 1
+            },
+            "cholecystitis": {
+              "pancreatitis": 7,
+              "cholecystitis": 48,
+              "unmatched": 26
+            },
+            "diverticulitis": {
+              "diverticulitis": 40,
+              "unmatched": 5,
+              "cholecystitis": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 71,
+              "unmatched": 9,
+              "cholecystitis": 15
+            }
+          },
+          "response_outcomes": {
+            "correct": 310,
+            "unfinished": 1,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 46,
+            "completed_wrong_label": 43
+          }
+        },
+        "timing": {
+          "pid": 1615272,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/splits/confirmation400-matchedmix-seed20260924.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/configs/diagnosis-32k-probe.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/stronger-chole-document-20260930/evaluations/stronger_chole_intact_separate400_seed1/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/cg06 --endpoints http://127.0.0.1:8000/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/results/skills/interventions/stronger-chole/intact",
+          "started_at_utc": "2026-09-30T06:53:36.130000+00:00",
+          "started_at_unix": 1790751216.13,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788210023,
+          "process_start_ticks": 254119313,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T06:53:37.380270+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T07:11:34.641309+00:00",
+          "finished_at_unix": 1790752294.6413095,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1078.511,
+          "summary_sha256": "1a9b2ec8e6a1f4889e6603a0f8f49acb2a27964ed6489ae8b65a84c2be949675"
+        },
+        "manifest_sha256": "635399f9a0d96c8d7db64245822faf08e597063461ca6906ad378c397eeb2a01",
+        "audit_sha256": "236f28217275fa31cda5fe67047197a34995812ea51c732081aa7df0c1855a19",
+        "archive_index_sha256": "56844ba9391d09bff7e22d3098fa98f60d4844fe0604e3cfbdf667902ba0dd2a"
+      }
+    ],
+    "separate400_delete-chole": [
+      {
+        "seed": 0,
+        "gpu": 2,
+        "run_name": "stronger_chole_delete-chole_separate400_seed0",
+        "summary": {
+          "cases": 400,
+          "correct": 328,
+          "failed": 0,
+          "with_successful_skill_load": 393,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 23,
+          "with_unknown_tool": 119,
+          "with_repeated_imaging": 63,
+          "mean_steps": 6.655,
+          "mean_input_tokens": 30642.6625,
+          "mean_skill_loads": 2.5025,
+          "skill_load_cases": {
+            "acute-pancreatitis-management": 224,
+            "trust-imaging-over-classic-presentation": 342,
+            "diverticulitis-management": 153,
+            "gi-foreign-body-evaluation": 40,
+            "stable-chronic-vs-acute-new-pathology": 169,
+            "febrile-neutropenia-recognition": 46
+          },
+          "unknown_tool_calls": {
+            "laboratory_tests": 50,
+            "physical_examination": 88,
+            "imaging": 6,
+            "acute-pancreatitis-management": 1,
+            "trust-imaging-over-classic-presentation": 9
+          },
+          "accuracy_percent": 82.0,
+          "completed_wrong": 72,
+          "mean_output_tokens": 304.6525,
+          "mean_case_seconds": 13.56596,
+          "failure_reasons": {},
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 157,
+              "accuracy_percent": 88.20224719101124
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 59,
+              "accuracy_percent": 72.8395061728395
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 41,
+              "accuracy_percent": 89.1304347826087
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 71,
+              "accuracy_percent": 74.73684210526316
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 157,
+              "unmatched": 9,
+              "diverticulitis": 12
+            },
+            "cholecystitis": {
+              "pancreatitis": 4,
+              "cholecystitis": 59,
+              "unmatched": 17,
+              "diverticulitis": 1
+            },
+            "diverticulitis": {
+              "diverticulitis": 41,
+              "unmatched": 5
+            },
+            "pancreatitis": {
+              "pancreatitis": 71,
+              "unmatched": 7,
+              "cholecystitis": 17
+            }
+          },
+          "response_outcomes": {
+            "correct": 328,
+            "unfinished": 0,
+            "completed_invalid_format": 1,
+            "completed_valid_unmatched": 37,
+            "completed_wrong_label": 34
+          }
+        },
+        "timing": {
+          "pid": 1584347,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/splits/confirmation400-matchedmix-seed20260924.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/configs/diagnosis-32k-probe.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/stronger-chole-document-20260930/evaluations/stronger_chole_delete-chole_separate400_seed0/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/cg05 --endpoints http://127.0.0.1:8002/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/results/skills/interventions/stronger-chole/delete-chole",
+          "started_at_utc": "2026-09-30T06:28:33.060000+00:00",
+          "started_at_unix": 1790749713.06,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788210023,
+          "process_start_ticks": 253969006,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T06:28:34.434289+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T06:51:48.492686+00:00",
+          "finished_at_unix": 1790751108.492686,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1395.433,
+          "summary_sha256": "eed45c3618fda85e9ede7a1e68fe2b268466ad451032bae2a535caf0e4210f20"
+        },
+        "manifest_sha256": "177fc6e3fb91a32b02d6d36d3f57036aa274bd347052127c3b445d0ce4268ec8",
+        "audit_sha256": "cffcbc70254ad58587434f2a299a339d5459835e437029a4d739c1fd2a90d8eb",
+        "archive_index_sha256": "0e804d99552c2c0a21a5d7279b4e841968570a034f0e6a921d2d6dcbc5b3a945"
+      },
+      {
+        "seed": 1,
+        "gpu": 1,
+        "run_name": "stronger_chole_delete-chole_separate400_seed1",
+        "summary": {
+          "cases": 400,
+          "correct": 316,
+          "failed": 0,
+          "with_successful_skill_load": 393,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 36,
+          "with_unknown_tool": 99,
+          "with_repeated_imaging": 52,
+          "mean_steps": 6.8025,
+          "mean_input_tokens": 31751.1625,
+          "mean_skill_loads": 2.5225,
+          "skill_load_cases": {
+            "stable-chronic-vs-acute-new-pathology": 161,
+            "acute-pancreatitis-management": 228,
+            "trust-imaging-over-classic-presentation": 334,
+            "diverticulitis-management": 150,
+            "gi-foreign-body-evaluation": 39,
+            "febrile-neutropenia-recognition": 42
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 78,
+            "laboratory_tests": 36,
+            "trust-imaging-over-classic-presentation": 6,
+            "imaging": 3,
+            "acute-pancreatitis-management": 2
+          },
+          "accuracy_percent": 79.0,
+          "completed_wrong": 84,
+          "mean_output_tokens": 308.9925,
+          "mean_case_seconds": 10.3417425,
+          "failure_reasons": {},
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 158,
+              "accuracy_percent": 88.76404494382022
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 52,
+              "accuracy_percent": 64.19753086419753
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 41,
+              "accuracy_percent": 89.1304347826087
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 65,
+              "accuracy_percent": 68.42105263157895
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 158,
+              "unmatched": 6,
+              "diverticulitis": 14
+            },
+            "cholecystitis": {
+              "pancreatitis": 8,
+              "cholecystitis": 52,
+              "unmatched": 20,
+              "diverticulitis": 1
+            },
+            "diverticulitis": {
+              "diverticulitis": 41,
+              "unmatched": 4,
+              "cholecystitis": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 65,
+              "diverticulitis": 1,
+              "unmatched": 13,
+              "cholecystitis": 16
+            }
+          },
+          "response_outcomes": {
+            "correct": 316,
+            "unfinished": 0,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 43,
+            "completed_wrong_label": 41
+          }
+        },
+        "timing": {
+          "pid": 1615446,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/splits/confirmation400-matchedmix-seed20260924.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/configs/diagnosis-32k-probe.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/stronger-chole-document-20260930/evaluations/stronger_chole_delete-chole_separate400_seed1/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/cg07 --endpoints http://127.0.0.1:8001/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/stronger-chole-document-20260930/results/skills/interventions/stronger-chole/delete-chole",
+          "started_at_utc": "2026-09-30T06:53:56.080000+00:00",
+          "started_at_unix": 1790751236.08,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788210023,
+          "process_start_ticks": 254121308,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T06:53:57.082560+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T07:11:42.393384+00:00",
+          "finished_at_unix": 1790752302.3933845,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1066.313,
+          "summary_sha256": "10d58bde0203acf3a3480b5bdd7dc4cde61b3c9d7c328318e11feb2f79ce6d5e"
+        },
+        "manifest_sha256": "ae8107f2c05acc5c39750c1d748a06d418099e10bc92f187af337d4858e8ee27",
+        "audit_sha256": "e7604baadda02336f53b882865bb51dc6600f070fd5406a04a3d5e2c12037cac",
+        "archive_index_sha256": "49b9c4eaa1d2592dfd7b41822dc6c669b383c0c3e1401fb936321156208e896e"
+      }
+    ]
+  },
+  "mean_accuracy_percent": {
+    "original400_intact": 79.0,
+    "original400_delete-chole": 79.75,
+    "separate400_intact": 77.375,
+    "separate400_delete-chole": 80.5
+  },
+  "contrasts": {
+    "original400": {
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": 0.75,
+      "patient_bootstrap_95_percentile_pp": [
+        -2.375,
+        3.75
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": -1.5,
+          "failed_count_delta": -5,
+          "outcome_transitions": {
+            "correct->correct": 288,
+            "correct->failed": 1,
+            "correct->wrong": 33,
+            "failed->correct": 3,
+            "failed->failed": 1,
+            "failed->wrong": 3,
+            "wrong->correct": 25,
+            "wrong->wrong": 46
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 2,
+              "accuracy_delta_pp": 1.1235955056179776
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 8,
+              "accuracy_delta_pp": 9.876543209876543
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 0,
+              "accuracy_delta_pp": 0.0
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": -16,
+              "accuracy_delta_pp": -16.842105263157894
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": 3.0,
+          "failed_count_delta": -2,
+          "outcome_transitions": {
+            "correct->correct": 278,
+            "correct->failed": 3,
+            "correct->wrong": 29,
+            "failed->correct": 4,
+            "failed->wrong": 1,
+            "wrong->correct": 40,
+            "wrong->wrong": 45
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 7,
+              "accuracy_delta_pp": 3.932584269662921
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 16,
+              "accuracy_delta_pp": 19.753086419753085
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 0,
+              "accuracy_delta_pp": 0.0
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": -11,
+              "accuracy_delta_pp": -11.578947368421053
+            }
+          }
+        }
+      }
+    },
+    "separate400": {
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": 3.125,
+      "patient_bootstrap_95_percentile_pp": [
+        0.0,
+        6.5
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": 4.75,
+          "failed_count_delta": -1,
+          "outcome_transitions": {
+            "correct->correct": 274,
+            "correct->wrong": 35,
+            "failed->correct": 1,
+            "wrong->correct": 53,
+            "wrong->wrong": 37
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 4,
+              "accuracy_delta_pp": 2.247191011235955
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 13,
+              "accuracy_delta_pp": 16.049382716049383
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 1,
+              "accuracy_delta_pp": 2.1739130434782608
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 1,
+              "accuracy_delta_pp": 1.0526315789473684
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": 1.5,
+          "failed_count_delta": -1,
+          "outcome_transitions": {
+            "correct->correct": 279,
+            "correct->wrong": 31,
+            "failed->correct": 1,
+            "wrong->correct": 36,
+            "wrong->wrong": 53
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 7,
+              "accuracy_delta_pp": 3.932584269662921
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 4,
+              "accuracy_delta_pp": 4.938271604938271
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 1,
+              "accuracy_delta_pp": 2.1739130434782608
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": -6,
+              "accuracy_delta_pp": -6.315789473684211
+            }
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Post-hoc whole-document deletion; fresh intact controls on both previously used cohorts.",
+    "All failed attempts remain incorrect; cohorts and diagnosis contexts remain separate.",
+    "Paired intervals condition on frozen libraries, not training variability; no multiplicity adjustment."
+  ]
+}

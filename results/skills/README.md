@@ -127,6 +127,12 @@ local to each run. See [results, protocol and deployment](../feedback-replicatio
 
 ## Controlled intervention snapshots
 
+[Stronger trajectory-only 150-case library: intact](interventions/stronger-chole/intact)
+and [delete the cholecystitis document](interventions/stronger-chole/delete-chole)
+retain seven and six skills respectively. All eight fresh-control evaluations
+are complete; [results and disease tradeoffs](../stronger-chole-results.md).
+
+
 [Delete the tool-stop sentence from Qwen3.8 correctness-only Learning run 2, v31](interventions/qwen38-correctness-only-run2-v31-delete-stop)
 contains the exact two-skill variant used in the 16K/32K mechanism comparison.
 It is a manually defined deletion, not a new learned checkpoint.

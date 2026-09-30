@@ -100,14 +100,16 @@ skills. Historical 4K training provides the reference; reflection context stays
 changes **84.375%→81.250%** and **83.625%→80.125%**, accompanied by more
 unfinished diagnoses. [Per-seed failures and paired intervals](results/reflection-output-budget.md#supplementary-50-training-cases).
 
-### Active mechanism follow-up
+### Stronger-updater mechanism follow-up
 
-The [stronger-updater cholecystitis-document intervention](results/stronger-chole-intervention.md)
-tests a specific candidate behind its 50→150-case decline. The frozen 150-case
-library is compared with the same library minus one document, using fresh intact
-controls and both inference seeds on each of two cohorts. Eight evaluations are
-running across three GPUs; results are pending. This tests the whole document, not an isolated
-sentence or the full historical learning-curve change.
+The [cholecystitis-document deletion](results/stronger-chole-results.md) is complete
+with eight audited evaluations and fresh intact controls. Removing one document
+reduces biliary-colic answers and improves cholecystitis on both cohorts, but
+on the original holdouts gains **24 cholecystitis** answers while losing **27
+pancreatitis** answers across two seeds. Overall accuracy changes
+**79.000%→79.750%** on the original cohort and **77.375%→80.500%** on the separate
+cohort; paired intervals include or touch zero. This supports a diagnostic
+tradeoff, not a uniformly harmful document or a clear overall recovery.
 
 ### Additional feedback to test
 

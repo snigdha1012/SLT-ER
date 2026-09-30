@@ -1,0 +1,111 @@
+{
+  "scope": "Prespecified case-insensitive primary-diagnosis substring counts; not clinical adjudication or an additional accuracy metric.",
+  "definition": [
+    "biliary colic",
+    "symptomatic cholelithiasis"
+  ],
+  "audited_result_sha256": "29047d52ba2f93f40bd3122ca59a4948e68bd259e5ab93760a2cb0234d19fd85",
+  "plan_sha256": "4a4c94d938860db168b65705b65a6e4e5541037eb54457c5d2350a4070692b03",
+  "runs": [
+    {
+      "cohort": "original400",
+      "condition": "intact",
+      "seed": 0,
+      "mentions": 19,
+      "true_labels_of_mentions": {
+        "cholecystitis": 18,
+        "pancreatitis": 1
+      },
+      "statuses_of_mentions": {
+        "completed": 19
+      }
+    },
+    {
+      "cohort": "original400",
+      "condition": "delete-chole",
+      "seed": 0,
+      "mentions": 5,
+      "true_labels_of_mentions": {
+        "cholecystitis": 5
+      },
+      "statuses_of_mentions": {
+        "completed": 5
+      }
+    },
+    {
+      "cohort": "original400",
+      "condition": "intact",
+      "seed": 1,
+      "mentions": 19,
+      "true_labels_of_mentions": {
+        "cholecystitis": 19
+      },
+      "statuses_of_mentions": {
+        "completed": 19
+      }
+    },
+    {
+      "cohort": "original400",
+      "condition": "delete-chole",
+      "seed": 1,
+      "mentions": 5,
+      "true_labels_of_mentions": {
+        "cholecystitis": 5
+      },
+      "statuses_of_mentions": {
+        "completed": 5
+      }
+    },
+    {
+      "cohort": "separate400",
+      "condition": "intact",
+      "seed": 0,
+      "mentions": 19,
+      "true_labels_of_mentions": {
+        "cholecystitis": 16,
+        "pancreatitis": 3
+      },
+      "statuses_of_mentions": {
+        "completed": 19
+      }
+    },
+    {
+      "cohort": "separate400",
+      "condition": "delete-chole",
+      "seed": 0,
+      "mentions": 3,
+      "true_labels_of_mentions": {
+        "cholecystitis": 3
+      },
+      "statuses_of_mentions": {
+        "completed": 3
+      }
+    },
+    {
+      "cohort": "separate400",
+      "condition": "intact",
+      "seed": 1,
+      "mentions": 17,
+      "true_labels_of_mentions": {
+        "appendicitis": 1,
+        "cholecystitis": 14,
+        "pancreatitis": 2
+      },
+      "statuses_of_mentions": {
+        "completed": 17
+      }
+    },
+    {
+      "cohort": "separate400",
+      "condition": "delete-chole",
+      "seed": 1,
+      "mentions": 5,
+      "true_labels_of_mentions": {
+        "cholecystitis": 5
+      },
+      "statuses_of_mentions": {
+        "completed": 5
+      }
+    }
+  ]
+}

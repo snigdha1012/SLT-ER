@@ -19,6 +19,9 @@
   48 more pancreatitis answers are correct, but 24 fewer cholecystitis answers
   are correct. Deleting the lab gate alone does not recover pancreatitis.
   [Controlled comparisons](#correctness-only-100150-the-pancreatitis-rule-becomes-restrictive).
+  The stronger updater also shows a tradeoff: deleting one document gains 24
+  cholecystitis answers but loses 27 pancreatitis answers on the original cohort.
+  [Stronger-updater intervention](#stronger-updater-a-restrictive-document-shifts-the-diagnosis).
 - **Fixing one diagnostic preference does not repair the whole library.**
   Deleting the early imaging rule removes all 22 epiploic-appendagitis answers
   and fixes the traced patient in both seeds. But overall accuracy only moves
@@ -67,10 +70,10 @@ does not reproduce this collapse at 250 cases; this failure should not be
 generalized to both skill-update models.
 Within the stronger updater's first trajectory, however, a cholecystitis document
 introduces a hard imaging gate after a benchmark-correct training answer. Later
-biliary-colic errors match that instruction. The [fixed deletion experiment](stronger-chole-intervention.md)
-compares the 150-case library with and without that document and fresh intact
-controls; results are pending. This will test the document's contribution rather
-than infer causation from the changing learning curve.
+biliary-colic errors match that instruction. The completed [deletion experiment](stronger-chole-results.md)
+reduces those errors and improves cholecystitis on both cohorts, but also loses
+pancreatitis answers. Fresh intact controls make this evidence for a document-level
+tradeoff; the whole historical curve and the isolated gate remain unexplained.
 
 
 Reflection output allowance is distinct from diagnosis context. In the completed
@@ -599,6 +602,39 @@ from this specific instruction, not an explanation for every historical error.
 The 32K extension was selected after the 16K result, and both use reused holdouts.
 [Per-seed results, provenance, budgets and all paired contrasts](tool-recovery-protocol.md#results-context-and-deletion-together).
 
+## Stronger updater: a restrictive document shifts the diagnosis
+
+The stronger updater's trajectory-only first run falls **84.375%→77.750%**
+from 50 to 150 cases. At **training case 54, v16→v17**, a benchmark-correct
+answer—whose score the updater cannot see—triggers a hard imaging gate.
+The [retained 150-case document](skills/qwen38-editor-trajectory-only-learning1/v35/skills/acute-cholecystitis-management/SKILL.md)
+says negative inflammatory imaging is decisive against cholecystitis, regardless
+of the clinical picture. [Creation and the traced error](stronger-trajectory-only-results.md#a-benchmark-correct-answer-triggers-a-restrictive-rule).
+
+**Deleting the whole document changes the predicted diagnosis, but does not
+uniformly improve it.** All eight fresh-control evaluations passed audits:
+
+| Two-seed comparison | Original 400 / 16K diagnosis | Separate 400 / 32K diagnosis |
+| --- | ---: | ---: |
+| Overall accuracy, intact → deletion | 79.000% → 79.750% | 77.375% → 80.500% |
+| Paired 95% interval for change, pp | −2.375 to +3.750 | 0.000 to +6.500 |
+| Correct cholecystitis answers / 162 | 112 → 136 | 94 → 111 |
+| Correct pancreatitis answers / 190 | 129 → 102 | 141 → 136 |
+| Cholecystitis answers containing biliary-colic or symptomatic-cholelithiasis wording / 162 | 37 → 10 | 30 → 8 |
+| Unfinished attempts / 800 | 12 → 5 | 2 → 0 |
+
+The wording row counts mentions in the primary diagnosis, including mixed
+answers; it is not an error count.
+
+On the original holdouts, **24 additional cholecystitis answers are offset by
+27 lost pancreatitis answers**; other diseases contribute nine gains, leaving
+only six overall. Thus a matching error pattern can respond to deletion without
+a clear overall benefit. The separate-cohort point estimate is positive, but
+its interval touches zero. Removing the entire document also removes its other
+advice and changes context use; this does not isolate the hard gate or establish
+that the document caused the full historical decline. Both cohorts were used
+previously. [Exact variants, per-seed results, wording counts and limitations](stronger-chole-results.md).
+
 ## Scope and remaining limits
 
 The appendix, pancreatitis and early-imaging interventions are complete, as is
@@ -616,8 +652,9 @@ confirmation remains distinct from interventions on individual documents.
 
 The analysis uses all 12 adjacent checkpoint comparisons, five initial deletion/control
 runs, the 12-evaluation context × procedural-skill grid, eight stop-instruction/context
-evaluations, 14 clinical-rule interventions, four early-imaging evaluations and four
-appendix-transfer evaluations; quoted cases and justifications are selected examples. Two learning runs,
+evaluations, 14 clinical-rule interventions, four early-imaging evaluations, four
+appendix-transfer evaluations and eight stronger-updater cholecystitis-document
+evaluations; quoted cases and justifications are selected examples. Two learning runs,
 reused holdouts, differing evaluation batching and one seed per initial deletion condition
 limit effect-size and generalization claims. The first run's 50/150 checkpoints
 were retrospective. All quoted clinical statements are model-generated and can

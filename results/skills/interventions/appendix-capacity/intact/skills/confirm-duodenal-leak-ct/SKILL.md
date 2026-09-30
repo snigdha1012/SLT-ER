@@ -1,0 +1,6 @@
+---
+name: confirm-duodenal-leak-ct
+description: "Before diagnosing duodenal perforation or abscess, confirm the presence of free air or extraluminal contrast on CT. If both are absent, reject the diagnosis regardless of other findings such as a fluid collection with air and enhancing rim. Use this skill to prevent false-positive diagnoses in patients with comorbidities where non-specific fluid collections are common."
+---
+
+Before diagnosing duodenal perforation with abscess formation, verify the presence of either free air within the abdomen or extraluminal oral contrast on a CT scan of the abdomen with contrast. If the report explicitly states 'no free air' and 'no evidence of extraluminal contrast', then the diagnosis of active duodenal leak is highly unlikely. In such cases, prioritize alternative diagnoses such as pancreatitis, hepatic abscess, or non-specific fluid collection, especially in patients with cirrhosis or ESRD. The absence of systemic inflammation markers (e.g., CRP, fever) further supports rejection of active infection. This skill must be applied before any interpretation based on imaging findings like air in a fluid collection or enhancing rim, to prevent false-positive diagnoses.

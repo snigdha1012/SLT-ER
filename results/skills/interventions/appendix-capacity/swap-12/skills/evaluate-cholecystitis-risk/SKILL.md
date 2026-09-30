@@ -1,0 +1,6 @@
+---
+name: evaluate-cholecystitis-risk
+description: "Apply this skill only when ultrasound shows gallstones, RUQ pain, and at least one of wall thickening \u22654 mm, pericholecystic fluid, or fat stranding. If none of these findings are present, do not diagnose acute cholecystitis and consider biliary colic instead. Never apply this skill to diagnose acute cholecystitis without confirming at least one supportive ultrasound finding."
+---
+
+When ultrasound shows gallstones and RUQ pain, only apply this skill if at least one of the following findings is present: gallbladder wall thickening ≥4 mm, pericholecystic fluid, or fat stranding. The presence of any one of these three findings, combined with gallstones and RUQ pain, is required to diagnose acute cholecystitis. If none are present, diagnose biliary colic or defer diagnosis pending further imaging. This rule prevents overdiagnosis of acute cholecystitis based on clinical suspicion alone. Do not rely on physical exam findings such as Murphy's sign without confirming objective imaging features. Apply this skill only after verifying the ultrasound report contains the required findings. If the report is missing or unavailable, do not apply this skill and request imaging or use alternative clinical evidence.

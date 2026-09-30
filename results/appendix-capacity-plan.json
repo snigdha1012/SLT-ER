@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "declared_unix": 1790810713.954091,
+  "tasks": [
+    {
+      "cohort": "original400",
+      "seed": 0,
+      "condition": "intact",
+      "gpu": 0,
+      "name": "correct_only_01_appendix_intact_original400_seed0",
+      "short": "ac00",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/intact",
+      "tree_sha256": "d01e0a46b461db0238c0df93eb50ca18227e25bfb11e6c01f3665bf17a2762e0"
+    },
+    {
+      "cohort": "original400",
+      "seed": 0,
+      "condition": "restore-13",
+      "gpu": 1,
+      "name": "correct_only_01_appendix_restore-13_original400_seed0",
+      "short": "ac01",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/restore-13",
+      "tree_sha256": "674d12e7f6ed76bfbc37f934df21a1ca2fa9bee444acbb7f355bf37dd4faca2a"
+    },
+    {
+      "cohort": "original400",
+      "seed": 0,
+      "condition": "swap-12",
+      "gpu": 2,
+      "name": "correct_only_01_appendix_swap-12_original400_seed0",
+      "short": "ac02",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/swap-12",
+      "tree_sha256": "19e101bec4cd2036204ee49617df8dfff16d9d65f5cc44a7ca2fc3c456679c16"
+    },
+    {
+      "cohort": "original400",
+      "seed": 1,
+      "condition": "intact",
+      "gpu": 1,
+      "name": "correct_only_01_appendix_intact_original400_seed1",
+      "short": "ac03",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/intact",
+      "tree_sha256": "d01e0a46b461db0238c0df93eb50ca18227e25bfb11e6c01f3665bf17a2762e0"
+    },
+    {
+      "cohort": "original400",
+      "seed": 1,
+      "condition": "restore-13",
+      "gpu": 2,
+      "name": "correct_only_01_appendix_restore-13_original400_seed1",
+      "short": "ac04",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/restore-13",
+      "tree_sha256": "674d12e7f6ed76bfbc37f934df21a1ca2fa9bee444acbb7f355bf37dd4faca2a"
+    },
+    {
+      "cohort": "original400",
+      "seed": 1,
+      "condition": "swap-12",
+      "gpu": 0,
+      "name": "correct_only_01_appendix_swap-12_original400_seed1",
+      "short": "ac05",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/swap-12",
+      "tree_sha256": "19e101bec4cd2036204ee49617df8dfff16d9d65f5cc44a7ca2fc3c456679c16"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 0,
+      "condition": "intact",
+      "gpu": 2,
+      "name": "correct_only_01_appendix_intact_separate400_seed0",
+      "short": "ac06",
+      "config": "configs/learning.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/intact",
+      "tree_sha256": "d01e0a46b461db0238c0df93eb50ca18227e25bfb11e6c01f3665bf17a2762e0"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 0,
+      "condition": "restore-13",
+      "gpu": 0,
+      "name": "correct_only_01_appendix_restore-13_separate400_seed0",
+      "short": "ac07",
+      "config": "configs/learning.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/restore-13",
+      "tree_sha256": "674d12e7f6ed76bfbc37f934df21a1ca2fa9bee444acbb7f355bf37dd4faca2a"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 0,
+      "condition": "swap-12",
+      "gpu": 1,
+      "name": "correct_only_01_appendix_swap-12_separate400_seed0",
+      "short": "ac08",
+      "config": "configs/learning.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/swap-12",
+      "tree_sha256": "19e101bec4cd2036204ee49617df8dfff16d9d65f5cc44a7ca2fc3c456679c16"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 1,
+      "condition": "intact",
+      "gpu": 0,
+      "name": "correct_only_01_appendix_intact_separate400_seed1",
+      "short": "ac09",
+      "config": "configs/learning.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/intact",
+      "tree_sha256": "d01e0a46b461db0238c0df93eb50ca18227e25bfb11e6c01f3665bf17a2762e0"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 1,
+      "condition": "restore-13",
+      "gpu": 1,
+      "name": "correct_only_01_appendix_restore-13_separate400_seed1",
+      "short": "ac10",
+      "config": "configs/learning.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/restore-13",
+      "tree_sha256": "674d12e7f6ed76bfbc37f934df21a1ca2fa9bee444acbb7f355bf37dd4faca2a"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 1,
+      "condition": "swap-12",
+      "gpu": 2,
+      "name": "correct_only_01_appendix_swap-12_separate400_seed1",
+      "short": "ac11",
+      "config": "configs/learning.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/appendix-capacity/swap-12",
+      "tree_sha256": "19e101bec4cd2036204ee49617df8dfff16d9d65f5cc44a7ca2fc3c456679c16"
+    }
+  ],
+  "frozen_files_sha256": {
+    "results/appendix-capacity-protocol.md": "b15af8b53ee04a109721e185d6a567ca955ffc9b354cc47481492335f40dc7be",
+    "results/appendix-capacity-intervention.json": "ee5d8d1559807a460778db83c99b49112efe129865ed4e7716fa3c4df8b6e7d1",
+    "scripts/evaluation/collect_appendix_capacity.py": "bf67c9a4924e9c0816a9504a488533fc77fa3f52ca5c23017b193676590639a5",
+    "src/clinical_skill_loop/agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde",
+    "configs/learning.toml": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+    "splits/train1000-holdout400-seed42.json": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+    "splits/confirmation400-matchedmix-seed20260924.json": "48ad15c9971ef607bd2d80a8716fa280141b3911d11043dc370bf1e05b87a24c"
+  }
+}

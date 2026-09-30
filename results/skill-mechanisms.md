@@ -73,6 +73,14 @@ controls; results are pending. This will test the document's contribution rather
 than infer causation from the changing learning curve.
 
 
+Reflection output allowance is distinct from diagnosis context. In the completed
+[4K-versus-16K reflection-output study](reflection-output-budget.md), rejected
+updates fall 33→1 and 44→2 per 100 training cases, but original-holdout accuracy
+changes 78.500%→79.625% and 85.125%→82.375%. The separate-cohort comparisons
+have the same directions; all four primary paired intervals include zero.
+Successful publication is therefore a useful execution measure, but is not
+itself evidence that the learned instructions improve diagnosis.
+
 ## Stronger-updater example: a clearer tool-use guide
 
 The two original skills below address failed clinical-tool requests.

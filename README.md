@@ -106,7 +106,7 @@ The [stronger-updater cholecystitis-document intervention](results/stronger-chol
 tests a specific candidate behind its 50→150-case decline. The frozen 150-case
 library is compared with the same library minus one document, using fresh intact
 controls and both inference seeds on each of two cohorts. Eight evaluations are
-planned; results are pending. This tests the whole document, not an isolated
+running across three GPUs; results are pending. This tests the whole document, not an isolated
 sentence or the full historical learning-curve change.
 
 ### Additional feedback to test

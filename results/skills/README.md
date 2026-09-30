@@ -155,7 +155,7 @@ The 12 primary evaluations and aggregate source verification are complete; [prim
 ## Qwen3.8 trajectory-only updates with 16K reflection output
 
 These are new empty-start trajectories, separate from the historical 4K-output
-runs above. **100-case evaluations are complete; 50-case evaluations are pending.**
+runs above. **All 50- and 100-case evaluations are complete.**
 
 | Learning run | Retained after training cases | Library | Created after case | Skills |
 | ---: | ---: | --- | ---: | ---: |

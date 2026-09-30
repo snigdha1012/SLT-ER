@@ -1,9 +1,9 @@
 # Reflection output budget: 4K versus 16K
 
 **Both 100-case learning runs and all 12 primary holdout evaluations are complete
-and audited. Raising reflection output from 4K to 16K sharply reduces rejected
-updates, but does not consistently improve diagnosis. The four supplementary
-50-case evaluations are running.**
+and audited, together with all four supplementary 50-case evaluations. Raising
+reflection output from 4K to 16K sharply reduces rejected updates, but does not
+consistently improve diagnosis. Both 50-case libraries score lower.**
 
 The question is whether a larger reflection output allowance helps the updater
 publish useful changes, or also permits more harmful changes. Qwen3.8-27B-FP8
@@ -55,7 +55,7 @@ created after cases 48 and 95. Each contains four skills. The second run retains
 [v23 at 50 cases](skills/qwen38-trajectory-only-output16k-learning2/v23) and
 [v49 at 100 cases](skills/qwen38-trajectory-only-output16k-learning2/v49),
 created after cases 50 and 96, with five and six skills respectively.
-The 100-case evaluations are complete; 50-case evaluations remain pending.
+All 50- and 100-case evaluations are complete.
 
 Earlier audited execution checks remain available:
 [run 1, first 50](reflection-output-budget-first50-training.json),
@@ -108,8 +108,31 @@ answers on both cohorts. Run 2 gains cholecystitis answers while losing answers
 in the other three classes. These are outcome patterns; this experiment changes
 an entire learning trajectory and does not isolate a particular skill as the cause.
 
-The four supplementary evaluations at 50 training cases are still running.
-They will be reported separately from the primary 100-case comparison.
+## Supplementary: 50 training cases
+
+Both larger-output libraries score lower at the earlier checkpoint. These
+predeclared supplementary evaluations use the original 400 patients at 16K
+diagnosis context; they do not replace the primary 100-case comparison.
+
+| Learning run | Historical 4K output | New 16K output | Change (pp) | Paired 95% interval (pp) | Unfinished, 4K → 16K |
+| ---: | ---: | ---: | ---: | --- | --- |
+| 1 | [84.375%](skills/qwen38-editor-trajectory-only-learning1/v16) | [81.250%](skills/qwen38-trajectory-only-output16k-learning1/v26) | -3.125 | -6.000 to -0.250 | 3 → 28 |
+| 2 | [83.625%](skills/qwen38-editor-trajectory-only-learning2/v15) | [80.125%](skills/qwen38-trajectory-only-output16k-learning2/v23) | -3.500 | -6.500 to -0.375 | 1 → 13 |
+
+All four evaluations and both paired comparisons passed verification. The 41
+unfinished attempts in the new evaluations all end with `max-tokens`; they
+remain incorrect. Increased unfinished diagnoses accompany the accuracy decline,
+so it should not be attributed solely to worse clinical instructions. The
+intervals are conditional on these libraries and are not multiplicity-adjusted.
+
+Taken together, the 50- and 100-case results provide no consistent evidence that
+the larger reflection output allowance improves diagnosis. It greatly improves
+update completion, but that is a separate outcome. This study does not determine
+whether larger-output trajectories would recover with 250 training cases.
+
+[Per-seed results and audits](reflection-output-budget-supplementary-results.json) ·
+[Both paired comparisons](reflection-output-budget-supplementary-paired-results.json).
+
 
 ## Historical 4K references at the matching 100-case cutoff
 

@@ -96,7 +96,9 @@ Fresh separate-cohort comparisons at 32K diagnosis show the same directions
 (**78.125%→78.875%** and **83.500%→80.875%**). All four paired 95% intervals
 include zero. More successful skill publication alone is not evidence of better
 skills. Historical 4K training provides the reference; reflection context stays
-64K. Supplementary 50-case evaluations are running.
+64K. All four supplementary 50-case evaluations are also complete: accuracy
+changes **84.375%→81.250%** and **83.625%→80.125%**, accompanied by more
+unfinished diagnoses. [Per-seed failures and paired intervals](results/reflection-output-budget.md#supplementary-50-training-cases).
 
 ### Additional feedback to test
 

@@ -1,7 +1,7 @@
 # Reflection output budget: 4K versus 16K
 
 **Learning run 1 has completed all 100 cases and passed its audits.
-Learning run 2 has started; holdout evaluations remain pending.** The preceding 250-case study's 20 evaluations have completed
+Learning run 2 has passed its 50-case audit and continues to 100; holdout evaluations remain pending.** The preceding 250-case study's 20 evaluations have completed
 individual audits. This follow-up has separate run directories, frozen settings
 and a fixed evaluation plan.
 
@@ -61,6 +61,27 @@ This shows more completed updates at higher cost in one learning repetition,
 **not improved holdout accuracy**. These are cumulative case times, excluding
 model startup and audit/copy time. Learning continues without changing budgets.
 [Audited usage, outcomes and artifact hashes](reflection-output-budget-first50-training.json).
+
+## Interim execution check: first 50 cases, learning run 2
+
+| Reflection output cap | Published updates | Validated no-change | Rejected reflections | Cumulative case time |
+| --- | ---: | ---: | ---: | ---: |
+| Historical 4K | 15 | 17 | 18 | 152.82 min |
+| New 16K | 23 | 26 | 1 | 104.38 min |
+
+The historical rejections comprise ten `max-tokens` endings, seven step-limit
+errors and one completed reflection without an accepted proposal. The new
+run's only rejected reflection reaches the step limit. Its 21 calls exceeding
+4,096 tokens have a maximum of **9,772**; none reaches 16,384. Diagnosis completes
+in 49/50 new training cases versus 50/50 historically.
+
+Feedback isolation passed, including two history-tool results; all **3,330
+expanded files** passed copy verification. Training automatically resumed toward
+100 cases. At the matched 50-case cutoff, both learning repetitions publish
+more updates and reject fewer reflections with 16K output, but their cost
+changes have opposite directions: run 1 takes longer, while run 2 takes less
+time. These are execution results, not evidence of better holdout accuracy.
+[Audited usage, outcomes and hashes](reflection-output-budget-learning2-first50-training.json).
 
 The new first run retains [v26 at 50 cases](skills/qwen38-trajectory-only-output16k-learning1/v26)
 and [v47 at 100 cases](skills/qwen38-trajectory-only-output16k-learning1/v47),

@@ -8,6 +8,15 @@
 
 ## Executive summary
 
+> [!WARNING]
+> **What the agent learns matters more than how many skills it accumulates.**
+> Feedback and the update model shape the rules it writes. Those rules can improve
+> later diagnoses, preserve a mistaken explanation, or discard useful guidance.
+> Two controlled examples make this concrete: [restoring a discarded appendix
+> guide](#a-full-library-trades-away-an-appendix-rule) helps on both patient cohorts;
+> [removing selected instructions rather than a whole skill](#stronger-updater-a-restrictive-document-shifts-the-diagnosis)
+> preserves useful guidance while reducing errors on the original cohort.
+
 **Gold-diagnosis feedback (GT) and correctness-only feedback produced different learning
 curves for the same diagnosis agent.** Both see the case, their actions, test results,
 answer and whether it was correct; GT also supplies the correct diagnosis. We trace the
@@ -438,6 +447,13 @@ decision; the agent's redundancy judgment discards the appendix-specific cue.
 | **Later: holdout position 170** | Both **100-case v35** seeds correctly answer appendicitis; both **250-case v85** seeds answer diverticulitis. The seed-0 traces receive the **same CT: a 12-mm appendix with surrounding stranding and no organized collection**. |
 | **Different guidance read** | Earlier: [appendix rule](skills/self-update-correctness-only/v35/skills/interpret-negative-appendix-ct/SKILL.md). Later: [sigmoid-diverticulitis rule](skills/self-update-correctness-only/v85/skills/avoid-epiploic-sigmoid/SKILL.md), followed by “sigmoid diverticulitis with abscess,” unsupported by those CT findings. [Trace excerpts](skill-mechanisms-examples.json). |
 
+> [!WARNING]
+> **Restoring discarded guidance improves accuracy on both patient cohorts.**
+> Original patients: **79.500% → 85.500%**. Separate patients: **75.500% → 80.750%**.
+> Both use fresh two-seed controls; both paired gain intervals exclude zero.
+> The test adds back the exact appendix document, creating a 13-skill frozen library.
+> It supports that document's value, not an explanation of the entire historical decline.
+
 **The restoration test now supports a useful contribution from this document.**
 With fresh two-seed controls, adding the exact v48 appendix document to the
 250-case library improves **79.500%→85.500%**, a **6.000-point gain [paired 95%
@@ -715,6 +731,13 @@ answer—whose score the updater cannot see—triggers a hard imaging gate.
 The [retained 150-case document](skills/qwen38-editor-trajectory-only-learning1/v35/skills/acute-cholecystitis-management/SKILL.md)
 says negative inflammatory imaging is decisive against cholecystitis, regardless
 of the clinical picture. [Creation and the traced error](stronger-trajectory-only-results.md#a-benchmark-correct-answer-triggers-a-restrictive-rule).
+
+> [!WARNING]
+> **One skill can contain both useful and harmful instructions.**
+> On the original patients: **78.250% intact → 84.250% after selective removal**;
+> removing the whole document scores **80.500%**. All three use fresh two-seed controls.
+> Selective removal improves cholecystitis answers while preserving pancreatitis answers.
+> The overall gain on the separate patient cohort remains uncertain.
 
 **Deleting the whole skill is too coarse a test.** The first [eight-run deletion
 experiment](stronger-chole-results.md) gains 24 cholecystitis answers but loses

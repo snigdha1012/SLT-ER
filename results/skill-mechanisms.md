@@ -1,6 +1,7 @@
 # How learned skills change diagnoses
 
 [Main results](../README.md#feedback-comparison) ·
+[All learning curves](#learning-curves-across-feedback-and-update-models) ·
 [Skill snapshots](skills/README.md) ·
 [Agent's update reasons](reflection-reasons.json) ·
 [Paired checkpoint changes](checkpoint-changes.json)
@@ -71,6 +72,80 @@ fixed. They do not explain every historical rise or fall, and the patients were
 evaluated previously. [Separate-patient evaluation](new-patient-confirmation.md) and the
 [subsequent 32K comparison](uniform-32k-results.md) also show that feedback rankings
 depend on the setting; neither GT nor the stronger updater wins universally.
+
+## Learning curves across feedback and update models
+
+The original GT-versus-correctness-only comparison sits within a broader set
+of experiments. **The diagnosis model stays the same in every panel; the
+feedback and the model writing skills change.** Model weights stay fixed.
+
+![Three feedback conditions across two skill-update models and two independent learning runs.](../figures/feedback-updaters-original400.png)
+
+**How to read the overview.** Top row: Qwen3-30B-A3B-Instruct-2507-FP8 updates
+its own skills. Bottom row: Qwen3.8-27B-FP8 updates skills for that same diagnosis
+agent. Left and right columns are independent learning runs. **Teal = GT;
+orange = correctness-only; gray = no score or gold diagnosis.** Gray still
+learns from its case history, actions, test results and answer; the dashed
+horizontal line is the empty-skill baseline with no learning.
+
+Each point averages inference seeds 0 and 1 on the original 400 patients;
+unfinished answers count as incorrect. All panels share 0–100% axes, 16K
+diagnosis context and 64K reflection context. Lines connect measured points,
+not confidence intervals. Stronger-updater GT run 1 has no 50/150 measurements.
+Stronger-updater gray run 2 uses the same skills at 100 and 150; their score
+difference is a fresh evaluation, not a skill edit. Deployment differences and
+GT's additional evaluator metadata are documented in the linked reports.
+[SVG](../figures/feedback-updaters-original400.svg) ·
+[Plotted values and provenance](../figures/feedback-updaters-original400.json) ·
+[Plot code](../scripts/evaluation/plot_feedback_updaters.py).
+
+Three patterns deserve attention:
+
+- **Learning without scores or gold diagnoses behaves very differently across
+  updaters.** At 250 cases, self-update scores **14.000% and 35.375%**, versus
+  **84.500% and 85.375%** with Qwen3.8 updates. Deleting one learned stop rule
+  substantially improves a self-update library, but does not explain the entire
+  model difference. [Stop-rule test](trajectory-stop-rule-results.md) ·
+  [Both updater results](stronger-trajectory-only-results.md#what-this-adds).
+
+- **The GT advantage in self-update does not extend unchanged to the stronger
+  updater.** At 250 cases on these patients, GT leads in both self-update runs,
+  while correctness-only is numerically higher in both stronger-updater runs.
+  That latter ranking reverses on the separate patient set. Also, the low
+  stronger-updater GT score at 100 cases in run 2 includes **109/800 unfinished
+  attempts**; it is not purely evidence of worse clinical guidance.
+  [Separate-patient comparison](new-patient-confirmation.md) ·
+  [Failure counts and context test](qwen38-diagnosis-context.md).
+
+- **Stronger updates can still produce a decline and recovery.** The first
+  gray curve in the bottom row goes **84.375%→77.750%→84.500%** at 50→150→250
+  cases. A restrictive cholecystitis rule is traced and tested at 150 cases;
+  the full decline and later recovery are not yet explained.
+  [Rule, update reason and deletion evidence](#stronger-updater-a-restrictive-document-shifts-the-diagnosis).
+
+The skill examples below show what the two updaters actually write. The
+[original GT-versus-correctness-only plots](#the-two-self-update-learning-runs)
+then show the smaller differences near baseline on a closer scale, followed
+by the detailed case and intervention evidence.
+
+### Reading the case and skill evidence
+
+| Term | Meaning in this report |
+| --- | --- |
+| Learning run / inference seed | A learning run starts from empty skills. Inference seeds control sampling when evaluating an already saved library. Two inference seeds mean 800 attempts on the same 400 patients, not 800 different patients. |
+| Version / checkpoint | `vN` numbers accepted library changes within one learning run; it is not a case number or a quality rank. A 150-case checkpoint contains the library retained after 150 training cases, possibly created earlier. |
+| Training case / holdout position | Training cases are where skills can change; holdout positions identify separate evaluation patients. For example, training case 14 is stored at `steps/0013`. |
+| Fresh intact control | Re-evaluate the unchanged library alongside an edited copy. Sampling and execution differences can change its score; edit effects use this fresh control, not an older curve score. |
+
+A trace shows what a model read and answered; reading a skill does not prove it
+followed every instruction. Controlled edits provide stronger evidence about
+a particular document or passage. “Correct” always means accepted by the fixed
+primary-diagnosis scorer; treatment quality is not scored. Overall accuracy
+counts correct answers across all four diseases; disease-specific accuracy
+counts only patients with that disease. A higher pancreatitis score can therefore
+coexist with a lower overall score if other diagnoses suffer. Reported changes
+are percentage points; a paired interval spanning zero leaves the direction of
+the overall effect uncertain.
 
 ## Stronger-updater example: a clearer tool-use guide
 
@@ -299,7 +374,8 @@ says to diagnose pancreatitis **only** with elevated lipase and compatible
 symptoms, and not to use imaging as a replacement for laboratory confirmation.
 A [new lab-request skill](skills/self-update-correctness-only/v48/skills/request-lab-for-pancreatitis/SKILL.md)
 reinforces this requirement. The feedback establishes that the submitted answer
-was wrong; the agent supplies its own explanation and generalizes it into a gate.
+was wrong; the agent supplies its own explanation and turns it into a mandatory
+diagnostic requirement.
 
 **A subsequent frozen-library intervention recovers pancreatitis, with a tradeoff.**
 The new intact control scores **80.500%**. Replacing only the diagnostic document
@@ -565,11 +641,29 @@ In holdout position 21, both seeds change from correct gallstone pancreatitis
 to incorrect cholecystitis. The later agent reads the
 [impacted-stone rule](skills/self-update-gold-r02/v47/skills/diagnose-cholecystitis-with-impacted-stone/SKILL.md),
 but the returned ultrasound does not describe an impacted neck stone. This is
-consistent with applying the new priority outside its stated condition.
-Other rules also change; the individual effect is not isolated. A
-[fixed three-condition test](gt-priority-protocol.md) now compares the intact
-final library, removal of its two explicit priority passages, and removal of
-the whole document, with fresh controls on both cohorts. Results are pending.
+consistent with applying the priority instruction outside its stated condition.
+
+**The completed test supports an effect of the explicit priority passages.**
+All 12 fresh evaluations passed audits and all 4,800 attempts finished:
+
+| Two-seed mean | Intact v47 | Remove two priority passages | Remove whole document |
+| --- | ---: | ---: | ---: |
+| Original 400 / 16K | 88.000% | 90.125% | 89.250% |
+| Separate 400 / 32K | 85.125% | 86.125% | 85.375% |
+
+On the original patients, selective removal gains **2.125 points [95% paired
+interval: 0.250, 4.125]**: 22 more pancreatitis answers offset five lost
+cholecystitis answers. No unfinished sessions are rescued. Removing the whole
+document shifts further toward pancreatitis but loses more cholecystitis
+answers. The separate-cohort selective gain is **1.000 point [−1.000, 3.000]**,
+so transfer of the overall benefit remains uncertain.
+
+This edit removes priority wording from the description and body; other claims
+and safeguards remain. It also shortens the text and reduces document reads.
+It does not isolate the case-211 revision, explain the whole historical decline,
+or establish that selective removal beats whole-document removal. The original
+87.000% curve point remains unchanged; 88.000% is the fresh intact control.
+[Exact passages, versions, all six comparisons and limits](gt-priority-results.md).
 
 ## A stop rule and context headroom have different effects
 
@@ -674,7 +768,7 @@ The analysis uses all 12 adjacent checkpoint comparisons, five initial deletion/
 runs, the 12-evaluation context × procedural-skill grid, eight stop-instruction/context
 evaluations, 14 clinical-rule interventions, four early-imaging evaluations, four
 appendix-transfer evaluations, eight stronger-updater cholecystitis-document
-evaluations and 12 selective-deletion evaluations; quoted cases and justifications are selected examples. Two learning runs,
+evaluations, 12 selective-deletion evaluations and 12 GT priority-rule evaluations; quoted cases and justifications are selected examples. Two learning runs,
 reused holdouts, differing evaluation batching and one seed per initial deletion condition
 limit effect-size and generalization claims. The first run's 50/150 checkpoints
 were retrospective. All quoted clinical statements are model-generated and can
@@ -757,7 +851,8 @@ document's isolated effect.
 A successful read requires returned file content; descriptions are also visible
 before reading. Exposure does not establish faithful application. Unfinished
 means status other than `completed`; all attempts remain in score denominators.
-The completed Qwen3.8-editor experiments are separate from these self-update curves.
+The four-panel overview includes Qwen3.8-updated libraries; Figures 1–6 focus
+on the original self-update GT and correctness-only experiments.
 
 ```bash
 # From published checkpoint data and skill snapshots; no GPU needed.

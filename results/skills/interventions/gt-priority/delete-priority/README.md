@@ -1,6 +1,6 @@
 # GT Learning run 2: delete-priority
 
-Frozen 250-case v47 library. Evaluations pending.
+Frozen 250-case v47 library. All evaluations completed. [Results and limits](../../../../gt-priority-results.md).
 [Protocol](../../../../gt-priority-protocol.md) · [Exact edit](../../../../gt-priority.diff).
 
 - [assess-pancreatitis-mild-lipase](skills/assess-pancreatitis-mild-lipase/SKILL.md)

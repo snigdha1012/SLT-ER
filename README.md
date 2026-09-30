@@ -541,9 +541,10 @@ but its interval crosses zero. All 12 evaluations passed audits. This refines th
 [earlier whole-document test](results/stronger-chole-results.md); it is a post-hoc
 instruction-bundle intervention, not an automated repair policy or clinical validation.
 
-A [GT priority-rule follow-up](results/gt-priority-protocol.md) tests the second
-self-update GT run's later regression with fresh intact, selective-removal and
-whole-document-removal controls. Results are pending.
+The [GT priority-rule test](results/gt-priority-results.md) is complete: removing
+two explicit priority passages improves the fresh original-cohort control
+**88.000%→90.125%**, with a tradeoff between diseases. The separate-cohort gain
+remains uncertain; all 12 evaluations completed with no unfinished attempts.
 
 ### Interpretation limits
 

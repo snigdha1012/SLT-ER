@@ -1,0 +1,174 @@
+{
+  "scope": "Prespecified case-insensitive primary-diagnosis substring counts; not clinical adjudication or an additional accuracy metric.",
+  "definition": [
+    "biliary colic",
+    "symptomatic cholelithiasis"
+  ],
+  "audited_result_sha256": "b366733b49270b07f143e07e45547a62830a36d0d714e8bc8654d4d149959a8d",
+  "plan_sha256": "21a44afdded870d16cdbef657aff8364ad3709195efe92fb06c308603559426f",
+  "runs": [
+    {
+      "cohort": "original400",
+      "condition": "intact",
+      "seed": 0,
+      "mentions": 22,
+      "true_labels_of_mentions": {
+        "cholecystitis": 22
+      },
+      "statuses_of_mentions": {
+        "completed": 22
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "original400",
+      "condition": "delete-negative-rule",
+      "seed": 0,
+      "mentions": 3,
+      "true_labels_of_mentions": {
+        "cholecystitis": 3
+      },
+      "statuses_of_mentions": {
+        "completed": 3
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "original400",
+      "condition": "delete-document",
+      "seed": 0,
+      "mentions": 5,
+      "true_labels_of_mentions": {
+        "cholecystitis": 4,
+        "pancreatitis": 1
+      },
+      "statuses_of_mentions": {
+        "completed": 5
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "original400",
+      "condition": "intact",
+      "seed": 1,
+      "mentions": 22,
+      "true_labels_of_mentions": {
+        "cholecystitis": 20,
+        "appendicitis": 2
+      },
+      "statuses_of_mentions": {
+        "completed": 22
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "original400",
+      "condition": "delete-negative-rule",
+      "seed": 1,
+      "mentions": 1,
+      "true_labels_of_mentions": {
+        "cholecystitis": 1
+      },
+      "statuses_of_mentions": {
+        "completed": 1
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "original400",
+      "condition": "delete-document",
+      "seed": 1,
+      "mentions": 3,
+      "true_labels_of_mentions": {
+        "cholecystitis": 1,
+        "pancreatitis": 2
+      },
+      "statuses_of_mentions": {
+        "completed": 3
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "separate400",
+      "condition": "intact",
+      "seed": 0,
+      "mentions": 15,
+      "true_labels_of_mentions": {
+        "cholecystitis": 14,
+        "pancreatitis": 1
+      },
+      "statuses_of_mentions": {
+        "completed": 15
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "separate400",
+      "condition": "delete-negative-rule",
+      "seed": 0,
+      "mentions": 1,
+      "true_labels_of_mentions": {
+        "cholecystitis": 1
+      },
+      "statuses_of_mentions": {
+        "completed": 1
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "separate400",
+      "condition": "delete-document",
+      "seed": 0,
+      "mentions": 5,
+      "true_labels_of_mentions": {
+        "cholecystitis": 5
+      },
+      "statuses_of_mentions": {
+        "completed": 5
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "separate400",
+      "condition": "intact",
+      "seed": 1,
+      "mentions": 15,
+      "true_labels_of_mentions": {
+        "cholecystitis": 14,
+        "pancreatitis": 1
+      },
+      "statuses_of_mentions": {
+        "completed": 15
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "separate400",
+      "condition": "delete-negative-rule",
+      "seed": 1,
+      "mentions": 1,
+      "true_labels_of_mentions": {
+        "cholecystitis": 1
+      },
+      "statuses_of_mentions": {
+        "completed": 1
+      },
+      "scored_correct_mentions_by_true_label": {}
+    },
+    {
+      "cohort": "separate400",
+      "condition": "delete-document",
+      "seed": 1,
+      "mentions": 2,
+      "true_labels_of_mentions": {
+        "cholecystitis": 2
+      },
+      "statuses_of_mentions": {
+        "completed": 2
+      },
+      "scored_correct_mentions_by_true_label": {
+        "cholecystitis": 1
+      }
+    }
+  ]
+}

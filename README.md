@@ -100,21 +100,17 @@ skills. Historical 4K training provides the reference; reflection context stays
 changes **84.375%→81.250%** and **83.625%→80.125%**, accompanied by more
 unfinished diagnoses. [Per-seed failures and paired intervals](results/reflection-output-budget.md#supplementary-50-training-cases).
 
-### Stronger-updater mechanism follow-up
+### A useful skill can contain a harmful instruction
 
-The [cholecystitis-document deletion](results/stronger-chole-results.md) is complete
-with eight audited evaluations and fresh intact controls. Removing one document
-reduces biliary-colic answers and improves cholecystitis on both cohorts, but
-on the original holdouts gains **24 cholecystitis** answers while losing **27
-pancreatitis** answers across two seeds. Overall accuracy changes
-**79.000%→79.750%** on the original cohort and **77.375%→80.500%** on the separate
-cohort; paired intervals include or touch zero. This supports a diagnostic
-tradeoff, not a uniformly harmful document or a clear overall recovery.
-
-A [selective-rule follow-up](results/stronger-chole-gate-protocol.md) now fixes
-three fresh conditions: intact, remove only the negative-ultrasound instruction
-bundle, and remove the whole document. Other imaging criteria and the remaining
-guidance are preserved. Twelve evaluations are planned; results are pending.
+In a Qwen3.8 trajectory-only library, the [selective-deletion test](results/stronger-chole-gate-results.md)
+removes a negative-ultrasound rule while preserving the rest of the document.
+On the original holdouts, fresh controls score **78.250% intact, 84.250% after
+selective removal, and 80.500% after whole-document removal**. The selective gain
+is **+6.000 points (paired 95% interval +3.250 to +8.750)**; cholecystitis improves
+without losing pancreatitis answers. The separate-cohort gain is **+2.625 points**,
+but its interval crosses zero. All 12 evaluations passed audits. This refines the
+[earlier whole-document test](results/stronger-chole-results.md); it is a post-hoc
+instruction-bundle intervention, not an automated repair policy or clinical validation.
 
 ### Additional feedback to test
 
@@ -156,7 +152,9 @@ guidance are preserved. Twelve evaluations are planned; results are pending.
   with inference seeds **0 and 1**. The agent can use skills and clinical tools,
   but receives no feedback and cannot update skills. Identical libraries can reuse
   matched evaluations; fresh repeats are identified separately. Holdout errors
-  never guide skill edits.
+  never guide updates within a learning trajectory. Separately labeled post-hoc
+  mechanism experiments use observed errors to select frozen-library interventions;
+  their results are not untouched-test-set validation.
 
 - **Score:** **1 for a correct primary diagnosis, 0 otherwise**, using the
   [fixed scorer](src/clinical_skill_loop/evaluation/diagnosis.py). Failed or

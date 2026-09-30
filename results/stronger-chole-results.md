@@ -93,3 +93,11 @@ together. It neither identifies the isolated hard-gate effect nor explains the
 whole historical 50→150 regression. It does not validate clinical guidance.
 The two cohorts use different diagnosis contexts; their difference is not an
 estimate of a context effect. All case logs and snapshots remain expanded.
+
+## Follow-up: selective removal
+
+The completed [three-condition follow-up](stronger-chole-gate-results.md) removes
+only the negative-ultrasound instruction bundle, with fresh intact and whole-
+document controls. It improves the original-cohort mean 78.250%→84.250% while
+preserving pancreatitis answers; the separate-cohort gain remains uncertain.
+Those are new runs. The initial results above are retained unchanged.

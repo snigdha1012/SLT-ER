@@ -127,6 +127,13 @@ local to each run. See [results, protocol and deployment](../feedback-replicatio
 
 ## Controlled intervention snapshots
 
+The completed [selective negative-ultrasound test](../stronger-chole-gate-results.md)
+compares [intact](interventions/stronger-chole-gate/intact),
+[remove the rule bundle](interventions/stronger-chole-gate/delete-negative-rule),
+and [remove the whole document](interventions/stronger-chole-gate/delete-document)
+with 12 fresh evaluations. All exact files and the four deleted spans are retained.
+
+
 [Stronger trajectory-only 150-case library: intact](interventions/stronger-chole/intact)
 and [delete the cholecystitis document](interventions/stronger-chole/delete-chole)
 retain seven and six skills respectively. All eight fresh-control evaluations

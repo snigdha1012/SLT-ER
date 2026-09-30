@@ -1,4 +1,4 @@
-# Why the GT and correctness-only learning curves diverge
+# How learned skills change diagnoses
 
 [Main results](../README.md#feedback-comparison) ·
 [Skill snapshots](skills/README.md) ·
@@ -14,14 +14,14 @@
   [`lab-test-name-correction`](#qwen3-30b-a3b-instruct-2507-fp8-complete-original-comparison-skill)
   repeats its rule in a paragraph. These illustrate skill design, not an
   isolated model-quality effect.
-- **Diagnostic rules shift errors between diseases.** Reverting the later
-  pancreatitis document and removing its lab gate improves **80.500%→84.125%**:
-  48 more pancreatitis answers are correct, but 24 fewer cholecystitis answers
-  are correct. Deleting the lab gate alone does not recover pancreatitis.
-  [Controlled comparisons](#correctness-only-100150-the-pancreatitis-rule-becomes-restrictive).
-  The stronger updater also shows a tradeoff: deleting one document gains 24
-  cholecystitis answers but loses 27 pancreatitis answers on the original cohort.
-  [Stronger-updater intervention](#stronger-updater-a-restrictive-document-shifts-the-diagnosis).
+- **Useful guidance and a harmful rule can coexist in one skill.** In a stronger-
+  updater library, selectively removing a negative-ultrasound rule improves
+  **78.250%→84.250%** on the original cohort; removing the whole document scores
+  **80.500%**. Selective removal preserves pancreatitis answers while improving
+  cholecystitis. The separate-cohort gain remains uncertain.
+  [Exact edit and fresh controls](#stronger-updater-a-restrictive-document-shifts-the-diagnosis).
+  Earlier [pancreatitis-rule interventions](#correctness-only-100150-the-pancreatitis-rule-becomes-restrictive)
+  also show that improvements in one disease can create errors in another.
 - **Fixing one diagnostic preference does not repair the whole library.**
   Deleting the early imaging rule removes all 22 epiploic-appendagitis answers
   and fixes the traced patient in both seeds. But overall accuracy only moves
@@ -70,10 +70,11 @@ does not reproduce this collapse at 250 cases; this failure should not be
 generalized to both skill-update models.
 Within the stronger updater's first trajectory, however, a cholecystitis document
 introduces a hard imaging gate after a benchmark-correct training answer. Later
-biliary-colic errors match that instruction. The completed [deletion experiment](stronger-chole-results.md)
-reduces those errors and improves cholecystitis on both cohorts, but also loses
-pancreatitis answers. Fresh intact controls make this evidence for a document-level
-tradeoff; the whole historical curve and the isolated gate remain unexplained.
+biliary-colic errors match that instruction. The [whole-document deletion](stronger-chole-results.md) improves cholecystitis
+but loses pancreatitis answers. A [selective deletion](stronger-chole-gate-results.md)
+then preserves the rest of the document and recovers both classes on the original
+cohort. This narrows the harmful candidate to a specified instruction bundle;
+it does not explain the whole historical curve or establish clinical validity.
 
 
 Reflection output allowance is distinct from diagnosis context. In the completed
@@ -611,32 +612,52 @@ The [retained 150-case document](skills/qwen38-editor-trajectory-only-learning1/
 says negative inflammatory imaging is decisive against cholecystitis, regardless
 of the clinical picture. [Creation and the traced error](stronger-trajectory-only-results.md#a-benchmark-correct-answer-triggers-a-restrictive-rule).
 
-**Deleting the whole document changes the predicted diagnosis, but does not
-uniformly improve it.** All eight fresh-control evaluations passed audits:
+**Deleting the whole skill is too coarse a test.** The first [eight-run deletion
+experiment](stronger-chole-results.md) gains 24 cholecystitis answers but loses
+27 pancreatitis answers on the original cohort. It changes accuracy only
+79.000%→79.750%, with an interval crossing zero. That motivates removing the
+negative-ultrasound instruction bundle while keeping the other guidance.
 
-| Two-seed comparison | Original 400 / 16K diagnosis | Separate 400 / 32K diagnosis |
-| --- | ---: | ---: |
-| Overall accuracy, intact → deletion | 79.000% → 79.750% | 77.375% → 80.500% |
-| Paired 95% interval for change, pp | −2.375 to +3.750 | 0.000 to +6.500 |
-| Correct cholecystitis answers / 162 | 112 → 136 | 94 → 111 |
-| Correct pancreatitis answers / 190 | 129 → 102 | 141 → 136 |
-| Cholecystitis answers containing biliary-colic or symptomatic-cholelithiasis wording / 162 | 37 → 10 | 30 → 8 |
-| Unfinished attempts / 800 | 12 → 5 | 2 → 0 |
+The follow-up fixes [four deleted spans](stronger-chole-gate.diff), adds no new
+medical advice, and preserves every other byte. Positive imaging guidance, the
+wall-thickening exception with its pancreatitis redirect, diagnostic criteria,
+CT fallback and management remain. All three conditions receive **fresh**
+controls and two inference seeds on each cohort: **12 evaluations**, all audited.
 
-The wording row counts mentions in the primary diagnosis, including mixed
-answers; it is not an error count.
+![Three fresh conditions: intact, selective rule removal, and whole-document removal.](../figures/stronger-chole-gate.png)
 
-On the original holdouts, **24 additional cholecystitis answers are offset by
-27 lost pancreatitis answers**; other diseases contribute nine gains, leaving
-only six overall. Thus a matching error pattern can respond to deletion without
-a clear overall benefit. The separate-cohort point estimate is positive, but
-its interval touches zero. Removing the entire document also removes its other
-advice and changes context use; this does not isolate the hard gate or establish
-that the document caused the full historical decline. Both cohorts were used
-previously. [Exact variants, per-seed results, wording counts and limitations](stronger-chole-results.md). A
-[fixed selective-deletion follow-up](stronger-chole-gate-protocol.md) tests the
-negative-ultrasound instruction bundle while preserving the rest of the document,
-with fresh intact and whole-document-deletion controls; results are pending.
+**Selective deletion versus whole-document removal.** Counts sum both seeds on
+400 patients per cohort; all unfinished attempts count as incorrect. The original
+cohort uses 16K diagnosis context and the previously used separate cohort 32K.
+The bars have no uncertainty intervals; use the paired intervals below and in
+[the complete report](stronger-chole-gate-results.md).
+
+On the original cohort, selective removal scores **84.250%**, versus **78.250%**
+intact and **80.500%** after whole-document deletion. The paired gain against
+intact is **+6.000 points [95% interval: +3.250, +8.750]**; against whole-document
+removal it is **+3.750 [+0.875, +6.750]**. Cholecystitis correct answers rise
+**108→146**, while pancreatitis rises **132→140**, rather than falling to **102**
+when the entire document is removed.
+
+This is not just completion recovery: **48 more answers are correct while
+unfinished attempts fall by only four (16→12)**. Successful reads of the document
+are almost unchanged (323→324). Cholecystitis answers containing biliary-colic
+wording fall **42→4**. The edit changes diagnostic behavior without discarding
+all of the document's useful content; it does not identify which retained sentence
+supplies that value.
+
+The separate cohort has the same numerical ordering: **79.250% intact,
+81.875% selective removal, 80.250% whole-document removal**. Cholecystitis correct
+answers rise **96→124** and pancreatitis **146→149** with selective removal,
+but appendicitis and diverticulitis lose ten correct answers together. The overall
+gain's interval **−0.125 to +5.375 points** crosses zero, so transfer remains
+uncertain. Wording counts are descriptive mentions, not a new accuracy metric.
+
+This is a post-hoc, shorter-document intervention on a selected library, with
+other imaging requirements still present and both cohorts reused. It tests the
+specified instruction bundle, not one sentence, an automatic repair policy, or
+clinical validity. [Exact libraries, all six paired comparisons, cost and wording
+counts](stronger-chole-gate-results.md).
 
 ## Scope and remaining limits
 
@@ -656,8 +677,8 @@ confirmation remains distinct from interventions on individual documents.
 The analysis uses all 12 adjacent checkpoint comparisons, five initial deletion/control
 runs, the 12-evaluation context × procedural-skill grid, eight stop-instruction/context
 evaluations, 14 clinical-rule interventions, four early-imaging evaluations, four
-appendix-transfer evaluations and eight stronger-updater cholecystitis-document
-evaluations; quoted cases and justifications are selected examples. Two learning runs,
+appendix-transfer evaluations, eight stronger-updater cholecystitis-document
+evaluations and 12 selective-deletion evaluations; quoted cases and justifications are selected examples. Two learning runs,
 reused holdouts, differing evaluation batching and one seed per initial deletion condition
 limit effect-size and generalization claims. The first run's 50/150 checkpoints
 were retrospective. All quoted clinical statements are model-generated and can

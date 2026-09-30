@@ -1,7 +1,8 @@
 # Negative-ultrasound rule follow-up: delete-negative-rule
 
 Frozen from stronger trajectory-only Learning run 1, 150-case v35.
-Evaluation pending. [Fixed protocol](../../../../stronger-chole-gate-protocol.md) ·
+Evaluation complete: original 400 / 16K **84.250%**; separate 400 / 32K **81.875%**, each averaged over seeds 0 and 1.
+[Results and limits](../../../../stronger-chole-gate-results.md). [Fixed protocol](../../../../stronger-chole-gate-protocol.md) ·
 [Exact removed spans](../../../../stronger-chole-gate-intervention.json).
 
 These are experiment instructions, not validated clinical guidance.

@@ -633,7 +633,10 @@ a clear overall benefit. The separate-cohort point estimate is positive, but
 its interval touches zero. Removing the entire document also removes its other
 advice and changes context use; this does not isolate the hard gate or establish
 that the document caused the full historical decline. Both cohorts were used
-previously. [Exact variants, per-seed results, wording counts and limitations](stronger-chole-results.md).
+previously. [Exact variants, per-seed results, wording counts and limitations](stronger-chole-results.md). A
+[fixed selective-deletion follow-up](stronger-chole-gate-protocol.md) tests the
+negative-ultrasound instruction bundle while preserving the rest of the document,
+with fresh intact and whole-document-deletion controls; results are pending.
 
 ## Scope and remaining limits
 

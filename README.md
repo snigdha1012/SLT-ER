@@ -111,6 +111,11 @@ pancreatitis** answers across two seeds. Overall accuracy changes
 cohort; paired intervals include or touch zero. This supports a diagnostic
 tradeoff, not a uniformly harmful document or a clear overall recovery.
 
+A [selective-rule follow-up](results/stronger-chole-gate-protocol.md) now fixes
+three fresh conditions: intact, remove only the negative-ultrasound instruction
+bundle, and remove the whole document. Other imaging criteria and the remaining
+guidance are preserved. Twelve evaluations are planned; results are pending.
+
 ### Additional feedback to test
 
 - [ ] **Gold diagnosis with explanation** — explain the decisive evidence and

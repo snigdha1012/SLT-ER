@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "declared_unix": 1790753437.2347977,
+  "tasks": [
+    {
+      "cohort": "original400",
+      "seed": 0,
+      "condition": "intact",
+      "gpu": 0,
+      "name": "stronger_chole_gate_intact_original400_seed0",
+      "short": "gg00",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/intact",
+      "tree_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e"
+    },
+    {
+      "cohort": "original400",
+      "seed": 0,
+      "condition": "delete-negative-rule",
+      "gpu": 1,
+      "name": "stronger_chole_gate_delete-negative-rule_original400_seed0",
+      "short": "gg01",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/delete-negative-rule",
+      "tree_sha256": "45eaf0e400ba9b2e2ece06b539c67e2c31768dacf08c51778389ab38aed9301a"
+    },
+    {
+      "cohort": "original400",
+      "seed": 0,
+      "condition": "delete-document",
+      "gpu": 2,
+      "name": "stronger_chole_gate_delete-document_original400_seed0",
+      "short": "gg02",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/delete-document",
+      "tree_sha256": "7d6e0275c9453247437d6ff6eea519de398565204a5bd7fb8ab8ac1b41dda1c1"
+    },
+    {
+      "cohort": "original400",
+      "seed": 1,
+      "condition": "intact",
+      "gpu": 1,
+      "name": "stronger_chole_gate_intact_original400_seed1",
+      "short": "gg03",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/intact",
+      "tree_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e"
+    },
+    {
+      "cohort": "original400",
+      "seed": 1,
+      "condition": "delete-negative-rule",
+      "gpu": 2,
+      "name": "stronger_chole_gate_delete-negative-rule_original400_seed1",
+      "short": "gg04",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/delete-negative-rule",
+      "tree_sha256": "45eaf0e400ba9b2e2ece06b539c67e2c31768dacf08c51778389ab38aed9301a"
+    },
+    {
+      "cohort": "original400",
+      "seed": 1,
+      "condition": "delete-document",
+      "gpu": 0,
+      "name": "stronger_chole_gate_delete-document_original400_seed1",
+      "short": "gg05",
+      "config": "configs/learning.toml",
+      "split": "splits/train1000-holdout400-seed42.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/delete-document",
+      "tree_sha256": "7d6e0275c9453247437d6ff6eea519de398565204a5bd7fb8ab8ac1b41dda1c1"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 0,
+      "condition": "intact",
+      "gpu": 2,
+      "name": "stronger_chole_gate_intact_separate400_seed0",
+      "short": "gg06",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/intact",
+      "tree_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 0,
+      "condition": "delete-negative-rule",
+      "gpu": 0,
+      "name": "stronger_chole_gate_delete-negative-rule_separate400_seed0",
+      "short": "gg07",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/delete-negative-rule",
+      "tree_sha256": "45eaf0e400ba9b2e2ece06b539c67e2c31768dacf08c51778389ab38aed9301a"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 0,
+      "condition": "delete-document",
+      "gpu": 1,
+      "name": "stronger_chole_gate_delete-document_separate400_seed0",
+      "short": "gg08",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/delete-document",
+      "tree_sha256": "7d6e0275c9453247437d6ff6eea519de398565204a5bd7fb8ab8ac1b41dda1c1"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 1,
+      "condition": "intact",
+      "gpu": 0,
+      "name": "stronger_chole_gate_intact_separate400_seed1",
+      "short": "gg09",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/intact",
+      "tree_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 1,
+      "condition": "delete-negative-rule",
+      "gpu": 1,
+      "name": "stronger_chole_gate_delete-negative-rule_separate400_seed1",
+      "short": "gg10",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/delete-negative-rule",
+      "tree_sha256": "45eaf0e400ba9b2e2ece06b539c67e2c31768dacf08c51778389ab38aed9301a"
+    },
+    {
+      "cohort": "separate400",
+      "seed": 1,
+      "condition": "delete-document",
+      "gpu": 2,
+      "name": "stronger_chole_gate_delete-document_separate400_seed1",
+      "short": "gg11",
+      "config": "configs/diagnosis-32k-probe.toml",
+      "split": "splits/confirmation400-matchedmix-seed20260924.json",
+      "snapshot": "results/skills/interventions/stronger-chole-gate/delete-document",
+      "tree_sha256": "7d6e0275c9453247437d6ff6eea519de398565204a5bd7fb8ab8ac1b41dda1c1"
+    }
+  ],
+  "source_selection": "Selected after whole-document intervention; three fresh conditions, no historical-score substitution",
+  "frozen_files_sha256": {
+    "results/stronger-chole-gate-protocol.md": "e6d604bc18c1f62d5a597b1dc78aa8d7832b59a108e4a56370af1a14d2bf64d8",
+    "results/stronger-chole-gate-intervention.json": "c6703fb0b21745f37f81d7eb6794989a325b47b680a0cd5f8a64077ee54b6519",
+    "results/stronger-chole-gate.diff": "a72356fac47eaab70fa3534cbc2ebd07fdcf8688c6ae0340d04baaa173ee9efa",
+    "scripts/evaluation/collect_stronger_chole_gate.py": "d9a103a797511f559732ab53b617da6a8589508cef773e040c362344a3f3ac49",
+    "scripts/evaluation/review_stronger_chole_gate_predictions.py": "5f73fac31ad7a3cdedcf81aebe07ccef6cbbae37b1b6c2e0a94c568cbb985276",
+    "configs/learning.toml": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+    "splits/train1000-holdout400-seed42.json": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+    "configs/diagnosis-32k-probe.toml": "c4e3a9677887eab27564f478cc31111d93e463a0fa2f55ed517d84f25c21a80c",
+    "splits/confirmation400-matchedmix-seed20260924.json": "48ad15c9971ef607bd2d80a8716fa280141b3911d11043dc370bf1e05b87a24c",
+    "src/clinical_skill_loop/agent/prompts/system.md": "d494c3ca0da982e8400c6bd22f4f2815962da840f74a23d370307eec82badcde"
+  },
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 20260924
+  },
+  "workers_per_endpoint": 4
+}

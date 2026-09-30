@@ -151,7 +151,7 @@
   "frozen_files_sha256": {
     "results/stronger-chole-gate-protocol.md": "e6d604bc18c1f62d5a597b1dc78aa8d7832b59a108e4a56370af1a14d2bf64d8",
     "results/stronger-chole-gate-intervention.json": "c6703fb0b21745f37f81d7eb6794989a325b47b680a0cd5f8a64077ee54b6519",
-    "results/stronger-chole-gate.diff": "a72356fac47eaab70fa3534cbc2ebd07fdcf8688c6ae0340d04baaa173ee9efa",
+    "results/stronger-chole-gate.diff": "620fd2008315b27218c38903ca1282c9070b170abc31425ffd126cc6504e1932",
     "scripts/evaluation/collect_stronger_chole_gate.py": "d9a103a797511f559732ab53b617da6a8589508cef773e040c362344a3f3ac49",
     "scripts/evaluation/review_stronger_chole_gate_predictions.py": "5f73fac31ad7a3cdedcf81aebe07ccef6cbbae37b1b6c2e0a94c568cbb985276",
     "configs/learning.toml": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",

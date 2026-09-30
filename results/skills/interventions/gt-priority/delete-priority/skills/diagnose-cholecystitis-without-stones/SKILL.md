@@ -1,0 +1,6 @@
+---
+name: diagnose-cholecystitis-without-stones
+description: "Use when gallstones are visible on imaging, gallbladder is distended, and clinical signs of acute cholecystitis (RUQ/epigastric pain, tenderness, +Murphy's sign) are present, even if pericholecystic fluid or wall thickening is absent. Do not require pericholecystic fluid for diagnosis when gallstones and distension are confirmed."
+---
+
+When gallstones are visualized on imaging (CT, ultrasound), the gallbladder is distended, and the patient has clinical signs of acute cholecystitis—including right upper quadrant or epigastric pain, tenderness on palpation, and a positive Murphy's sign—diagnose acute cholecystitis, even in the absence of pericholecystic fluid, wall thickening, or other indirect signs. The presence of gallstones and distension in a symptomatic patient is sufficient to support the diagnosis when clinical findings are consistent. Do not delay diagnosis due to lack of fluid or thickening. This applies even if the CT report does not explicitly mention fluid or thickening. Use this skill when gallstones are confirmed and clinical features are present, to avoid underdiagnosing cholecystitis when imaging is non-specific. Do not apply if the gallbladder is not distended or if gallstones are absent.

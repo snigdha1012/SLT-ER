@@ -1,0 +1,6 @@
+---
+name: diagnose-appendicitis-phlegmon-ct
+description: "Use when CT shows a dilated appendix with an appendicolith and inflammatory fat stranding in the pericecal area, even without a visible soft tissue mass or terminal ileum wall thickening. Prioritize appendicitis with phlegmon formation when clinical and lab findings support acute appendicitis."
+---
+
+When a CT scan of the abdomen and pelvis shows a dilated appendix (≥10 mm) with an appendicolith, and inflammatory fat stranding in the pericecal area, consider acute appendicitis with phlegmon formation. The absence of a visible appendix or presence of a large soft tissue mass is not required. If the terminal ileum shows wall thickening, this supports a proximal extension of inflammation consistent with appendiceal disease. Prioritize this diagnosis over diverticulitis or malignancy, especially when the patient has RLQ pain, pain migration, leukocytosis (WBC >10 K/uL), and clinical signs of acute inflammation. Use this skill to guide early intervention, including antibiotic initiation and surgical consultation, even before an abscess forms. Do not wait for rim enhancement, soft tissue mass, or drainage criteria to initiate management.

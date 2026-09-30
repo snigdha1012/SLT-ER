@@ -1,0 +1,89 @@
+{
+  "source_path": "results/skills/self-update-gold-r02/v47",
+  "source_snapshot": {
+    "files": {
+      "assess-pancreatitis-mild-lipase/SKILL.md": "db1227d73b399d2c801f15ffac5d3375e79416d6f81971e1a4b89beb70b9cf80",
+      "avoid-redundant-labs-when-ct-diagnostic/SKILL.md": "dfa7c61e3222363465a56ea092ee650d5b53b4917d6681234df9960078e17942",
+      "diagnose-appendicitis-abscess-ct/SKILL.md": "863bee22ef9cf3c150a72db9ae0ea341d54b6c19edb631d7d5ed97a52deb1234",
+      "diagnose-appendicitis-phlegmon-ct/SKILL.md": "381b5290f47b453fc8f0401fd107f673c92c09ae4580cc94d79c14ba48258fc8",
+      "diagnose-cholecystitis-with-impacted-stone/SKILL.md": "c693b672a9553b1912c93239cffd288184a2c4fd09c04959808f9ae14e081918",
+      "diagnose-cholecystitis-without-stones/SKILL.md": "aadae93476604dee2be877688280710910c22c144e54fce5fd28397091e267ca",
+      "diagnose-diverticulitis-ct/SKILL.md": "fe00bc6ff0417d8e18d7e79d378c33a36b2c44d9a0065fe57daec6262964c6bf",
+      "diagnose-early-appendicitis-rlq-thickening/SKILL.md": "f573ac461aef477e036cc9d280cf49b17a6cfe41674eee700ca108720e217349",
+      "diagnose-early-appendicitis-ultrasound/SKILL.md": "fed8a8b29c76520fa8962aef488fcb83cb1ba874424756270fab93b951461eb5",
+      "diagnose-pancreatitis-high-lipase/SKILL.md": "bdddc3f05bbb7df128329697ac62515e1baff92fbc6a4741e4943d957482bfb0",
+      "diagnose-perforated-viscus-free-air/SKILL.md": "0b1c19713ffa77a87ddff0caf5b4d6461255539f979efadc881fb51c0e573727",
+      "prioritize-lipase-test-pancreatitis/SKILL.md": "c4d1ce77a3cbc7cdb1f11733c5ffd89edf9163e6f079246087c048a007962f1b"
+    },
+    "schema_version": 1,
+    "tree_sha256": "b98f675ded473edfd113e865c7a67852099ce6e5c05b89c180eb59618ad23113"
+  },
+  "target": "diagnose-cholecystitis-with-impacted-stone/SKILL.md",
+  "removed_spans": [
+    {
+      "start": 283,
+      "end": 365,
+      "removed_text": " and takes precedence over pancreatitis diagnosis even with elevated transaminases"
+    },
+    {
+      "start": 1486,
+      "end": 1645,
+      "removed_text": " This diagnosis takes precedence over pancreatitis, even in the presence of elevated transaminases, because the obstructive mechanism is direct and definitive."
+    }
+  ],
+  "conditions": {
+    "intact": {
+      "schema_version": 1,
+      "tree_sha256": "b98f675ded473edfd113e865c7a67852099ce6e5c05b89c180eb59618ad23113",
+      "files": {
+        "assess-pancreatitis-mild-lipase/SKILL.md": "db1227d73b399d2c801f15ffac5d3375e79416d6f81971e1a4b89beb70b9cf80",
+        "avoid-redundant-labs-when-ct-diagnostic/SKILL.md": "dfa7c61e3222363465a56ea092ee650d5b53b4917d6681234df9960078e17942",
+        "diagnose-appendicitis-abscess-ct/SKILL.md": "863bee22ef9cf3c150a72db9ae0ea341d54b6c19edb631d7d5ed97a52deb1234",
+        "diagnose-appendicitis-phlegmon-ct/SKILL.md": "381b5290f47b453fc8f0401fd107f673c92c09ae4580cc94d79c14ba48258fc8",
+        "diagnose-cholecystitis-with-impacted-stone/SKILL.md": "c693b672a9553b1912c93239cffd288184a2c4fd09c04959808f9ae14e081918",
+        "diagnose-cholecystitis-without-stones/SKILL.md": "aadae93476604dee2be877688280710910c22c144e54fce5fd28397091e267ca",
+        "diagnose-diverticulitis-ct/SKILL.md": "fe00bc6ff0417d8e18d7e79d378c33a36b2c44d9a0065fe57daec6262964c6bf",
+        "diagnose-early-appendicitis-rlq-thickening/SKILL.md": "f573ac461aef477e036cc9d280cf49b17a6cfe41674eee700ca108720e217349",
+        "diagnose-early-appendicitis-ultrasound/SKILL.md": "fed8a8b29c76520fa8962aef488fcb83cb1ba874424756270fab93b951461eb5",
+        "diagnose-pancreatitis-high-lipase/SKILL.md": "bdddc3f05bbb7df128329697ac62515e1baff92fbc6a4741e4943d957482bfb0",
+        "diagnose-perforated-viscus-free-air/SKILL.md": "0b1c19713ffa77a87ddff0caf5b4d6461255539f979efadc881fb51c0e573727",
+        "prioritize-lipase-test-pancreatitis/SKILL.md": "c4d1ce77a3cbc7cdb1f11733c5ffd89edf9163e6f079246087c048a007962f1b"
+      }
+    },
+    "delete-priority": {
+      "schema_version": 1,
+      "tree_sha256": "2c1c0bba5b5a64c63c77396d55e24f344a1b9811afa26c9c314f5bc616984247",
+      "files": {
+        "assess-pancreatitis-mild-lipase/SKILL.md": "db1227d73b399d2c801f15ffac5d3375e79416d6f81971e1a4b89beb70b9cf80",
+        "avoid-redundant-labs-when-ct-diagnostic/SKILL.md": "dfa7c61e3222363465a56ea092ee650d5b53b4917d6681234df9960078e17942",
+        "diagnose-appendicitis-abscess-ct/SKILL.md": "863bee22ef9cf3c150a72db9ae0ea341d54b6c19edb631d7d5ed97a52deb1234",
+        "diagnose-appendicitis-phlegmon-ct/SKILL.md": "381b5290f47b453fc8f0401fd107f673c92c09ae4580cc94d79c14ba48258fc8",
+        "diagnose-cholecystitis-with-impacted-stone/SKILL.md": "643588d0d0cd5f41f932b25385cf4bac4730103d16ea83bef5c026b8bebf1bdf",
+        "diagnose-cholecystitis-without-stones/SKILL.md": "aadae93476604dee2be877688280710910c22c144e54fce5fd28397091e267ca",
+        "diagnose-diverticulitis-ct/SKILL.md": "fe00bc6ff0417d8e18d7e79d378c33a36b2c44d9a0065fe57daec6262964c6bf",
+        "diagnose-early-appendicitis-rlq-thickening/SKILL.md": "f573ac461aef477e036cc9d280cf49b17a6cfe41674eee700ca108720e217349",
+        "diagnose-early-appendicitis-ultrasound/SKILL.md": "fed8a8b29c76520fa8962aef488fcb83cb1ba874424756270fab93b951461eb5",
+        "diagnose-pancreatitis-high-lipase/SKILL.md": "bdddc3f05bbb7df128329697ac62515e1baff92fbc6a4741e4943d957482bfb0",
+        "diagnose-perforated-viscus-free-air/SKILL.md": "0b1c19713ffa77a87ddff0caf5b4d6461255539f979efadc881fb51c0e573727",
+        "prioritize-lipase-test-pancreatitis/SKILL.md": "c4d1ce77a3cbc7cdb1f11733c5ffd89edf9163e6f079246087c048a007962f1b"
+      }
+    },
+    "delete-document": {
+      "schema_version": 1,
+      "tree_sha256": "6553511ad347671a6564949de1b9228852ba3e9f4bcc926b4509410a79e59302",
+      "files": {
+        "assess-pancreatitis-mild-lipase/SKILL.md": "db1227d73b399d2c801f15ffac5d3375e79416d6f81971e1a4b89beb70b9cf80",
+        "avoid-redundant-labs-when-ct-diagnostic/SKILL.md": "dfa7c61e3222363465a56ea092ee650d5b53b4917d6681234df9960078e17942",
+        "diagnose-appendicitis-abscess-ct/SKILL.md": "863bee22ef9cf3c150a72db9ae0ea341d54b6c19edb631d7d5ed97a52deb1234",
+        "diagnose-appendicitis-phlegmon-ct/SKILL.md": "381b5290f47b453fc8f0401fd107f673c92c09ae4580cc94d79c14ba48258fc8",
+        "diagnose-cholecystitis-without-stones/SKILL.md": "aadae93476604dee2be877688280710910c22c144e54fce5fd28397091e267ca",
+        "diagnose-diverticulitis-ct/SKILL.md": "fe00bc6ff0417d8e18d7e79d378c33a36b2c44d9a0065fe57daec6262964c6bf",
+        "diagnose-early-appendicitis-rlq-thickening/SKILL.md": "f573ac461aef477e036cc9d280cf49b17a6cfe41674eee700ca108720e217349",
+        "diagnose-early-appendicitis-ultrasound/SKILL.md": "fed8a8b29c76520fa8962aef488fcb83cb1ba874424756270fab93b951461eb5",
+        "diagnose-pancreatitis-high-lipase/SKILL.md": "bdddc3f05bbb7df128329697ac62515e1baff92fbc6a4741e4943d957482bfb0",
+        "diagnose-perforated-viscus-free-air/SKILL.md": "0b1c19713ffa77a87ddff0caf5b4d6461255539f979efadc881fb51c0e573727",
+        "prioritize-lipase-test-pancreatitis/SKILL.md": "c4d1ce77a3cbc7cdb1f11733c5ffd89edf9163e6f079246087c048a007962f1b"
+      }
+    }
+  }
+}

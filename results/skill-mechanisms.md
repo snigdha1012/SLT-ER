@@ -573,7 +573,7 @@ to incorrect cholecystitis. The later agent reads the
 [impacted-stone rule](skills/self-update-gold-r02/v47/skills/diagnose-cholecystitis-with-impacted-stone/SKILL.md),
 but the returned ultrasound does not describe an impacted neck stone. This is
 consistent with applying the new priority outside its stated condition.
-Other rules also change; the individual effect is not isolated.
+Other rules also change; the individual effect is not isolated. A [fixed three-condition test](gt-priority-protocol.md) now compares the intact final library, removal of its two explicit priority passages, and removal of the whole document, with fresh controls on both cohorts. Results are pending.
 
 ## A stop rule and context headroom have different effects
 

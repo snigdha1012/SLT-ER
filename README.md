@@ -85,33 +85,6 @@ We test two ways to update its skills:
   and their verified aggregate results. [Primary paired
   comparisons](results/stronger-trajectory-only-paired-results.md) are available.
 
-### Reflection output-budget follow-up
-
-The [4K-versus-16K reflection-output study](results/reflection-output-budget.md)
-has completed both new 100-case learning runs and all 12 primary evaluations.
-For Qwen3.8 trajectory-only updates, rejected reflections fall **33→1** and
-**44→2** per 100 cases. Accuracy does not consistently improve: on the original
-holdouts, run 1 changes **78.500%→79.625%** and run 2 **85.125%→82.375%**.
-Fresh separate-cohort comparisons at 32K diagnosis show the same directions
-(**78.125%→78.875%** and **83.500%→80.875%**). All four paired 95% intervals
-include zero. More successful skill publication alone is not evidence of better
-skills. Historical 4K training provides the reference; reflection context stays
-64K. All four supplementary 50-case evaluations are also complete: accuracy
-changes **84.375%→81.250%** and **83.625%→80.125%**, accompanied by more
-unfinished diagnoses. [Per-seed failures and paired intervals](results/reflection-output-budget.md#supplementary-50-training-cases).
-
-### A useful skill can contain a harmful instruction
-
-In a Qwen3.8 trajectory-only library, the [selective-deletion test](results/stronger-chole-gate-results.md)
-removes a negative-ultrasound rule while preserving the rest of the document.
-On the original holdouts, fresh controls score **78.250% intact, 84.250% after
-selective removal, and 80.500% after whole-document removal**. The selective gain
-is **+6.000 points (paired 95% interval +3.250 to +8.750)**; cholecystitis improves
-without losing pancreatitis answers. The separate-cohort gain is **+2.625 points**,
-but its interval crosses zero. All 12 evaluations passed audits. This refines the
-[earlier whole-document test](results/stronger-chole-results.md); it is a post-hoc
-instruction-bundle intervention, not an automated repair policy or clinical validation.
-
 ### Additional feedback to test
 
 - [ ] **Gold diagnosis with explanation** — explain the decisive evidence and
@@ -535,6 +508,37 @@ runs (solid diamonds: run 1; dashed squares: run 2). Brown shows both stronger-u
 correctness-only runs (solid triangles: run 1; dashed squares: run 2).
 Lines connect measured endpoints. Costs, prompts and knowledge capacity differ across methods.
 [SVG](figures/method-learning-curves.svg) · [Plot script](scripts/evaluation/plot_methods.py).
+
+### Reflection output-budget follow-up
+
+The [4K-versus-16K reflection-output study](results/reflection-output-budget.md)
+has completed both new 100-case learning runs and all 12 primary evaluations.
+For Qwen3.8 trajectory-only updates, rejected reflections fall **33→1** and
+**44→2** per 100 cases. Accuracy does not consistently improve: on the original
+holdouts, run 1 changes **78.500%→79.625%** and run 2 **85.125%→82.375%**.
+Fresh separate-cohort comparisons at 32K diagnosis show the same directions
+(**78.125%→78.875%** and **83.500%→80.875%**). All four paired 95% intervals
+include zero. More successful skill publication alone is not evidence of better
+skills. Historical 4K training provides the reference; reflection context stays
+64K. All four supplementary 50-case evaluations are also complete: accuracy
+changes **84.375%→81.250%** and **83.625%→80.125%**, accompanied by more
+unfinished diagnoses. [Per-seed failures and paired intervals](results/reflection-output-budget.md#supplementary-50-training-cases).
+
+### A useful skill can contain a harmful instruction
+
+In a Qwen3.8 trajectory-only library, the [selective-deletion test](results/stronger-chole-gate-results.md)
+removes a negative-ultrasound rule while preserving the rest of the document.
+On the original holdouts, fresh controls score **78.250% intact, 84.250% after
+selective removal, and 80.500% after whole-document removal**. The selective gain
+is **+6.000 points (paired 95% interval +3.250 to +8.750)**; cholecystitis improves
+without losing pancreatitis answers. The separate-cohort gain is **+2.625 points**,
+but its interval crosses zero. All 12 evaluations passed audits. This refines the
+[earlier whole-document test](results/stronger-chole-results.md); it is a post-hoc
+instruction-bundle intervention, not an automated repair policy or clinical validation.
+
+A [GT priority-rule follow-up](results/gt-priority-protocol.md) tests the second
+self-update GT run's later regression with fresh intact, selective-removal and
+whole-document-removal controls. Results are pending.
 
 ### Interpretation limits
 

@@ -43,7 +43,7 @@ while still allowing reflection and skill updates.
   [Complete tool-use examples](#stronger-updater-example-a-clearer-tool-use-guide).
   Without scores or gold diagnoses, both self-update runs deteriorate severely; the
   stronger-updater runs do not. These examples do not yet explain that performance gap.
-  [Comparison](stronger-trajectory-only-results.md#what-this-adds).
+  [Updater comparison figure](#without-evaluator-feedback-the-update-model-matters).
 
 - **Knowing an answer was wrong does not tell the updater what to learn.** A
   correctness-only update turns its own explanation of an error into a restrictive
@@ -150,6 +150,28 @@ The skill examples below show what the two updaters actually write. The
 [original GT-versus-correctness-only plots](#the-two-self-update-learning-runs)
 then show the smaller differences near baseline on a closer scale, followed
 by the detailed case and intervention evidence.
+
+### Without evaluator feedback, the update model matters
+
+![Without correctness or gold diagnoses, self-updated libraries deteriorate severely while stronger-updater libraries finish near or above the empty-skill baseline in both learning runs.](../figures/updater-without-feedback.png)
+
+**The diagnosis model stays fixed; the model writing skills changes.** Both
+conditions learn from their own case trajectories without seeing correctness
+or gold diagnoses. At 250 cases, self-update scores **14.000% / 35.375%**;
+Qwen3.8-27B-FP8 updates score **84.500% / 85.375%** in learning runs 1 / 2.
+The separate figure uses a full 0–100% scale so the severe decline remains visible
+without compressing the GT-versus-correctness-only comparison above.
+
+This contrast concerns learning without evaluator feedback; it does not show
+that the stronger updater wins under every feedback condition. The
+[same-patient GT examples](#second-example-the-same-training-patient-the-same-gt-feedback-condition)
+below show different lessons extracted from one patient, but come from a
+**different feedback condition** and do not explain this performance gap.
+Better formatting alone is not an established cause.
+[Complete results and limits](stronger-trajectory-only-results.md) ·
+[SVG](../figures/updater-without-feedback.svg) ·
+[Plotted values](../figures/updater-without-feedback.json) ·
+[Plot code](../scripts/evaluation/plot_updater_without_feedback.py).
 
 ### Reading the case and skill evidence
 
@@ -424,11 +446,26 @@ documents, not the contribution of one sentence or every historical edit.
 
 ### A full library trades away an appendix rule
 
-**Learning run 1, correctness-only, 150→250: 81.500% (v48)→79.125% (v85).**
-Appendicitis loses **48 correct answers**, while other diseases gain 29:
-a net loss of 19 across 800 attempts. Of the previously correct answers,
-76 become completed errors and four become unfinished. Unfinished execution
-explains little of this regression.
+**After another 100 training cases, the agent answers fewer holdout questions correctly.**
+In correctness-only Learning run 1, the 150-case library (v48) gets **652/800**
+answers right; the 250-case library (v85) gets **633/800** right. Accuracy falls
+from **81.500% to 79.125%**.
+
+![Accuracy falls because 48 fewer correct appendicitis answers outweigh 29 additional correct answers on other diseases.](../figures/appendix-regression.png)
+
+**Where the loss comes from.** Appendicitis has **48 fewer correct answers**.
+The other three diseases together have **29 more**. They partly compensate,
+but leave **19 fewer correct answers overall: −48 + 29 = −19**.
+These are net changes on the same 400 patients evaluated with two seeds,
+not 800 different patients or 48 individual correct-to-wrong transitions.
+[SVG](../figures/appendix-regression.svg) ·
+[Plotted counts](../figures/appendix-regression.json) ·
+[Plot code](../scripts/evaluation/plot_appendix_regression.py).
+
+This is mainly a change in diagnosis, rather than completion: among previously
+correct attempts, 76 become completed wrong answers and four become unfinished.
+The chart locates the decline; the restoration test below asks whether one
+discarded skill can recover some of it.
 
 At **training case 154 (v48→v49)**, the agent needs space for a new distinction
 between perforation with peritonitis and perforation with abscess. It deletes

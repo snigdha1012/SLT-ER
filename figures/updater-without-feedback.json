@@ -1,0 +1,100 @@
+{
+  "source": "figures/feedback-updaters-original400.json",
+  "source_sha256": "8844fdaa16a42829f2da37a855eb9d45db2d981096e9a1d44c7eaad5903e46f1",
+  "script_sha256": "fe528566d81552eb24a3c88310d0a85fad2e43d321bbb1709cd9ee4a7253dda8",
+  "series": [
+    {
+      "updater": "self",
+      "repetition": 1,
+      "feedback": "trajectory",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 10.125
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 10.25
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 2.5
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 14.0
+        }
+      ]
+    },
+    {
+      "updater": "qwen",
+      "repetition": 1,
+      "feedback": "trajectory",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 84.375
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 78.5
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 77.75
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 84.5
+        }
+      ]
+    },
+    {
+      "updater": "self",
+      "repetition": 2,
+      "feedback": "trajectory",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 68.25
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 79.125
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 79.25
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 35.375
+        }
+      ]
+    },
+    {
+      "updater": "qwen",
+      "repetition": 2,
+      "feedback": "trajectory",
+      "points": [
+        {
+          "training_cases": 50,
+          "accuracy_percent": 83.625
+        },
+        {
+          "training_cases": 100,
+          "accuracy_percent": 85.125
+        },
+        {
+          "training_cases": 150,
+          "accuracy_percent": 84.25
+        },
+        {
+          "training_cases": 250,
+          "accuracy_percent": 85.375
+        }
+      ]
+    }
+  ],
+  "baseline_percent": 80.75
+}

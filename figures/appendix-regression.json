@@ -1,0 +1,26 @@
+{
+  "source": "results/checkpoint-changes.json",
+  "source_sha256": "54c544630bb17056296929395dd094492a7f43db609756983f523d3496bb8caa",
+  "script_sha256": "8473d62a213ee69c60869777be553363d6891cce2430f94dbcb2df623bcf994b",
+  "patients": 400,
+  "inference_seeds": [
+    0,
+    1
+  ],
+  "correct_counts": [
+    652,
+    633
+  ],
+  "accuracy_percent": [
+    81.5,
+    79.125
+  ],
+  "class_correct_changes": {
+    "appendicitis": -48,
+    "cholecystitis": 18,
+    "diverticulitis": 3,
+    "pancreatitis": 8
+  },
+  "net_correct_change": -19,
+  "change_percentage_points": -2.375
+}

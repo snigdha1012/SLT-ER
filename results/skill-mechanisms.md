@@ -7,83 +7,70 @@
 
 ## Executive summary
 
-- **The stronger updater writes a clearer guide in this example.**
-  Qwen3.8-27B-FP8's [`clinical-tool-usage`](#qwen38-27b-fp8-complete-original-skill)
-  organizes tool naming, one retry and stopping into explicit steps.
-  Qwen3-30B-A3B-Instruct-2507-FP8's
-  [`lab-test-name-correction`](#qwen3-30b-a3b-instruct-2507-fp8-complete-original-comparison-skill)
-  repeats its rule in a paragraph. These illustrate skill design, not an
-  isolated model-quality effect.
-- **Useful guidance and a harmful rule can coexist in one skill.** In a stronger-
-  updater library, selectively removing a negative-ultrasound rule improves
-  **78.250%→84.250%** on the original cohort; removing the whole document scores
-  **80.500%**. Selective removal preserves pancreatitis answers while improving
-  cholecystitis. The separate-cohort gain remains uncertain.
-  [Exact edit and fresh controls](#stronger-updater-a-restrictive-document-shifts-the-diagnosis).
-  Earlier [pancreatitis-rule interventions](#correctness-only-100150-the-pancreatitis-rule-becomes-restrictive)
-  also show that improvements in one disease can create errors in another.
-- **Fixing one diagnostic preference does not repair the whole library.**
-  Deleting the early imaging rule removes all 22 epiploic-appendagitis answers
-  and fixes the traced patient in both seeds. But overall accuracy only moves
-  **72.250%→74.750%**, with an interval including zero, and pancreatitis still
-  loses four correct answers. [Creation, deletion and the remaining errors](#at-50-cases-an-early-diagnostic-preference-survives-attempted-repair).
-- **Procedural instructions can make context limits more costly.** In a three-seed
-  frozen-library test, increasing diagnosis context from 16K to 32K improves
-  accuracy **84.917%→88.083%**. Removing three procedural skills helps at 16K,
-  but not consistently at 32K. [Context × skill evidence](context-factorial.md).
-  A separate Qwen3.8-updated GT library improves **75.500%→85.625%** with the
-  same context change; `max-tokens` endings fall **114→0** without increasing
-  the output cap. [Fresh two-seed comparison](qwen38-diagnosis-context.md).
-- **A harmful stop rule and a tight context budget can compound each other.**
-  Removing one sentence restores lab-tool use, but at 16K unfinished sessions
-  rise **11→36**. At 32K, deletion improves accuracy **82.375%→87.000%** with only
-  one unfinished session. Increasing context without deleting the rule barely
-  changes accuracy. [Controlled comparison](#a-stop-rule-and-context-headroom-have-different-effects).
-- **Discarded guidance retains value on both patient cohorts.** Restoring the
-  appendix document improves **79.500%→85.500%** on the original holdouts and
-  **75.500%→80.750%** on the separate cohort, with fresh two-seed controls.
-  This supports this document's value, not a larger-capacity training policy.
-  [Deletion and restoration](#a-full-library-trades-away-an-appendix-rule) ·
-  [Transfer and its limits](appendix-transfer.md).
+**Gold-diagnosis feedback (GT) and correctness-only feedback produced different learning
+curves for the same diagnosis agent.** Both see the case, their actions, test results,
+answer and whether it was correct; GT also supplies the correct diagnosis. We trace the
+skill changes and the agent's reasons, then test selected explanations by removing or
+restoring instructions. A later comparison removes both the score and gold diagnosis,
+while still allowing reflection and skill updates.
 
-The [new-patient confirmation](new-patient-confirmation.md) evaluates all eight
-final libraries without selecting checkpoints. Seven beat its new empty baseline;
-GT leads numerically in all four feedback comparisons, but only self-update
-Learning run 1 has a paired interval excluding zero. It tests transfer of the
-final libraries, not the individual mechanisms below. In the subsequent
-[uniform 32K comparison](uniform-32k-results.md) on that same separate cohort,
-self-update Learning run 2 instead favors correctness-only by 2.250 points,
-with a paired interval including zero. Feedback rankings are not invariant to
-these evaluation settings.
+- **Feedback changes the learning trajectory; GT does not guarantee steady
+  improvement.** In the first self-update run, GT and correctness-only are nearly tied
+  at 100 cases (**85.875% versus 86.375%**), but separate sharply by 250 (**91.625%
+  versus 79.125%**). GT also leads at 150 and 250 cases in the second run, although the
+  curve shapes differ and GT itself later declines. At 100→150 in the first run, GT
+  gains pancreatitis answers while correctness-only loses them. [The two
+  curves](#the-two-self-update-learning-runs) · [Rules behind that
+  divergence](#1-first-learning-run-gt-rises-correctness-only-loses-diagnostic-behavior).
 
-A separate [trajectory-only comparison](trajectory-only.md) shows another failure
-mode: without evaluator correctness or GT, the updater can judge answers by
-compliance with its own earlier skills. At case 50 in Learning run 1, a privately
-scored correct diagnosis motivates a stricter rule against diagnosing when
-requested tests are unavailable. Later edits spread the stopping instruction to
-more documents. In Learning run 2, a [fresh-control deletion of a tool-stop document](trajectory-stop-rule-results.md)
-improves **40.500%→76.000%**, eliminating its prescribed stop answers. This is a
-separate intervention on the final no-feedback library, not an edit to the GT or
-correctness-only curves below.
-The [stronger-updater trajectory-only study](stronger-trajectory-only-results.md)
-does not reproduce this collapse at 250 cases; this failure should not be
-generalized to both skill-update models.
-Within the stronger updater's first trajectory, however, a cholecystitis document
-introduces a hard imaging gate after a benchmark-correct training answer. Later
-biliary-colic errors match that instruction. The [whole-document deletion](stronger-chole-results.md) improves cholecystitis
-but loses pancreatitis answers. A [selective deletion](stronger-chole-gate-results.md)
-then preserves the rest of the document and recovers both classes on the original
-cohort. This narrows the harmful candidate to a specified instruction bundle;
-it does not explain the whole historical curve or establish clinical validity.
+- **Different updaters extract different lessons from the same training case.** For the
+  same patient, under GT feedback, Qwen3.8-27B-FP8 writes a guide to reassess prior
+  surgical complications; Qwen3-30B-A3B-Instruct-2507-FP8 writes a focused instruction
+  to check pancreatic enzymes. Another pair differs in how to select an alternative lab
+  request. The models write different guidance for future decisions; clearer formatting
+  alone does not establish better guidance. [Same-patient skill
+  pair](#second-example-the-same-training-patient-the-same-gt-feedback-condition) ·
+  [Complete tool-use examples](#stronger-updater-example-a-clearer-tool-use-guide).
+  Without scores or gold diagnoses, both self-update runs deteriorate severely; the
+  stronger-updater runs do not. These examples do not yet explain that performance gap.
+  [Comparison](stronger-trajectory-only-results.md#what-this-adds).
 
+- **Knowing an answer was wrong does not tell the updater what to learn.** A
+  correctness-only update turns its own explanation of an error into a restrictive
+  pancreatitis rule. In another case, an unfinished answer marked incorrect becomes a
+  new diagnostic rule even though the feedback supplied no diagnosis. The logs show what
+  the agent inferred. Removing selected rules changes its answers, but correcting one
+  mistake need not repair the whole library. [Restrictive
+  rule](#correctness-only-100150-the-pancreatitis-rule-becomes-restrictive) · [Invented
+  diagnosis](#at-100-cases-inferred-labels-and-competing-diagnostic-templates) ·
+  [Early-rule deletion and its
+  limits](#at-50-cases-an-early-diagnostic-preference-survives-attempted-repair).
 
-Reflection output allowance is distinct from diagnosis context. In the completed
-[4K-versus-16K reflection-output study](reflection-output-budget.md), rejected
-updates fall 33→1 and 44→2 per 100 training cases, but original-holdout accuracy
-changes 78.500%→79.625% and 85.125%→82.375%. The separate-cohort comparisons
-have the same directions; all four primary paired intervals include zero.
-Successful publication is therefore a useful execution measure, but is not
-itself evidence that the learned instructions improve diagnosis.
+- **Updates can discard useful guidance, and one skill can mix useful and harmful
+  instructions.** Restoring a discarded appendix guide improves accuracy on both sets of
+  patients. In a stronger-updater library, selectively removing a restrictive rule
+  improves **78.250%→84.250%** on the original 400 patients; removing the whole document
+  scores **80.500%**. Keeping the other content preserves pancreatitis answers. The
+  overall gain on the other 400 patients remains uncertain. [Appendix
+  restoration](#a-full-library-trades-away-an-appendix-rule) · [Selective versus
+  whole-document
+  deletion](#stronger-updater-a-restrictive-document-shifts-the-diagnosis).
+
+- **Skill content and execution budgets jointly affect the score.** Some procedural
+  instructions create longer interactions and unfinished diagnoses. More diagnosis
+  context fixes part of this loss; a separate stop-rule test shows a clear benefit from
+  combining instruction removal with more context. Conversely, increasing reflection
+  output from 4K to 16K sharply reduces rejected updates without consistently improving
+  diagnosis. Completing more updates does not guarantee better skills. [Context × skill
+  test](context-factorial.md) · [Stop rule and
+  context](#a-stop-rule-and-context-headroom-have-different-effects) ·
+  [Reflection-output study](reflection-output-budget.md).
+
+The controlled edits test specific explanations while holding the rest of each library
+fixed. They do not explain every historical rise or fall, and the patients were
+evaluated previously. [Separate-patient evaluation](new-patient-confirmation.md) and the
+[subsequent 32K comparison](uniform-32k-results.md) also show that feedback rankings
+depend on the setting; neither GT nor the stronger updater wins universally.
 
 ## Stronger-updater example: a clearer tool-use guide
 

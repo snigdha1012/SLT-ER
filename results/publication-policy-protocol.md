@@ -1,6 +1,7 @@
 # Can restricting publication after errors improve learning?
 
-Status: implementation and validation; no clinical results yet. This protocol
+Status: both three-case pilots passed artifact and feedback-isolation audits;
+the two trajectories are continuing. No holdout results yet. This protocol
 fixes the comparison before its holdout evaluations. [Motivation and alternatives](next-settings.md).
 
 ## Comparison
@@ -82,6 +83,18 @@ Use the baseline runner's `--skills-snapshot` on that immutable `skills/vN`
 directory, `--partition holdout`, and a recorded seed-0 or seed-1 serving manifest.
 The [configuration guide](../configs/README.md) describes frozen evaluations.
 Run the evaluation artifact auditor before reporting results.
+
+The aggregate publication/cost report can be regenerated without exporting case
+records:
+
+```bash
+.venv-harness/bin/python scripts/evaluation/report_publication_policy.py RUN \
+  --output /path/to/publication-report.json
+```
+
+Pass `--audit RUN/checkpoints/after-0100/audit.json` to summarize only an audited
+100-case prefix of a longer run. Consumed step/session files are checked against
+that audit before aggregation.
 
 ## Analysis and limits
 

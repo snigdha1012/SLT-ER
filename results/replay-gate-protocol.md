@@ -115,3 +115,16 @@ Implementation: [configuration and gate](../src/clinical_skill_loop/learning/rep
 [sequential integration](../src/clinical_skill_loop/experiments/learning.py),
 [audit](../src/clinical_skill_loop/evaluation/replay.py),
 [synthetic tests](../tests/test_replay.py).
+
+After the standard learning audit, summarize gate outcomes, repeated-call
+disagreement and added inference cost with:
+
+```bash
+.venv-harness/bin/python scripts/evaluation/report_replay_gate.py \
+  /scratch/path/to/correct_only_replay_01 --output /scratch/path/to/replay-report.json
+```
+
+The [reporter](../scripts/evaluation/report_replay_gate.py) checks the hashes of
+the artifacts it reads against the audit. It can summarize a saved checkpoint
+audit while training continues, using `--audit PATH`. Replay score improvements
+are not holdout results and should not be presented as such.

@@ -13,7 +13,8 @@
 > Feedback and the update model shape the rules it writes. Those rules can improve
 > later diagnoses, preserve a mistaken explanation, or discard useful guidance.
 > Two controlled examples make this concrete: [restoring a discarded appendix
-> guide](#a-full-library-trades-away-an-appendix-rule) helps on both patient cohorts;
+> guide](#a-full-library-trades-away-an-appendix-rule) helps on both patient cohorts,
+> including a [replacement that keeps 12 skills](#restoring-the-guidance-without-adding-a-skill-slot);
 > [removing selected instructions rather than a whole skill](#stronger-updater-a-restrictive-document-shifts-the-diagnosis)
 > preserves useful guidance while reducing errors on the original cohort.
 
@@ -58,7 +59,8 @@ while still allowing reflection and skill updates.
 
 - **Updates can discard useful guidance, and one skill can mix useful and harmful
   instructions.** Restoring a discarded appendix guide improves accuracy on both sets of
-  patients. In a stronger-updater library, selectively removing a restrictive rule
+  patients, including a test that replaces another guide to stay within 12 skills.
+  In a stronger-updater library, selectively removing a restrictive rule
   improves **78.250%→84.250%** on the original 400 patients; removing the whole document
   scores **80.500%**. Keeping the other content preserves pancreatitis answers. The
   overall gain on the other 400 patients remains uncertain. [Appendix
@@ -525,6 +527,32 @@ The old document is not uniformly sound: it also overstates when perforation
 is confirmed. Its observed use in a correct primary diagnosis does not validate
 every instruction it contains.
 
+### Restoring the guidance without adding a skill slot
+
+**The benefit does not require a 13th skill in this test.** A follow-up restores
+the exact appendix guide and removes the final perforation/abscess guide that
+originally displaced it. All other skill bytes remain unchanged. This keeps
+12 skills and is slightly smaller than the original library.
+
+![Fresh controls compare adding the appendix guide as a 13th skill with replacing another guide while retaining 12.](../figures/appendix-capacity.png)
+
+With fresh two-seed controls, the 12-skill replacement improves **81.125%→85.625%**
+on the original patients (**+4.500 points; paired 95% interval 1.750–7.250**) and
+**75.375%→80.375%** on the separate patients (**+5.000; 2.500–7.625**).
+Both cohorts use 16K diagnosis context; all 12 evaluations passed audits.
+Adding a 13th skill scores 85.875% and 79.875%, respectively. The differences
+between the two restoration methods remain uncertain; this is not evidence of
+equivalence.
+
+The replacement gains **46 and 48 correct appendicitis answers** across two
+seeds on the respective cohorts, while the other diseases lose ten and eight
+net. Unfinished attempts change 7→8 and 9→3, so completion recovery alone cannot
+explain the gains. This supports retaining useful content within the existing
+capacity, with a tradeoff between diseases. It does not reverse the full case-154
+update, establish a general retention policy, or explain the whole historical
+decline. [Exact libraries, all comparisons, failures and cost](appendix-capacity-results.md)
+· [SVG](../figures/appendix-capacity.svg).
+
 ## 2. Second learning run: early diagnostic bias, recovery, then execution losses
 
 ### At 50 cases: an early diagnostic preference survives attempted repair
@@ -829,7 +857,8 @@ counts](stronger-chole-gate-results.md).
 ## Scope and remaining limits
 
 The appendix, pancreatitis and early-imaging interventions are complete, as is
-the [appendix transfer follow-up](appendix-transfer.md). They separate three
+the [appendix transfer follow-up](appendix-transfer.md) and the
+[12-skill replacement test](appendix-capacity-results.md). They separate three
 findings: restoring one discarded document helps across two patient cohorts;
 changing the pancreatitis guidance shifts errors between diseases; removing an
 early diagnostic preference fixes specific errors without establishing overall
@@ -845,7 +874,8 @@ The analysis uses all 12 adjacent checkpoint comparisons, five initial deletion/
 runs, the 12-evaluation context × procedural-skill grid, eight stop-instruction/context
 evaluations, 14 clinical-rule interventions, four early-imaging evaluations, four
 appendix-transfer evaluations, eight stronger-updater cholecystitis-document
-evaluations, 12 selective-deletion evaluations and 12 GT priority-rule evaluations; quoted cases and justifications are selected examples. Two learning runs,
+evaluations, 12 selective-deletion evaluations, 12 GT priority-rule evaluations
+and 12 appendix-capacity evaluations; quoted cases and justifications are selected examples. Two learning runs,
 reused holdouts, differing evaluation batching and one seed per initial deletion condition
 limit effect-size and generalization claims. The first run's 50/150 checkpoints
 were retrospective. All quoted clinical statements are model-generated and can

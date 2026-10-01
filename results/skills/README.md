@@ -127,6 +127,18 @@ local to each run. See [results, protocol and deployment](../feedback-replicatio
 
 ## Controlled intervention snapshots
 
+The [appendix replacement test](../appendix-capacity-results.md) compares
+[original 12 skills](interventions/appendix-capacity/intact),
+[restore the appendix guide as a 13th skill](interventions/appendix-capacity/restore-13),
+and [replace another guide while keeping 12 skills](interventions/appendix-capacity/swap-12).
+All 12 fresh evaluations are complete; the exact source documents are preserved.
+
+The [GT priority-rule test](../gt-priority-results.md) compares
+[intact](interventions/gt-priority/intact),
+[remove two priority passages](interventions/gt-priority/delete-priority),
+and [remove the whole document](interventions/gt-priority/delete-document).
+All 12 fresh evaluations are complete; the selective edit retains every other byte.
+
 The completed [selective negative-ultrasound test](../stronger-chole-gate-results.md)
 compares [intact](interventions/stronger-chole-gate/intact),
 [remove the rule bundle](interventions/stronger-chole-gate/delete-negative-rule),

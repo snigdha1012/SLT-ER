@@ -47,7 +47,8 @@ base of accumulated training cases.
   lessons from the same training patient; those examples alone do not explain
   the performance gap. [Updater comparison and skill examples](results/skill-mechanisms.md#without-evaluator-feedback-the-update-model-matters).
 - **Specific edits test why skills help or hurt.** Restoring discarded appendix
-  guidance helps on both patient cohorts. In another library, removing selected
+  guidance helps on both patient cohorts, including a replacement that keeps
+  the library at 12 skills. In another library, removing selected
   instructions works better than deleting the whole skill on the original cohort;
   transfer of that overall gain remains uncertain. [Restoration](results/skill-mechanisms.md#a-full-library-trades-away-an-appendix-rule)
   · [Selective deletion](results/skill-mechanisms.md#stronger-updater-a-restrictive-document-shifts-the-diagnosis).
@@ -259,6 +260,13 @@ The [appendix transfer follow-up](results/appendix-transfer.md) reproduces the
 restoration benefit on the separate 400-patient cohort: **75.500%→80.750%**
 (**+5.250 points; paired 95% interval 2.500–8.000**). This cohort was previously
 used for whole-library evaluation; it is not a never-used test set.
+
+A [capacity-preserving follow-up](results/appendix-capacity-results.md) restores
+the appendix guide while removing the final perforation/abscess guide, keeping
+**12 skills**. Fresh controls improve **81.125%→85.625%** on the original patients
+and **75.375%→80.375%** on the separate patients; both paired gain intervals exclude
+zero. Gains concentrate in appendicitis, with losses elsewhere. All 12 evaluations
+passed audits. This tests one replacement, not a general retention policy.
 
 A separate [frozen-library mechanism test](results/context-factorial.md) finds
 that 16K→32K diagnosis context improves the final correctness-only Learning run 2

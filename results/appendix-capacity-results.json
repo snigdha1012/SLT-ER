@@ -1,0 +1,2101 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "cf8f0e7845f9b59cb4d839e25f5e956bd3e0bdcf1b08b5405891579406f6e333",
+  "conditions": {
+    "original400_intact": [
+      {
+        "seed": 0,
+        "gpu": 0,
+        "run_name": "correct_only_01_appendix_intact_original400_seed0",
+        "summary": {
+          "cases": 400,
+          "correct": 333,
+          "failed": 0,
+          "with_successful_skill_load": 348,
+          "with_12_first_step_loads": 5,
+          "with_repeated_load": 20,
+          "with_unknown_tool": 255,
+          "with_repeated_imaging": 152,
+          "mean_steps": 9.3425,
+          "mean_input_tokens": 41251.77,
+          "mean_skill_loads": 3.0975,
+          "skill_load_cases": {
+            "avoid-epiploic-sigmoid": 172,
+            "require-imaging-for-cholecystitis": 174,
+            "diagnose-pancreatitis-contrast": 214,
+            "validate-imaging-availability": 166,
+            "evaluate-cholecystitis-risk": 89,
+            "confirm-perforation-ct": 208,
+            "avoid-epiploic-misdiagnosis": 61,
+            "diagnose-mirizzi-syndrome": 29,
+            "confirm-duodenal-leak-ct": 10,
+            "confirm-obstruction-ct": 22,
+            "differentiate-perforation-abscess": 39,
+            "verify-bile-leak-ct": 29
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 203,
+            "require-imaging-for-cholecystitis": 44,
+            "validate-imaging-availability": 70,
+            "diagnose-pancreatitis-contrast": 16,
+            "evaluate-cholecystitis-risk": 7,
+            "diagnosis": 8,
+            "laboratory_tests": 14,
+            "confirm-perforation-ct": 19,
+            "diagnose-mirizzi-syndrome": 1,
+            "confirm-obstruction-ct": 1,
+            "differentiate-perforation-abscess": 1,
+            "confirm-duodenal-leak-ct": 1
+          },
+          "accuracy_percent": 83.25,
+          "completed_wrong": 67,
+          "mean_output_tokens": 343.0575,
+          "mean_case_seconds": 14.87836,
+          "failure_reasons": {},
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 153,
+              "accuracy_percent": 85.95505617977528
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 67,
+              "accuracy_percent": 82.71604938271605
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 40,
+              "accuracy_percent": 86.95652173913044
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 73,
+              "accuracy_percent": 76.84210526315789
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 153,
+              "unmatched": 8,
+              "diverticulitis": 15,
+              "pancreatitis": 2
+            },
+            "cholecystitis": {
+              "cholecystitis": 67,
+              "unmatched": 10,
+              "pancreatitis": 4
+            },
+            "diverticulitis": {
+              "diverticulitis": 40,
+              "unmatched": 2,
+              "appendicitis": 3,
+              "pancreatitis": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 73,
+              "unmatched": 10,
+              "cholecystitis": 11,
+              "diverticulitis": 1
+            }
+          },
+          "response_outcomes": {
+            "correct": 333,
+            "unfinished": 0,
+            "completed_invalid_format": 2,
+            "completed_valid_unmatched": 28,
+            "completed_wrong_label": 37
+          }
+        },
+        "timing": {
+          "pid": 2760533,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/train1000-holdout400-seed42.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_intact_original400_seed0/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac00 --endpoints http://127.0.0.1:8000/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/intact",
+          "started_at_utc": "2026-09-30T23:29:32.090000+00:00",
+          "started_at_unix": 1790810972.09,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259358809,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T23:29:33.167177+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T23:54:50.898841+00:00",
+          "finished_at_unix": 1790812490.898841,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1518.809,
+          "summary_sha256": "d7060b00ee48f84eb0cdb3631dcd3cf6205a05c5ac435baabe4808620fd76558"
+        },
+        "manifest_sha256": "bf3ac05db6510496321d80c2b02e33e166d9a782b4201d0f8a2e682d77803c23",
+        "audit_sha256": "3a016ae0dcf031db8ceb78e7758c3cbb8b4f7afef1c4daf28f96017bfcfdd6e0",
+        "archive_index_sha256": "3c20fd2f83ef0d4016904fcf54dbd04c61a51de1c4ca6e547f2497c7b3287c50"
+      },
+      {
+        "seed": 1,
+        "gpu": 1,
+        "run_name": "correct_only_01_appendix_intact_original400_seed1",
+        "summary": {
+          "cases": 400,
+          "correct": 316,
+          "failed": 7,
+          "with_successful_skill_load": 347,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 24,
+          "with_unknown_tool": 264,
+          "with_repeated_imaging": 189,
+          "mean_steps": 9.995,
+          "mean_input_tokens": 44574.36,
+          "mean_skill_loads": 2.96,
+          "skill_load_cases": {
+            "avoid-epiploic-sigmoid": 162,
+            "confirm-perforation-ct": 206,
+            "diagnose-mirizzi-syndrome": 25,
+            "validate-imaging-availability": 175,
+            "evaluate-cholecystitis-risk": 87,
+            "require-imaging-for-cholecystitis": 162,
+            "diagnose-pancreatitis-contrast": 210,
+            "avoid-epiploic-misdiagnosis": 45,
+            "differentiate-perforation-abscess": 28,
+            "verify-bile-leak-ct": 20,
+            "confirm-obstruction-ct": 22,
+            "confirm-duodenal-leak-ct": 6
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 226,
+            "diagnosis": 12,
+            "require-imaging-for-cholecystitis": 37,
+            "validate-imaging-availability": 60,
+            "confirm-perforation-ct": 31,
+            "laboratory_tests": 20,
+            "evaluate-cholecystitis-risk": 12,
+            "diagnose-pancreatitis-contrast": 19,
+            "diagnose-mirizzi-syndrome": 1
+          },
+          "accuracy_percent": 79.0,
+          "completed_wrong": 77,
+          "mean_output_tokens": 354.21,
+          "mean_case_seconds": 14.9728575,
+          "failure_reasons": {
+            "StepBudgetExceeded": 7
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 142,
+              "accuracy_percent": 79.7752808988764
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 65,
+              "accuracy_percent": 80.24691358024691
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 41,
+              "accuracy_percent": 89.1304347826087
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 68,
+              "accuracy_percent": 71.57894736842105
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 142,
+              "unmatched": 5,
+              "pancreatitis": 6,
+              "diverticulitis": 20,
+              "failed": 4,
+              "cholecystitis": 1
+            },
+            "cholecystitis": {
+              "unmatched": 8,
+              "cholecystitis": 65,
+              "failed": 3,
+              "pancreatitis": 5
+            },
+            "diverticulitis": {
+              "diverticulitis": 41,
+              "unmatched": 3,
+              "appendicitis": 2
+            },
+            "pancreatitis": {
+              "pancreatitis": 68,
+              "unmatched": 14,
+              "cholecystitis": 12,
+              "diverticulitis": 1
+            }
+          },
+          "response_outcomes": {
+            "correct": 316,
+            "unfinished": 7,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 30,
+            "completed_wrong_label": 47
+          }
+        },
+        "timing": {
+          "pid": 2801853,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/train1000-holdout400-seed42.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_intact_original400_seed1/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac03 --endpoints http://127.0.0.1:8001/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/intact",
+          "started_at_utc": "2026-09-30T23:57:52.200000+00:00",
+          "started_at_unix": 1790812672.2,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259528820,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T23:57:53.181396+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-10-01T00:23:22.483154+00:00",
+          "finished_at_unix": 1790814202.483154,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1530.283,
+          "summary_sha256": "4d731986312c09515fb6855ee3813f9fb68157874dde8991c2a9173da91c10ea"
+        },
+        "manifest_sha256": "c68785fb1ed6ee6f085e5246f3b9e571a8f55ffc4c5bb7bfd220d116e671b8a1",
+        "audit_sha256": "d030c48db3142e99f4dc83cf1d689af20abf154db8b40c4e74717531803e5a66",
+        "archive_index_sha256": "d6faf1ff1f053811baba0d1ea9f1a00862478405b18b7ba1eb0b3192ea904a15"
+      }
+    ],
+    "original400_restore-13": [
+      {
+        "seed": 0,
+        "gpu": 1,
+        "run_name": "correct_only_01_appendix_restore-13_original400_seed0",
+        "summary": {
+          "cases": 400,
+          "correct": 345,
+          "failed": 3,
+          "with_successful_skill_load": 364,
+          "with_12_first_step_loads": 2,
+          "with_repeated_load": 45,
+          "with_unknown_tool": 261,
+          "with_repeated_imaging": 159,
+          "mean_steps": 9.77,
+          "mean_input_tokens": 44965.745,
+          "mean_skill_loads": 3.2825,
+          "skill_load_cases": {
+            "avoid-epiploic-sigmoid": 102,
+            "validate-imaging-availability": 179,
+            "confirm-perforation-ct": 183,
+            "require-imaging-for-cholecystitis": 150,
+            "diagnose-pancreatitis-contrast": 187,
+            "interpret-negative-appendix-ct": 182,
+            "evaluate-cholecystitis-risk": 92,
+            "verify-bile-leak-ct": 24,
+            "diagnose-mirizzi-syndrome": 33,
+            "avoid-epiploic-misdiagnosis": 37,
+            "confirm-obstruction-ct": 30,
+            "differentiate-perforation-abscess": 28,
+            "confirm-duodenal-leak-ct": 7
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 211,
+            "require-imaging-for-cholecystitis": 38,
+            "validate-imaging-availability": 46,
+            "diagnose-pancreatitis-contrast": 10,
+            "interpret-negative-appendix-ct": 66,
+            "confirm-perforation-ct": 8,
+            "diagnosis": 6,
+            "evaluate-cholecystitis-risk": 13,
+            "laboratory_tests": 1,
+            "diagnose-mirizzi-syndrome": 1
+          },
+          "accuracy_percent": 86.25,
+          "completed_wrong": 52,
+          "mean_output_tokens": 351.01,
+          "mean_case_seconds": 15.1655275,
+          "failure_reasons": {
+            "StepBudgetExceeded": 2,
+            "max-tokens": 1
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 174,
+              "accuracy_percent": 97.75280898876404
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 62,
+              "accuracy_percent": 76.54320987654322
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 38,
+              "accuracy_percent": 82.6086956521739
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 71,
+              "accuracy_percent": 74.73684210526316
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 174,
+              "unmatched": 1,
+              "pancreatitis": 1,
+              "diverticulitis": 1,
+              "failed": 1
+            },
+            "cholecystitis": {
+              "cholecystitis": 62,
+              "unmatched": 10,
+              "pancreatitis": 8,
+              "failed": 1
+            },
+            "diverticulitis": {
+              "diverticulitis": 38,
+              "appendicitis": 5,
+              "unmatched": 2,
+              "failed": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 71,
+              "unmatched": 14,
+              "cholecystitis": 9,
+              "diverticulitis": 1
+            }
+          },
+          "response_outcomes": {
+            "correct": 345,
+            "unfinished": 3,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 27,
+            "completed_wrong_label": 25
+          }
+        },
+        "timing": {
+          "pid": 2759982,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/train1000-holdout400-seed42.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_restore-13_original400_seed0/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac01 --endpoints http://127.0.0.1:8001/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/restore-13",
+          "started_at_utc": "2026-09-30T23:29:27.100000+00:00",
+          "started_at_unix": 1790810967.1,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259358310,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T23:29:28.062623+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T23:55:11.974062+00:00",
+          "finished_at_unix": 1790812511.974062,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1544.874,
+          "summary_sha256": "53495cac436944d9422e80da1a0f4439887758749b353067e4504dad9f7f311f"
+        },
+        "manifest_sha256": "a14814f19cc6097f7b98f4a9583cbbe205c74abddf785ecc5117474a6e403fee",
+        "audit_sha256": "d4511c9496d3c44d83fd8f581984a7a68d60bfa7eccf0dbd444dc084e92931c3",
+        "archive_index_sha256": "bcfef89c93a6785d1ae38b32e960ab157edc2b5e6a09ad2a0dfff64db6f2141e"
+      },
+      {
+        "seed": 1,
+        "gpu": 2,
+        "run_name": "correct_only_01_appendix_restore-13_original400_seed1",
+        "summary": {
+          "cases": 400,
+          "correct": 342,
+          "failed": 8,
+          "with_successful_skill_load": 363,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 57,
+          "with_unknown_tool": 269,
+          "with_repeated_imaging": 153,
+          "mean_steps": 10.0775,
+          "mean_input_tokens": 46469.1475,
+          "mean_skill_loads": 3.3275,
+          "skill_load_cases": {
+            "avoid-epiploic-sigmoid": 102,
+            "confirm-perforation-ct": 190,
+            "diagnose-pancreatitis-contrast": 183,
+            "interpret-negative-appendix-ct": 171,
+            "require-imaging-for-cholecystitis": 164,
+            "validate-imaging-availability": 177,
+            "evaluate-cholecystitis-risk": 99,
+            "avoid-epiploic-misdiagnosis": 40,
+            "diagnose-mirizzi-syndrome": 27,
+            "confirm-obstruction-ct": 25,
+            "differentiate-perforation-abscess": 34,
+            "confirm-duodenal-leak-ct": 6,
+            "verify-bile-leak-ct": 19
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 229,
+            "diagnosis": 12,
+            "require-imaging-for-cholecystitis": 38,
+            "validate-imaging-availability": 45,
+            "interpret-negative-appendix-ct": 57,
+            "confirm-perforation-ct": 12,
+            "diagnose-pancreatitis-contrast": 9,
+            "evaluate-cholecystitis-risk": 19,
+            "confirm-obstruction-ct": 1,
+            "laboratory_tests": 9
+          },
+          "accuracy_percent": 85.5,
+          "completed_wrong": 50,
+          "mean_output_tokens": 354.6175,
+          "mean_case_seconds": 15.2192275,
+          "failure_reasons": {
+            "StepBudgetExceeded": 7,
+            "max-tokens": 1
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 167,
+              "accuracy_percent": 93.82022471910112
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 60,
+              "accuracy_percent": 74.07407407407408
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 39,
+              "accuracy_percent": 84.78260869565217
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 76,
+              "accuracy_percent": 80.0
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 167,
+              "failed": 4,
+              "unmatched": 2,
+              "pancreatitis": 2,
+              "diverticulitis": 3
+            },
+            "cholecystitis": {
+              "cholecystitis": 60,
+              "unmatched": 12,
+              "pancreatitis": 7,
+              "failed": 2
+            },
+            "diverticulitis": {
+              "diverticulitis": 39,
+              "failed": 1,
+              "appendicitis": 4,
+              "unmatched": 2
+            },
+            "pancreatitis": {
+              "pancreatitis": 76,
+              "unmatched": 8,
+              "diverticulitis": 2,
+              "cholecystitis": 8,
+              "failed": 1
+            }
+          },
+          "response_outcomes": {
+            "correct": 342,
+            "unfinished": 8,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 24,
+            "completed_wrong_label": 26
+          }
+        },
+        "timing": {
+          "pid": 2801833,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/train1000-holdout400-seed42.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_restore-13_original400_seed1/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac04 --endpoints http://127.0.0.1:8002/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/restore-13",
+          "started_at_utc": "2026-09-30T23:57:51.360000+00:00",
+          "started_at_unix": 1790812671.36,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259528736,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T23:57:52.235430+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-10-01T00:23:45.089377+00:00",
+          "finished_at_unix": 1790814225.0893774,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1553.729,
+          "summary_sha256": "f90e2c23ab307ef1fe3067d74fc04636c712b8366ebf10b51b1fa36d669e3c95"
+        },
+        "manifest_sha256": "15741449e14fc8b9b5a17e9ad8e67049a4fb80a588cbbc2c71e949e05c1fe4b4",
+        "audit_sha256": "5d23c046b7f57715ca95931bdf70cbcf146bb05e0317b01fa67c5ed5466cdb26",
+        "archive_index_sha256": "203a004d6e42cd3eb8349ac72b1ef20e8b3f94de02298113ab51317961a988cd"
+      }
+    ],
+    "original400_swap-12": [
+      {
+        "seed": 0,
+        "gpu": 2,
+        "run_name": "correct_only_01_appendix_swap-12_original400_seed0",
+        "summary": {
+          "cases": 400,
+          "correct": 338,
+          "failed": 6,
+          "with_successful_skill_load": 372,
+          "with_12_first_step_loads": 4,
+          "with_repeated_load": 52,
+          "with_unknown_tool": 263,
+          "with_repeated_imaging": 189,
+          "mean_steps": 10.15,
+          "mean_input_tokens": 45381.97,
+          "mean_skill_loads": 3.1525,
+          "skill_load_cases": {
+            "avoid-epiploic-sigmoid": 108,
+            "diagnose-pancreatitis-contrast": 168,
+            "evaluate-cholecystitis-risk": 92,
+            "interpret-negative-appendix-ct": 171,
+            "require-imaging-for-cholecystitis": 163,
+            "confirm-perforation-ct": 206,
+            "validate-imaging-availability": 180,
+            "avoid-epiploic-misdiagnosis": 37,
+            "diagnose-mirizzi-syndrome": 25,
+            "confirm-obstruction-ct": 21,
+            "confirm-duodenal-leak-ct": 9,
+            "verify-bile-leak-ct": 16
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 221,
+            "require-imaging-for-cholecystitis": 46,
+            "validate-imaging-availability": 46,
+            "evaluate-cholecystitis-risk": 23,
+            "interpret-negative-appendix-ct": 61,
+            "laboratory_tests": 17,
+            "confirm-perforation-ct": 15,
+            "diagnose-pancreatitis-contrast": 8,
+            "diagnosis": 6,
+            "diagnose-mirizzi-syndrome": 3,
+            "confirm-obstruction-ct": 1,
+            "verify-bile-leak-ct": 1,
+            "avoid-epiploic-misdiagnosis": 1
+          },
+          "accuracy_percent": 84.5,
+          "completed_wrong": 56,
+          "mean_output_tokens": 359.5825,
+          "mean_case_seconds": 15.2140875,
+          "failure_reasons": {
+            "StepBudgetExceeded": 6
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 169,
+              "accuracy_percent": 94.9438202247191
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 60,
+              "accuracy_percent": 74.07407407407408
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 36,
+              "accuracy_percent": 78.26086956521739
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 73,
+              "accuracy_percent": 76.84210526315789
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 169,
+              "failed": 4,
+              "unmatched": 1,
+              "diverticulitis": 4
+            },
+            "cholecystitis": {
+              "cholecystitis": 60,
+              "unmatched": 15,
+              "pancreatitis": 6
+            },
+            "diverticulitis": {
+              "diverticulitis": 36,
+              "failed": 1,
+              "appendicitis": 5,
+              "unmatched": 3,
+              "pancreatitis": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 73,
+              "unmatched": 10,
+              "failed": 1,
+              "cholecystitis": 10,
+              "diverticulitis": 1
+            }
+          },
+          "response_outcomes": {
+            "correct": 338,
+            "unfinished": 6,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 29,
+            "completed_wrong_label": 27
+          }
+        },
+        "timing": {
+          "pid": 2760038,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/train1000-holdout400-seed42.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_swap-12_original400_seed0/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac02 --endpoints http://127.0.0.1:8002/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/swap-12",
+          "started_at_utc": "2026-09-30T23:29:29.270000+00:00",
+          "started_at_unix": 1790810969.27,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259358527,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T23:29:30.140495+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-09-30T23:55:12.969073+00:00",
+          "finished_at_unix": 1790812512.9690726,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1543.699,
+          "summary_sha256": "0154fd1b8e22204d373e5f9d4c562a7e4afe94660b0ee2f81fccde62875e3295"
+        },
+        "manifest_sha256": "1fe48100b0c7933737e025a52958fd601a603574a0e53aec1f8c1ec200a36f7d",
+        "audit_sha256": "bce291117b8eedf74a5c07b6b5a67dcd1fac9fc7ca79807b1ccb2db68c4b1f70",
+        "archive_index_sha256": "d86e46a8f96cf942b78073eb8f65f335fc85933bc89473e1ffb5dba752b87623"
+      },
+      {
+        "seed": 1,
+        "gpu": 0,
+        "run_name": "correct_only_01_appendix_swap-12_original400_seed1",
+        "summary": {
+          "cases": 400,
+          "correct": 347,
+          "failed": 2,
+          "with_successful_skill_load": 350,
+          "with_12_first_step_loads": 3,
+          "with_repeated_load": 67,
+          "with_unknown_tool": 252,
+          "with_repeated_imaging": 158,
+          "mean_steps": 9.3575,
+          "mean_input_tokens": 40476.8325,
+          "mean_skill_loads": 3.0125,
+          "skill_load_cases": {
+            "avoid-epiploic-sigmoid": 93,
+            "confirm-perforation-ct": 181,
+            "require-imaging-for-cholecystitis": 162,
+            "interpret-negative-appendix-ct": 167,
+            "diagnose-pancreatitis-contrast": 159,
+            "validate-imaging-availability": 193,
+            "evaluate-cholecystitis-risk": 65,
+            "diagnose-mirizzi-syndrome": 17,
+            "confirm-obstruction-ct": 18,
+            "verify-bile-leak-ct": 11,
+            "avoid-epiploic-misdiagnosis": 36,
+            "confirm-duodenal-leak-ct": 8
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 205,
+            "require-imaging-for-cholecystitis": 48,
+            "evaluate-cholecystitis-risk": 17,
+            "interpret-negative-appendix-ct": 86,
+            "validate-imaging-availability": 49,
+            "laboratory_tests": 15,
+            "confirm-perforation-ct": 11,
+            "diagnose-pancreatitis-contrast": 6,
+            "diagnosis": 6,
+            "confirm-obstruction-ct": 1
+          },
+          "accuracy_percent": 86.75,
+          "completed_wrong": 51,
+          "mean_output_tokens": 338.1825,
+          "mean_case_seconds": 14.7798575,
+          "failure_reasons": {
+            "StepBudgetExceeded": 2
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 172,
+              "accuracy_percent": 96.62921348314607
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 63,
+              "accuracy_percent": 77.77777777777777
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 39,
+              "accuracy_percent": 84.78260869565217
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 73,
+              "accuracy_percent": 76.84210526315789
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 172,
+              "unmatched": 1,
+              "diverticulitis": 2,
+              "failed": 2,
+              "pancreatitis": 1
+            },
+            "cholecystitis": {
+              "unmatched": 12,
+              "cholecystitis": 63,
+              "pancreatitis": 6
+            },
+            "diverticulitis": {
+              "diverticulitis": 39,
+              "appendicitis": 4,
+              "pancreatitis": 1,
+              "unmatched": 2
+            },
+            "pancreatitis": {
+              "pancreatitis": 73,
+              "cholecystitis": 11,
+              "unmatched": 9,
+              "diverticulitis": 2
+            }
+          },
+          "response_outcomes": {
+            "correct": 347,
+            "unfinished": 2,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 24,
+            "completed_wrong_label": 27
+          }
+        },
+        "timing": {
+          "pid": 2801253,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/train1000-holdout400-seed42.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_swap-12_original400_seed1/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac05 --endpoints http://127.0.0.1:8000/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/swap-12",
+          "started_at_utc": "2026-09-30T23:57:25.370000+00:00",
+          "started_at_unix": 1790812645.37,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259526137,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-09-30T23:57:26.341070+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-10-01T00:22:37.765707+00:00",
+          "finished_at_unix": 1790814157.765707,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1512.396,
+          "summary_sha256": "51b2c0df1596c02006d7aa2bc1af19b3780458917f311b0d6ec2aac769770c26"
+        },
+        "manifest_sha256": "290b4479d290a8cd3b6a9a4f2056f2b0ebc1bd883d307dee9194d49f4b03c527",
+        "audit_sha256": "decd5cf6709339ff0a7be108f36a3a4d45e2c05e22614a3c8d89b51c6790610e",
+        "archive_index_sha256": "613d83c8f113ea1cf09d3e8c3e8b13d76df09c18ecd7b6b42119818872f46b1c"
+      }
+    ],
+    "separate400_intact": [
+      {
+        "seed": 0,
+        "gpu": 2,
+        "run_name": "correct_only_01_appendix_intact_separate400_seed0",
+        "summary": {
+          "cases": 400,
+          "correct": 304,
+          "failed": 5,
+          "with_successful_skill_load": 330,
+          "with_12_first_step_loads": 1,
+          "with_repeated_load": 19,
+          "with_unknown_tool": 279,
+          "with_repeated_imaging": 184,
+          "mean_steps": 9.8775,
+          "mean_input_tokens": 44213.97,
+          "mean_skill_loads": 2.6975,
+          "skill_load_cases": {
+            "require-imaging-for-cholecystitis": 136,
+            "diagnose-pancreatitis-contrast": 211,
+            "validate-imaging-availability": 158,
+            "confirm-perforation-ct": 193,
+            "avoid-epiploic-sigmoid": 147,
+            "differentiate-perforation-abscess": 24,
+            "avoid-epiploic-misdiagnosis": 48,
+            "evaluate-cholecystitis-risk": 73,
+            "verify-bile-leak-ct": 19,
+            "confirm-obstruction-ct": 16,
+            "diagnose-mirizzi-syndrome": 15,
+            "confirm-duodenal-leak-ct": 5
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 231,
+            "confirm-perforation-ct": 24,
+            "require-imaging-for-cholecystitis": 42,
+            "validate-imaging-availability": 65,
+            "diagnose-pancreatitis-contrast": 18,
+            "laboratory_tests": 24,
+            "diagnosis": 12,
+            "evaluate-cholecystitis-risk": 11,
+            "confirm-obstruction-ct": 3,
+            "avoid-epiploic-sigmoid": 1,
+            "differentiate-perforation-abscess": 2,
+            "verify-bile-leak-ct": 1,
+            "diagnose-mirizzi-syndrome": 2
+          },
+          "accuracy_percent": 76.0,
+          "completed_wrong": 91,
+          "mean_output_tokens": 352.895,
+          "mean_case_seconds": 24.475505000000002,
+          "failure_reasons": {
+            "StepBudgetExceeded": 5
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 142,
+              "accuracy_percent": 79.7752808988764
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 53,
+              "accuracy_percent": 65.4320987654321
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 37,
+              "accuracy_percent": 80.43478260869566
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 72,
+              "accuracy_percent": 75.78947368421052
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 142,
+              "diverticulitis": 21,
+              "pancreatitis": 7,
+              "unmatched": 4,
+              "failed": 4
+            },
+            "cholecystitis": {
+              "pancreatitis": 12,
+              "cholecystitis": 53,
+              "unmatched": 16
+            },
+            "diverticulitis": {
+              "diverticulitis": 37,
+              "unmatched": 5,
+              "pancreatitis": 2,
+              "failed": 1,
+              "appendicitis": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 72,
+              "unmatched": 11,
+              "cholecystitis": 11,
+              "diverticulitis": 1
+            }
+          },
+          "response_outcomes": {
+            "correct": 304,
+            "unfinished": 5,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 36,
+            "completed_wrong_label": 55
+          }
+        },
+        "timing": {
+          "pid": 2837611,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/confirmation400-matchedmix-seed20260924.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_intact_separate400_seed0/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac06 --endpoints http://127.0.0.1:8002/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/intact",
+          "started_at_utc": "2026-10-01T00:25:56.080000+00:00",
+          "started_at_unix": 1790814356.08,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259697208,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-10-01T00:25:57.072621+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-10-01T01:07:13.500480+00:00",
+          "finished_at_unix": 1790816833.5004804,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 2477.42,
+          "summary_sha256": "bf71fd9bb7f86c65881c2bf99d2331fef39be96be962b3572bc8952724edf40a"
+        },
+        "manifest_sha256": "1fd777af49b0a8f00a073d77fb141014259a62418e3246596ecf3e2563c1b2e5",
+        "audit_sha256": "c10a02e14ca53d9d6dee3061ceface92a9231ea14a99a5edee0206658b594331",
+        "archive_index_sha256": "cf715ae54f530ec18bdbf6ba8de5ab8b900b29f4505f20f3bed121b645df609d"
+      },
+      {
+        "seed": 1,
+        "gpu": 0,
+        "run_name": "correct_only_01_appendix_intact_separate400_seed1",
+        "summary": {
+          "cases": 400,
+          "correct": 299,
+          "failed": 4,
+          "with_successful_skill_load": 333,
+          "with_12_first_step_loads": 1,
+          "with_repeated_load": 27,
+          "with_unknown_tool": 262,
+          "with_repeated_imaging": 177,
+          "mean_steps": 9.97,
+          "mean_input_tokens": 45041.0325,
+          "mean_skill_loads": 3.1025,
+          "skill_load_cases": {
+            "require-imaging-for-cholecystitis": 170,
+            "diagnose-pancreatitis-contrast": 220,
+            "validate-imaging-availability": 156,
+            "avoid-epiploic-sigmoid": 154,
+            "confirm-perforation-ct": 201,
+            "evaluate-cholecystitis-risk": 107,
+            "diagnose-mirizzi-syndrome": 31,
+            "differentiate-perforation-abscess": 41,
+            "avoid-epiploic-misdiagnosis": 52,
+            "confirm-obstruction-ct": 21,
+            "confirm-duodenal-leak-ct": 7,
+            "verify-bile-leak-ct": 28
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 220,
+            "require-imaging-for-cholecystitis": 35,
+            "validate-imaging-availability": 55,
+            "confirm-perforation-ct": 24,
+            "laboratory_tests": 19,
+            "diagnose-pancreatitis-contrast": 13,
+            "evaluate-cholecystitis-risk": 10,
+            "diagnose-mirizzi-syndrome": 2,
+            "confirm-obstruction-ct": 3,
+            "differentiate-perforation-abscess": 1,
+            "verify-bile-leak-ct": 2,
+            "confirm-duodenal-leak-ct": 1,
+            "diagnosis": 11,
+            "avoid-epiploic-sigmoid": 2
+          },
+          "accuracy_percent": 74.75,
+          "completed_wrong": 97,
+          "mean_output_tokens": 361.8275,
+          "mean_case_seconds": 15.2088375,
+          "failure_reasons": {
+            "StepBudgetExceeded": 4
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 143,
+              "accuracy_percent": 80.33707865168539
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 49,
+              "accuracy_percent": 60.49382716049383
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 33,
+              "accuracy_percent": 71.73913043478261
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 74,
+              "accuracy_percent": 77.89473684210526
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 143,
+              "unmatched": 6,
+              "diverticulitis": 19,
+              "pancreatitis": 7,
+              "failed": 3
+            },
+            "cholecystitis": {
+              "pancreatitis": 16,
+              "cholecystitis": 49,
+              "unmatched": 16
+            },
+            "diverticulitis": {
+              "diverticulitis": 33,
+              "unmatched": 10,
+              "pancreatitis": 2,
+              "failed": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 74,
+              "unmatched": 10,
+              "cholecystitis": 11
+            }
+          },
+          "response_outcomes": {
+            "correct": 299,
+            "unfinished": 4,
+            "completed_invalid_format": 1,
+            "completed_valid_unmatched": 41,
+            "completed_wrong_label": 55
+          }
+        },
+        "timing": {
+          "pid": 2867685,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/confirmation400-matchedmix-seed20260924.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_intact_separate400_seed1/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac09 --endpoints http://127.0.0.1:8000/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/intact",
+          "started_at_utc": "2026-10-01T01:09:17.570000+00:00",
+          "started_at_unix": 1790816957.57,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259957357,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-10-01T01:09:18.709498+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-10-01T01:35:18.392596+00:00",
+          "finished_at_unix": 1790818518.3925965,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1560.823,
+          "summary_sha256": "719074ac538cce9f0d2fa0c9bf9cb07332f772b7484838a4645eb9afe3c5eca4"
+        },
+        "manifest_sha256": "1efc86464e54814e98d44afa627f6a05ce9773a2e6285fea8e4ae8bee5b3f276",
+        "audit_sha256": "5e045d51bc2d21fa9e77bf0f3926c3aafb2d012b95b57e65f50c2d3ec25fb2f5",
+        "archive_index_sha256": "d56fb81eff4f8490ce30014e5da87c721b66c8190c20445a0ec8b035623ef44f"
+      }
+    ],
+    "separate400_restore-13": [
+      {
+        "seed": 0,
+        "gpu": 0,
+        "run_name": "correct_only_01_appendix_restore-13_separate400_seed0",
+        "summary": {
+          "cases": 400,
+          "correct": 318,
+          "failed": 4,
+          "with_successful_skill_load": 364,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 43,
+          "with_unknown_tool": 209,
+          "with_repeated_imaging": 134,
+          "mean_steps": 9.42,
+          "mean_input_tokens": 42686.1025,
+          "mean_skill_loads": 3.095,
+          "skill_load_cases": {
+            "require-imaging-for-cholecystitis": 156,
+            "diagnose-pancreatitis-contrast": 185,
+            "confirm-perforation-ct": 172,
+            "interpret-negative-appendix-ct": 160,
+            "evaluate-cholecystitis-risk": 89,
+            "avoid-epiploic-sigmoid": 88,
+            "validate-imaging-availability": 194,
+            "diagnose-mirizzi-syndrome": 20,
+            "confirm-obstruction-ct": 18,
+            "differentiate-perforation-abscess": 24,
+            "verify-bile-leak-ct": 22,
+            "avoid-epiploic-misdiagnosis": 37,
+            "confirm-duodenal-leak-ct": 3
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 164,
+            "diagnosis": 3,
+            "confirm-perforation-ct": 13,
+            "interpret-negative-appendix-ct": 60,
+            "require-imaging-for-cholecystitis": 32,
+            "validate-imaging-availability": 41,
+            "evaluate-cholecystitis-risk": 15,
+            "diagnose-pancreatitis-contrast": 5,
+            "laboratory_tests": 9,
+            "mcp__clinical__laboratory": 1,
+            "avoid-epiploic-sigmoid": 1
+          },
+          "accuracy_percent": 79.5,
+          "completed_wrong": 78,
+          "mean_output_tokens": 344.4575,
+          "mean_case_seconds": 24.382285,
+          "failure_reasons": {
+            "StepBudgetExceeded": 4
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 164,
+              "accuracy_percent": 92.13483146067416
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 48,
+              "accuracy_percent": 59.25925925925926
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 34,
+              "accuracy_percent": 73.91304347826087
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 72,
+              "accuracy_percent": 75.78947368421052
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 164,
+              "diverticulitis": 7,
+              "pancreatitis": 3,
+              "failed": 2,
+              "unmatched": 2
+            },
+            "cholecystitis": {
+              "pancreatitis": 18,
+              "cholecystitis": 48,
+              "unmatched": 15
+            },
+            "diverticulitis": {
+              "diverticulitis": 34,
+              "unmatched": 7,
+              "failed": 2,
+              "pancreatitis": 2,
+              "appendicitis": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 72,
+              "unmatched": 13,
+              "cholecystitis": 10
+            }
+          },
+          "response_outcomes": {
+            "correct": 318,
+            "unfinished": 4,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 37,
+            "completed_wrong_label": 41
+          }
+        },
+        "timing": {
+          "pid": 2836697,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/confirmation400-matchedmix-seed20260924.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_restore-13_separate400_seed0/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac07 --endpoints http://127.0.0.1:8000/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/restore-13",
+          "started_at_utc": "2026-10-01T00:24:54.460000+00:00",
+          "started_at_unix": 1790814294.46,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259691046,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-10-01T00:24:55.541963+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-10-01T01:06:31.010078+00:00",
+          "finished_at_unix": 1790816791.0100784,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 2496.55,
+          "summary_sha256": "7e330200fc3e06a04942d1881b87cec39f7d7d4db6c12e3bdf8e78b3b024ceb1"
+        },
+        "manifest_sha256": "0fdb12da23091083d0f93ab9b2a8e5652692a60a5b0462d2c11b2d630e769940",
+        "audit_sha256": "abd0f233bc9818fb90c111e629b25a2ae634c59f9b2af083e1df4ec5ecfcc611",
+        "archive_index_sha256": "32b946a14f2d8c4a62b568cff823c2f5fac377b055a8147279da01f3a30b774c"
+      },
+      {
+        "seed": 1,
+        "gpu": 1,
+        "run_name": "correct_only_01_appendix_restore-13_separate400_seed1",
+        "summary": {
+          "cases": 400,
+          "correct": 321,
+          "failed": 2,
+          "with_successful_skill_load": 366,
+          "with_12_first_step_loads": 1,
+          "with_repeated_load": 45,
+          "with_unknown_tool": 262,
+          "with_repeated_imaging": 147,
+          "mean_steps": 9.5875,
+          "mean_input_tokens": 43218.43,
+          "mean_skill_loads": 3.09,
+          "skill_load_cases": {
+            "require-imaging-for-cholecystitis": 152,
+            "diagnose-pancreatitis-contrast": 190,
+            "evaluate-cholecystitis-risk": 92,
+            "interpret-negative-appendix-ct": 166,
+            "validate-imaging-availability": 185,
+            "confirm-perforation-ct": 170,
+            "avoid-epiploic-sigmoid": 88,
+            "avoid-epiploic-misdiagnosis": 37,
+            "differentiate-perforation-abscess": 27,
+            "diagnose-mirizzi-syndrome": 23,
+            "confirm-obstruction-ct": 19,
+            "verify-bile-leak-ct": 19,
+            "confirm-duodenal-leak-ct": 5
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 232,
+            "interpret-negative-appendix-ct": 34,
+            "validate-imaging-availability": 34,
+            "confirm-perforation-ct": 10,
+            "require-imaging-for-cholecystitis": 27,
+            "diagnose-pancreatitis-contrast": 16,
+            "evaluate-cholecystitis-risk": 11,
+            "diagnosis": 5,
+            "laboratory_tests": 14,
+            "avoid-epiploic-sigmoid": 1
+          },
+          "accuracy_percent": 80.25,
+          "completed_wrong": 77,
+          "mean_output_tokens": 346.83,
+          "mean_case_seconds": 15.0656,
+          "failure_reasons": {
+            "StepBudgetExceeded": 2
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 165,
+              "accuracy_percent": 92.69662921348315
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 48,
+              "accuracy_percent": 59.25925925925926
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 35,
+              "accuracy_percent": 76.08695652173913
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 73,
+              "accuracy_percent": 76.84210526315789
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 165,
+              "pancreatitis": 5,
+              "diverticulitis": 2,
+              "unmatched": 5,
+              "failed": 1
+            },
+            "cholecystitis": {
+              "pancreatitis": 16,
+              "cholecystitis": 48,
+              "unmatched": 16,
+              "diverticulitis": 1
+            },
+            "diverticulitis": {
+              "diverticulitis": 35,
+              "unmatched": 7,
+              "pancreatitis": 3,
+              "appendicitis": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 73,
+              "unmatched": 8,
+              "cholecystitis": 13,
+              "failed": 1
+            }
+          },
+          "response_outcomes": {
+            "correct": 321,
+            "unfinished": 2,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 36,
+            "completed_wrong_label": 41
+          }
+        },
+        "timing": {
+          "pid": 2867669,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/confirmation400-matchedmix-seed20260924.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_restore-13_separate400_seed1/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac10 --endpoints http://127.0.0.1:8001/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/restore-13",
+          "started_at_utc": "2026-10-01T01:09:14.510000+00:00",
+          "started_at_unix": 1790816954.51,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259957051,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-10-01T01:09:15.567028+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-10-01T01:34:53.346345+00:00",
+          "finished_at_unix": 1790818493.3463447,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1538.836,
+          "summary_sha256": "f30fe5b2905d3efe5f1154e3b97351b870b4e554c5302ec16aebf8bb60944c8e"
+        },
+        "manifest_sha256": "dcf2ebddb7ae8703c280a8c37f8adfa2b5e1caf2a4ba5718f5b9a25c89680aae",
+        "audit_sha256": "555c04a3b1593eb5b152b41a20bd0bc8cef8c974c5bb6e1c065dace752353d61",
+        "archive_index_sha256": "36c41144605ca26cb801cac30647dca60140652b76b395c3d9ee84dfaecf8056"
+      }
+    ],
+    "separate400_swap-12": [
+      {
+        "seed": 0,
+        "gpu": 1,
+        "run_name": "correct_only_01_appendix_swap-12_separate400_seed0",
+        "summary": {
+          "cases": 400,
+          "correct": 320,
+          "failed": 0,
+          "with_successful_skill_load": 363,
+          "with_12_first_step_loads": 2,
+          "with_repeated_load": 46,
+          "with_unknown_tool": 228,
+          "with_repeated_imaging": 146,
+          "mean_steps": 9.6375,
+          "mean_input_tokens": 42624.0425,
+          "mean_skill_loads": 3.1525,
+          "skill_load_cases": {
+            "require-imaging-for-cholecystitis": 163,
+            "diagnose-pancreatitis-contrast": 178,
+            "validate-imaging-availability": 211,
+            "interpret-negative-appendix-ct": 156,
+            "confirm-perforation-ct": 189,
+            "diagnose-mirizzi-syndrome": 22,
+            "avoid-epiploic-sigmoid": 106,
+            "evaluate-cholecystitis-risk": 86,
+            "confirm-obstruction-ct": 18,
+            "avoid-epiploic-misdiagnosis": 45,
+            "confirm-duodenal-leak-ct": 9,
+            "verify-bile-leak-ct": 17
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 185,
+            "confirm-perforation-ct": 10,
+            "interpret-negative-appendix-ct": 64,
+            "validate-imaging-availability": 39,
+            "require-imaging-for-cholecystitis": 42,
+            "evaluate-cholecystitis-risk": 19,
+            "diagnosis": 3,
+            "diagnose-pancreatitis-contrast": 6,
+            "laboratory_tests": 9,
+            "confirm-obstruction-ct": 2
+          },
+          "accuracy_percent": 80.0,
+          "completed_wrong": 80,
+          "mean_output_tokens": 350.7525,
+          "mean_case_seconds": 24.1381925,
+          "failure_reasons": {},
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 167,
+              "accuracy_percent": 93.82022471910112
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 44,
+              "accuracy_percent": 54.32098765432099
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 37,
+              "accuracy_percent": 80.43478260869566
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 72,
+              "accuracy_percent": 75.78947368421052
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 167,
+              "unmatched": 4,
+              "pancreatitis": 2,
+              "diverticulitis": 5
+            },
+            "cholecystitis": {
+              "pancreatitis": 15,
+              "cholecystitis": 44,
+              "unmatched": 20,
+              "diverticulitis": 2
+            },
+            "diverticulitis": {
+              "diverticulitis": 37,
+              "unmatched": 6,
+              "pancreatitis": 3
+            },
+            "pancreatitis": {
+              "pancreatitis": 72,
+              "unmatched": 11,
+              "cholecystitis": 12
+            }
+          },
+          "response_outcomes": {
+            "correct": 320,
+            "unfinished": 0,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 41,
+            "completed_wrong_label": 39
+          }
+        },
+        "timing": {
+          "pid": 2837286,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/confirmation400-matchedmix-seed20260924.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_swap-12_separate400_seed0/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac08 --endpoints http://127.0.0.1:8001/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/swap-12",
+          "started_at_utc": "2026-10-01T00:25:32.410000+00:00",
+          "started_at_unix": 1790814332.41,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259694841,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-10-01T00:25:33.535552+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-10-01T01:06:30.678075+00:00",
+          "finished_at_unix": 1790816790.6780753,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 2458.268,
+          "summary_sha256": "afba9aca064658a3aad0171817caea05ef3478df43936f0f20888266b542ff86"
+        },
+        "manifest_sha256": "d4d1c26a0e7298d03d7b4706cc8cf97ebd22a09138a57dae0da3e2fb79a7fcf8",
+        "audit_sha256": "76d822d8cdb3ec876ab1f2b230f18c75e42987e8de744c580e290cf5ee704a3d",
+        "archive_index_sha256": "96a3d83cee1cf3cd4c11daf5959648c6140fb964d103752796f5003eb618ae70"
+      },
+      {
+        "seed": 1,
+        "gpu": 2,
+        "run_name": "correct_only_01_appendix_swap-12_separate400_seed1",
+        "summary": {
+          "cases": 400,
+          "correct": 323,
+          "failed": 3,
+          "with_successful_skill_load": 356,
+          "with_12_first_step_loads": 0,
+          "with_repeated_load": 38,
+          "with_unknown_tool": 265,
+          "with_repeated_imaging": 141,
+          "mean_steps": 9.6025,
+          "mean_input_tokens": 42129.8525,
+          "mean_skill_loads": 2.8625,
+          "skill_load_cases": {
+            "diagnose-pancreatitis-contrast": 165,
+            "validate-imaging-availability": 175,
+            "interpret-negative-appendix-ct": 153,
+            "require-imaging-for-cholecystitis": 158,
+            "confirm-perforation-ct": 177,
+            "avoid-epiploic-sigmoid": 93,
+            "evaluate-cholecystitis-risk": 74,
+            "confirm-obstruction-ct": 20,
+            "avoid-epiploic-misdiagnosis": 38,
+            "diagnose-mirizzi-syndrome": 19,
+            "verify-bile-leak-ct": 13,
+            "confirm-duodenal-leak-ct": 4
+          },
+          "unknown_tool_calls": {
+            "physical_examination": 227,
+            "interpret-negative-appendix-ct": 56,
+            "laboratory_tests": 5,
+            "validate-imaging-availability": 40,
+            "require-imaging-for-cholecystitis": 31,
+            "evaluate-cholecystitis-risk": 11,
+            "diagnosis": 8,
+            "diagnose-mirizzi-syndrome": 1,
+            "confirm-obstruction-ct": 2,
+            "confirm-perforation-ct": 9,
+            "diagnose-pancreatitis-contrast": 5
+          },
+          "accuracy_percent": 80.75,
+          "completed_wrong": 74,
+          "mean_output_tokens": 344.4575,
+          "mean_case_seconds": 14.760145,
+          "failure_reasons": {
+            "StepBudgetExceeded": 3
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "correct": 166,
+              "accuracy_percent": 93.25842696629213
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "correct": 49,
+              "accuracy_percent": 60.49382716049383
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "correct": 33,
+              "accuracy_percent": 71.73913043478261
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "correct": 75,
+              "accuracy_percent": 78.94736842105263
+            }
+          },
+          "confusion": {
+            "appendicitis": {
+              "appendicitis": 166,
+              "pancreatitis": 3,
+              "diverticulitis": 5,
+              "unmatched": 3,
+              "failed": 1
+            },
+            "cholecystitis": {
+              "pancreatitis": 16,
+              "cholecystitis": 49,
+              "unmatched": 15,
+              "failed": 1
+            },
+            "diverticulitis": {
+              "diverticulitis": 33,
+              "unmatched": 7,
+              "pancreatitis": 4,
+              "failed": 1,
+              "appendicitis": 1
+            },
+            "pancreatitis": {
+              "pancreatitis": 75,
+              "unmatched": 9,
+              "cholecystitis": 10,
+              "diverticulitis": 1
+            }
+          },
+          "response_outcomes": {
+            "correct": 323,
+            "unfinished": 3,
+            "completed_invalid_format": 0,
+            "completed_valid_unmatched": 34,
+            "completed_wrong_label": 40
+          }
+        },
+        "timing": {
+          "pid": 2868077,
+          "command": "/scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline /work/11164/jiaweixu98/ls6/mimic-iv-ext-clinical-decision-making-a-mimic-iv-derived-dataset-for-evaluation-of-large-language-models-on-the-task-of-clinical-decision-making-for-abdominal-pathologies-1.1.zip --split /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/splits/confirmation400-matchedmix-seed20260924.json --config /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/configs/learning.toml --partition holdout --serving-manifest /scratch/11164/jiaweixu98/skillLearningLoop/control/appendix-capacity-20260930/evaluations/correct_only_01_appendix_swap-12_separate400_seed1/serving.json --workers-per-endpoint 4 --output /tmp/clinical-loop-20260924/runs/ac11 --endpoints http://127.0.0.1:8002/v1 --skills-snapshot /scratch/11164/jiaweixu98/skillLearningLoop/checkouts/appendix-capacity-20260930/results/skills/interventions/appendix-capacity/swap-12",
+          "started_at_utc": "2026-10-01T01:09:50.050000+00:00",
+          "started_at_unix": 1790816990.05,
+          "start_source": "Linux /proc/stat btime + /proc/PID/stat starttime / SC_CLK_TCK",
+          "boot_time_unix": 1788217384,
+          "process_start_ticks": 259960605,
+          "clock_ticks_per_second": 100,
+          "start_precision_note": "Boot epoch is recorded to whole seconds; allow about one second uncertainty.",
+          "recorded_at_utc": "2026-10-01T01:09:51.679099+00:00",
+          "scope": "Baseline process launch through summary.json write; includes data validation, all cases, and scoring. Excludes model setup and later artifact audit.",
+          "status": "completed",
+          "finished_at_utc": "2026-10-01T01:35:01.423426+00:00",
+          "finished_at_unix": 1790818501.423426,
+          "finish_source": "summary.json filesystem modification time",
+          "wall_seconds": 1511.373,
+          "summary_sha256": "5e805e589e31fbb0c4e556a77d38d7f76db5ef73c50bf9b09d457537ca3fa171"
+        },
+        "manifest_sha256": "f67dbaf5cc7a6560413eb9b1d097d9a621427e337fc0e72f87c39f2494fe2e37",
+        "audit_sha256": "3f34af53b29acc0096f3bc5f63e66a241f6db72dc8b57e007dd3c0bf52468dc8",
+        "archive_index_sha256": "9c39b717e2a6a211948aa55d4238c19ddef2ef6f9313731be26fa32a5f09128f"
+      }
+    ]
+  },
+  "mean_accuracy_percent": {
+    "original400_intact": 81.125,
+    "original400_restore-13": 85.875,
+    "original400_swap-12": 85.625,
+    "separate400_intact": 75.375,
+    "separate400_restore-13": 79.875,
+    "separate400_swap-12": 80.375
+  },
+  "contrasts": {
+    "original400_restore-13_minus_intact": {
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": 4.75,
+      "patient_bootstrap_95_percentile_pp": [
+        2.0,
+        7.375
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": 3.0,
+          "failed_count_delta": 3,
+          "outcome_transitions": {
+            "correct->correct": 314,
+            "correct->failed": 3,
+            "correct->wrong": 16,
+            "wrong->correct": 31,
+            "wrong->wrong": 36
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 21,
+              "accuracy_delta_pp": 11.797752808988765
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -5,
+              "accuracy_delta_pp": -6.172839506172839
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -2,
+              "accuracy_delta_pp": -4.3478260869565215
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": -2,
+              "accuracy_delta_pp": -2.1052631578947367
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": 6.5,
+          "failed_count_delta": 1,
+          "outcome_transitions": {
+            "correct->correct": 295,
+            "correct->failed": 4,
+            "correct->wrong": 17,
+            "failed->correct": 3,
+            "failed->failed": 3,
+            "failed->wrong": 1,
+            "wrong->correct": 44,
+            "wrong->failed": 1,
+            "wrong->wrong": 32
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 25,
+              "accuracy_delta_pp": 14.044943820224718
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -5,
+              "accuracy_delta_pp": -6.172839506172839
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -2,
+              "accuracy_delta_pp": -4.3478260869565215
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 8,
+              "accuracy_delta_pp": 8.421052631578947
+            }
+          }
+        }
+      }
+    },
+    "original400_swap-12_minus_intact": {
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": 4.5,
+      "patient_bootstrap_95_percentile_pp": [
+        1.75,
+        7.25
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": 1.25,
+          "failed_count_delta": 6,
+          "outcome_transitions": {
+            "correct->correct": 310,
+            "correct->failed": 4,
+            "correct->wrong": 19,
+            "wrong->correct": 28,
+            "wrong->failed": 2,
+            "wrong->wrong": 37
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 16,
+              "accuracy_delta_pp": 8.98876404494382
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -7,
+              "accuracy_delta_pp": -8.641975308641975
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -4,
+              "accuracy_delta_pp": -8.695652173913043
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 0,
+              "accuracy_delta_pp": 0.0
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": 7.75,
+          "failed_count_delta": -5,
+          "outcome_transitions": {
+            "correct->correct": 297,
+            "correct->failed": 1,
+            "correct->wrong": 18,
+            "failed->correct": 7,
+            "wrong->correct": 43,
+            "wrong->failed": 1,
+            "wrong->wrong": 33
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 30,
+              "accuracy_delta_pp": 16.853932584269664
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -2,
+              "accuracy_delta_pp": -2.4691358024691357
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -2,
+              "accuracy_delta_pp": -4.3478260869565215
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 5,
+              "accuracy_delta_pp": 5.2631578947368425
+            }
+          }
+        }
+      }
+    },
+    "original400_swap-12_minus_restore-13": {
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": -0.25,
+      "patient_bootstrap_95_percentile_pp": [
+        -2.375,
+        1.875
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": -1.75,
+          "failed_count_delta": 3,
+          "outcome_transitions": {
+            "correct->correct": 322,
+            "correct->failed": 5,
+            "correct->wrong": 18,
+            "failed->correct": 3,
+            "wrong->correct": 13,
+            "wrong->failed": 1,
+            "wrong->wrong": 38
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": -5,
+              "accuracy_delta_pp": -2.808988764044944
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -2,
+              "accuracy_delta_pp": -2.4691358024691357
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -2,
+              "accuracy_delta_pp": -4.3478260869565215
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 2,
+              "accuracy_delta_pp": 2.1052631578947367
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": 1.25,
+          "failed_count_delta": -6,
+          "outcome_transitions": {
+            "correct->correct": 323,
+            "correct->failed": 2,
+            "correct->wrong": 17,
+            "failed->correct": 8,
+            "wrong->correct": 16,
+            "wrong->wrong": 34
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 5,
+              "accuracy_delta_pp": 2.808988764044944
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 3,
+              "accuracy_delta_pp": 3.7037037037037037
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 0,
+              "accuracy_delta_pp": 0.0
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": -3,
+              "accuracy_delta_pp": -3.1578947368421053
+            }
+          }
+        }
+      }
+    },
+    "separate400_restore-13_minus_intact": {
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": 4.5,
+      "patient_bootstrap_95_percentile_pp": [
+        2.125,
+        7.125
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": 3.5,
+          "failed_count_delta": -1,
+          "outcome_transitions": {
+            "correct->correct": 284,
+            "correct->failed": 3,
+            "correct->wrong": 17,
+            "failed->correct": 5,
+            "wrong->correct": 29,
+            "wrong->failed": 1,
+            "wrong->wrong": 61
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 22,
+              "accuracy_delta_pp": 12.359550561797754
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -5,
+              "accuracy_delta_pp": -6.172839506172839
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -3,
+              "accuracy_delta_pp": -6.521739130434782
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 0,
+              "accuracy_delta_pp": 0.0
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": 5.5,
+          "failed_count_delta": -2,
+          "outcome_transitions": {
+            "correct->correct": 285,
+            "correct->wrong": 14,
+            "failed->correct": 4,
+            "wrong->correct": 32,
+            "wrong->failed": 2,
+            "wrong->wrong": 63
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 22,
+              "accuracy_delta_pp": 12.359550561797754
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -1,
+              "accuracy_delta_pp": -1.2345679012345678
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 2,
+              "accuracy_delta_pp": 4.3478260869565215
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": -1,
+              "accuracy_delta_pp": -1.0526315789473684
+            }
+          }
+        }
+      }
+    },
+    "separate400_swap-12_minus_intact": {
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": 5.0,
+      "patient_bootstrap_95_percentile_pp": [
+        2.5,
+        7.625
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": 4.0,
+          "failed_count_delta": -5,
+          "outcome_transitions": {
+            "correct->correct": 285,
+            "correct->wrong": 19,
+            "failed->correct": 5,
+            "wrong->correct": 30,
+            "wrong->wrong": 61
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 25,
+              "accuracy_delta_pp": 14.044943820224718
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -9,
+              "accuracy_delta_pp": -11.11111111111111
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 0,
+              "accuracy_delta_pp": 0.0
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 0,
+              "accuracy_delta_pp": 0.0
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": 6.0,
+          "failed_count_delta": -1,
+          "outcome_transitions": {
+            "correct->correct": 287,
+            "correct->failed": 2,
+            "correct->wrong": 10,
+            "failed->correct": 4,
+            "wrong->correct": 32,
+            "wrong->failed": 1,
+            "wrong->wrong": 64
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 23,
+              "accuracy_delta_pp": 12.92134831460674
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 0,
+              "accuracy_delta_pp": 0.0
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 0,
+              "accuracy_delta_pp": 0.0
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 1,
+              "accuracy_delta_pp": 1.0526315789473684
+            }
+          }
+        }
+      }
+    },
+    "separate400_swap-12_minus_restore-13": {
+      "patients": 400,
+      "sessions_per_condition": 800,
+      "mean_accuracy_delta_pp": 0.5,
+      "patient_bootstrap_95_percentile_pp": [
+        -1.5,
+        2.5
+      ],
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20260924,
+      "bootstrap_unit": "Patient within pathology stratum, with both inference seeds kept together; fixed class mixture and frozen libraries.",
+      "inference_seed_contrasts": {
+        "0": {
+          "cases": 400,
+          "accuracy_delta_pp": 0.5,
+          "failed_count_delta": -4,
+          "outcome_transitions": {
+            "correct->correct": 301,
+            "correct->wrong": 17,
+            "failed->correct": 3,
+            "failed->wrong": 1,
+            "wrong->correct": 16,
+            "wrong->wrong": 62
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 3,
+              "accuracy_delta_pp": 1.6853932584269662
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": -4,
+              "accuracy_delta_pp": -4.938271604938271
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": 3,
+              "accuracy_delta_pp": 6.521739130434782
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 0,
+              "accuracy_delta_pp": 0.0
+            }
+          }
+        },
+        "1": {
+          "cases": 400,
+          "accuracy_delta_pp": 0.5,
+          "failed_count_delta": 1,
+          "outcome_transitions": {
+            "correct->correct": 302,
+            "correct->failed": 3,
+            "correct->wrong": 16,
+            "failed->correct": 1,
+            "failed->wrong": 1,
+            "wrong->correct": 20,
+            "wrong->wrong": 57
+          },
+          "classes": {
+            "appendicitis": {
+              "cases": 178,
+              "net_correct": 1,
+              "accuracy_delta_pp": 0.5617977528089888
+            },
+            "cholecystitis": {
+              "cases": 81,
+              "net_correct": 1,
+              "accuracy_delta_pp": 1.2345679012345678
+            },
+            "diverticulitis": {
+              "cases": 46,
+              "net_correct": -2,
+              "accuracy_delta_pp": -4.3478260869565215
+            },
+            "pancreatitis": {
+              "cases": 95,
+              "net_correct": 2,
+              "accuracy_delta_pp": 2.1052631578947367
+            }
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Post-hoc capacity-preserving restoration; fresh controls on both previously used cohorts.",
+    "Swap-12 removes the final perforation/abscess document and restores the exact v48 appendix document.",
+    "Both cohorts use 16K diagnosis; all failures remain incorrect.",
+    "This tests a two-document replacement, not an automatic retention policy or a full reversal of case 154.",
+    "Paired intervals condition on frozen libraries; no multiplicity adjustment."
+  ]
+}

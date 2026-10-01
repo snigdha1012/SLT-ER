@@ -1,6 +1,7 @@
 # Appendix restoration: swap-12
 
-Frozen evaluation variant. [Protocol](../../../../appendix-capacity-protocol.md).
+Frozen evaluation variant. [Protocol](../../../../appendix-capacity-protocol.md) ·
+[Completed results](../../../../appendix-capacity-results.md).
 
 - [avoid-epiploic-misdiagnosis](skills/avoid-epiploic-misdiagnosis/SKILL.md)
 - [avoid-epiploic-sigmoid](skills/avoid-epiploic-sigmoid/SKILL.md)

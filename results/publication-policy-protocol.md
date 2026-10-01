@@ -96,6 +96,19 @@ Pass `--audit RUN/checkpoints/after-0100/audit.json` to summarize only an audite
 100-case prefix of a longer run. Consumed step/session files are checked against
 that audit before aggregation.
 
+After all eight evaluations pass their artifact audits, regenerate the paired
+comparison from expanded records:
+
+```bash
+.venv-harness/bin/python -m scripts.evaluation.collect_publication_comparison \
+  --runs /scratch/path/runs --output /path/to/publication-comparison.json
+```
+
+The collector requires matching patients, diagnosis settings, source, seeds and
+checkpoint libraries. It checks consumed prediction hashes, recomputes summaries,
+and uses 5,000 disease-stratified patient bootstrap samples (seed 20261001), keeping
+both inference seeds together. Output excludes patient identifiers and traces.
+
 ## Analysis and limits
 
 Report the two-seed means, patient-paired differences, per-disease correct counts,

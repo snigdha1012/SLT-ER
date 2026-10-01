@@ -8,6 +8,16 @@ rules; publication does not endorse their clinical content. These selected files
 were reviewed for patient identifiers before sharing. Raw patient records and
 agent traces are not included.
 
+## Correctness-only self-update with a training replay gate
+
+[Protocol](../replay-gate-protocol.md) · [Results and costs](../replay-gate-results.md).
+Both models are Qwen3-30B-A3B-Instruct-2507-FP8; training engine seed 3.
+
+| Training cases | Library | Created after case (1-based) | Mean accuracy |
+| ---: | --- | ---: | ---: |
+| 100 | [v33](self-update-correctness-only-replay/v33) | 93 | 83.000% |
+| 250 | [v84](self-update-correctness-only-replay/v84) | 250 | 81.500% |
+
 ## Trajectory-only self-update
 
 Neither correctness nor gold diagnosis is provided during reflection. Both models

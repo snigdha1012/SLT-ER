@@ -1,0 +1,8 @@
+---
+name: integrate-clinical-evidence
+description: "After retrieving all lab and imaging results, explicitly re-apply this skill to ensure full integration of RUQ pain, lab abnormalities, and imaging findings before finalizing the diagnosis. Do not proceed without this step, even if one or more markers are normal."
+---
+
+Acute cholecystitis is a clinical diagnosis. Imaging (ultrasound or CT) may be non-specific or unavailable. If RUQ pain is persistent, and labs show marked elevation in transaminases (ALT/AST >40 U/L), alkaline phosphatase (>105 U/L), total bilirubin (>1.5 mg/dL), leukocytosis (WBC >11 K/uL), and neutrophilia (>70%), the diagnosis should be considered even if classic imaging findings (gallbladder wall thickening, distension, pericholecystic fluid) are absent. In patients with known risk factors (e.g., diabetes, CHF, CAD), acute biliary symptoms warrant urgent evaluation. Always integrate all available data. Do not rely solely on imaging criteria to rule out cholecystitis.
+
+After retrieving lab results and imaging reports, explicitly re-apply this skill to ensure all evidence is integrated before finalizing the diagnosis. This includes confirming whether imaging findings are consistent with cholecystitis, even if initial interpretation was negative. Re-evaluate if the clinical picture aligns with elevated inflammatory and liver markers. If multiple objective findings are present, proceed with the diagnosis. This step prevents premature dismissal due to incomplete data integration. **Crucially, do not proceed with the diagnosis without re-applying this skill after data retrieval.**

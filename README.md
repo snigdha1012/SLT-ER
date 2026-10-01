@@ -244,6 +244,12 @@ The [snapshot index](results/skills/README.md) records creation cases and hashes
 [Learning run 1 details](results/feedback.md) and [Learning run 2 protocol/results](results/feedback-replications.md)
 preserve the separate trajectories.
 
+A separate [training-only replay gate](results/replay-gate-results.md) checks proposed
+correctness-only updates on earlier training patients before publication. Its first
+trajectory scores **83.000% at 100 cases and 81.500% at 250**, with 4,144 extra
+diagnosis sessions. This setting did not prevent the later decline; the historical
+runs do not establish a causal benefit from the gate.
+
 For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
 
 [Controlled clinical-rule interventions](results/clinical-rule-interventions.md)

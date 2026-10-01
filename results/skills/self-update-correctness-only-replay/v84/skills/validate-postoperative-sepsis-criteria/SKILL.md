@@ -1,0 +1,6 @@
+---
+name: validate-postoperative-sepsis-criteria
+description: "Before applying 'diagnose-postoperative-sepsis', explicitly verify: lactate \u22653.0 mmol/L, HCO3\u2212 <22 mEq/L, hypotension (SBP <90 mmHg or MAP <65 mmHg), and fluid loss >5L. If any criterion is unmet, abandon the diagnosis path and re-apply 'integrate-clinical-evidence' to consider alternative causes. Do not diagnose postoperative septic shock unless all criteria are met."
+---
+
+Before invoking the 'diagnose-postoperative-sepsis' skill, explicitly verify four key criteria: (1) lactate ≥3.0 mmol/L, (2) bicarbonate <22 mEq/L, (3) hypotension (SBP <90 mmHg or MAP <65 mmHg), and (4) ongoing fluid loss >5L. If any criterion is unmet, do not proceed with the diagnosis. Instead, invoke 'abandon-incorrect-diagnosis-path', then re-apply 'integrate-clinical-evidence' to reassess the clinical picture. This ensures that postoperative septic shock is only diagnosed when all objective markers of severe sepsis are present. Do not diagnose based on surgery alone or on a single abnormal lab value. Re-apply 'integrate-clinical-evidence' after abandonment to avoid diagnostic anchoring and consider alternatives such as postoperative abscess, inflammatory reaction, or functional ileus. This skill prevents incorrect diagnoses due to incomplete or misaligned criteria.

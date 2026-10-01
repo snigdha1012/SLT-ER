@@ -1,0 +1,18 @@
+{
+  "files": {
+    "abandon-incorrect-diagnosis-path/SKILL.md": "94690e91369486d88b7de8e3f304ae4465cda37270243a31174a3d6f6071301f",
+    "diagnose-appendicitis-with-microperforation/SKILL.md": "d7e3a1238e23eeeaaf4f6763c4e11b5e703b93ed79c02b1085e7264ddc40a4a4",
+    "diagnose-diverticulitis-with-microperforation/SKILL.md": "ce839e87341a39a76f27fdd5172fabdc7ab0febd3bafb7d5dd2ffc67504f4520",
+    "diagnose-gallstone-pancreatitis/SKILL.md": "f5405861fac093f8a8c5456b05ed2970c00ddc1c6f7df2a2568b6d82c8ecce94",
+    "diagnose-postoperative-sepsis/SKILL.md": "59fbdee7ed8a32885264161f0bce3a542b1e56cdc87c8ef2f122b3ae7596faa2",
+    "evaluate-post-parathyroidectomy-symptoms/SKILL.md": "de7392711759996b99e777e5eb8178321c6f1ea98dd860d8b73b1a5db4838f4b",
+    "evaluate-sepsis-risk/SKILL.md": "a4304526e4afad5bf01cb41307178d99d13da61b1b044ec6d635006e11ea5f4d",
+    "integrate-clinical-evidence/SKILL.md": "50bbf049400f63684a6a7f0086d5098baa1d57b77d4786c5c079b72d9dbc60dd",
+    "interpret-imaging-as-diagnostic/SKILL.md": "560e2d1dc8a61580c30413dba2a730724428c2652e67e1b728b8fd4da1871bcb",
+    "interpret-pancreatic-imaging/SKILL.md": "f30497d6170718c7b02c9792c3ea264eb05c9bd96a6136de4629f0d444324060",
+    "require-imaging-confirmation/SKILL.md": "181102a03170c34ed13ef5214ded76301befdd0f7d5fc228b08d11aa9baad19e",
+    "standardize-tool-calls/SKILL.md": "b623bf4540497d743c862e2a12a1f8a8ec3163883df10ebceab70783a8fad122"
+  },
+  "schema_version": 1,
+  "tree_sha256": "0824f215060b5499399f929bfb1a8a5593d75d05e8ab09eb632024c373481a1c"
+}

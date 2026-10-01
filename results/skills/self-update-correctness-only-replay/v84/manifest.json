@@ -1,0 +1,18 @@
+{
+  "files": {
+    "abandon-incorrect-diagnosis-path/SKILL.md": "94690e91369486d88b7de8e3f304ae4465cda37270243a31174a3d6f6071301f",
+    "abandon-obstruction-if-no-imaging-confirmation/SKILL.md": "c52803d1aab168bdc3d068f435a6cde4e03d6c1961655244ca30703fc2a8588f",
+    "diagnose-diverticulitis/SKILL.md": "188653cc9ed796d604e309abf464a8445f580f65a7391595dc420087d7817ba8",
+    "diagnose-postoperative-sepsis/SKILL.md": "2067c8c7a8e9d558c760e9ebbc5ea6fae99f53980b7fdb9b9a05d7f34a66a131",
+    "ensure-diagnostic-integrity-after-tool-failure/SKILL.md": "8aec9d6f9420008bea756086f3ffd68c32f9aa15a79e5624b0394eefc8cbf895",
+    "handle-missing-diagnostic-tool/SKILL.md": "671265f9ff54c9fdc8c647170ced387fd64016bd42a8db681a5c643856a81a7d",
+    "integrate-clinical-evidence/SKILL.md": "3bad126abe92bfb5acebdec01b7004c1ef7f6d6964f15d3e9bfaa3e9c25ee543",
+    "interpret-pancreatic-imaging/SKILL.md": "f30497d6170718c7b02c9792c3ea264eb05c9bd96a6136de4629f0d444324060",
+    "manual-integrate-after-multiple-tool-failures/SKILL.md": "5905ce0e194ec8105e0949367f280a57b626fec1f6a5d7b868514c7d805e50ca",
+    "validate-appendicitis-criteria/SKILL.md": "e906b5b9ae505b74cceb6397f442f6e22091855e1cd05f2b9d8444c35fd61bbc",
+    "validate-gallstone-pancreatitis-criteria/SKILL.md": "d98e38ee5d76c65bc65118322bd35f49628005ccf4d4355214f484280ec735a6",
+    "validate-postoperative-sepsis-criteria/SKILL.md": "3f52db51d07ee9c5f0b974bdb90c89a7bca4e2f30110db4f7a2eecfe304db8f5"
+  },
+  "schema_version": 1,
+  "tree_sha256": "ebe773c108bf200dfd6ee89c62ac1540d84327688100250e406c8f091c0db8bc"
+}

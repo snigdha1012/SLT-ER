@@ -1,7 +1,8 @@
 # Validate proposed skills on earlier training patients
 
-**Status: a new setting; clinical validation is pending.** No accuracy gain is
-claimed. This protocol is fixed before the new learning run's holdout evaluation.
+**Status: completed through 250 training cases and four audited holdout runs.**
+[Results and costs](replay-gate-results.md). The protocol below was fixed before
+the new learning run's holdout evaluation; no acceptance rule was changed.
 
 ## Question
 

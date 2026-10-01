@@ -1,0 +1,560 @@
+{
+  "training": {
+    "submitted_candidates": 239,
+    "tested_candidates": 131,
+    "skipped": {
+      "unchanged-library": 108
+    },
+    "outcomes": {
+      "rejected": 47,
+      "accepted_tie": 44,
+      "accepted_improvement": 40
+    },
+    "repeat_correctness_disagreement": {
+      "parent": {
+        "patients": 1036,
+        "disagreeing": 123
+      },
+      "candidate": {
+        "patients": 1036,
+        "disagreeing": 125
+      }
+    },
+    "candidates_with_different_single_sample_decisions": 51,
+    "replay_sessions": 4144,
+    "replay_cumulative_session_seconds": 30014.036,
+    "replay_tokens": {
+      "inputTokens": 190033534,
+      "outputTokens": 1578535,
+      "totalTokens": 191612069
+    },
+    "source_commit": "df872c84b9efc0e515a760afa7b27082841ab90b",
+    "feedback": "score-only-trajectory",
+    "update_gate": {
+      "setting": "past-training-replay-v1",
+      "buffer_size": 8,
+      "repetitions": 2,
+      "selection_seed": 20261001
+    },
+    "audited_training_cases": 250,
+    "audit_sha256": "e6af374986048a3ee6ca829b9d4f074117f8d19d126447e3eebff8bad42bd3bf",
+    "manifest_sha256": "aa52e715a1f224572e0e1d8870a5a877100a6bd4a178f6d938d2c29ae762b46e",
+    "final_skill_version": 84,
+    "update_statuses": {
+      "unchanged": 108,
+      "accepted": 84,
+      "rejected": 58
+    },
+    "learning_cumulative_session_seconds": 7482.72,
+    "learning_tokens": {
+      "inputTokens": 45641505,
+      "outputTokens": 471627,
+      "totalTokens": 46113132
+    },
+    "interrupted_replay_sessions_with_saved_results": 0,
+    "interrupted_replay_cumulative_session_seconds": 0,
+    "interrupted_replay_tokens": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "totalTokens": 0
+    },
+    "interpretation": "Replay counts describe adaptive training decisions, not holdout improvement. Repeated calls are not independent patients. Session seconds are not GPU or wall time. Interrupted sessions without result.json have no complete usage measurement."
+  },
+  "session_uniqueness": {
+    "training_cases": 250,
+    "unique_sessions": 4644,
+    "counts": {
+      "solve": 250,
+      "reflection": 250,
+      "replay": 4144
+    },
+    "scope": "Global session-ID uniqueness across audited solve, reflection and replay results; supplements the full frozen-source artifact audit.",
+    "manifest_sha256": "aa52e715a1f224572e0e1d8870a5a877100a6bd4a178f6d938d2c29ae762b46e",
+    "audit_sha256": "e6af374986048a3ee6ca829b9d4f074117f8d19d126447e3eebff8bad42bd3bf"
+  },
+  "evaluations": [
+    {
+      "run": "correct_only_replay_01_after100_seed0",
+      "training_cases": 100,
+      "engine_seed": 0,
+      "summary": {
+        "cases": 400,
+        "correct": 333,
+        "accuracy": 0.8325,
+        "accuracy_wilson_95": [
+          0.7927798983351753,
+          0.8658944259325176
+        ],
+        "macro_accuracy": 0.8271756588906634,
+        "by_class": {
+          "appendicitis": {
+            "n": 178,
+            "correct": 162,
+            "accuracy": 0.9101123595505618
+          },
+          "cholecystitis": {
+            "n": 81,
+            "correct": 64,
+            "accuracy": 0.7901234567901234
+          },
+          "diverticulitis": {
+            "n": 46,
+            "correct": 43,
+            "accuracy": 0.9347826086956522
+          },
+          "pancreatitis": {
+            "n": 95,
+            "correct": 64,
+            "accuracy": 0.6736842105263158
+          }
+        },
+        "statuses": {
+          "completed": 388,
+          "error": 12
+        },
+        "invalid_format": 12,
+        "non_strict_format": 12,
+        "mean_steps": 9.275,
+        "mean_case_seconds": 10.32451,
+        "tool_calls": {
+          "skill": 1584,
+          "mcp__clinical__imaging": 610,
+          "mcp__clinical__laboratory_tests": 728,
+          "mcp__clinical__physical_examination": 374,
+          "physical_examination": 40,
+          "abandon-incorrect-diagnosis-path": 28,
+          "integrate-clinical-evidence": 70,
+          "require-imaging-confirmation": 45,
+          "standardize-tool-calls": 73,
+          "diagnose-appendicitis-with-microperforation": 18,
+          "diagnose-gallstone-pancreatitis": 7,
+          "diagnose-diverticulitis-with-microperforation": 6,
+          "laboratory_tests": 7,
+          "interpret-imaging-as-diagnostic": 6,
+          "interpret-pancreatic-imaging": 3,
+          "evaluate-sepsis-risk": 3,
+          "evaluate-post-parathyroidectomy-symptoms": 2,
+          "diagnose-postoperative-sepsis": 1
+        },
+        "tokens": {
+          "inputTokens": 17725573,
+          "outputTokens": 134840,
+          "totalTokens": 17860413
+        },
+        "skill_changes": 0,
+        "manifest_sha256": "5951bed48243abe99f9def19c8eb55329c8f5410b0a9d4cc59b2a8dd310bed28"
+      },
+      "audit": {
+        "verified_cases": 400,
+        "unique_sessions": 400,
+        "patient_overlap": 0,
+        "skill_changes": 0,
+        "unexpected_tool_catalogs": 0,
+        "initialization_timeout_positions": [],
+        "cases_using_each_tool": {
+          "skill": 400,
+          "mcp__clinical__imaging": 400,
+          "mcp__clinical__laboratory_tests": 400,
+          "mcp__clinical__physical_examination": 362,
+          "physical_examination": 40,
+          "abandon-incorrect-diagnosis-path": 28,
+          "integrate-clinical-evidence": 66,
+          "require-imaging-confirmation": 45,
+          "standardize-tool-calls": 52,
+          "diagnose-appendicitis-with-microperforation": 17,
+          "diagnose-gallstone-pancreatitis": 6,
+          "diagnose-diverticulitis-with-microperforation": 6,
+          "laboratory_tests": 6,
+          "interpret-imaging-as-diagnostic": 6,
+          "interpret-pancreatic-imaging": 3,
+          "evaluate-sepsis-risk": 3,
+          "evaluate-post-parathyroidectomy-symptoms": 2,
+          "diagnose-postoperative-sepsis": 1
+        },
+        "statuses": {
+          "completed": 388,
+          "error": 12
+        },
+        "rejected_unknown_tool_calls": {
+          "physical_examination": 40,
+          "abandon-incorrect-diagnosis-path": 28,
+          "integrate-clinical-evidence": 70,
+          "require-imaging-confirmation": 45,
+          "standardize-tool-calls": 73,
+          "diagnose-appendicitis-with-microperforation": 18,
+          "diagnose-gallstone-pancreatitis": 7,
+          "diagnose-diverticulitis-with-microperforation": 6,
+          "laboratory_tests": 7,
+          "interpret-imaging-as-diagnostic": 6,
+          "interpret-pancreatic-imaging": 3,
+          "evaluate-sepsis-risk": 3,
+          "evaluate-post-parathyroidectomy-symptoms": 2,
+          "diagnose-postoperative-sepsis": 1
+        },
+        "manifest_sha256": "5951bed48243abe99f9def19c8eb55329c8f5410b0a9d4cc59b2a8dd310bed28"
+      },
+      "audit_sha256": "c8cc6abdb28963d254d4be48e7b085d5c6341dbd3b2d150149fb26b64ee194c4",
+      "summary_sha256": "369732fb634ca28b96c6adfbb012683c168dafad2bc9b644a4e8fa88abfab584"
+    },
+    {
+      "run": "correct_only_replay_01_after100_seed1",
+      "training_cases": 100,
+      "engine_seed": 1,
+      "summary": {
+        "cases": 400,
+        "correct": 331,
+        "accuracy": 0.8275,
+        "accuracy_wilson_95": [
+          0.7874046544953168,
+          0.8613647927157191
+        ],
+        "macro_accuracy": 0.8247157046572537,
+        "by_class": {
+          "appendicitis": {
+            "n": 178,
+            "correct": 162,
+            "accuracy": 0.9101123595505618
+          },
+          "cholecystitis": {
+            "n": 81,
+            "correct": 64,
+            "accuracy": 0.7901234567901234
+          },
+          "diverticulitis": {
+            "n": 46,
+            "correct": 44,
+            "accuracy": 0.9565217391304348
+          },
+          "pancreatitis": {
+            "n": 95,
+            "correct": 61,
+            "accuracy": 0.6421052631578947
+          }
+        },
+        "statuses": {
+          "completed": 391,
+          "error": 9
+        },
+        "invalid_format": 9,
+        "non_strict_format": 9,
+        "mean_steps": 9.1725,
+        "mean_case_seconds": 10.142005000000001,
+        "tool_calls": {
+          "skill": 1561,
+          "mcp__clinical__laboratory_tests": 706,
+          "mcp__clinical__imaging": 621,
+          "mcp__clinical__physical_examination": 379,
+          "abandon-incorrect-diagnosis-path": 20,
+          "integrate-clinical-evidence": 55,
+          "diagnose-appendicitis-with-microperforation": 19,
+          "require-imaging-confirmation": 36,
+          "physical_examination": 27,
+          "standardize-tool-calls": 60,
+          "laboratory_tests": 6,
+          "interpret-imaging-as-diagnostic": 3,
+          "diagnose-diverticulitis-with-microperforation": 1,
+          "diagnose-gallstone-pancreatitis": 1
+        },
+        "tokens": {
+          "inputTokens": 17536258,
+          "outputTokens": 132240,
+          "totalTokens": 17668498
+        },
+        "skill_changes": 0,
+        "manifest_sha256": "9cd925d4c86cb10685fd52bf2bb1f40168c843551fa4abf4977ef3cf478269e8"
+      },
+      "audit": {
+        "verified_cases": 400,
+        "unique_sessions": 400,
+        "patient_overlap": 0,
+        "skill_changes": 0,
+        "unexpected_tool_catalogs": 0,
+        "initialization_timeout_positions": [],
+        "cases_using_each_tool": {
+          "skill": 400,
+          "mcp__clinical__laboratory_tests": 399,
+          "mcp__clinical__imaging": 400,
+          "mcp__clinical__physical_examination": 369,
+          "abandon-incorrect-diagnosis-path": 20,
+          "integrate-clinical-evidence": 47,
+          "diagnose-appendicitis-with-microperforation": 17,
+          "require-imaging-confirmation": 36,
+          "physical_examination": 27,
+          "standardize-tool-calls": 42,
+          "laboratory_tests": 6,
+          "interpret-imaging-as-diagnostic": 3,
+          "diagnose-diverticulitis-with-microperforation": 1,
+          "diagnose-gallstone-pancreatitis": 1
+        },
+        "statuses": {
+          "completed": 391,
+          "error": 9
+        },
+        "rejected_unknown_tool_calls": {
+          "abandon-incorrect-diagnosis-path": 20,
+          "integrate-clinical-evidence": 55,
+          "diagnose-appendicitis-with-microperforation": 19,
+          "require-imaging-confirmation": 36,
+          "physical_examination": 27,
+          "standardize-tool-calls": 60,
+          "laboratory_tests": 6,
+          "interpret-imaging-as-diagnostic": 3,
+          "diagnose-diverticulitis-with-microperforation": 1,
+          "diagnose-gallstone-pancreatitis": 1
+        },
+        "manifest_sha256": "9cd925d4c86cb10685fd52bf2bb1f40168c843551fa4abf4977ef3cf478269e8"
+      },
+      "audit_sha256": "1d2b7ddfa906a21cb30c8ed0efd52aea15ff11708ccd0beb1f1115508c972b74",
+      "summary_sha256": "14ba4c22c0d44b0417d5a2e98d15830f82607979c35e2d547da03727352ebfae"
+    },
+    {
+      "run": "correct_only_replay_01_after250_seed0",
+      "training_cases": 250,
+      "engine_seed": 0,
+      "summary": {
+        "cases": 400,
+        "correct": 328,
+        "accuracy": 0.82,
+        "accuracy_wilson_95": [
+          0.7793624469518832,
+          0.8545496846741669
+        ],
+        "macro_accuracy": 0.774867791754078,
+        "by_class": {
+          "appendicitis": {
+            "n": 178,
+            "correct": 176,
+            "accuracy": 0.9887640449438202
+          },
+          "cholecystitis": {
+            "n": 81,
+            "correct": 65,
+            "accuracy": 0.8024691358024691
+          },
+          "diverticulitis": {
+            "n": 46,
+            "correct": 35,
+            "accuracy": 0.7608695652173914
+          },
+          "pancreatitis": {
+            "n": 95,
+            "correct": 52,
+            "accuracy": 0.5473684210526316
+          }
+        },
+        "statuses": {
+          "completed": 398,
+          "error": 2
+        },
+        "invalid_format": 2,
+        "non_strict_format": 2,
+        "mean_steps": 9.225,
+        "mean_case_seconds": 9.671215,
+        "tool_calls": {
+          "skill": 1271,
+          "mcp__clinical__physical_examination": 319,
+          "mcp__clinical__laboratory_tests": 357,
+          "mcp__clinical__imaging": 528,
+          "manual-integrate-after-multiple-tool-failures": 257,
+          "integrate-clinical-evidence": 198,
+          "ensure-diagnostic-integrity-after-tool-failure": 236,
+          "physical_examination": 86,
+          "laboratory_tests": 85,
+          "validate-gallstone-pancreatitis-criteria": 19,
+          "imaging": 14,
+          "validate-appendicitis-criteria": 10,
+          "abandon-incorrect-diagnosis-path": 10,
+          "handle-missing-diagnostic-tool": 5,
+          "mcp__clinical__clinical_evidence": 1,
+          "diagnose-diverticulitis": 4,
+          "diagnose-appendicitis": 3,
+          "validate-postoperative-sepsis-criteria": 1,
+          "interpret-pancreatic-imaging": 3,
+          "diagnose-postoperative-sepsis": 2,
+          "abandon-obstruction-if-no-imaging-confirmation": 1
+        },
+        "tokens": {
+          "inputTokens": 15971033,
+          "outputTokens": 115887,
+          "totalTokens": 16086920
+        },
+        "skill_changes": 0,
+        "manifest_sha256": "62b4757b10cc9b5d76b01c2d40aa688c3ac25c61eafd7006781bd24dc6de0e30"
+      },
+      "audit": {
+        "verified_cases": 400,
+        "unique_sessions": 400,
+        "patient_overlap": 0,
+        "skill_changes": 0,
+        "unexpected_tool_catalogs": 0,
+        "initialization_timeout_positions": [],
+        "cases_using_each_tool": {
+          "skill": 380,
+          "mcp__clinical__physical_examination": 318,
+          "mcp__clinical__laboratory_tests": 326,
+          "mcp__clinical__imaging": 381,
+          "manual-integrate-after-multiple-tool-failures": 252,
+          "integrate-clinical-evidence": 193,
+          "ensure-diagnostic-integrity-after-tool-failure": 236,
+          "physical_examination": 82,
+          "laboratory_tests": 73,
+          "validate-gallstone-pancreatitis-criteria": 19,
+          "imaging": 14,
+          "validate-appendicitis-criteria": 10,
+          "abandon-incorrect-diagnosis-path": 10,
+          "handle-missing-diagnostic-tool": 5,
+          "mcp__clinical__clinical_evidence": 1,
+          "diagnose-diverticulitis": 4,
+          "diagnose-appendicitis": 3,
+          "validate-postoperative-sepsis-criteria": 1,
+          "interpret-pancreatic-imaging": 3,
+          "diagnose-postoperative-sepsis": 2,
+          "abandon-obstruction-if-no-imaging-confirmation": 1
+        },
+        "statuses": {
+          "completed": 398,
+          "error": 2
+        },
+        "rejected_unknown_tool_calls": {
+          "manual-integrate-after-multiple-tool-failures": 257,
+          "integrate-clinical-evidence": 198,
+          "ensure-diagnostic-integrity-after-tool-failure": 236,
+          "physical_examination": 86,
+          "laboratory_tests": 85,
+          "validate-gallstone-pancreatitis-criteria": 19,
+          "imaging": 14,
+          "validate-appendicitis-criteria": 10,
+          "abandon-incorrect-diagnosis-path": 10,
+          "handle-missing-diagnostic-tool": 5,
+          "mcp__clinical__clinical_evidence": 1,
+          "diagnose-diverticulitis": 4,
+          "diagnose-appendicitis": 3,
+          "validate-postoperative-sepsis-criteria": 1,
+          "interpret-pancreatic-imaging": 3,
+          "diagnose-postoperative-sepsis": 2,
+          "abandon-obstruction-if-no-imaging-confirmation": 1
+        },
+        "manifest_sha256": "62b4757b10cc9b5d76b01c2d40aa688c3ac25c61eafd7006781bd24dc6de0e30"
+      },
+      "audit_sha256": "1d8c8921735d38cf26fad0471e96fbf82b2fe83272f660cab09d7362a374437d",
+      "summary_sha256": "974d2ec55ce27206ea42260e3652950f4360d88d6e9e8f3df6ba0cf9cb77523c"
+    },
+    {
+      "run": "correct_only_replay_01_after250_seed1",
+      "training_cases": 250,
+      "engine_seed": 1,
+      "summary": {
+        "cases": 400,
+        "correct": 324,
+        "accuracy": 0.81,
+        "accuracy_wilson_95": [
+          0.7686762283551013,
+          0.845426149157635
+        ],
+        "macro_accuracy": 0.7664466105646609,
+        "by_class": {
+          "appendicitis": {
+            "n": 178,
+            "correct": 172,
+            "accuracy": 0.9662921348314607
+          },
+          "cholecystitis": {
+            "n": 81,
+            "correct": 65,
+            "accuracy": 0.8024691358024691
+          },
+          "diverticulitis": {
+            "n": 46,
+            "correct": 34,
+            "accuracy": 0.7391304347826086
+          },
+          "pancreatitis": {
+            "n": 95,
+            "correct": 53,
+            "accuracy": 0.5578947368421052
+          }
+        },
+        "statuses": {
+          "completed": 399,
+          "incomplete": 1
+        },
+        "invalid_format": 3,
+        "non_strict_format": 3,
+        "mean_steps": 9.1075,
+        "mean_case_seconds": 8.2340775,
+        "tool_calls": {
+          "skill": 1285,
+          "physical_examination": 110,
+          "ensure-diagnostic-integrity-after-tool-failure": 232,
+          "manual-integrate-after-multiple-tool-failures": 248,
+          "laboratory_tests": 114,
+          "mcp__clinical__imaging": 514,
+          "integrate-clinical-evidence": 166,
+          "mcp__clinical__physical_examination": 289,
+          "mcp__clinical__laboratory_tests": 304,
+          "imaging": 32,
+          "validate-gallstone-pancreatitis-criteria": 14,
+          "validate-appendicitis-criteria": 6,
+          "handle-missing-diagnostic-tool": 3,
+          "abandon-incorrect-diagnosis-path": 7,
+          "diagnose-appendicitis": 1,
+          "diagnose-diverticulitis": 1
+        },
+        "tokens": {
+          "inputTokens": 15662373,
+          "outputTokens": 113920,
+          "totalTokens": 15776293
+        },
+        "skill_changes": 0,
+        "manifest_sha256": "9c9d63ccfbcaacc4d7ff0be75b1f4523997d697f4d85e68325c15bbcb34700ba"
+      },
+      "audit": {
+        "verified_cases": 400,
+        "unique_sessions": 400,
+        "patient_overlap": 0,
+        "skill_changes": 0,
+        "unexpected_tool_catalogs": 0,
+        "initialization_timeout_positions": [],
+        "cases_using_each_tool": {
+          "skill": 377,
+          "physical_examination": 107,
+          "ensure-diagnostic-integrity-after-tool-failure": 232,
+          "manual-integrate-after-multiple-tool-failures": 246,
+          "laboratory_tests": 98,
+          "mcp__clinical__imaging": 362,
+          "integrate-clinical-evidence": 159,
+          "mcp__clinical__physical_examination": 289,
+          "mcp__clinical__laboratory_tests": 298,
+          "imaging": 32,
+          "validate-gallstone-pancreatitis-criteria": 14,
+          "validate-appendicitis-criteria": 6,
+          "handle-missing-diagnostic-tool": 3,
+          "abandon-incorrect-diagnosis-path": 7,
+          "diagnose-appendicitis": 1,
+          "diagnose-diverticulitis": 1
+        },
+        "statuses": {
+          "completed": 399,
+          "incomplete": 1
+        },
+        "rejected_unknown_tool_calls": {
+          "physical_examination": 110,
+          "ensure-diagnostic-integrity-after-tool-failure": 232,
+          "manual-integrate-after-multiple-tool-failures": 248,
+          "laboratory_tests": 114,
+          "integrate-clinical-evidence": 166,
+          "imaging": 32,
+          "validate-gallstone-pancreatitis-criteria": 14,
+          "validate-appendicitis-criteria": 6,
+          "handle-missing-diagnostic-tool": 3,
+          "abandon-incorrect-diagnosis-path": 7,
+          "diagnose-appendicitis": 1,
+          "diagnose-diverticulitis": 1
+        },
+        "manifest_sha256": "9c9d63ccfbcaacc4d7ff0be75b1f4523997d697f4d85e68325c15bbcb34700ba"
+      },
+      "audit_sha256": "586320df02c437b32737fde13a50fa4527de5600ef109470dadebbba7fbf7d0f",
+      "summary_sha256": "7ef34a848f8226a5d0d2b04f354abf3155647a1a1b5a383a4ac07b6022cdce75"
+    }
+  ]
+}

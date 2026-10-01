@@ -1,0 +1,6 @@
+---
+name: evaluate-sepsis-risk
+description: "When a patient has elevated CRP (>50 mg/L), persistent systemic symptoms (e.g., fatigue, weakness), and at least one sign of inflammation or organ dysfunction (e.g., anemia, hyperkalemia, metabolic acidosis), initiate evaluation for sepsis. Perform blood cultures, assess for source of infection, and consider imaging if infection is suspected. Do not assume chronic disease as the sole cause without ruling out acute infection."
+---
+
+When a patient presents with a markedly elevated CRP (>50 mg/L), persistent fatigue, weakness, and objective findings of inflammation (e.g., anemia, hyperkalemia, metabolic acidosis), consider sepsis as a primary diagnosis. Evaluate for a source of infection through blood cultures, imaging (e.g., chest CT if respiratory symptoms), and focused history (e.g., recent procedures, immunosuppression). Do not default to chronic conditions (e.g., renal failure, hyperparathyroidism) without first ruling out acute infection. This diagnosis is especially urgent in patients with immunosuppression (e.g., on cyclosporine, steroids) or chronic illness. Apply this skill immediately after integrating clinical evidence when inflammatory markers are significantly elevated and systemic symptoms are present.

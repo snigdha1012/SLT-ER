@@ -21,6 +21,7 @@ from ..learning.reflection import reflect
 from ..learning.report import write_index, write_diff, write_training_summary
 from ..learning.state import parent_state, inherit, committed_steps, preserve_incomplete
 from ..learning.replay import ReplayConfig, run_gate
+from ..learning.publication import PublicationPolicy, publish_candidate
 from .config import load_config
 from .serving import validate_serving, check_serving_resume
 
@@ -60,6 +61,7 @@ def main() -> None:
     parser.add_argument("--serving-manifest", type=Path, required=True)
     parser.add_argument("--reflection-endpoint", help="Independent skill-update endpoint; defaults to the solver")
     parser.add_argument("--reflection-serving-manifest", type=Path)
+    parser.add_argument("--publication-policy-config", type=Path, help="Optional deterministic publication policy TOML")
     parser.add_argument("--update-gate-config", type=Path, help="Optional training-only replay gate TOML")
     parser.add_argument("--replay-endpoint", action="append", default=[], help="Dedicated replay endpoint; repeat for parallel workers")
     parser.add_argument("--replay-serving-manifest", type=Path, action="append", default=[])
@@ -78,6 +80,9 @@ def main() -> None:
     if different_model and (not args.reflection_endpoint or not args.reflection_serving_manifest):
         parser.error("A different reflection model requires its own endpoint and serving manifest")
     reflection_endpoint = args.reflection_endpoint or args.endpoint
+    publication_policy = PublicationPolicy.load(args.publication_policy_config) if args.publication_policy_config else None
+    if publication_policy and (args.update_gate_config or args.continue_from):
+        parser.error("Publication-policy experiments start empty and do not combine with replay; continue with --resume")
     gate_config = ReplayConfig.load(args.update_gate_config) if args.update_gate_config else None
     if bool(gate_config) != bool(args.replay_endpoint) or len(args.replay_endpoint) != len(args.replay_serving_manifest):
         parser.error("A replay gate requires paired --replay-endpoint and --replay-serving-manifest arguments")
@@ -107,6 +112,8 @@ def main() -> None:
         parser.error("Use --resume for an existing run, or a new directory for a new run")
     parent = parent_state(args.continue_from, cases, asdict(solve.agent), solve.model_revision, solve.prompt_template) if args.continue_from else None
     root.mkdir(parents=True, exist_ok=True)
+    if parent and "publication_policy" in parent["manifest"]:
+        parser.error("Continue publication-policy experiments using --resume")
     if parent and parent["manifest"]["archive_sha256"] != split["archive_sha256"]:
         raise ValueError("Continuation archive differs from its parent")
     source = Path(__file__).resolve().parents[1]
@@ -127,6 +134,9 @@ def main() -> None:
                                   if p.is_file() and "__pycache__" not in p.parts},
                 "serving": serving,
                 "metric": "single-final-JSON-primary-diagnosis-v2", "started_unix": time.time()}
+    if publication_policy:
+        manifest.update(publication_policy=asdict(publication_policy),
+                        publication_policy_config_sha256=sha256_file(args.publication_policy_config))
     if gate_config:
         manifest.update(update_gate=asdict(gate_config), replay_endpoints=args.replay_endpoint,
                         replay_serving=replay_serving, update_gate_config_sha256=sha256_file(args.update_gate_config))
@@ -157,6 +167,8 @@ def main() -> None:
     (root / "reflection-prompt.md").write_text(feedback.prompt_template)
     (root / "config.toml").write_bytes(args.config.read_bytes())
     (root / "feedback.toml").write_bytes(args.feedback_config.read_bytes())
+    if publication_policy:
+        (root / "publication-policy.toml").write_bytes(args.publication_policy_config.read_bytes())
     if gate_config:
         (root / "update-gate.toml").write_bytes(args.update_gate_config.read_bytes())
     versions = root / "skills"
@@ -242,8 +254,14 @@ def main() -> None:
                                           "cumulative_session_seconds", "usage")}
                 if not gate["accepted"]:
                     raise ValueError("Training replay gate: candidate correct count below parent")
-            version, skill_manifest = publish(attempt / "snapshot/skills", versions, version)
-            record["update_status"] = "accepted" if version != record["version_before"] else "unchanged"
+            if publication_policy:
+                version, skill_manifest, status, decision = publish_candidate(
+                    attempt / "snapshot", versions, version, publication_policy,
+                    solve_status=result["status"], correct=result["score"]["correct"])
+                record.update(update_status=status, publication_policy=decision)
+            else:
+                version, skill_manifest = publish(attempt / "snapshot/skills", versions, version)
+                record["update_status"] = "accepted" if version != record["version_before"] else "unchanged"
         except (ValueError, TypeError) as exc:
             record.update(update_status="rejected", rejection_reason=str(exc))
             skill_manifest = json.loads((versions / f"v{version}/manifest.json").read_text())
@@ -269,6 +287,9 @@ def main() -> None:
                    inherited_training_cases=inherited_count, new_training_cases=completed_count - inherited_count,
                    new_phase_rejected_updates=sum(s["update_status"] == "rejected" for s in steps[inherited_count:]),
                    session_elapsed_seconds=round(time.monotonic() - started, 3), finished_unix=time.time())
+    if publication_policy:
+        summary["policy_blocked_updates"] = sum(s["update_status"] == "blocked" for s in steps)
+        summary["publication_policy"] = asdict(publication_policy)
     if gate_config:
         gates = [step["replay_gate"] for step in steps if "replay_gate" in step]
         summary["replay_gate"] = {"decisions": len(gates),

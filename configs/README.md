@@ -41,6 +41,18 @@ before publication. It has a separate [TOML configuration](update-gate-replay.to
 dedicated inference endpoints, expanded per-case records, and audited decisions.
 It adds feedback and compute; results must be labeled separately from the default.
 
+The separate [publication-policy experiment](../results/publication-policy-protocol.md)
+uses `--publication-policy-config` with either
+[`publication-all-cases.toml`](publication-all-cases.toml) or
+[`publication-correct-cases.toml`](publication-correct-cases.toml). Both reflect
+after every case. The second prevents changed proposals from being published
+after an incorrect or unfinished diagnosis. Blocked proposals remain expanded
+and are counted separately from validation failures and no-change decisions.
+This policy is enforced by the controller, saved in the manifest, and checked on
+resume and audit. It cannot currently be combined with replay or `--continue-from`;
+start empty and use `--resume` for the same trajectory. Omitting it preserves
+the existing learning behavior.
+
 The first condition uses `learning.toml` for diagnosis and `feedback.toml` for
 reflection. Both pin the same model. The editable
 [reflection prompt](../src/clinical_skill_loop/agent/prompts/reflection.md) defines

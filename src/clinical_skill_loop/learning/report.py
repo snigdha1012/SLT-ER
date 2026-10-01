@@ -58,6 +58,7 @@ def write_training_summary(root: Path, steps: list[dict], summary: dict) -> None
              f"- Training diagnosis accuracy: **{summary['accuracy']:.2%}** (not holdout accuracy)",
              f"- New skill versions: **{summary['skill_versions']}**; v0 is the initial empty library.",
              f"- Rejected updates: **{summary['rejected_updates']}**",
+             f"- Policy-blocked updates: **{summary.get('policy_blocked_updates', 0)}**",
              f"- Training wall time: **{summary['elapsed_seconds']:.1f} seconds**",
              f"- Candidate versions for review before holdout: **{', '.join('v' + str(v) for v in candidates) or 'None'}**",
              "", "[All case traces and prompts](index.md) · [Raw summary](summary.json) · [Audit](audit.json)",

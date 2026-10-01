@@ -19,6 +19,7 @@ from clinical_skill_loop.evaluation.diagnosis import score_response, summarize
 from clinical_skill_loop.evaluation.provenance import verify_sources
 from clinical_skill_loop.evaluation.replay import audit_gate
 from clinical_skill_loop.learning.replay import ReplayConfig
+from clinical_skill_loop.learning.publication import PublicationPolicy, audit_publication
 from clinical_skill_loop.experiments.learning import checkpoint_plan
 from clinical_skill_loop.experiments.config import ExperimentConfig
 from clinical_skill_loop.experiments.serving import validate_serving, validate_phase_connection
@@ -85,6 +86,12 @@ def main():
         assert sha256_file(root / "reflection-prompt.md") == manifest["reflection_prompt_sha256"]
         assert sha256_file(root / "config.toml") == manifest["config_sha256"]
         assert sha256_file(root / "feedback.toml") == manifest["feedback_config_sha256"]
+    policy = None
+    if "publication_policy" in manifest:
+        policy = PublicationPolicy.load(root / "publication-policy.toml")
+        assert asdict(policy) == manifest["publication_policy"]
+        assert sha256_file(root / "publication-policy.toml") == manifest["publication_policy_config_sha256"]
+        assert "update_gate" not in manifest and "parent" not in manifest
     if "update_gate" in manifest:
         assert asdict(ReplayConfig.load(root / "update-gate.toml")) == manifest["update_gate"]
         assert sha256_file(root / "update-gate.toml") == manifest["update_gate_config_sha256"]
@@ -180,7 +187,8 @@ def main():
             replay_sessions += audit_gate(root, manifest, step, repository, seen_sessions=sessions)
         elif "update_gate" in manifest:
             assert step["update_status"] == "rejected", "Published without a replay decision"
-        if step["update_status"] in {"accepted", "unchanged"} or "replay_gate" in step:
+        assert "publication_policy" not in step or policy is not None
+        if step["update_status"] in {"accepted", "unchanged", "blocked"} or "replay_gate" in step:
             assert read(reflection / "result.json")["status"] == "completed"
             assert evidence_was_read(reflection / "access.jsonl", position, len(trajectory(solve)))
             selected = read(reflection / "selected.json")
@@ -192,12 +200,17 @@ def main():
                 temp = Path(temporary)
                 apply_proposal(root / f"skills/v{version}/skills", temp / "candidate", read(attempt / "proposal.json"))
                 assert snapshot(temp / "candidate", temp / "snapshot") == proposed
-            if step["update_status"] != "rejected":
+            if policy:
+                audit_publication(policy, step, result["status"], score["correct"], proposed != before)
+            else:
+                assert step["update_status"] != "blocked"
+            if step["update_status"] in {"accepted", "unchanged"}:
                 version += proposed != before
                 assert verify_snapshot(root / f"skills/v{version}") == proposed
-            else:
+            elif step["update_status"] == "rejected":
                 assert not step["replay_gate"]["accepted"] and step["rejection_reason"]
         else:
+            assert "publication_policy" not in step
             assert step["update_status"] == "rejected" and step["rejection_reason"]
         assert step["version_after"] == version
         assert step["tree_sha256"] == verify_snapshot(root / f"skills/v{version}")["tree_sha256"]
@@ -208,6 +221,9 @@ def main():
         hashes.update(read(root / "parent-audit.json")["artifact_sha256"])
     stored = read(root / "summary.json")
     assert all(stored[k] == v for k, v in summarize(results).items())
+    if policy:
+        assert stored["publication_policy"] == asdict(policy)
+        assert stored["policy_blocked_updates"] == sum(s["update_status"] == "blocked" for s in steps)
     plan = read(root / "checkpoints.json")
     assert plan == checkpoint_plan(steps, verify_snapshot(root / "skills/v0")["tree_sha256"], [p["training_cases"] for p in plan])
     report = {"verified_training_cases": len(steps), "planned_training_cases": len(manifest["cases"]),
@@ -215,6 +231,8 @@ def main():
               "skill_versions": version, "accepted_updates": stored["accepted_updates"],
               "rejected_updates": stored["rejected_updates"], "manifest_sha256": sha256_file(root / "manifest.json"),
               "artifact_sha256": hashes}
+    if policy:
+        report["policy_blocked_updates"] = stored["policy_blocked_updates"]
     if "update_gate" in manifest:
         report["verified_replay_sessions"] = replay_sessions
     if args.recorded_root:

@@ -34,6 +34,13 @@ unless a frozen snapshot is explicitly supplied.
 
 ## Sequential skill learning
 
+The default publishes any submitted candidate that passes format and load
+validation. The optional [past-training replay setting](../results/replay-gate-protocol.md)
+also compares the candidate and current library on earlier training patients
+before publication. It has a separate [TOML configuration](update-gate-replay.toml),
+dedicated inference endpoints, expanded per-case records, and audited decisions.
+It adds feedback and compute; results must be labeled separately from the default.
+
 The first condition uses `learning.toml` for diagnosis and `feedback.toml` for
 reflection. Both pin the same model. The editable
 [reflection prompt](../src/clinical_skill_loop/agent/prompts/reflection.md) defines

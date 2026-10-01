@@ -17,6 +17,8 @@ from clinical_skill_loop.data.archive import CDMArchive, sha256_file
 from clinical_skill_loop.data.validation import validate_split
 from clinical_skill_loop.evaluation.diagnosis import score_response, summarize
 from clinical_skill_loop.evaluation.provenance import verify_sources
+from clinical_skill_loop.evaluation.replay import audit_gate
+from clinical_skill_loop.learning.replay import ReplayConfig
 from clinical_skill_loop.experiments.learning import checkpoint_plan
 from clinical_skill_loop.experiments.config import ExperimentConfig
 from clinical_skill_loop.experiments.serving import validate_serving, validate_phase_connection
@@ -83,6 +85,12 @@ def main():
         assert sha256_file(root / "reflection-prompt.md") == manifest["reflection_prompt_sha256"]
         assert sha256_file(root / "config.toml") == manifest["config_sha256"]
         assert sha256_file(root / "feedback.toml") == manifest["feedback_config_sha256"]
+    if "update_gate" in manifest:
+        assert asdict(ReplayConfig.load(root / "update-gate.toml")) == manifest["update_gate"]
+        assert sha256_file(root / "update-gate.toml") == manifest["update_gate_config_sha256"]
+        assert len(manifest["replay_serving"]) == len(manifest["replay_endpoints"]) > 0
+        for evidence, endpoint in zip(manifest["replay_serving"], manifest["replay_endpoints"]):
+            validate_serving(evidence, solve_config, endpoint)
     parent = manifest.get("parent")
     inherited = parent["training_cases"] if parent else 0
     if parent:
@@ -166,7 +174,12 @@ def main():
             if raw["status"] == "completed":
                 last = [e["data"]["message"] for e in events if e["type"] == "assistant/message"][-1]
                 assert "".join(b["text"] for b in last["content"] if b["type"] == "text") == raw["final_response"]
-        if step["update_status"] in {"accepted", "unchanged"}:
+        if "replay_gate" in step:
+            assert "update_gate" in manifest
+            audit_gate(root, manifest, step, repository)
+        elif "update_gate" in manifest:
+            assert step["update_status"] == "rejected", "Published without a replay decision"
+        if step["update_status"] in {"accepted", "unchanged"} or "replay_gate" in step:
             assert read(reflection / "result.json")["status"] == "completed"
             assert evidence_was_read(reflection / "access.jsonl", position, len(trajectory(solve)))
             selected = read(reflection / "selected.json")
@@ -178,8 +191,11 @@ def main():
                 temp = Path(temporary)
                 apply_proposal(root / f"skills/v{version}/skills", temp / "candidate", read(attempt / "proposal.json"))
                 assert snapshot(temp / "candidate", temp / "snapshot") == proposed
-            version += proposed != before
-            assert verify_snapshot(root / f"skills/v{version}") == proposed
+            if step["update_status"] != "rejected":
+                version += proposed != before
+                assert verify_snapshot(root / f"skills/v{version}") == proposed
+            else:
+                assert not step["replay_gate"]["accepted"] and step["rejection_reason"]
         else:
             assert step["update_status"] == "rejected" and step["rejection_reason"]
         assert step["version_after"] == version

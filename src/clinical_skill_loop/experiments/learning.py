@@ -20,6 +20,7 @@ from ..learning.library import publish
 from ..learning.reflection import reflect
 from ..learning.report import write_index, write_diff, write_training_summary
 from ..learning.state import parent_state, inherit, committed_steps, preserve_incomplete
+from ..learning.replay import ReplayConfig, run_gate
 from .config import load_config
 from .serving import validate_serving, check_serving_resume
 
@@ -59,6 +60,9 @@ def main() -> None:
     parser.add_argument("--serving-manifest", type=Path, required=True)
     parser.add_argument("--reflection-endpoint", help="Independent skill-update endpoint; defaults to the solver")
     parser.add_argument("--reflection-serving-manifest", type=Path)
+    parser.add_argument("--update-gate-config", type=Path, help="Optional training-only replay gate TOML")
+    parser.add_argument("--replay-endpoint", action="append", default=[], help="Dedicated replay endpoint; repeat for parallel workers")
+    parser.add_argument("--replay-serving-manifest", type=Path, action="append", default=[])
     parser.add_argument("--limit", type=int, help="Pilot only; omit for all training cases")
     parser.add_argument("--continue-from", type=Path, help="Audited parent run whose prefix and final skills are retained")
     parser.add_argument("--stop-after", type=int, help="Pause after this cumulative case count without changing the planned split")
@@ -74,10 +78,21 @@ def main() -> None:
     if different_model and (not args.reflection_endpoint or not args.reflection_serving_manifest):
         parser.error("A different reflection model requires its own endpoint and serving manifest")
     reflection_endpoint = args.reflection_endpoint or args.endpoint
+    gate_config = ReplayConfig.load(args.update_gate_config) if args.update_gate_config else None
+    if bool(gate_config) != bool(args.replay_endpoint) or len(args.replay_endpoint) != len(args.replay_serving_manifest):
+        parser.error("A replay gate requires paired --replay-endpoint and --replay-serving-manifest arguments")
+    if gate_config and args.continue_from:
+        parser.error("Start a replay setting from empty skills; use --resume to continue the same run")
+    if len(set(args.replay_endpoint)) != len(args.replay_endpoint) or any(
+            endpoint in (args.endpoint, reflection_endpoint) for endpoint in args.replay_endpoint):
+        parser.error("Replay endpoints must be distinct and separate from learning endpoints")
+    replay_serving = [json.loads(path.read_text()) for path in args.replay_serving_manifest]
     serving = json.loads(args.serving_manifest.read_text())
     reflection_serving = json.loads(args.reflection_serving_manifest.read_text()) if args.reflection_serving_manifest else serving
     validate_serving(serving, solve, args.endpoint)
     validate_serving(reflection_serving, feedback, reflection_endpoint)
+    for evidence, endpoint in zip(replay_serving, args.replay_endpoint):
+        validate_serving(evidence, solve, endpoint)
     split = json.loads(args.split.read_text())
     archive = CDMArchive(args.archive)
     validate_split(archive, split)
@@ -112,21 +127,27 @@ def main() -> None:
                                   if p.is_file() and "__pycache__" not in p.parts},
                 "serving": serving,
                 "metric": "single-final-JSON-primary-diagnosis-v2", "started_unix": time.time()}
+    if gate_config:
+        manifest.update(update_gate=asdict(gate_config), replay_endpoints=args.replay_endpoint,
+                        replay_serving=replay_serving, update_gate_config_sha256=sha256_file(args.update_gate_config))
     if parent:
         manifest["parent"] = parent
         manifest["reflection_transition"] = {"starts_at_case": parent["training_cases"] + 1,
             "previous_settings": parent["manifest"]["reflection_settings"], "current_settings": asdict(feedback.agent)}
     if args.resume:
         saved = json.loads((root / "manifest.json").read_text())
-        ignored = {"started_unix", "source_commit", "serving", "reflection_serving"}
+        ignored = {"started_unix", "source_commit", "serving", "reflection_serving", "replay_serving"}
         if {k: v for k, v in saved.items() if k not in ignored} != {k: v for k, v in manifest.items() if k not in ignored}:
             raise ValueError("Resume source, data, prompt, or configuration differs from the saved run")
         check_serving_resume(saved["serving"], manifest["serving"])
         check_serving_resume(saved["reflection_serving"], manifest["reflection_serving"])
+        for previous, current in zip(saved.get("replay_serving", []), replay_serving):
+            check_serving_resume(previous, current)
         restarts = root / "restarts"
         restarts.mkdir(exist_ok=True)
         write_json(restarts / f"{time.time_ns()}.json", {"time_unix": time.time(), "serving": manifest["serving"],
-                                                       "reflection_serving": manifest["reflection_serving"]})
+                                                       "reflection_serving": manifest["reflection_serving"],
+                                                       "replay_serving": replay_serving})
         manifest = saved
     else:
         if parent:
@@ -136,6 +157,8 @@ def main() -> None:
     (root / "reflection-prompt.md").write_text(feedback.prompt_template)
     (root / "config.toml").write_bytes(args.config.read_bytes())
     (root / "feedback.toml").write_bytes(args.feedback_config.read_bytes())
+    if gate_config:
+        (root / "update-gate.toml").write_bytes(args.update_gate_config.read_bytes())
     versions = root / "skills"
     if not (versions / "v0").exists():
         empty = root / "empty-skills"
@@ -209,6 +232,16 @@ def main() -> None:
             write_json(step_root / "proposal.json", proposal)
             record["validation_id"] = selected["validation_id"]
             record["validation_attempts"] = len(list((step_root / "reflection/attempts").iterdir()))
+            if gate_config:
+                gate = run_gate(step_root / "replay", config=gate_config, position=position,
+                                training_cases=cases, parent=versions / f"v{version}",
+                                candidate=attempt / "snapshot", repository=repository,
+                                settings=solve.agent, prompt=solve.prompt_template, endpoints=args.replay_endpoint)
+                record["replay_gate"] = {key: gate[key] for key in
+                                         ("accepted", "skipped", "correct", "attempts_per_library",
+                                          "cumulative_session_seconds", "usage")}
+                if not gate["accepted"]:
+                    raise ValueError("Training replay gate: candidate correct count below parent")
             version, skill_manifest = publish(attempt / "snapshot/skills", versions, version)
             record["update_status"] = "accepted" if version != record["version_before"] else "unchanged"
         except (ValueError, TypeError) as exc:
@@ -236,6 +269,15 @@ def main() -> None:
                    inherited_training_cases=inherited_count, new_training_cases=completed_count - inherited_count,
                    new_phase_rejected_updates=sum(s["update_status"] == "rejected" for s in steps[inherited_count:]),
                    session_elapsed_seconds=round(time.monotonic() - started, 3), finished_unix=time.time())
+    if gate_config:
+        gates = [step["replay_gate"] for step in steps if "replay_gate" in step]
+        summary["replay_gate"] = {"decisions": len(gates),
+                                  "rejected": sum(not gate["accepted"] for gate in gates),
+                                  "skipped": sum(bool(gate["skipped"]) for gate in gates),
+                                  "sessions": sum(2 * gate["attempts_per_library"] for gate in gates),
+                                  "cumulative_session_seconds": sum(gate["cumulative_session_seconds"] for gate in gates),
+                                  "usage": {key: sum(gate["usage"][key] for gate in gates)
+                                            for key in ("inputTokens", "outputTokens", "totalTokens")}}
     write_json(root / "summary.json", summary)
     write_training_summary(root, steps, summary)
     print(json.dumps(summary, indent=2), flush=True)

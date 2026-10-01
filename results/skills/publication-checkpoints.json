@@ -1,0 +1,30 @@
+[
+  {
+    "setting": "publication-all-cases",
+    "checkpoint": 100,
+    "version": 37,
+    "created_after_case": 96,
+    "tree_sha256": "63fea251b9d9cc5ddebec85294230519b5f5ef92e7ad6ae422c4c92f78072b56"
+  },
+  {
+    "setting": "publication-all-cases",
+    "checkpoint": 250,
+    "version": 78,
+    "created_after_case": 250,
+    "tree_sha256": "f749206c4bb884771e41d88495777c6a9195cada2777525c4f8ca4b2ff6f9b20"
+  },
+  {
+    "setting": "publication-correct-cases",
+    "checkpoint": 100,
+    "version": 23,
+    "created_after_case": 100,
+    "tree_sha256": "5a5040b3bfb65e2ee9d0409e5662463b0bc20dd6035f450f4ff5744ccd6760ea"
+  },
+  {
+    "setting": "publication-correct-cases",
+    "checkpoint": 250,
+    "version": 56,
+    "created_after_case": 238,
+    "tree_sha256": "426daea25bdc73c206b88b82738b0e9a3bf969f1b19e48ece1f63de91774dd5a"
+  }
+]

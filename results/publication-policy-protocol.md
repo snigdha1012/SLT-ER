@@ -1,8 +1,8 @@
 # Can restricting publication after errors improve learning?
 
-Status: both three-case pilots passed artifact and feedback-isolation audits;
-the two trajectories are continuing. No holdout results yet. This protocol
-fixes the comparison before its holdout evaluations. [Motivation and alternatives](next-settings.md).
+Status: both 250-case trajectories and all eight holdout evaluations are complete
+and audited. [Results, costs and limitations](publication-policy-results.md).
+The comparison below was fixed before evaluation. [Motivation and alternatives](next-settings.md).
 
 ## Comparison
 

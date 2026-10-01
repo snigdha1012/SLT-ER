@@ -1,0 +1,6 @@
+---
+name: drug-exposure-integration
+description: "When a patient has a known medication exposure with known hepatobiliary effects (e.g., cyclosporine, calcineurin inhibitors), integrate that history with imaging and lab results to assess for drug-induced cholelithiasis or liver injury. Do not diagnose cholelithiasis in isolation if a relevant medication is present; instead, consider the medication as a contributing or causative factor."
+---
+
+When a patient has a history of medications known to cause hepatobiliary toxicity (e.g., cyclosporine, tacrolimus, certain chemotherapies), explicitly consider these agents as potential contributors to gallstone formation or liver dysfunction. If imaging shows gallstones and the patient is on such a medication, do not simply diagnose 'cholelithiasis'—instead, classify the finding as 'drug-induced cholelithiasis' or 'medication-associated gallstone disease'. This adjustment improves diagnostic precision and avoids unnecessary surgical referrals when stones are asymptomatic or the patient has no signs of acute cholecystitis. Always assess liver function tests for signs of hepatocellular or cholestatic injury in the context of the drug. If LFTs are normal and no acute symptoms, a conservative approach with medication review and monitoring is appropriate rather than immediate surgical consultation.

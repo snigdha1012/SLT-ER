@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendicitis-ct-interpretation/SKILL.md": "a0721d3c97d7fb53baf94648b8db11bdeb7bf6ba0dafbb8d0f426a71ab791598",
+    "cholecystitis-imaging-pattern/SKILL.md": "6833ae76580cf60a4d9994d255cbda409a795b5465ad3f3a60b773cc98435dd6",
+    "cholecystitis-perforation-interpretation/SKILL.md": "b354dca99aecbf7e5660d306fbbfb3f3e3a71a994ea89bcbf30fa3f3911dd82c",
+    "ct-abdomen-interpretation-differential/SKILL.md": "faed5b9e9ce8e8a1f67e33aa32b68de3a11d1e1c44094798b590873cd13a73f7",
+    "drug-exposure-integration/SKILL.md": "cb2f76fe33cde1f84af769258149fc031ebbbe76b1c29541f85a119ed10076fb",
+    "imaging-override-clinical/SKILL.md": "85e0905cc689a5eb59aad7f7ba54fe64f11e11c5557caa249134389ace3dd722",
+    "imaging-unavailability-documentation/SKILL.md": "96f8fcb936735be9dd05fa0c78d96693afd07bf1370dcce4093f85a88db4b542",
+    "lab-test-unavailability-documentation/SKILL.md": "d3f8126b2dcc938f0153124d4f48c71f6cfad24b1fbdc93adcb7c57d2971e736",
+    "lft-cholelithiasis-integration/SKILL.md": "17a883b1faaa372bc33710e8f789ca551da9dadf96fc50312d188712114abf80",
+    "pancreatitis-imaging-confirmation/SKILL.md": "ba650c15a2712afea3562a67c37b68f367993cd2ee47f06b414a4ae9a06d75bc",
+    "pancreatitis-priority-in-cholelithiasis/SKILL.md": "ebc6be77e09e46b9e63d46c0479d1f6f6882711ad54383548f8a981c6e98bedb",
+    "skill-usage-clarification/SKILL.md": "1a9e861bd7d1a70179a352c12adadccea8bd6766f7ef61c0e288b57b9766564a"
+  },
+  "schema_version": 1,
+  "tree_sha256": "63fea251b9d9cc5ddebec85294230519b5f5ef92e7ad6ae422c4c92f78072b56"
+}

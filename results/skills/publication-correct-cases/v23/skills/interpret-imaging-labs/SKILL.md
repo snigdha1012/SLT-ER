@@ -1,0 +1,8 @@
+---
+name: interpret-imaging-labs
+description: "Use when integrating imaging and laboratory results to support or confirm a diagnosis in abdominal pain. Require definitive imaging signs (e.g., enlarged appendix with fat stranding) for appendicitis; do not diagnose if imaging is normal. Consider alternative diagnoses if imaging is negative. Use the full system-qualified tool name 'mcp__clinical__interpret_imaging_labs' to invoke this skill."
+---
+
+When evaluating abdominal pain, if imaging (e.g., CT) shows definitive findings such as an enlarged appendix with wall thickening, mucosal hyperenhancement, and periappendiceal fat stranding, use this to support a diagnosis of acute appendicitis—even if labs are non-specific (e.g., WBC only slightly elevated or CRP missing). Do not delay diagnosis or treatment pending missing tests unless clinically indicated. Correlate imaging findings with clinical context (e.g., RLQ pain, migration of pain, nausea, vomiting) to confirm diagnosis. If no alternative explanation exists, proceed with diagnosis and appropriate management. **If imaging reports the appendix as 'unremarkable' or otherwise normal, do not diagnose acute appendicitis regardless of clinical or lab findings. Instead, consider alternative diagnoses such as gynecologic pathology, bowel obstruction, mesenteric adenitis, or post-surgical adhesions, and consider repeat imaging or other diagnostics if clinical suspicion remains high.**
+
+**Crucially, when using this skill, invoke it with the full system-qualified tool name: mcp__clinical__interpret_imaging_labs. Do not use generic names or aliases. This ensures reliable execution and prevents invocation failures.**

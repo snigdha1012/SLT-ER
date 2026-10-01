@@ -8,6 +8,18 @@ rules; publication does not endorse their clinical content. These selected files
 were reviewed for patient identifiers before sharing. Raw patient records and
 agent traces are not included.
 
+## Correctness-only publication policies
+
+[Results and interpretation](../publication-policy-results.md) ·
+[Creation cases and hashes](publication-checkpoints.json).
+
+| Policy | Training cases | Library | Created after case | Mean accuracy |
+| --- | ---: | --- | ---: | ---: |
+| Any case | 100 | [v37](publication-all-cases/v37) | 96 | 84.250% |
+| Any case | 250 | [v78](publication-all-cases/v78) | 250 | 57.750% |
+| Correct diagnosis | 100 | [v23](publication-correct-cases/v23) | 100 | 85.625% |
+| Correct diagnosis | 250 | [v56](publication-correct-cases/v56) | 238 | 87.625% |
+
 ## Correctness-only self-update with a training replay gate
 
 [Protocol](../replay-gate-protocol.md) · [Results and costs](../replay-gate-results.md).

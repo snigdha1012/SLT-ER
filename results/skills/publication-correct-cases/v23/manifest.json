@@ -1,0 +1,18 @@
+{
+  "files": {
+    "diagnose-cholecystitis-with-stones-only/SKILL.md": "e9c2b99a27f5c4e9e34d6d873510917a0dffee57558539054c322ea45754667f",
+    "diagnose-cholecystitis-without-imaging/SKILL.md": "25f70c4a6d2c1b2610a28498f1d4fe7c0738d77ba04b248abe702a87ace65323",
+    "diagnose-pancreatitis-elevated-lipase/SKILL.md": "f5b153acfd3c801a3fb911f4d8754c9aeb3d567db66a65ee4d8210e6ea98feb0",
+    "enforce-qualified-tool-call/SKILL.md": "b3a76d864fade87cb5b766ff392e8424512f04b45d557e7aa5b9d2fb6a6116d9",
+    "interpret-imaging-cholecystitis/SKILL.md": "fb8be5035a5c22f2840145d8e0b9fe6eb468c222608288b0c6159be7a9ce64f1",
+    "interpret-imaging-diverticulitis-abscess/SKILL.md": "03ec598abc59d19d20a754e50ed3232a316aa3bc5700c3f5227b33b283843206",
+    "interpret-imaging-duodenal-abscess/SKILL.md": "4279e4b8aa692cd35a46aef9d0ff6d163285758c45b98aa575bd419ab99939a7",
+    "interpret-imaging-labs-failure-protocol/SKILL.md": "8b08ac99b80e6d6f6833311a4428297b5ab67147754bbb1a33738010063befb4",
+    "interpret-imaging-labs/SKILL.md": "ae92e986642eb2ac110338797a94c99425e623f216f6fbc180ac9abcc631ca5b",
+    "invoke-qualified-clinical-tools/SKILL.md": "3b32beeee2a9baa75dafe5f5c2d6605bbf88ec93eef8889db0903431ddb6447d",
+    "invoke-system-qualified-tools/SKILL.md": "4449f17f64b4f5dbf090be6a4e86f2cca28e42bb71ad84ba38183ccda47a9f53",
+    "retry-unknown-tool/SKILL.md": "0ba07b2b29cff7518581d438d305bb3ddbf31ce00ec6ecce494b64c233768cad"
+  },
+  "schema_version": 1,
+  "tree_sha256": "5a5040b3bfb65e2ee9d0409e5662463b0bc20dd6035f450f4ff5744ccd6760ea"
+}

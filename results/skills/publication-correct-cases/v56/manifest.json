@@ -1,0 +1,18 @@
+{
+  "files": {
+    "confirm-hypertriglyceridemia-etiologic/SKILL.md": "f7d66b51907e0ae9c936689e3a69af2436d184af7da7ff2a640b84133126f927",
+    "diagnose-appendicitis-no-abscess/SKILL.md": "684373b9b25b719a0a22e93e2fafd4f657340c97ec9994b161f7b34294fcbd17",
+    "diagnose-appendicitis-with-perforation/SKILL.md": "784095e897645c613769417aa8ac3ec22595afe117322ce9952cfb2677cced39",
+    "diagnose-cholecystitis-wall-edema/SKILL.md": "a06ee64c083e24001360824c0e66a03d738103552fd66821f50527f4a77fe37d",
+    "diagnose-cholecystitis-with-pericholecystic-fluid/SKILL.md": "11061aa60fa7096c4ff0f01bc06c3dfc0889fc8c7cd84f764f4c87f966ba7a72",
+    "diagnose-pancreatitis-elevated-lipase/SKILL.md": "f5b153acfd3c801a3fb911f4d8754c9aeb3d567db66a65ee4d8210e6ea98feb0",
+    "enforce-failure-protocol-after-interpret-fail/SKILL.md": "789f907e223c1a132f9859f48035a473c856b874b1aa86fea6aa9465970b014e",
+    "enforce-valid-tool-call/SKILL.md": "6adc34932974f3283fddc362385d555043dbb53c00552a7d0f752a5b47e887f8",
+    "interpret-imaging-cholecystitis/SKILL.md": "c09c6481d6469368f98c94ca763e0bcc1f29b6e1e09b625d5759fd5e0e019e4d",
+    "interpret-imaging-diverticulitis-abscess/SKILL.md": "54832e6a949cb2a207a7b186f5f08b63cfd7008491184d0a41f3fc83c3c92576",
+    "interpret-imaging-duodenal-abscess/SKILL.md": "4279e4b8aa692cd35a46aef9d0ff6d163285758c45b98aa575bd419ab99939a7",
+    "use-cholecystitis-imaging-skill-directly/SKILL.md": "0d16b1aafe3d34c755f494e2fbab4bab3dcc1e8a77a0a2d4e4a7de95afb6552c"
+  },
+  "schema_version": 1,
+  "tree_sha256": "426daea25bdc73c206b88b82738b0e9a3bf969f1b19e48ece1f63de91774dd5a"
+}

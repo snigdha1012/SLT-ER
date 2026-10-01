@@ -1,0 +1,8 @@
+---
+name: pancreatitis-priority-in-cholelithiasis
+description: "When gallstones are confirmed on imaging and lipase is >10x ULN, prioritize acute gallstone pancreatitis as the primary diagnosis. Only apply if imaging confirms gallstones. If gallstones are not confirmed on imaging and no imaging is available, do not assume their presence; consider alternative diagnoses."
+---
+
+When gallstones are detected on imaging and lipase is >10x ULN (e.g., >600 IU/L), regardless of drug exposure or LFT abnormalities, prioritize acute gallstone pancreatitis as the primary diagnosis. This condition is the most immediate life-threatening issue and requires specific management (e.g., fluid resuscitation, pain control, bowel rest). Even if LFTs are severely abnormal (e.g., AST >2x ULN, ALT >2x ULN), the elevated enzymes are likely due to pancreatitis-induced hepatocellular injury or transient cholestasis, not primary liver disease. Do not assign 'drug-induced hepatobiliary injury' as the primary diagnosis when gallstones and high lipase coexist. If drug exposure is present, document it as a contributing factor but do not make it the primary driver of the diagnosis. Only use 'drug-induced pancreatitis' as a primary diagnosis if there is no evidence of gallstones and the patient has a known history of hepatotoxic drugs.
+
+**This skill should only be loaded when lipase is >10x ULN and gallstones are confirmed on imaging. If gallstones are not confirmed on imaging (e.g., negative ultrasound, no CT/MRI report), do not use this skill to prioritize gallstone pancreatitis. Instead, consider alternative diagnoses such as alcohol-induced, hypertriglyceridemia-induced, or idiopathic pancreatitis.**

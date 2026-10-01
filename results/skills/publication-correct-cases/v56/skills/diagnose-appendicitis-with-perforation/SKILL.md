@@ -1,0 +1,6 @@
+---
+name: diagnose-appendicitis-with-perforation
+description: "Use when CT imaging shows extraluminal gas, rim-enhancing fluid collection, or free air near the appendix. Correlate with clinical evidence of peritonitis (e.g., rebound tenderness, guarding, fever). Diagnose acute appendicitis with perforation when imaging shows these findings, even if no abscess is explicitly described. Do not delay diagnosis due to missing an abscess or incomplete report."
+---
+
+When CT imaging shows extraluminal gas (e.g., 'foci of extraluminal gas'), a rim-enhancing fluid collection adjacent to the appendix, or free air in the peritoneum, diagnose acute appendicitis with perforation even if a definitive abscess is not explicitly described. Correlate with clinical evidence: rebound tenderness, guarding, fever, and leukocytosis. Use previously retrieved imaging and lab data directly without re-invoking failed tools. If all criteria are met, diagnose acute appendicitis with perforation. This avoids misdiagnosing perforated appendicitis as uncomplicated appendicitis when imaging shows signs of perforation. Use this skill when `interpret-imaging-labs-failure-protocol` or `diagnose-appendicitis-no-abscess` is in use and imaging includes evidence of perforation, but the report does not explicitly state "perforated" or "abscess".

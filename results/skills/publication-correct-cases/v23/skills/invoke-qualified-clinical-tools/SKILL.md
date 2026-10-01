@@ -1,0 +1,6 @@
+---
+name: invoke-qualified-clinical-tools
+description: "Use the full system-qualified tool name (e.g., mcp__clinical__physical_examination) when calling clinical tools, even if a skill references a generic name. If a tool call fails with 'unknown tool', retry immediately with the full qualified name. Never assume aliases or generic names are available. This skill ensures reliable tool execution."
+---
+
+When performing clinical tasks such as physical examination, laboratory testing, or imaging interpretation, always use the full system-qualified tool name (e.g., mcp__clinical__physical_examination, mcp__clinical__laboratory_tests, mcp__clinical__imaging). If a tool call fails with 'unknown tool', immediately retry using the exact full qualified name. Do not proceed with generic names (e.g., 'physical exam', 'labs', 'imaging') or assumed aliases. Verify tool availability through the system catalog before calling. This ensures reliable execution and prevents failures due to naming mismatches. If a tool call fails even with the full name, check the system catalog for the correct name and retry. Never assume a tool is available under a different name than its official system-qualified form.

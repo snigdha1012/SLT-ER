@@ -1,0 +1,6 @@
+---
+name: interpret-imaging-cholecystitis
+description: "Use when imaging shows obstructing lesion (e.g., sludge, stone, or stricture) at the gallbladder neck, even if gallstones are absent. Correlate with postprandial RUQ pain, nausea/vomiting, and abnormal LFTs or leukocytosis. Diagnose acute cholecystitis when obstruction is visualized and clinical context supports inflammation."
+---
+
+When imaging (e.g., ultrasound or CT) shows a lesion obstructing the gallbladder neck—such as sludge, mucous plug, stricture, or a stone at the neck—especially in the presence of postprandial RUQ pain, nausea/vomiting, and laboratory abnormalities (e.g., WBC >10 K/uL, neutrophilia, ALT >30 IU/L, ALP >80 IU/L), diagnose acute cholecystitis even if gallstones are not visible. The presence of sludge in a distended gallbladder with a history of biliary symptoms is a strong indicator of obstruction and should not be dismissed. Correlate findings with clinical context. Do not delay diagnosis due to absence of gallstones if an obstructing lesion is clearly identified. If no alternative explanation exists, proceed with diagnosis and appropriate management. Avoid overreliance on stone detection when obstruction is the key imaging finding. Crucially, biliary sludge in the gallbladder neck is sufficient to support acute cholecystitis when clinical and lab evidence align.

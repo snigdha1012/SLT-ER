@@ -1,6 +1,7 @@
 # Which new settings are worth testing?
 
-Status: proposed experiments, not measured results. These choices follow the
+Status: the first setting is now [complete and audited](publication-policy-results.md);
+the other settings remain proposals. These choices follow the
 [mechanism evidence](skill-mechanisms.md) and the completed
 [training replay experiment](replay-gate-results.md).
 
@@ -123,7 +124,7 @@ skills; that would introduce a second intervention.
 
 ## Execution order
 
-Prioritize the first experiment: its intervention is deterministic, inexpensive
+The first experiment is complete: its intervention is deterministic, inexpensive
 relative to replay, and directly motivated by recorded failures. Two GPUs can
 run the two sequential trajectories independently; the third can evaluate
 frozen checkpoints. Each trajectory itself remains sequential. Measure initial
@@ -134,3 +135,8 @@ Prepare the shared-experience updater experiment next. Defer larger replay
 buffers, blanket context increases and extra skill capacity: the existing data
 already show that more successful execution or more checking does not by itself
 establish better learned guidance.
+
+The completed publication experiment also identifies a focused follow-up:
+[tool-interface consistency](publication-policy-results.md#what-is-worth-testing-next).
+Correct diagnoses do not guarantee accurate explanations of how tools work.
+Test that mechanism before assuming that restricting content to procedures is safe.

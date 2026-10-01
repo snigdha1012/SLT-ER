@@ -250,6 +250,14 @@ trajectory scores **83.000% at 100 cases and 81.500% at 250**, with 4,144 extra
 diagnosis sessions. This setting did not prevent the later decline; the historical
 runs do not establish a causal benefit from the gate.
 
+A matched [publication-policy experiment](results/publication-policy-results.md)
+compares unrestricted correctness-only updates with publishing only after a
+completed correct diagnosis. At 100 cases the means are **84.250% / 85.625%**;
+at 250, **57.750% / 87.625%**, respectively. At 250, unfinished sessions are
+**198/800 versus 1/800**: execution failures are central to this difference.
+This is one learning trajectory per policy, with two evaluation seeds; the report
+links exact skills, costs, paired outcomes and the fixed protocol.
+
 For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
 
 [Controlled clinical-rule interventions](results/clinical-rule-interventions.md)

@@ -11,7 +11,7 @@ from ..learning.replay import ReplayConfig, select_positions
 from .diagnosis import score_response
 
 
-def audit_gate(root, manifest, step, repository=None):
+def audit_gate(root, manifest, step, repository=None, seen_sessions=None):
     """Raise on mismatched selection, skills, scores, or publication decisions."""
     def require(condition, message):
         if not condition:
@@ -38,7 +38,7 @@ def audit_gate(root, manifest, step, repository=None):
     actual = [(r["position"], r["repetition"], r["condition"]) for r in decision["sessions"]]
     require(len(actual) == len(expected) and set(actual) == expected, "session coverage")
     totals = {"parent": 0, "candidate": 0}
-    sessions = set()
+    sessions = set() if seen_sessions is None else seen_sessions
     for record in decision["sessions"]:
         relative = f"cases/{record['position']:04d}/sample-{record['repetition']}/{record['condition']}"
         require(record["path"] == relative, "session path")

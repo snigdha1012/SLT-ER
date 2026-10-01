@@ -135,6 +135,11 @@ class ReplayTests(unittest.TestCase):
             step = {"position": 3, "version_before": 0, "update_status": "rejected",
                     "replay_gate": {"accepted": False, "correct": decision["correct"]}}
             self.assertEqual(audit_gate(root, manifest, step), 8)
+            shared_sessions = set()
+            self.assertEqual(audit_gate(root, manifest, step, seen_sessions=shared_sessions), 8)
+            self.assertEqual(len(shared_sessions), 8)
+            with self.assertRaisesRegex(ValueError, "duplicate session"):
+                audit_gate(root, manifest, step, seen_sessions=shared_sessions)
             decision["sessions"][0]["correct"] = not decision["sessions"][0]["correct"]
             (step_root / "replay/decision.json").write_text(json.dumps(decision))
             with self.assertRaisesRegex(ValueError, "recomputed score"):

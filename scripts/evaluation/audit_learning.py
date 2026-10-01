@@ -104,6 +104,7 @@ def main():
         verify_sources(parent["manifest"])
     repository = ObservationRepository(archive)
     sessions, results, hashes = set(), [], {}
+    replay_sessions = 0
     version = 0
     for position, (step, case) in enumerate(zip(steps, manifest["cases"])):
         directory = root / "steps" / f"{position:04d}"
@@ -176,7 +177,7 @@ def main():
                 assert "".join(b["text"] for b in last["content"] if b["type"] == "text") == raw["final_response"]
         if "replay_gate" in step:
             assert "update_gate" in manifest
-            audit_gate(root, manifest, step, repository)
+            replay_sessions += audit_gate(root, manifest, step, repository, seen_sessions=sessions)
         elif "update_gate" in manifest:
             assert step["update_status"] == "rejected", "Published without a replay decision"
         if step["update_status"] in {"accepted", "unchanged"} or "replay_gate" in step:
@@ -214,6 +215,8 @@ def main():
               "skill_versions": version, "accepted_updates": stored["accepted_updates"],
               "rejected_updates": stored["rejected_updates"], "manifest_sha256": sha256_file(root / "manifest.json"),
               "artifact_sha256": hashes}
+    if "update_gate" in manifest:
+        report["verified_replay_sessions"] = replay_sessions
     if args.recorded_root:
         report["recorded_root"] = str(recorded_root)
     (root / "audit.json").write_text(json.dumps(report, indent=2) + "\n")

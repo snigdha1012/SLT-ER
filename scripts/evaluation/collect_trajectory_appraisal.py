@@ -6,6 +6,7 @@ Output contains aggregate results and provenance, not patient-level records.
 """
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import statistics
@@ -27,6 +28,7 @@ def validate_plan(plan):
     expected |= {f'{c}_after{n:04d}' for c in APPRAISALS for n in (50, 100, 150, 250)}
     require(set(plan['groups']) == expected, 'Missing or extra comparison group')
     expected_contrasts = set()
+    recorded_roots = {}
     for name, group in plan['groups'].items():
         require(len(group['runs']) == 2 and {r['seed'] for r in group['runs']} == {0, 1},
                 'Each cell requires two distinct inference seeds')
@@ -40,9 +42,17 @@ def validate_plan(plan):
                 'Condition or checkpoint assignment changed')
         require(group['training_name'] == f'qwen38_trajectory_appraisal_{condition}_seed1',
                 'Training root assignment changed')
+        recorded = group.get('recorded_training_root')
+        require(recorded is None or Path(recorded).is_absolute(), 'Original training path must be absolute')
+        require(recorded_roots.setdefault(condition, recorded) == recorded,
+                'Original training path differs across checkpoints')
         for reference in ('empty', f'neutral_learning1_after{cutoff:04d}',
                           f'neutral_learning2_after{cutoff:04d}'):
             expected_contrasts.add((name, reference))
+    if any(path is not None for path in recorded_roots.values()):
+        require(all(path is not None for path in recorded_roots.values())
+                and len(set(recorded_roots.values())) == 4,
+                'Relocated conditions require four distinct original training paths')
     contrasts = plan['contrasts']
     require(len(contrasts) == len(expected_contrasts)
             and {(c['candidate'], c['reference']) for c in contrasts} == expected_contrasts,
@@ -58,6 +68,15 @@ def collect(plan, repo, training_root):
     require(digest(config_path) == plan['config_sha256'], 'Diagnosis config changed')
     split, config = read(split_path), load_config(config_path)
     scorer_hash = digest(repo / 'src/clinical_skill_loop/evaluation/diagnosis.py')
+    # Historical records are mandatory. New cells without an audit at collection
+    # start remain pending, even if an evaluation finishes while this read runs.
+    # A corrupt or incomplete audited record raises; it is never silently omitted.
+    roots = list(dict.fromkeys(
+        Path(record['path'])
+        for group in plan['groups'].values() for record in group['runs']
+        if group['kind'] == 'historical' or (Path(record['path']) / 'audit.json').exists()))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        audited = dict(zip(roots, pool.map(read_reference, roots)))
     cells, rows, training = {}, {}, {}
     for name, group in plan['groups'].items():
         metadata, paired_rows, pending = [], {}, []
@@ -70,9 +89,11 @@ def collect(plan, repo, training_root):
                 cells[name] = {'status': 'pending', 'reason': 'Training checkpoint not reached'}
                 continue
             if group['condition'] not in training:
-                audit = verify(root, group['condition'], repo)
+                audit = verify(root, group['condition'], repo,
+                               recorded_root=group.get('recorded_training_root'))
                 steps = read(root / 'steps.json')
                 training[group['condition']] = {**audit, 'path': str(root),
+                    'recorded_training_root': group.get('recorded_training_root', str(root)),
                     'update_outcomes': dict(Counter(s['update_status'] for s in steps))}
             step = read(root / 'steps.json')[group['training_cases'] - 1]
             library = root / 'skills' / f"v{step['version_after']}"
@@ -80,10 +101,10 @@ def collect(plan, repo, training_root):
             require(library_hash == step['tree_sha256'], 'Checkpoint skill hash changed')
         for declared in group['runs']:
             root = Path(declared['path'])
-            if group['kind'] == 'new' and not (root / 'audit.json').exists():
+            if group['kind'] == 'new' and root not in audited:
                 pending.append(declared['seed'])
                 continue
-            run = read_reference(root)
+            run = audited[root]
             record = declared if group['kind'] == 'historical' else {
                 **declared, 'manifest_sha256': run['manifest_sha256'],
                 'audit_sha256': run['audit_sha256'], 'library_sha256': library_hash,

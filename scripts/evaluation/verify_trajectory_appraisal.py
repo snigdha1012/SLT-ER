@@ -16,7 +16,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def verify(root, condition, repo, *, pilot=False):
+def verify(root, condition, repo, *, pilot=False, recorded_root=None):
     manifest = json.loads((root / 'manifest.json').read_text())
     expected = expected_files(repo, condition)
     solve = load_config(repo / 'configs/learning.toml')
@@ -47,7 +47,7 @@ def verify(root, condition, repo, *, pilot=False):
         require((directory / 'reflection/prompt.md').read_text()
                 == render_prompt(expected['reflection.md'].decode(), reflection.agent),
                 f'Actual appraisal differs at {i}')
-    isolation = verify_visibility(root, feedback_mode='trajectory-only')
+    isolation = verify_visibility(root, recorded_root=recorded_root, feedback_mode='trajectory-only')
     return {'condition': condition, 'pilot': pilot, 'training_cases': len(steps),
             'sentence': APPRAISALS[condition], 'feedback_isolation': isolation,
             'manifest_sha256': hashlib.sha256((root / 'manifest.json').read_bytes()).hexdigest()}
@@ -58,11 +58,13 @@ def main():
     parser.add_argument('run', type=Path)
     parser.add_argument('--condition', required=True, choices=APPRAISALS)
     parser.add_argument('--pilot', action='store_true')
+    parser.add_argument('--recorded-root', type=Path,
+                        help='Original run path for relocated, unchanged artifacts')
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[2],
                         help='Frozen source checkout used to prepare this experiment')
     args = parser.parse_args()
     print(json.dumps(verify(args.run.resolve(), args.condition, args.repo.resolve(),
-                            pilot=args.pilot), indent=2))
+                            pilot=args.pilot, recorded_root=args.recorded_root), indent=2))
 
 
 if __name__ == '__main__':

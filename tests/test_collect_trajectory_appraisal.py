@@ -58,6 +58,18 @@ class AppraisalComparisonPlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'checkpoint assignment'):
             validate_plan(plan)
 
+    def test_original_paths_cannot_merge_conditions(self):
+        plan = full_plan()
+        for group in plan['groups'].values():
+            if group['kind'] == 'new':
+                group['recorded_training_root'] = '/original/' + group['condition']
+        validate_plan(plan)
+        for group in plan['groups'].values():
+            if group.get('condition') == 'far_above':
+                group['recorded_training_root'] = '/original/far_below'
+        with self.assertRaisesRegex(ValueError, 'four distinct'):
+            validate_plan(plan)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -54,6 +54,12 @@ class AppraisalComparisonPlanTests(unittest.TestCase):
             steps[2]['reflection_status'] = 'completed'
             with self.assertRaisesRegex(ValueError, 'disagrees'):
                 training_execution(root, steps)
+            steps[2]['reflection_status'] = 'error'
+            (root / 'steps/0002/reflection/result.json').write_text(json.dumps({
+                'status': 'error', 'finish_reason': None, 'error_type': 'StepBudgetExceeded'}))
+            failure = training_execution(root, steps)['phases']['reflection']
+            self.assertEqual(failure['error_types'], {'StepBudgetExceeded': 1})
+            self.assertEqual(failure['incomplete_finish_reasons'], {'unspecified': 1})
 
     def test_all_declared_comparisons_are_required(self):
         plan = full_plan()

@@ -64,7 +64,7 @@ def training_execution(root, steps):
     """Describe committed cases; rejected updates are not deliberate no-change."""
     phases = {}
     for phase in ('solve', 'reflection'):
-        statuses, failures = Counter(), Counter()
+        statuses, failures, error_types = Counter(), Counter(), Counter()
         for step in steps:
             result = read(root / 'steps' / f"{step['position']:04d}" / phase / 'result.json')
             require(result['status'] == step[f'{phase}_status'],
@@ -72,7 +72,10 @@ def training_execution(root, steps):
             statuses[result['status']] += 1
             if result['status'] != 'completed':
                 failures[result.get('finish_reason') or 'unspecified'] += 1
-        phases[phase] = {'statuses': dict(statuses), 'incomplete_finish_reasons': dict(failures)}
+                if result.get('error_type'):
+                    error_types[result['error_type']] += 1
+        phases[phase] = {'statuses': dict(statuses), 'incomplete_finish_reasons': dict(failures),
+                         'error_types': dict(error_types)}
     return {'training_cases': len(steps),
             'update_outcomes': dict(Counter(s['update_status'] for s in steps)),
             'phases': phases}

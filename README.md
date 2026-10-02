@@ -31,6 +31,7 @@ base of accumulated training cases.
 [Feedback conditions](#feedback-conditions) ·
 [Skill-learning results](#feedback-comparison) ·
 [Skill mechanisms](results/skill-mechanisms.md) ·
+[Fixed-appraisal experiment (preliminary)](results/trajectory-appraisal-first50.md) ·
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
 [Run experiments](#getting-started)
 

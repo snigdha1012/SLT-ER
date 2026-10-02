@@ -62,6 +62,13 @@ amendment must be recorded before using different concurrency. Preserve enough
 allocation time for committed-boundary stops, expanded synchronization and audits;
 unfinished training resumes from saved state rather than restarting.
 
+Deployment: GPU 0 serves diagnosis; GPUs 1–2 serve the updater with TP=2.
+Both services allow one active inference sequence. Fresh seed-1 engines start
+after the seed-0 pilot and are shared across the fixed round-robin training
+schedule. Libraries and patient sessions are isolated; the four arms do not have
+independent engine random-number streams. Record this difference from separately
+started historical trajectories rather than claiming exact random-stream pairing.
+
 Historical runs took 7.36 and 12.21 cumulative case-processing hours per 250 cases.
 The current allocation is not a guarantee that all four runs finish. Measure
 throughput, report completed cutoffs honestly, and preserve later evaluations as

@@ -112,3 +112,13 @@ Use each generated `feedback.toml` with the existing sequential learning command
 The existing run manifest captures composed prompt/config hashes and refuses a
 changed prompt or configuration on resume; `condition.json` additionally records
 the exact assigned sentence and its derivation.
+
+Result collection uses `scripts/evaluation/collect_trajectory_appraisal.py` with
+the frozen comparison plan, source checkout and expanded training roots. It
+revalidates historical manifest/audit hashes, patient order, clinical settings,
+and both seeds' frozen libraries. New evaluations must match the library retained
+at their declared training checkpoint. Missing checkpoints and incomplete seed
+pairs remain Pending; they are never excluded to make the comparison complete.
+The report includes per-seed failures, disease counts and costs, and all four
+conditions against each historical neutral run and the matching empty library.
+No appraisal holdout results are available yet.

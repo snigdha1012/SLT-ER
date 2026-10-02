@@ -1,0 +1,16 @@
+{
+  "files": {
+    "appendicitis-ct-interpretation/SKILL.md": "d06a456dc09b8733bf9d53c06bf65cec4f7ac8f057cd590186eeecb189cec7a8",
+    "appendicitis-perforation-ct-signs/SKILL.md": "d71df16021118aae80b56c8a8210770b8bd1216418340542166967f2d77e21a6",
+    "cholecystitis-imaging-pattern/SKILL.md": "9c4af2eb7d888a242d70d3a22d395cb5ceb04c33783321182a5ad16342e032d9",
+    "imaging-unavailability-clarification/SKILL.md": "21f92fd86ac9221fc3d42c0324ac28bc76e0cdf9f4be7750f2d3b9ebe87fc0fb",
+    "imaging-unavailability-documentation/SKILL.md": "96f8fcb936735be9dd05fa0c78d96693afd07bf1370dcce4093f85a88db4b542",
+    "lab-test-unavailability-documentation/SKILL.md": "d3f8126b2dcc938f0153124d4f48c71f6cfad24b1fbdc93adcb7c57d2971e736",
+    "pancreatitis-imaging-requirement/SKILL.md": "a5cf38bcea098115dba4405e54740cf2e575e3a1253a4cec60a7af5098231d19",
+    "pancreatitis-priority-in-cholelithiasis/SKILL.md": "d05e72ef49d12429f95a56edcd567e0d404d271d203c6ff098398d965b8d6248",
+    "post-op-bile-leak-confirmation/SKILL.md": "f004028795060826eb47b3c71bbc3ecd322b7c78cbd7538a081e0a4396258d64",
+    "post-op-bile-leak-interpretation/SKILL.md": "8d19ab8b771f5c30d0cb1a9defa09a8866155129da74128f56c4c91d569b7eae"
+  },
+  "schema_version": 1,
+  "tree_sha256": "9c933ff4f97704439faf7ce92ff49b490408b7f82b4b3977df7e42372b113ddf"
+}

@@ -77,6 +77,10 @@ while still allowing reflection and skill updates.
   test](context-factorial.md) · [Stop rule and
   context](#a-stop-rule-and-context-headroom-have-different-effects) ·
   [Reflection-output study](reflection-output-budget.md).
+  A later frozen-library test identifies two misleading tool-use documents:
+  deleting both improves **57.750%→77.750%**, while unfinished sessions fall
+  **172/800→11/800**. Neither single deletion repairs execution to the same extent.
+  [Four-condition intervention](#two-tool-use-rules-can-jointly-disrupt-execution).
 
 The controlled edits test specific explanations while holding the rest of each library
 fixed. They do not explain every historical rise or fall, and the patients were
@@ -762,6 +766,31 @@ It does not isolate the case-211 revision, explain the whole historical decline,
 or establish that selective removal beats whole-document removal. The original
 87.000% curve point remains unchanged; 88.000% is the fresh intact control.
 [Exact passages, versions, all six comparisons and limits](gt-priority-results.md).
+
+## Two tool-use rules can jointly disrupt execution
+
+A separate correctness-only [publication-policy experiment](publication-policy-results.md)
+produces a library that confuses reading skills with registering executable tools.
+One document tells the agent to reload skills when a tool is unknown and never
+proceed while it remains unregistered; another demands loading before every tool
+call, regardless of earlier loading. The latter was created and revised after
+correct diagnoses: successful answers do not validate explanations of tool behavior.
+
+![Two-document deletion improves diagnosis and completion](../figures/tool-interface-probe.png)
+
+Using fresh controls, deleting both improves **57.750%→77.750%** and reduces
+unfinished sessions **172/800→11/800**. The accuracy gain exceeds the sum of the
+single-deletion gains by **11.000 points** (paired 95% interval **6.375–15.500**).
+The two rules jointly contribute to the problem under fixed diagnosis budgets.
+This is not a complete repair: unknown-tool errors fall **1,704→746**, and
+pancreatitis correct answers remain **72/190** across both seeds. Removing only
+the loading rule actually increases repeated skill reads, so the result is more
+complex than simply doing less loading.
+
+All eight evaluations passed audits. The same 400 previously evaluated patients
+are used twice per condition; deletion also reduces text and skill count. See
+the [exact documents, paired outcomes and reproduction commands](tool-interface-factorial-results.md).
+These results are separate from the original two self-update learning curves.
 
 ## A stop rule and context headroom have different effects
 

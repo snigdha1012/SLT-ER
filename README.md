@@ -258,6 +258,13 @@ at 250, **57.750% / 87.625%**, respectively. At 250, unfinished sessions are
 This is one learning trajectory per policy, with two evaluation seeds; the report
 links exact skills, costs, paired outcomes and the fixed protocol.
 
+A [four-condition deletion experiment](results/tool-interface-factorial-results.md)
+then isolates two misleading tool-use documents in that unrestricted library.
+Removing both raises accuracy **57.750%→77.750%** with fresh two-seed controls and
+reduces unfinished sessions **172/800→11/800**. Either deletion alone helps much
+less; invalid tool calls and poor pancreatitis performance remain. This is a
+frozen-library mechanism test, not another learning trajectory.
+
 For the mechanisms behind these curves, see [what the learned skills actually change](results/skill-mechanisms.md): library growth, verified skill calls, concrete diagnostic changes, and execution failures. The report also documents substantial variation in a fresh evaluation of an unchanged library.
 
 [Controlled clinical-rule interventions](results/clinical-rule-interventions.md)

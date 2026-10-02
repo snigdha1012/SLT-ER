@@ -136,7 +136,9 @@ buffers, blanket context increases and extra skill capacity: the existing data
 already show that more successful execution or more checking does not by itself
 establish better learned guidance.
 
-The completed publication experiment also identifies a focused follow-up:
-[tool-interface consistency](publication-policy-results.md#what-is-worth-testing-next).
-Correct diagnoses do not guarantee accurate explanations of how tools work.
-Test that mechanism before assuming that restricting content to procedures is safe.
+The focused [tool-interface deletion study is also complete](tool-interface-factorial-results.md).
+Removing both suspect documents improves 57.750%→77.750%, with much smaller
+single-deletion gains. This supports a joint contribution to execution failure;
+it does not test a prospective publication check. Correct diagnoses do not
+guarantee accurate explanations of how tools work. Any new gate must check the
+actual tool interface, rather than assuming procedural content is safe.

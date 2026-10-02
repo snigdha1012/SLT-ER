@@ -79,11 +79,14 @@ One new learning trajectory per policy, with two inference seeds on the same 400
 The clearest next controlled probe is whether **an update preserves the tool
 interface**: skills may guide use of registered tools, but may not turn their
 names into executable tools or require repeated loading to register them.
-First isolate the observed failure with a frozen-library intervention and a fresh
-intact control, keeping diagnosis budgets fixed. Then test a prospective
-publication check on training evidence, with its rules fixed before evaluation.
-These are proposed follow-ups, not completed results; the present evidence does
-not justify claiming that procedural-only learning would be safe.
+The [frozen-library intervention is now complete](tool-interface-factorial-results.md):
+deleting both suspect documents improves 57.750%→77.750% with fresh two-seed
+controls, reducing unfinished sessions from 172/800 to 11/800. Single deletions
+help much less, and the remaining library still performs poorly on pancreatitis.
+This supports their joint contribution without explaining the entire difference
+between the two learning trajectories. A prospective publication check on
+training evidence remains untested; its rules must be fixed before evaluation.
+The evidence does not justify claiming that procedural-only learning would be safe.
 
 The [shared-experience updater comparison](next-settings.md#second-compare-updaters-given-exactly-the-same-experience)
 remains the best complementary setting for separating update-model behavior from

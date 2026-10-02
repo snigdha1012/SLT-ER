@@ -1,0 +1,41 @@
+{
+  "source": "results/tool-interface-factorial-results.json",
+  "source_sha256": "a376543ef203e320af82f39b6ec5a23658e948fdd9adc627ba508e471e205a91",
+  "script_sha256": "843233f03dcf4069c4508fa4bfaa7551f9150e9346229c33cff41b5ed61d8c5e",
+  "conditions": [
+    "intact",
+    "remove-tool-protocol",
+    "remove-loading-rule",
+    "remove-both"
+  ],
+  "mean_accuracy_percent": [
+    57.75,
+    61.375,
+    63.125,
+    77.75
+  ],
+  "seed_accuracy_percent": [
+    [
+      59.5,
+      56.00000000000001
+    ],
+    [
+      62.0,
+      60.75000000000001
+    ],
+    [
+      64.25,
+      62.0
+    ],
+    [
+      76.0,
+      79.5
+    ]
+  ],
+  "unfinished_across_two_seeds": [
+    172,
+    170,
+    108,
+    11
+  ]
+}

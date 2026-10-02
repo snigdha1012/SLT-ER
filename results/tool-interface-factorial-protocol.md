@@ -1,6 +1,6 @@
 # Do learned tool-interface instructions cause execution failure?
 
-Status: fixed before running this probe; results pending. This is a post-hoc
+Status: fixed before running this probe; [results are complete and audited](tool-interface-factorial-results.md). This is a post-hoc
 mechanism study motivated by the completed [publication-policy comparison](publication-policy-results.md),
 not a new learning trajectory or independent confirmation cohort.
 
@@ -83,3 +83,27 @@ change to retained files. Use each output directory as the baseline runner's
 seed-specific serving manifest and `--workers-per-endpoint 4`. Run
 `scripts/evaluation/audit.py` on all eight results. Preserve the source revision,
 serving/model manifests, preparation provenance and aggregate script with results.
+
+Name the eight evaluation directories
+`tool_interface_<condition>_seed<seed>`, replacing hyphens in the table's condition
+identifiers with underscores. For example, use
+`tool_interface_remove_loading_rule_seed1`. The four identifiers are `intact`,
+`remove-tool-protocol`, `remove-loading-rule` and `remove-both`. The collector
+rejects mismatched libraries, patient orders, prompts, budgets, model revisions
+and serving settings; it also verifies the hashes of the tool events it counts.
+
+After all eight audits pass:
+
+```bash
+.venv-harness/bin/python -m scripts.evaluation.collect_tool_interface_probe \
+  --runs /scratch/path/runs \
+  --libraries /scratch/path/tool-interface-probe/libraries \
+  --output /scratch/path/tool-interface-probe/comparison.json
+.venv-harness/bin/python -m scripts.evaluation.plot_tool_interface_probe \
+  --source /scratch/path/tool-interface-probe/comparison.json \
+  --output-prefix /scratch/path/tool-interface-probe/figure
+```
+
+The plot additionally requires Matplotlib. Aggregation refuses to overwrite an
+existing output. Figure provenance records the aggregate and plotting-script
+hashes; the underlying expanded case records remain the audit source.

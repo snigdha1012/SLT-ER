@@ -121,6 +121,9 @@ at their declared training checkpoint. Missing checkpoints and incomplete seed
 pairs remain Pending; they are never excluded to make the comparison complete.
 The report includes per-seed failures, disease counts and costs, and all four
 conditions against each historical neutral run and the matching empty library.
+Each reached checkpoint also reports training update outcomes and separate
+diagnosis/reflection failure counts through that case only. A reflection ending
+with `max-tokens` is not counted as a deliberate no-change decision.
 For relocated training logs, each new comparison group records its original
 `recorded_training_root` from the execution receipt. The verifier checks the
 unchanged contexts against that original path; it does not rewrite traces or

@@ -60,6 +60,24 @@ def validate_plan(plan):
     require(len({c['name'] for c in contrasts}) == len(contrasts), 'Duplicate contrast name')
 
 
+def training_execution(root, steps):
+    """Describe committed cases; rejected updates are not deliberate no-change."""
+    phases = {}
+    for phase in ('solve', 'reflection'):
+        statuses, failures = Counter(), Counter()
+        for step in steps:
+            result = read(root / 'steps' / f"{step['position']:04d}" / phase / 'result.json')
+            require(result['status'] == step[f'{phase}_status'],
+                    f'{phase} result disagrees with committed step')
+            statuses[result['status']] += 1
+            if result['status'] != 'completed':
+                failures[result.get('finish_reason') or 'unspecified'] += 1
+        phases[phase] = {'statuses': dict(statuses), 'incomplete_finish_reasons': dict(failures)}
+    return {'training_cases': len(steps),
+            'update_outcomes': dict(Counter(s['update_status'] for s in steps)),
+            'phases': phases}
+
+
 def collect(plan, repo, training_root):
     validate_plan(plan)
     split_path = repo / 'splits/train1000-holdout400-seed42.json'
@@ -120,7 +138,11 @@ def collect(plan, repo, training_root):
                        'pending_seeds': pending}
         if group['kind'] == 'new':
             cells[name].update(version=step['version_after'], library_path=str(library),
-                               library_sha256=library_hash)
+                               library_sha256=library_hash,
+                               training_execution=training_execution(
+                                   training_root / group['training_name'],
+                                   read(training_root / group['training_name'] / 'steps.json')
+                                   [:group['training_cases']]))
         if not pending:
             require(set(paired_rows) == {0, 1}, 'Incomplete seed pair')
             rows[name] = paired_rows

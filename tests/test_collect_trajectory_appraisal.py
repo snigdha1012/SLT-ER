@@ -1,8 +1,11 @@
 """Guard against omitted arms, selected contrasts and mismatched seed pairs."""
 import copy
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
-from scripts.evaluation.collect_trajectory_appraisal import validate_plan
+from scripts.evaluation.collect_trajectory_appraisal import training_execution, validate_plan
 from scripts.experiments.prepare_trajectory_appraisal import APPRAISALS
 
 
@@ -27,6 +30,31 @@ def full_plan():
 
 
 class AppraisalComparisonPlanTests(unittest.TestCase):
+    def test_checkpoint_separates_rejected_reflections_from_no_change(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            steps = []
+            for position, outcome in enumerate(('accepted', 'unchanged', 'rejected')):
+                step = {'position': position, 'update_status': outcome,
+                        'solve_status': 'completed',
+                        'reflection_status': 'incomplete' if outcome == 'rejected' else 'completed'}
+                steps.append(step)
+                for phase in ('solve', 'reflection'):
+                    path = root / 'steps' / f'{position:04d}' / phase / 'result.json'
+                    path.parent.mkdir(parents=True)
+                    path.write_text(json.dumps({'status': step[f'{phase}_status'],
+                        'finish_reason': 'max-tokens' if step[f'{phase}_status'] == 'incomplete' else 'stop'}))
+            early = training_execution(root, steps[:2])
+            self.assertEqual(early['training_cases'], 2)
+            self.assertEqual(early['update_outcomes'], {'accepted': 1, 'unchanged': 1})
+            self.assertEqual(early['phases']['reflection']['incomplete_finish_reasons'], {})
+            final = training_execution(root, steps)
+            self.assertEqual(final['update_outcomes']['rejected'], 1)
+            self.assertEqual(final['phases']['reflection']['incomplete_finish_reasons'], {'max-tokens': 1})
+            steps[2]['reflection_status'] = 'completed'
+            with self.assertRaisesRegex(ValueError, 'disagrees'):
+                training_execution(root, steps)
+
     def test_all_declared_comparisons_are_required(self):
         plan = full_plan()
         validate_plan(plan)

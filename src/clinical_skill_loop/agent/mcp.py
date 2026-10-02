@@ -1,4 +1,4 @@
-"""One-case stdio MCP server. Exposes only three observation tools."""
+"""One-case stdio MCP server: the clinical observation tools and the history Gatekeeper."""
 
 import argparse
 import json
@@ -6,6 +6,7 @@ from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
+from .gatekeeper import Gatekeeper
 from .imaging_catalog import list_imaging as catalog
 from .tools import ClinicalTools, Observations
 
@@ -13,8 +14,11 @@ from .tools import ClinicalTools, Observations
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("observations", type=Path)
+    parser.add_argument("--gatekeeper-endpoint", help="Model server that picks history sentences; keywords if absent")
+    parser.add_argument("--gatekeeper-model")
     args = parser.parse_args()
     tools = ClinicalTools(Observations(**json.loads(args.observations.read_text())))
+    gatekeeper = Gatekeeper(tools.case.history, args.gatekeeper_endpoint, args.gatekeeper_model)
     mcp = FastMCP("clinical-observations")
 
     @mcp.tool()
@@ -38,6 +42,16 @@ def main() -> None:
         returns the next matching report in dataset order, if available.
         """
         return tools.imaging(region, modality)
+
+    # To disable ask_question or list_imaging, comment out that tool AND remove its name from
+    # ALLOWED_TOOLS in patch.py (sessions stop if the served tools differ from that set).
+    @mcp.tool()
+    def ask_question(question: str) -> dict:
+        """Ask one question about the patient's history (symptoms, onset, course,
+        past history, medications, social history). The answer is copied from the
+        recorded history; "Not documented" means the record does not say.
+        """
+        return gatekeeper.ask(question)
 
     # To disable list_imaging, comment out this tool AND remove "mcp__clinical__list_imaging"
     # from ALLOWED_TOOLS in patch.py: sessions stop if the served tools differ from that set.

@@ -94,7 +94,7 @@ class HarnessIntegrationTests(unittest.TestCase):
                 self.assertEqual(a["skill_hash_before"], a["skill_hash_after"])
                 self.assertEqual(len(requests), 8)
                 expected = {"mcp__clinical__physical_examination", "mcp__clinical__laboratory_tests",
-                            "mcp__clinical__imaging", "mcp__clinical__list_imaging", "skill"}
+                            "mcp__clinical__imaging", "mcp__clinical__list_imaging", "mcp__clinical__ask_question", "skill"}
                 for payload in requests:
                     self.assertEqual({t["function"]["name"] for t in payload["tools"]}, expected)
                     self.assertEqual(payload["reasoning_effort"], "low")

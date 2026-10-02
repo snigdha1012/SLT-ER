@@ -15,6 +15,8 @@ class PanelSettings:
     budget_usd: float | None = None   # None = no-budget variant; otherwise Stewardship enforces it
     workup_check: bool = False        # Dr. Checklist blocks a diagnosis until the core workup is done
     max_workup_nudges: int = 2        # how many times the workup gate may send the panel back
+    history_check: bool = False       # v3: the gate also requires at least one ask_question
+    imaging_list_check: bool = False  # v3: the gate requires list_imaging and reading listed abdominal studies
 
 
 def render_panel_prompt(template: str, panel: PanelSettings) -> str:
@@ -37,6 +39,8 @@ def load_panel(path: Path) -> PanelSettings:
         raise ValueError("confidence_threshold must be in (0, 1]")
     if panel.max_tests_per_round < 1:
         raise ValueError("max_tests_per_round must be positive")
+    if (panel.history_check or panel.imaging_list_check) and not panel.workup_check:
+        raise ValueError("history_check and imaging_list_check need workup_check")
     if panel.max_workup_nudges < 0:
         raise ValueError("max_workup_nudges must not be negative")
     if panel.budget_usd is not None and panel.budget_usd <= 0:

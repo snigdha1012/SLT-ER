@@ -20,6 +20,8 @@ from ..agent.settings import render_prompt
 from ..data.validation import validate_split
 from .config import load_config
 
+STAGGER_SECONDS = 2.0   # worker i waits i * this before its first case
+
 
 def main() -> None:
     started = time.monotonic()
@@ -129,14 +131,19 @@ def main() -> None:
 
     progress_lock = threading.Lock()
 
-    def worker(endpoint, assigned):
+    def worker(endpoint, assigned, slot):
         output = []
+        started_first = False
         for position, case in assigned:
             directory = args.output / "cases" / f"{position:04d}"
             prediction = directory / "prediction.json"
             if prediction.exists():
                 result = json.loads(prediction.read_text())
             else:
+                if not started_first:
+                    # Spread Harness start-ups: 32 sessions starting at once exceeded the initialization timeout.
+                    time.sleep(slot * STAGGER_SECONDS)
+                    started_first = True
                 result = run_case(repo.get(case["admission_id"]), directory, endpoint, settings, system_prompt=system_prompt,
                                   skill_source=skill_source, **({"driver": driver} if panel else {}))
                 result["position"] = position
@@ -158,7 +165,7 @@ def main() -> None:
 
     assignments = args.endpoints * args.workers_per_endpoint
     with ThreadPoolExecutor(max_workers=len(assignments)) as pool:
-        futures = [pool.submit(worker, endpoint, list(enumerate(cases))[i::len(assignments)])
+        futures = [pool.submit(worker, endpoint, list(enumerate(cases))[i::len(assignments)], i)
                    for i, endpoint in enumerate(assignments)]
         results = sorted([r for future in futures for r in future.result()], key=lambda r: r["position"])
     if len(results) != len(cases) or len({r["session_id"] for r in results}) != len(cases):

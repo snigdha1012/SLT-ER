@@ -10,12 +10,14 @@ from dataclasses import dataclass, field
 from ..agent.tools import normalize
 from .settings import PanelSettings
 
-# Generic acute-abdominal-pain workup items checked by Dr. Checklist (requested names, any outcome).
+# Generic acute-abdominal-pain workup items checked by the checklist gate (requested names, any outcome).
 CORE_LABS = {"complete blood count": re.compile(r"\bcbc\b|blood count|white blood|\bwbc\b|hemogram"),
              "liver and metabolic panel": re.compile(r"\bcmp\b|\bbmp\b|\blft|liver|metabolic|\balt\b|"
                                                      r"\bast\b|bilirubin|alkaline|chem"),
              "lipase": re.compile(r"lipase|amylase")}
 MAIN_ABDOMINAL_MODALITIES = {"ct", "ultrasound"}
+# Listed abdominal studies the v3 gate expects to be read at least once (others are optional).
+KEY_LISTED_MODALITIES = {"ct", "ultrasound", "mrcp", "mri"}
 
 
 # Same region/modality rules as ClinicalTools.imaging, so the ledger records what the tool matched.
@@ -47,7 +49,8 @@ def parse_decision(text: str) -> Decision:
         except json.JSONDecodeError:
             continue
         action = str(value.get("action", "")).strip().lower()
-        if action not in {"order_tests", "diagnose"}:
+        action = {"request_tests": "order_tests"}.get(action, action)
+        if action not in {"order_tests", "ask_questions", "diagnose"}:
             continue
         confidence = value.get("confidence")
         try:
@@ -62,7 +65,7 @@ def parse_decision(text: str) -> Decision:
 
 @dataclass
 class Ledger:
-    """Dr. Checklist's record of what was obtained and what is not recorded for this patient."""
+    """The checklist's record of what was obtained and what is not recorded for this patient."""
     obtained: list[str] = field(default_factory=list)
     unavailable: list[str] = field(default_factory=list)
     exam: bool = False
@@ -70,6 +73,9 @@ class Ledger:
     abdominal_imaging_obtained: set[str] = field(default_factory=set)
     abdominal_imaging_unrecorded: set[str] = field(default_factory=set)
     no_abdominal_imaging_listed: bool = False    # list_imaging showed no abdominal study
+    imaging_listed: bool = False
+    listed_abdominal: dict[str, str] = field(default_factory=dict)   # normalized modality -> name as listed
+    questions_asked: int = 0
 
     def add(self, name: str, arguments: dict, result_text: str | None) -> None:
         name = name.removeprefix("mcp__clinical__")
@@ -89,8 +95,13 @@ class Ledger:
             except (json.JSONDecodeError, AttributeError):
                 studies = None
             if isinstance(studies, list):
-                self.no_abdominal_imaging_listed = not any(
-                    isinstance(x, dict) and _region(str(x.get("region", ""))) == "abdomen" for x in studies)
+                self.imaging_listed = True
+                abdominal = [x for x in studies if isinstance(x, dict) and _region(str(x.get("region", ""))) == "abdomen"]
+                self.no_abdominal_imaging_listed = not abdominal
+                self.listed_abdominal = {_modality(str(x.get("modality", ""))): str(x.get("modality", ""))
+                                         for x in abdominal}
+        elif name == "ask_question":
+            self.questions_asked += 1
         elif name == "laboratory_tests":
             try:
                 rows = json.loads(result_text or "{}").get("tests", [])
@@ -108,11 +119,22 @@ class Ledger:
         if label.lower() not in {x.lower() for x in items}:
             items.append(label)
 
-    def missing_workup(self) -> list[str]:
+    def missing_workup(self, history_check: bool = False, imaging_list_check: bool = False) -> list[str]:
         """Core items never requested; a request reported as not recorded counts as done."""
-        missing = [] if self.exam else ["physical examination"]
+        missing = ["history questions (ask_question)"] if history_check and not self.questions_asked else []
+        missing += [] if self.exam else ["physical examination"]
         missing += [item for item, pattern in CORE_LABS.items()
                     if not any(pattern.search(test) for test in self.labs_requested)]
+        if imaging_list_check:
+            if not self.imaging_listed:
+                missing.append("imaging list (call list_imaging, then read the listed abdominal studies)")
+            else:
+                unread = [name for m, name in sorted(self.listed_abdominal.items())
+                          if m in KEY_LISTED_MODALITIES and m not in self.abdominal_imaging_obtained]
+                if unread:
+                    missing.append("listed abdominal imaging not yet read: " + ", ".join(unread)
+                                   + " (request each with imaging, region Abdomen)")
+            return missing
         if (not self.abdominal_imaging_obtained and not self.no_abdominal_imaging_listed
                 and not MAIN_ABDOMINAL_MODALITIES <= self.abdominal_imaging_unrecorded):
             tried = sorted(self.abdominal_imaging_unrecorded)
@@ -124,7 +146,7 @@ class Ledger:
     def text(self) -> str:
         if not (self.obtained or self.unavailable):
             return ""
-        return (f"Dr. Checklist ledger. Already obtained (do not repeat): {', '.join(self.obtained) or 'none'}. "
+        return (f"Checklist ledger. Already obtained (do not repeat): {', '.join(self.obtained) or 'none'}. "
                 f"Not recorded for this patient (do not re-request under other names): "
                 f"{', '.join(self.unavailable) or 'none'}.\n")
 
@@ -139,10 +161,9 @@ class PanelState:
     workup_nudges: int = 0
 
 
-def first_prompt(history: str, panel: PanelSettings) -> str:
-    return (f"Patient history:\n{history}\n\n"
-            + round_header(1, panel, PanelState())
-            + "Convene the panel. Order the first observations, then end with the panel notes and DECISION line.")
+def first_prompt(case_message: str, panel: PanelSettings) -> str:
+    return (f"{case_message}\n\n" + round_header(1, panel, PanelState())
+            + "Take your first action, then end with your notes and the DECISION line.")
 
 
 def round_header(number: int, panel: PanelSettings, state: PanelState) -> str:
@@ -153,7 +174,7 @@ def round_header(number: int, panel: PanelSettings, state: PanelState) -> str:
 
 
 def next_prompt(decision: Decision, ordered: int, panel: PanelSettings, state: PanelState) -> str | None:
-    """Return the next round's prompt, or None when the panel's diagnosis is accepted."""
+    """Return the next round's prompt, or None when the diagnosis is accepted."""
     header = round_header(state.round + 1, panel, state)
     over_budget = panel.budget_usd is not None and state.spent_usd >= panel.budget_usd
     if decision.action == "diagnose":
@@ -161,18 +182,19 @@ def next_prompt(decision: Decision, ordered: int, panel: PanelSettings, state: P
             return None
         if state.evidence_rounds < panel.min_evidence_rounds:
             return header + (
-                f"Dr. Checklist: only {state.evidence_rounds} evidence round(s) so far; the panel requires "
-                f"{panel.min_evidence_rounds} before committing. Dr. Test-Chooser, order the observations "
+                f"Checklist: only {state.evidence_rounds} evidence round(s) so far; "
+                f"{panel.min_evidence_rounds} are required before committing. Order the observations "
                 "that best separate the top of the differential.")
         if decision.confidence is None or decision.confidence < panel.confidence_threshold:
             return header + (
-                f"Dr. Hypothesis reports confidence below {panel.confidence_threshold:.2f}. "
+                f"Confidence is below {panel.confidence_threshold:.2f}. "
                 "Order the observations that would raise or lower it most.")
-        missing = state.ledger.missing_workup() if panel.workup_check else []
+        missing = (state.ledger.missing_workup(panel.history_check, panel.imaging_list_check)
+                   if panel.workup_check else [])
         if missing and state.workup_nudges < panel.max_workup_nudges:
             state.workup_nudges += 1
             return header + (
-                "Dr. Checklist: the core acute abdominal pain workup is incomplete: " + "; ".join(missing)
+                "Checklist: the core acute abdominal pain workup is incomplete: " + "; ".join(missing)
                 + ". Order these before committing; a study reported as not recorded counts as done.")
         if panel.challenger_review and not state.challenged:
             state.challenged = True
@@ -184,15 +206,18 @@ def next_prompt(decision: Decision, ordered: int, panel: PanelSettings, state: P
                 "unrecorded test is evidence neither for nor against) and give an updated DECISION line.")
         return None
     if over_budget:
-        return header + ("Dr. Stewardship: the budget is exhausted. No further observations; "
-                         "give the panel notes and a diagnose DECISION line.")
+        return header + ("Budget: the budget is exhausted. No further observations; "
+                         "give your notes and a diagnose DECISION line.")
+    if decision.action == "ask_questions" and ordered == 0:
+        return header + ("Checklist: you chose ask_questions but asked nothing. Ask your questions with the "
+                         "ask_question tool now, or take another action.")
     if decision.action == "order_tests" and ordered == 0:
-        return header + ("Dr. Checklist: no observation was ordered in the last round. If a recorded observation "
+        return header + ("Checklist: no observation was ordered in the last round. If a recorded observation "
                          "not yet obtained could still change the differential, call the tool for it now; "
-                         "otherwise the panel should decide on the evidence in hand with a diagnose DECISION line.")
+                         "otherwise decide on the evidence in hand with a diagnose DECISION line.")
     if decision.action == "missing":
-        return header + ("Dr. Checklist: the round did not end with a valid DECISION line. Continue the "
-                         "case and end with the panel notes and the DECISION line in the required form.")
+        return header + ("Checklist: the round did not end with a valid DECISION line. Continue the "
+                         "case and end with your notes and the DECISION line in the required form.")
     return header + ("Update the differential with the new findings, then take the next action.")
 
 

@@ -13,6 +13,7 @@ from clinical_skill_loop.data.validation import validate_split
 from clinical_skill_loop.agent.tools import ObservationRepository
 from clinical_skill_loop.data.archive import CDMArchive, sha256_file
 from clinical_skill_loop.evaluation.diagnosis import score_response, summarize
+from clinical_skill_loop.agent.gatekeeper import case_message
 from clinical_skill_loop.agent.patch import ALLOWED_TOOLS
 from clinical_skill_loop.agent.skills import verify_snapshot
 from clinical_skill_loop.evaluation.provenance import verify_sources
@@ -87,7 +88,7 @@ def main():
         users = [e["data"] for e in events if e["type"] == "user/message"
                  and e["data"].get("source", {}).get("kind") == "user"]
         assert len(users) == 1
-        assert users[0]["content"] == [{"type": "text", "text": "Patient history:\n" + observation["history"]}]
+        assert users[0]["content"] == [{"type": "text", "text": case_message(observation["history"])}]
         catalogs = [e["data"]["header"]["tools"] for e in events
                     if e["type"] == "request/header" and "tools" in e["data"]["header"]]
         assert catalogs and all({t["name"] for t in catalog} == ALLOWED_TOOLS for catalog in catalogs)

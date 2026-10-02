@@ -7,6 +7,7 @@ import uuid
 from collections import Counter
 from pathlib import Path
 
+from .gatekeeper import case_message
 from .tools import Observations
 from .trace import render_trace
 from .skills import snapshot
@@ -31,7 +32,7 @@ def run_case(observations: Observations, root: Path, endpoint: str,
     root.mkdir(parents=True, exist_ok=False)
     (root / "observations.json").write_text(json.dumps(observations.to_dict()))
     return run_session(root, endpoint, settings, system_prompt,
-                       "Patient history:\n" + observations.history,
+                       case_message(observations.history),
                        skill_source=skill_source, driver=driver)
 
 
@@ -92,7 +93,7 @@ def run_session(root: Path, endpoint: str, settings: HarnessSettings,
                 patches=(str(patch_path),), provider="local-qwen", model=settings.model,
                 reasoning_effort=settings.reasoning_effort, max_tokens=settings.max_tokens,
                 env={"LOCAL_LLM_API_KEY": "local", "DSH_AGENTS_HOME": str(runtime / "empty-agents")},
-                initialize_timeout_seconds=60, request_timeout_seconds=settings.timeout_seconds,
+                initialize_timeout_seconds=180,  # 60 s failed when 32 sessions started together request_timeout_seconds=settings.timeout_seconds,
             ) as harness:
                 output, extra = driver(harness, message, session_id, record)
             result.update(extra)

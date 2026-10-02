@@ -8,7 +8,7 @@ from .settings import HarnessSettings, render_prompt
 
 # Must match the tools registered in mcp.py (plus the Harness skill tool) exactly.
 ALLOWED_TOOLS = {"mcp__clinical__physical_examination", "mcp__clinical__laboratory_tests",
-                 "mcp__clinical__imaging", "mcp__clinical__list_imaging", "skill"}
+                 "mcp__clinical__imaging", "mcp__clinical__list_imaging", "mcp__clinical__ask_question", "skill"}
 
 
 def baseline_patch(root: Path, endpoint: str, settings: HarnessSettings, system_prompt: str | None = None) -> list[dict]:
@@ -36,7 +36,9 @@ def baseline_patch(root: Path, endpoint: str, settings: HarnessSettings, system_
             }}}},
         {"id": "clinical-mcp", "name": "@deepseek-ai/dsh-mcp-client", "config": {
             "serverName": "clinical", "transport": "stdio", "command": sys.executable,
-            "args": ["-m", "clinical_skill_loop.agent.mcp", str(root / "observations.json")],
+            "args": ["-m", "clinical_skill_loop.agent.mcp", str(root / "observations.json"),
+                     # The Gatekeeper uses the agent's own model server to pick history sentences.
+                     "--gatekeeper-endpoint", endpoint, "--gatekeeper-model", settings.model],
             "failOnStartupError": True,
         }},
         {"id": "skills", "name": "@deepseek-ai/dsh-skill"},

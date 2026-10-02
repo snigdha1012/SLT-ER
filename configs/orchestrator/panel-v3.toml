@@ -1,0 +1,13 @@
+# v3: a single diagnostic agent (no panel personas; see prompts/panel-v3.md) on the hidden-history
+# setup. Actions: ask_questions, request_tests, diagnose. The checklist gate also requires at least
+# one history question, a list_imaging call, and reading each listed abdominal CT/US/MRCP/MRI.
+[panel]
+max_rounds = 12
+min_evidence_rounds = 1
+confidence_threshold = 0.85
+max_tests_per_round = 4
+challenger_review = false
+workup_check = true
+max_workup_nudges = 3
+history_check = true
+imaging_list_check = true

@@ -128,5 +128,7 @@ For relocated training logs, each new comparison group records its original
 `recorded_training_root` from the execution receipt. The verifier checks the
 unchanged contexts against that original path; it does not rewrite traces or
 relax case-order checks. Independent evaluation artifacts are read concurrently.
-The [preliminary 50-case results](trajectory-appraisal-first50.md) contain all four
-conditions and both holdout seeds. Later checkpoints remain Pending.
+The [complete 50–250-case results](trajectory-appraisal.md) contain all four
+conditions and both holdout seeds at every planned checkpoint. The
+[preliminary 50-case report](trajectory-appraisal-first50.md) is retained as a
+historical interim analysis.

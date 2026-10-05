@@ -31,7 +31,7 @@ base of accumulated training cases.
 [Feedback conditions](#feedback-conditions) ·
 [Skill-learning results](#feedback-comparison) ·
 [Skill mechanisms](results/skill-mechanisms.md) ·
-[Fixed-appraisal experiment (preliminary)](results/trajectory-appraisal-first50.md) ·
+[Fixed-appraisal experiment](results/trajectory-appraisal.md) ·
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
 [Run experiments](#getting-started)
 
@@ -60,6 +60,12 @@ base of accumulated training cases.
 These findings come from two learning runs per feedback/updater condition and
 repeatedly evaluated patient cohorts. The mechanism edits test selected libraries,
 not a general automatic repair method.
+
+A separate [fixed-appraisal experiment](results/trajectory-appraisal.md) adds one
+constant evaluation sentence to trajectory-only reflection by Qwen3.8-27B-FP8.
+Across one learning trajectory per sentence, all four 250-case libraries finish
+below both historical no-appraisal runs and the matching empty library. Early
+gains do not persist; failures and historical-control limitations are reported.
 
 ## Feedback Conditions
 

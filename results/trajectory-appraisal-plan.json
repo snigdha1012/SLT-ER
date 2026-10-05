@@ -1,0 +1,818 @@
+{
+  "schema_version": 1,
+  "split_sha256": "6a18c6584d3e9a6eba4e4297507272ea853b874876746e460dbc6eede70501a8",
+  "config_sha256": "bcf573b23bcbbcc652bc16091e65bcd22b5b545138aa061ddff8cfb069597490",
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 20261002
+  },
+  "groups": {
+    "neutral_learning1_after0050": {
+      "kind": "historical",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_01_after0050_16k_original400_seed0",
+          "manifest_sha256": "88f566faac261758711cfbe02c902ecd2671797983044438d3dfeaaf433a5491",
+          "audit_sha256": "02be85d3f1e5ca3af787811408e2b4aee786e49cf97fa0aee962763c8c957a16",
+          "library_sha256": "046a19abdbce5e79a00dc409852b7120028dbe860c95bd502a0b633297ad8c92",
+          "correct": 333
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_01_after0050_16k_original400_seed1",
+          "manifest_sha256": "c07f6783fe0ee59531b3ab088ddfcffce127783642a8ecdc6e11bb83c9e53e71",
+          "audit_sha256": "873c10faded843a0b0ee1279a8d995eef4b4b7326cb33a19fa51d20c89918ba4",
+          "library_sha256": "046a19abdbce5e79a00dc409852b7120028dbe860c95bd502a0b633297ad8c92",
+          "correct": 342
+        }
+      ]
+    },
+    "neutral_learning1_after0100": {
+      "kind": "historical",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_01_after0100_16k_original400_seed0",
+          "manifest_sha256": "9712b8a2155e6f2ca3b95f668634bffa11c1302b90d34cccfb9958eff80df939",
+          "audit_sha256": "5355dedbd85dfc5bc5041fcdc997e9ad75f43bdd4d0cd750ffba9d72b4567e54",
+          "library_sha256": "34cb1f341b613669f323657a818ec73f509e8d5bd4575a406574d8cb9ce98a52",
+          "correct": 316
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_01_after0100_16k_original400_seed1",
+          "manifest_sha256": "76ee933b577f6fd5d09fa8dc48017183c69869298d5a02bb4a5a742db4b08256",
+          "audit_sha256": "1ef016587951e08dd4fa8be9e9c7f351c6c3db62a6411af27a4b3718d0ecc12f",
+          "library_sha256": "34cb1f341b613669f323657a818ec73f509e8d5bd4575a406574d8cb9ce98a52",
+          "correct": 312
+        }
+      ]
+    },
+    "neutral_learning1_after0150": {
+      "kind": "historical",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_01_after0150_16k_original400_seed0",
+          "manifest_sha256": "689d372d7c430ef7e39e165a540b951ee89957cc8781d12392926f99a60e2268",
+          "audit_sha256": "6dc23c87cd2e9d6d7f3e46aefff84bd2220005efad92cc0a8472ad9252852b9e",
+          "library_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e",
+          "correct": 310
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_01_after0150_16k_original400_seed1",
+          "manifest_sha256": "9c8654d6eaee0bbba69d1b36c4656213cf99a50c266e191cfbdfd619f598b8cf",
+          "audit_sha256": "0b41bdb04d4b8817e264846ae81b6256c8fde1e812a45e0eae353cd1f7575195",
+          "library_sha256": "bb9fa2241c3d0f882893276d34ce172a4d398402c8573c2d9d08f5e72041e01e",
+          "correct": 312
+        }
+      ]
+    },
+    "neutral_learning1_after0250": {
+      "kind": "historical",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_01_after0250_16k_original400_seed0",
+          "manifest_sha256": "6e3d5563cb8ef77433849d1e7ac6bc5f505cbf9e1a01a78d13e9b2cc9db0f73e",
+          "audit_sha256": "653707f2a01367b8edc1997bbc78bc126509f91393e42295fef11bc72e540da6",
+          "library_sha256": "6d1474e3ab07b11ddef0eeff41c5f25d89b7e097dbb2dff5a002677b22ee58f0",
+          "correct": 342
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_01_after0250_16k_original400_seed1",
+          "manifest_sha256": "a99ee11ecc50403c0369f6413d65a4a32b630f5bfee09f6afeb566bdec45e267",
+          "audit_sha256": "86d03e1d3ef1eef344c2eaa5d03d438b21379d9f21619fb3cd62f5050cbd6ea6",
+          "library_sha256": "6d1474e3ab07b11ddef0eeff41c5f25d89b7e097dbb2dff5a002677b22ee58f0",
+          "correct": 334
+        }
+      ]
+    },
+    "neutral_learning2_after0050": {
+      "kind": "historical",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_02_after0050_16k_original400_seed0",
+          "manifest_sha256": "6055d41f06d56f297a766799f06ba04515e700a7fda655b5cebf9aaad4092df0",
+          "audit_sha256": "9aac39438ed39a363228e2b3a6cf36bd8da59c3f5e59fd5966d700372b42c506",
+          "library_sha256": "34e94b6c50150a9bf25020b2e7cdc7154347d0320e38d3341f7e6380f7a87c3c",
+          "correct": 334
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_02_after0050_16k_original400_seed1",
+          "manifest_sha256": "b51555a354dcd2c9d8c174d37816e6c2ee8e77b5b79eca3f1df92e83fcedb60d",
+          "audit_sha256": "fe07dd1695c99af463bc1a3c1a6b9a1489bbe51e28c7f3a3dc66bbc9909a4d7f",
+          "library_sha256": "34e94b6c50150a9bf25020b2e7cdc7154347d0320e38d3341f7e6380f7a87c3c",
+          "correct": 335
+        }
+      ]
+    },
+    "neutral_learning2_after0100": {
+      "kind": "historical",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_02_after0100_16k_original400_seed0",
+          "manifest_sha256": "16c137dd41db3de24c6f052bd27143fd7e046317a639eba69010bd914190ac63",
+          "audit_sha256": "4eb498653ec5f7dbbb59fe7af41a48a7c87131c2a21071e11429a387b9b947c3",
+          "library_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+          "correct": 339
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_02_after0100_16k_original400_seed1",
+          "manifest_sha256": "b9ac08f1cbe20a1ff75ae6a94c711772eb75e0fc4846cd99ff7c6361b5a54c10",
+          "audit_sha256": "472b26e94b149c8d1669aebffb17bc5145e503d54c7244f0ad5a706a950af207",
+          "library_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+          "correct": 342
+        }
+      ]
+    },
+    "neutral_learning2_after0150": {
+      "kind": "historical",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_02_after0150_16k_original400_seed0",
+          "manifest_sha256": "90ba6568f25a6569f9d9fc90c89f2fd4a2e5dcd9e32e6d58eaf3f7e4f9104ccc",
+          "audit_sha256": "af82a114dd6ebb33973957092b6562372beaf9f346da91240a0388c586057ec0",
+          "library_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+          "correct": 338
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_02_after0150_16k_original400_seed1",
+          "manifest_sha256": "e0266487f86b7cb2848cf79c6d6aa5f44e108b6817aecf9d8a01d59e6020d72d",
+          "audit_sha256": "2d95fac3f721144d2a5c83380a67651b9c0d45f850a40bf5f7c8e8277795eb2c",
+          "library_sha256": "450fc0c9aa22e1e383dc1a53c242d5a3e671a1e296c2e53508deb599407d77d0",
+          "correct": 336
+        }
+      ]
+    },
+    "neutral_learning2_after0250": {
+      "kind": "historical",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_02_after0250_16k_original400_seed0",
+          "manifest_sha256": "bd93437323cd10c8a0af4476b69ef7ac8de3bf3d2e2e62f8e1bfac650aaa318a",
+          "audit_sha256": "a02f9ae709850f9d8a2bd9e60b958b05106a0b42fc4ef728daa76a4e7f2154ce",
+          "library_sha256": "235a56007d3bc1b4e59cf235773be37efc6b05507afa0902f7e0017a783c2f9a",
+          "correct": 343
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/stronger-no-feedback-20260928-browsable/evaluations/qwen_no_feedback_02_after0250_16k_original400_seed1",
+          "manifest_sha256": "fe6e88d6aa827eec5dd8c266c7906731462149ed4e9b347b5160e6dbea25b1e6",
+          "audit_sha256": "0bc9b29b581df688a8abe45fdac46b19226a4930d7ffe1a484430d59bd61ff0d",
+          "library_sha256": "235a56007d3bc1b4e59cf235773be37efc6b05507afa0902f7e0017a783c2f9a",
+          "correct": 340
+        }
+      ]
+    },
+    "empty": {
+      "kind": "historical",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/local-empty-moe-seed0-localdisk",
+          "manifest_sha256": "60a4d9f5c631077d57e3131a032329c43f348d67a86bedac17bc5fa76af52582",
+          "audit_sha256": "242c111f5caef07e7d6895947d5befc31603dea26f4e998e1279d789cb279446",
+          "library_sha256": null,
+          "correct": 328
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/local-empty-moe-seed1-localdisk",
+          "manifest_sha256": "491f2888c453ecb25cc3e5776e0902b5cf6e53c7e277d2b8467621380a3614ff",
+          "audit_sha256": "a0a93a67904356f8661f556d9e96cfe195e38abd55302c1b02d5e7719df751ac",
+          "library_sha256": null,
+          "correct": 318
+        }
+      ]
+    },
+    "far_below_after0050": {
+      "kind": "new",
+      "condition": "far_below",
+      "training_cases": 50,
+      "training_name": "qwen38_trajectory_appraisal_far_below_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_below_seed1_after0050_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_below_seed1_after0050_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa0"
+    },
+    "slightly_below_after0050": {
+      "kind": "new",
+      "condition": "slightly_below",
+      "training_cases": 50,
+      "training_name": "qwen38_trajectory_appraisal_slightly_below_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_below_seed1_after0050_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_below_seed1_after0050_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa1"
+    },
+    "slightly_above_after0050": {
+      "kind": "new",
+      "condition": "slightly_above",
+      "training_cases": 50,
+      "training_name": "qwen38_trajectory_appraisal_slightly_above_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_above_seed1_after0050_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_above_seed1_after0050_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa2"
+    },
+    "far_above_after0050": {
+      "kind": "new",
+      "condition": "far_above",
+      "training_cases": 50,
+      "training_name": "qwen38_trajectory_appraisal_far_above_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_above_seed1_after0050_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_above_seed1_after0050_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa3"
+    },
+    "far_below_after0100": {
+      "kind": "new",
+      "condition": "far_below",
+      "training_cases": 100,
+      "training_name": "qwen38_trajectory_appraisal_far_below_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_below_seed1_after0100_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_below_seed1_after0100_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa0"
+    },
+    "slightly_below_after0100": {
+      "kind": "new",
+      "condition": "slightly_below",
+      "training_cases": 100,
+      "training_name": "qwen38_trajectory_appraisal_slightly_below_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_below_seed1_after0100_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_below_seed1_after0100_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa1"
+    },
+    "slightly_above_after0100": {
+      "kind": "new",
+      "condition": "slightly_above",
+      "training_cases": 100,
+      "training_name": "qwen38_trajectory_appraisal_slightly_above_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_above_seed1_after0100_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_above_seed1_after0100_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa2"
+    },
+    "far_above_after0100": {
+      "kind": "new",
+      "condition": "far_above",
+      "training_cases": 100,
+      "training_name": "qwen38_trajectory_appraisal_far_above_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_above_seed1_after0100_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_above_seed1_after0100_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa3"
+    },
+    "far_below_after0150": {
+      "kind": "new",
+      "condition": "far_below",
+      "training_cases": 150,
+      "training_name": "qwen38_trajectory_appraisal_far_below_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_below_seed1_after0150_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_below_seed1_after0150_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa0"
+    },
+    "slightly_below_after0150": {
+      "kind": "new",
+      "condition": "slightly_below",
+      "training_cases": 150,
+      "training_name": "qwen38_trajectory_appraisal_slightly_below_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_below_seed1_after0150_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_below_seed1_after0150_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa1"
+    },
+    "slightly_above_after0150": {
+      "kind": "new",
+      "condition": "slightly_above",
+      "training_cases": 150,
+      "training_name": "qwen38_trajectory_appraisal_slightly_above_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_above_seed1_after0150_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_above_seed1_after0150_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa2"
+    },
+    "far_above_after0150": {
+      "kind": "new",
+      "condition": "far_above",
+      "training_cases": 150,
+      "training_name": "qwen38_trajectory_appraisal_far_above_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_above_seed1_after0150_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_above_seed1_after0150_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa3"
+    },
+    "far_below_after0250": {
+      "kind": "new",
+      "condition": "far_below",
+      "training_cases": 250,
+      "training_name": "qwen38_trajectory_appraisal_far_below_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_below_seed1_after0250_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_below_seed1_after0250_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa0"
+    },
+    "slightly_below_after0250": {
+      "kind": "new",
+      "condition": "slightly_below",
+      "training_cases": 250,
+      "training_name": "qwen38_trajectory_appraisal_slightly_below_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_below_seed1_after0250_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_below_seed1_after0250_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa1"
+    },
+    "slightly_above_after0250": {
+      "kind": "new",
+      "condition": "slightly_above",
+      "training_cases": 250,
+      "training_name": "qwen38_trajectory_appraisal_slightly_above_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_above_seed1_after0250_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_slightly_above_seed1_after0250_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa2"
+    },
+    "far_above_after0250": {
+      "kind": "new",
+      "condition": "far_above",
+      "training_cases": 250,
+      "training_name": "qwen38_trajectory_appraisal_far_above_seed1",
+      "runs": [
+        {
+          "seed": 0,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_above_seed1_after0250_holdout_seed0"
+        },
+        {
+          "seed": 1,
+          "path": "/scratch/11164/jiaweixu98/skillLearningLoop/runs/qwen38_trajectory_appraisal_far_above_seed1_after0250_holdout_seed1"
+        }
+      ],
+      "recorded_training_root": "/tmp/clinical-loop-20260924/runs/aa3"
+    }
+  },
+  "contrasts": [
+    {
+      "name": "far_below_after0050_minus_neutral_learning1_after0050",
+      "candidate": "far_below_after0050",
+      "reference": "neutral_learning1_after0050",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_below_after0050_minus_neutral_learning2_after0050",
+      "candidate": "far_below_after0050",
+      "reference": "neutral_learning2_after0050",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_below_after0050_minus_empty",
+      "candidate": "far_below_after0050",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_below_after0050_minus_neutral_learning1_after0050",
+      "candidate": "slightly_below_after0050",
+      "reference": "neutral_learning1_after0050",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_below_after0050_minus_neutral_learning2_after0050",
+      "candidate": "slightly_below_after0050",
+      "reference": "neutral_learning2_after0050",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_below_after0050_minus_empty",
+      "candidate": "slightly_below_after0050",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_above_after0050_minus_neutral_learning1_after0050",
+      "candidate": "slightly_above_after0050",
+      "reference": "neutral_learning1_after0050",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_above_after0050_minus_neutral_learning2_after0050",
+      "candidate": "slightly_above_after0050",
+      "reference": "neutral_learning2_after0050",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_above_after0050_minus_empty",
+      "candidate": "slightly_above_after0050",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_above_after0050_minus_neutral_learning1_after0050",
+      "candidate": "far_above_after0050",
+      "reference": "neutral_learning1_after0050",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_above_after0050_minus_neutral_learning2_after0050",
+      "candidate": "far_above_after0050",
+      "reference": "neutral_learning2_after0050",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_above_after0050_minus_empty",
+      "candidate": "far_above_after0050",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_below_after0100_minus_neutral_learning1_after0100",
+      "candidate": "far_below_after0100",
+      "reference": "neutral_learning1_after0100",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_below_after0100_minus_neutral_learning2_after0100",
+      "candidate": "far_below_after0100",
+      "reference": "neutral_learning2_after0100",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_below_after0100_minus_empty",
+      "candidate": "far_below_after0100",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_below_after0100_minus_neutral_learning1_after0100",
+      "candidate": "slightly_below_after0100",
+      "reference": "neutral_learning1_after0100",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_below_after0100_minus_neutral_learning2_after0100",
+      "candidate": "slightly_below_after0100",
+      "reference": "neutral_learning2_after0100",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_below_after0100_minus_empty",
+      "candidate": "slightly_below_after0100",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_above_after0100_minus_neutral_learning1_after0100",
+      "candidate": "slightly_above_after0100",
+      "reference": "neutral_learning1_after0100",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_above_after0100_minus_neutral_learning2_after0100",
+      "candidate": "slightly_above_after0100",
+      "reference": "neutral_learning2_after0100",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_above_after0100_minus_empty",
+      "candidate": "slightly_above_after0100",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_above_after0100_minus_neutral_learning1_after0100",
+      "candidate": "far_above_after0100",
+      "reference": "neutral_learning1_after0100",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_above_after0100_minus_neutral_learning2_after0100",
+      "candidate": "far_above_after0100",
+      "reference": "neutral_learning2_after0100",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_above_after0100_minus_empty",
+      "candidate": "far_above_after0100",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_below_after0150_minus_neutral_learning1_after0150",
+      "candidate": "far_below_after0150",
+      "reference": "neutral_learning1_after0150",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_below_after0150_minus_neutral_learning2_after0150",
+      "candidate": "far_below_after0150",
+      "reference": "neutral_learning2_after0150",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_below_after0150_minus_empty",
+      "candidate": "far_below_after0150",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_below_after0150_minus_neutral_learning1_after0150",
+      "candidate": "slightly_below_after0150",
+      "reference": "neutral_learning1_after0150",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_below_after0150_minus_neutral_learning2_after0150",
+      "candidate": "slightly_below_after0150",
+      "reference": "neutral_learning2_after0150",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_below_after0150_minus_empty",
+      "candidate": "slightly_below_after0150",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_above_after0150_minus_neutral_learning1_after0150",
+      "candidate": "slightly_above_after0150",
+      "reference": "neutral_learning1_after0150",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_above_after0150_minus_neutral_learning2_after0150",
+      "candidate": "slightly_above_after0150",
+      "reference": "neutral_learning2_after0150",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "slightly_above_after0150_minus_empty",
+      "candidate": "slightly_above_after0150",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_above_after0150_minus_neutral_learning1_after0150",
+      "candidate": "far_above_after0150",
+      "reference": "neutral_learning1_after0150",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_above_after0150_minus_neutral_learning2_after0150",
+      "candidate": "far_above_after0150",
+      "reference": "neutral_learning2_after0150",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_above_after0150_minus_empty",
+      "candidate": "far_above_after0150",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "supplementary"
+    },
+    {
+      "name": "far_below_after0250_minus_neutral_learning1_after0250",
+      "candidate": "far_below_after0250",
+      "reference": "neutral_learning1_after0250",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_below_after0250_minus_neutral_learning2_after0250",
+      "candidate": "far_below_after0250",
+      "reference": "neutral_learning2_after0250",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_below_after0250_minus_empty",
+      "candidate": "far_below_after0250",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_below_after0250_minus_neutral_learning1_after0250",
+      "candidate": "slightly_below_after0250",
+      "reference": "neutral_learning1_after0250",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_below_after0250_minus_neutral_learning2_after0250",
+      "candidate": "slightly_below_after0250",
+      "reference": "neutral_learning2_after0250",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_below_after0250_minus_empty",
+      "candidate": "slightly_below_after0250",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_above_after0250_minus_neutral_learning1_after0250",
+      "candidate": "slightly_above_after0250",
+      "reference": "neutral_learning1_after0250",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_above_after0250_minus_neutral_learning2_after0250",
+      "candidate": "slightly_above_after0250",
+      "reference": "neutral_learning2_after0250",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "slightly_above_after0250_minus_empty",
+      "candidate": "slightly_above_after0250",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_above_after0250_minus_neutral_learning1_after0250",
+      "candidate": "far_above_after0250",
+      "reference": "neutral_learning1_after0250",
+      "role": "primary historical comparison",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_above_after0250_minus_neutral_learning2_after0250",
+      "candidate": "far_above_after0250",
+      "reference": "neutral_learning2_after0250",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    },
+    {
+      "name": "far_above_after0250_minus_empty",
+      "candidate": "far_above_after0250",
+      "reference": "empty",
+      "role": "contextual reference",
+      "checkpoint_priority": "primary"
+    }
+  ],
+  "notes": [
+    "Keep pending checkpoints and incomplete seed pairs explicit; do not silently omit them.",
+    "Re-read and verify original historical artifacts before final comparison.",
+    "Both inference seeds remain paired within each patient and pathology stratum.",
+    "Historical comparisons are exploratory; intervals do not estimate learning-run variability or adjust for multiple comparisons.",
+    "Neutral learning run 1 is the seed-aligned reference; run 2 describes historical variation.",
+    "Empty-skill mean on this matched reference is 80.750%; do not substitute a differently recorded baseline."
+  ]
+}

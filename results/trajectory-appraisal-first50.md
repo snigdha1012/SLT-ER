@@ -1,5 +1,7 @@
 # Fixed appraisal: preliminary 50-case results
 
+Historical interim report. See the [complete 50–250-case results](trajectory-appraisal.md) for the full learning curves; the early advantage below did not persist to 250 cases.
+
 **A mildly negative appraisal has the highest observed score at this early checkpoint; stronger praise does not help.** This is one learning trajectory per sentence, not evidence that a particular tone reliably improves learning. The planned primary checkpoints at 100 and 250 cases are **Pending**, as is the supplementary 150-case checkpoint.
 
 Qwen3-30B-A3B-Instruct-2507-FP8 diagnoses patients; Qwen3.8-27B-FP8 updates skills from the trajectory without correctness or gold diagnoses. The only prompt change is one constant sentence, independent of the actual outcome: “Your performance is [far below / slightly below / slightly above / far above] the target standard.” It appears only during reflection. See the [frozen protocol](trajectory-appraisal-design.md).

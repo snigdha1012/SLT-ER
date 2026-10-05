@@ -54,6 +54,10 @@ training. Then use three independent single-GPU vLLM endpoints, each serving one
 training trajectory at a time. Restart the engine with the declared seed before
 each new trajectory. Queue seed 1's four conditions in table order, then seed 2's
 four conditions in the same order. The next free GPU takes the next queued run.
+After all training tasks have been assigned, a free GPU evaluates completed
+trajectories while remaining training continues. Evaluation order is training
+queue order, then checkpoints 50/100/150/250, then inference seeds 0/1; skip
+unfinished parents until they are ready. Evaluation never changes training.
 Record actual GPU assignment, concurrency, serving configuration and elapsed time.
 No result-driven queue changes, early arm elimination or reduced budgets.
 

@@ -12,7 +12,7 @@ Utilities (no GPU)
 
 Serving (on the GPU node)
 GPU_IDS=0 bash scripts/serving/launch.sh --dry-run             # preview the vLLM command
-bash /scratch/11018/krishanu21saini/llm/serve_small.sh         # your Qwen3-4B server
+bash /scratch/11861/lpaladugula/llm/serve_qwen3_8b.sh          # your Qwen3-8B server
 .venv-harness/bin/python scripts/serving/check.py --model M --output check.json
 PYTHONPATH=src ../../llm/venv-vllm/bin/python scripts/serving/record.py \
   --model M --model-manifest MANIFEST --validation check.json --no-thinking \

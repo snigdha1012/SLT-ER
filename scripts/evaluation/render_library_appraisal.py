@@ -44,6 +44,17 @@ def render(data):
             else:
                 counts = training['execution']['update_outcomes']
                 lines.append(f"| {condition.replace('_', ' ')} | {seed} | {counts.get('accepted', 0)} | {counts.get('unchanged', 0)} | {counts.get('rejected', 0)} | {training['elapsed_case_seconds']:.1f} |")
+    lines += ['', '## Recorded training cost', '',
+              'Token totals below are recorded usage, not estimates. Missing usage is reported explicitly. Case seconds sum phase durations and are not whole-job wall time.', '',
+              '| Appraisal | Learning seed | Phase | Input tokens | Output tokens | Cases missing usage | Case seconds |',
+              '| --- | ---: | --- | ---: | ---: | ---: | ---: |']
+    for condition in CONDITIONS:
+        for seed in (1, 2):
+            training = data['training'][f'moe_gt_library_appraisal_{condition}_seed{seed}']
+            if training['status'] != 'complete':
+                continue
+            for phase, cost in training['cost'].items():
+                lines.append(f"| {condition.replace('_', ' ')} | {seed} | {phase} | {cost['recorded_input_tokens']} | {cost['recorded_output_tokens']} | {cost['missing_usage_cases']} | {cost['case_seconds']:.1f} |")
     lines += ['', 'These are two learning trajectories per condition, not evidence that an effect will generalize across all training seeds. Multiple checkpoints share the same holdouts. Fixed appraisals are experimental wording, not measured assessments of skill quality.', '']
     return '\n'.join(lines)
 

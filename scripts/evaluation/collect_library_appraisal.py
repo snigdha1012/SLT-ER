@@ -31,6 +31,24 @@ def require(value, message):
         raise ValueError(message)
 
 
+def training_cost(root, steps):
+    phases = {}
+    for phase in ('solve', 'reflection'):
+        total_input = total_output = 0
+        seconds = 0.0
+        missing_usage = 0
+        for step in steps:
+            result = read(root / 'steps' / f"{step['position']:04d}" / phase / 'result.json')
+            usage = result.get('usage') or {}
+            missing_usage += not all(k in usage for k in ('inputTokens', 'outputTokens'))
+            total_input += usage.get('inputTokens', 0)
+            total_output += usage.get('outputTokens', 0)
+            seconds += result['elapsed_seconds']
+        phases[phase] = dict(recorded_input_tokens=total_input, recorded_output_tokens=total_output,
+                             missing_usage_cases=missing_usage, case_seconds=seconds)
+    return phases
+
+
 def collect(control):
     plan = read(control / 'plan.json')
     require(plan['training'] == training_tasks() and plan['evaluations'] == evaluation_tasks(),
@@ -93,6 +111,7 @@ def collect(control):
             steps = read(root / 'steps.json')
             training[task['name']] = dict(status='complete', path=str(root),
                 intervention=intervention, execution=training_execution(root, steps),
+                cost=training_cost(root, steps), serving=read(root / 'manifest.json')['serving'],
                 elapsed_case_seconds=sum(s['elapsed_seconds'] for s in steps))
         for cutoff in (50, 100, 150, 250):
             key = f"{task['name']}_after{cutoff:04d}"

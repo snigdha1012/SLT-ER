@@ -1,0 +1,62 @@
+"""Render all GT-appraisal repetitions without hiding pending or failed sessions."""
+import argparse
+import json
+from pathlib import Path
+
+CONDITIONS = ('far_below', 'slightly_below', 'slightly_above', 'far_above')
+
+
+def render(data):
+    lines = ['# Fixed library appraisal with gold diagnosis', '',
+             '**Status: ' + ('complete.' if data['complete'] else 'in progress; pending cells are not results.') + '**', '',
+             'Qwen3-30B-A3B-Instruct-2507-FP8 diagnoses and updates skills. Each reflection receives the original score, gold diagnosis and trajectory, plus one fixed sentence evaluating the current skill library. See the [fixed protocol](library-appraisal-design.md).', '',
+             'Each cell is the mean of two inference seeds on the same 400 holdout patients. The two learning repetitions start empty and use training seeds 1 and 2. Failures count as incorrect. Historical controls use 64K reflection from the first case; historical deployment differences remain a limitation.', '']
+    for seed in (1, 2):
+        lines += [f'## Learning repetition {seed}', '',
+                  '| Fixed evaluation of the library | 50 cases | 100 cases | 150 cases | 250 cases |',
+                  '| --- | ---: | ---: | ---: | ---: |']
+        historical = [data['historical'][f'gt_{seed:02d}_after{n:04d}']['mean_accuracy_percent'] for n in (50, 100, 150, 250)]
+        lines.append('| No added evaluation (historical) | ' + ' | '.join(f'{v:.3f}%' for v in historical) + ' |')
+        for condition in CONDITIONS:
+            cells = [data['cells'][f'moe_gt_library_appraisal_{condition}_seed{seed}_after{n:04d}'] for n in (50, 100, 150, 250)]
+            values = [f"{c['mean_accuracy_percent']:.3f}%" if c['status'] == 'complete' else 'Pending' for c in cells]
+            lines.append('| ' + condition.replace('_', ' ').capitalize() + ' | ' + ' | '.join(values) + ' |')
+        lines.append('')
+    lines += [f"Empty-library historical mean: **{data['historical']['empty']['mean_accuracy_percent']:.3f}%**.", '',
+              '## Evaluation completion and cost', '',
+              f"Completed: {data['completed_evaluations']}/64 evaluations. Token counts and elapsed seconds below are per case; unfinished cases remain included.", '',
+              '| Appraisal | Learning seed | Cases learned | Inference seed | Accuracy | Unfinished / 400 | Failure reasons | Mean input tokens | Mean output tokens | Mean seconds |',
+              '| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |']
+    for cell in data['cells'].values():
+        for run in cell['runs']:
+            s = run['summary']
+            reasons = ', '.join(f'{k}: {v}' for k, v in s['failure_reasons'].items()) or 'None'
+            lines.append(f"| {cell['condition'].replace('_', ' ')} | {cell['training_seed']} | {cell['training_cases']} | {run['seed']} | {s['accuracy_percent']:.2f}% | {s['failed']} | {reasons} | {s['mean_input_tokens']:.0f} | {s['mean_output_tokens']:.0f} | {s['mean_case_seconds']:.1f} |")
+    lines += ['', '## Skill updates', '',
+              'Rejected reflections are failures to publish; they are distinct from validated decisions to leave the library unchanged.', '',
+              '| Appraisal | Learning seed | Accepted | Unchanged | Rejected | Sum of case seconds |',
+              '| --- | ---: | ---: | ---: | ---: | ---: |']
+    for condition in CONDITIONS:
+        for seed in (1, 2):
+            training = data['training'][f'moe_gt_library_appraisal_{condition}_seed{seed}']
+            if training['status'] != 'complete':
+                lines.append(f"| {condition.replace('_', ' ')} | {seed} | Pending | Pending | Pending | Pending |")
+            else:
+                counts = training['execution']['update_outcomes']
+                lines.append(f"| {condition.replace('_', ' ')} | {seed} | {counts.get('accepted', 0)} | {counts.get('unchanged', 0)} | {counts.get('rejected', 0)} | {training['elapsed_case_seconds']:.1f} |")
+    lines += ['', 'These are two learning trajectories per condition, not evidence that an effect will generalize across all training seeds. Multiple checkpoints share the same holdouts. Fixed appraisals are experimental wording, not measured assessments of skill quality.', '']
+    return '\n'.join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('input', type=Path)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    result = render(json.loads(args.input.read_text()))
+    with args.output.open('x') as stream:
+        stream.write(result)
+
+
+if __name__ == '__main__':
+    main()

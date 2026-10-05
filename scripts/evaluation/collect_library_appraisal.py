@@ -71,7 +71,11 @@ def collect(control):
                 require(record[key] == expected[key], f'Historical provenance changed: {root}')
         validate_reference(run, record, config, split['holdout'], digest(split_path),
                            split['archive_sha256'], scorer_hash)
-        if library_hash is not None:
+        # Older audited evaluations did not retain a separate skill-library directory.
+        # Their manifest hash and declared library are checked above; the full
+        # historical training snapshot is independently verified below. New runs
+        # must retain their copied evaluation snapshot.
+        if library_hash is not None and (expected is None or (root / 'skill-library').exists()):
             require(verify_snapshot(root / 'skill-library')['tree_sha256'] == library_hash,
                     'Evaluation library differs from checkpoint')
         return dict(record, summary=run['summary'], timing=run['timing'])

@@ -13,22 +13,23 @@ Utilities (no GPU)
 Serving (on the GPU node)
 GPU_IDS=0 bash scripts/serving/launch.sh --dry-run             # preview the vLLM command
 bash /scratch/11861/lpaladugula/llm/serve_qwen3_8b.sh          # your Qwen3-8B server
-.venv-harness/bin/python scripts/serving/check.py --model M --output check.json
+.venv-harness/bin/python scripts/serving/check.py --model Qwen/Qwen3-8B --output check.json
+echo '{"model": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218"}' > model-manifest.json
 PYTHONPATH=src ../../llm/venv-vllm/bin/python scripts/serving/record.py \
-  --model M --model-manifest MANIFEST --validation check.json --no-thinking \
+  --model Qwen/Qwen3-8B --model-manifest model-manifest.json --validation check.json --no-thinking \
   --engine-seed 0 --gpu-ids 0 --output serving.json
 Run record.py with the vLLM environment's Python. That's the bug that stopped the sample run.
 
 Experiments
 # Baseline: diagnosis only, no skills
 .venv-harness/bin/python -m clinical_skill_loop.experiments.baseline "$CDM_ARCHIVE" \
-  --config CFG --split splits/train1000-holdout400-seed42.json --partition holdout \
+  --config configs/learning-qwen3-8b.toml --split splits/train1000-holdout400-seed42.json --partition holdout \
   --serving-manifest serving.json --output runs/baseline
 
 # Skill learning
 .venv-harness/bin/python -m clinical_skill_loop.experiments.learning "$CDM_ARCHIVE" \
-  --split splits/train1000-holdout400-seed42.json --config LEARN.toml \
-  --feedback-config FEEDBACK.toml --feedback-mode score-gold-trajectory \
+  --split splits/train1000-holdout400-seed42.json --config configs/learning-qwen3-8b.toml \
+  --feedback-config configs/feedback-qwen3-8b.toml --feedback-mode score-gold-trajectory \
   --endpoint http://127.0.0.1:8000/v1 --serving-manifest serving.json \
   --stop-after 50 --checkpoints 25 50 --output runs/gt
 - --feedback-mode score-only-trajectory switches to correct/incorrect-only feedback.

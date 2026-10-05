@@ -5,6 +5,7 @@ Historical references must match the hashes frozen before new holdout evaluation
 No patient-level data is written to the aggregate output.
 """
 import argparse
+from dataclasses import asdict
 import hashlib
 import json
 from pathlib import Path
@@ -92,6 +93,18 @@ def collect(control):
         if name != 'empty':
             root = Path(group['training_path'])
             require(digest(root / 'manifest.json') == group['training_manifest_sha256'], 'Historical training changed')
+            manifest = read(root / 'manifest.json')
+            reflection_config = load_config(repo / 'configs/feedback-64k.toml')
+            repetition = int(name.split('_')[1])
+            require(manifest['feedback'] == 'score-gold-trajectory', 'Historical feedback differs')
+            require(manifest['cases'][:250] == split['train'][:250], 'Historical patient order differs')
+            for prefix, settings in (('', config), ('reflection_', reflection_config)):
+                require(manifest[prefix + 'settings'] == asdict(settings.agent), 'Historical budget differs')
+                require(manifest[prefix + 'model_revision'] == settings.model_revision, 'Historical model differs')
+                require(manifest[prefix + 'serving']['engine_seed'] == repetition, 'Historical learning seed differs')
+            require((root / 'solve-prompt.md').read_text() == config.prompt_template, 'Historical diagnosis prompt differs')
+            require((root / 'reflection-prompt.md').read_text() == reflection_config.prompt_template, 'Historical reflection prompt differs')
+            require(read(root / 'steps.json')[0]['version_before'] == 0, 'Historical trajectory did not start empty')
             cutoff = int(name.split('after')[1])
             step = read(root / 'steps.json')[cutoff - 1]
             library_hash = verify_snapshot(root / 'skills' / f"v{step['version_after']}")['tree_sha256']

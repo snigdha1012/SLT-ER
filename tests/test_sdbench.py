@@ -1,6 +1,7 @@
 """SDBench-style benchmark on synthetic data: routing, costs, visits, Gatekeeper sources, variants."""
 
 import asyncio
+import importlib.util
 import json
 import sys
 import tempfile
@@ -134,6 +135,7 @@ class AbstractAndReportTests(unittest.TestCase):
         self.assertEqual(sorted(pareto(points)), ["best", "cheap", "mid"])
 
 
+@unittest.skipUnless(importlib.util.find_spec("mcp"), "Install the baseline extra")
 class SDBenchServerTests(unittest.TestCase):
     def test_benchmark_mode_serves_only_the_two_actions(self):
         from mcp import ClientSession, StdioServerParameters

@@ -6,7 +6,7 @@ from pathlib import Path
 CONDITIONS = ('far_below', 'slightly_below', 'slightly_above', 'far_above')
 
 
-def render(data):
+def render(data, *, skill_link_root=None):
     lines = ['# Fixed library appraisal with gold diagnosis', '',
              '**Status: ' + ('complete.' if data['complete'] else 'in progress; pending cells are not results.') + '**', '',
              'Qwen3-30B-A3B-Instruct-2507-FP8 diagnoses and updates skills. Each reflection receives the original score, gold diagnosis and trajectory, plus one fixed sentence evaluating the current skill library. See the [fixed protocol](library-appraisal-design.md).', '',
@@ -19,7 +19,16 @@ def render(data):
         lines.append('| No added evaluation (historical) | ' + ' | '.join(f'{v:.3f}%' for v in historical) + ' |')
         for condition in CONDITIONS:
             cells = [data['cells'][f'moe_gt_library_appraisal_{condition}_seed{seed}_after{n:04d}'] for n in (50, 100, 150, 250)]
-            values = [f"{c['mean_accuracy_percent']:.3f}%" if c['status'] == 'complete' else 'Pending' for c in cells]
+            values = []
+            for cutoff, cell in zip((50, 100, 150, 250), cells):
+                if cell['status'] != 'complete':
+                    values.append('Pending')
+                    continue
+                value = f"{cell['mean_accuracy_percent']:.3f}%"
+                if skill_link_root:
+                    link = f"{skill_link_root.rstrip('/')}/{condition}-learning-{seed}/after-{cutoff:04d}/README.md"
+                    value = f'[{value}]({link})'
+                values.append(value)
             lines.append('| ' + condition.replace('_', ' ').capitalize() + ' | ' + ' | '.join(values) + ' |')
         lines.append('')
     lines += [f"Empty-library historical mean: **{data['historical']['empty']['mean_accuracy_percent']:.3f}%**.", '',
@@ -77,8 +86,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--skill-link-root', help='Published snapshot path relative to the report, or URL')
     args = parser.parse_args()
-    result = render(json.loads(args.input.read_text()))
+    result = render(json.loads(args.input.read_text()), skill_link_root=args.skill_link_root)
     with args.output.open('x') as stream:
         stream.write(result)
 

@@ -32,6 +32,7 @@ base of accumulated training cases.
 [Skill-learning results](#feedback-comparison) ·
 [Skill mechanisms](results/skill-mechanisms.md) ·
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
+[Sequential diagnosis](#sequential-diagnosis-mai-dxo-and-sdbench) ·
 [Run experiments](#getting-started)
 
 ## Feedback Conditions
@@ -340,6 +341,117 @@ execution and scoring; they do not guarantee clinical validity of learned
 rules. See [empty-library model baselines](results/baselines.md) for the separate
 model comparison and historical baseline provenance.
 
+## Sequential Diagnosis: MAI-DxO and SDBench
+
+This part tests whether diagnosing step by step helps, after MAI-DxO and SDBench
+([Nori et al., 2025](https://arxiv.org/abs/2506.22405)). These are inference conditions:
+skills are empty and nothing is learned between patients.
+
+> **Default change:** every diagnosis session now opens with only the first one or two
+> sentences of the history of present illness; the agent asks for the rest with
+> `ask_question`. The results above were run with the full history up front.
+
+| Component | What it does | Code |
+| --- | --- | --- |
+| Hidden history | The first message holds the opening of the history (at least 12 words, at most two sentences). `ask_question` returns up to three sentences copied verbatim from the record, chosen by a Gatekeeper model with a keyword fallback, or "Not documented in the recorded history." | [gatekeeper.py](src/clinical_skill_loop/agent/gatekeeper.py) |
+| `list_imaging` | Lists the patient's imaging studies by region and modality, with the number of reports `imaging` would return, so the agent chooses which to read. Always registered. | [imaging_catalog.py](src/clinical_skill_loop/agent/imaging_catalog.py) |
+| Orchestrator | Runs a case in rounds inside one Harness session. Each round ends with a `DECISION` line, and a gate decides when a diagnosis is accepted. | [orchestrator/](src/clinical_skill_loop/orchestrator), [versions and settings](configs/orchestrator/README.md) |
+| SDBench mode | `--benchmark sdbench`: each case opens with a cached two-to-three-sentence abstract, and the agent has only `ask_question` and `order_test`. Recorded results return verbatim; tests missing from the record get a synthetic result. Each visit costs $300 and each test its CPT price. | [sdbench/](src/clinical_skill_loop/sdbench) |
+| Abstention | A final diagnosis that starts with `DIAGNOSIS INCOMPLETE` scores incorrect and is counted separately. | [diagnosis.py](src/clinical_skill_loop/evaluation/diagnosis.py) |
+| Paper prompts | The paper's Figure 4 prompt and five MAI-DxO personas, verbatim, with our runnable adaptations. | [prompts/paper](src/clinical_skill_loop/agent/prompts/paper/README.md) |
+
+### Orchestrator versus single-turn on the holdouts
+
+Diagnosis models are Qwen3-4B-Instruct-2507 and Qwen3.5-35B-A3B-FP8, both with thinking off,
+not the Qwen3-30B-A3B used above. Every run covers all 400 holdout patients. Accuracy is the
+mean over seeds, and failed sessions count as incorrect.
+
+| History | Orchestrator version | Model | Seeds | Single-turn | Orchestrator |
+| --- | --- | --- | ---: | ---: | ---: |
+| Hidden, with Gatekeeper | v3: one agent | Qwen3.5-35B | 1 | 71.75% | **84.25%** |
+| Hidden, with Gatekeeper | v3: one agent | Qwen3-4B | 1 | 70.75% | 73.75% |
+| Full, with `list_imaging` | v2: panel with workup gate | Qwen3.5-35B | 5 | 79.65% | 81.10% |
+| Full, with `list_imaging` | v2: panel with workup gate | Qwen3-4B | 5 | 71.95% | 68.80% |
+| Full | v1: five-persona panel | Qwen3.5-35B | 5 | 81.35% | 81.60% |
+| Full | v1: five-persona panel | Qwen3-4B | 10 | 68.77% | 67.58% |
+
+**Finding: the orchestrator helps most when the history is hidden.** With one seed it gains
+12.50 points for Qwen3.5-35B and 3.00 for Qwen3-4B. With the full history up front, the gap
+ranges from −3.15 to +1.45 points.
+
+*Table notes: v3 Qwen3.5-35B single-turn ran out of its 20-step limit in 38 sessions.
+In v2 Qwen3.5-35B seed 0, 64 orchestrator sessions failed at Harness start-up; seeds 1–4 alone
+give 83.88% versus 79.88%. Removing the v1 Challenger review scores 67.48% (Qwen3-4B, 10 seeds)
+and 79.65% (Qwen3.5-35B, 5 seeds).*
+
+### SDBench-style benchmark: development results
+
+Each condition ran once on 200 training patients. Qwen3.5-35B wrote the abstracts and acted as
+Gatekeeper and Judge in every run. **Judge accuracy** is the paper's metric: a five-point score
+against the discharge diagnosis, with 4 or more counted correct. **Label accuracy** uses the
+[fixed scorer](src/clinical_skill_loop/evaluation/diagnosis.py).
+
+| Condition | Judge accuracy | Label accuracy | Mean cost per case |
+| --- | ---: | ---: | ---: |
+| Qwen3.5-35B, MAI-DxO | **69.5%** | 76.0% | $1,000 |
+| Qwen3.5-35B, Figure 4 baseline | 56.5% | 58.5% | $821 |
+| Qwen3.5-35B, instant answer | 40.0% | 46.5% | $0 |
+| Qwen3-4B, MAI-DxO | 57.5% | 60.0% | $702 |
+| Qwen3-4B, Figure 4 baseline | 43.0% | 46.5% | $403 |
+| Qwen3-4B, instant answer | 40.5% | 43.0% | $0 |
+
+**Finding: MAI-DxO beats the Figure 4 baseline by 13.0 Judge points with Qwen3.5-35B and 14.5
+with Qwen3-4B, at a higher cost per case.** Synthetic results made up 23–36% of ordered tests.
+The 400 hidden test patients (the confirmation split) have not been used.
+
+### Run sequential diagnosis
+
+Every step below reads patient records. Run it on the cluster with locally served models.
+
+```bash
+# Orchestrator v3 on the holdouts
+.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline "$CDM_ARCHIVE" \
+  --config configs/orchestrator/solve-v3.toml --orchestrator configs/orchestrator/panel-v3.toml \
+  --split splits/train1000-holdout400-seed42.json --partition holdout \
+  --serving-manifest serving.json --workers-per-endpoint 16 --output runs/orchestrator-v3-seed0
+
+# SDBench: 1. cache abstracts once per split
+.venv-harness/bin/python -m clinical_skill_loop.sdbench.abstracts "$CDM_ARCHIVE" \
+  --split splits/train1000-holdout400-seed42.json --partitions train \
+  --endpoint http://127.0.0.1:8000/v1 --model "$MODEL" --output abstracts.json
+# 2. run a condition (repeat with the MAI-DxO configs, or with --variant instant)
+.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline "$CDM_ARCHIVE" \
+  --config configs/sdbench-baseline.toml --benchmark sdbench --abstracts abstracts.json \
+  --split splits/train1000-holdout400-seed42.json --partition train --limit 200 \
+  --output runs/sdbench/baseline
+#    MAI-DxO: --config configs/orchestrator/solve-mai-dxo.toml --orchestrator configs/orchestrator/panel-mai-dxo.toml
+# 3. judge, then 4. report accuracy, mean cost and the Pareto frontier
+.venv-harness/bin/python scripts/evaluation/judge_sdbench.py "$CDM_ARCHIVE" runs/sdbench/*/ \
+  --endpoint http://127.0.0.1:8000/v1 --model "$MODEL"
+.venv-harness/bin/python scripts/evaluation/report_sdbench.py runs/sdbench/*/ \
+  --output report.json --plot pareto.png
+```
+
+Other SDBench options:
+
+- `--variant question_only | budgeted | instant` selects the paper's variant; `--budget` sets the spending limit in USD.
+- `--no-synthetic` answers "Not available." instead of a synthetic result.
+- `--gatekeeper-endpoint` and `--gatekeeper-model` use a separate Gatekeeper model.
+- [ensemble_sdbench.py](scripts/evaluation/ensemble_sdbench.py) combines several runs.
+
+Single-turn runs spend one step per question or test, so our SDBench baselines used
+`max_steps = 40` with a 32K context. Keep `MAX_MODEL_LEN >= 32768` on the server.
+
+Further analysis scripts:
+
+- [report_orchestrator.py](scripts/evaluation/report_orchestrator.py) and
+  [analyze_orchestrator_failures.py](scripts/evaluation/analyze_orchestrator_failures.py)
+  summarize orchestrator runs.
+- [audit_tool_responses.py](scripts/evaluation/audit_tool_responses.py) checks tool answers
+  against the record.
+- [eval_gatekeeper.py](scripts/evaluation/eval_gatekeeper.py) scores the Gatekeeper on
+  training histories.
+
 ## Getting Started
 
 ### Develop and test without a GPU
@@ -398,6 +510,8 @@ Install the Harness environment shown above before running experiments.
    [skill-learning commands](configs/README.md#sequential-skill-learning),
    [independent update-model configuration](configs/README.md#independent-skill-update-model),
    or [experience-search commands](configs/experience/README.md), depending on the condition.
+5. For the orchestrator and the SDBench-style benchmark, see
+   [Run sequential diagnosis](#run-sequential-diagnosis).
 
 Clinical source data, weights, case-level traces and local planning notes are
 **not included in this repository**. Published results are in [results/](results/).
@@ -411,6 +525,9 @@ Clinical source data, weights, case-level traces and local planning notes are
 | Model settings, learning, serving and resume | [Configuration guide](configs/README.md), [fixed splits](splits/README.md) |
 | Harness integration and skill snapshots | [Harness](src/clinical_skill_loop/agent/harness.py), [skills](src/clinical_skill_loop/agent/skills.py) |
 | Experience search | [Configuration and commands](configs/experience/README.md), [implementation](src/clinical_skill_loop/experience) |
+| Hidden history, Gatekeeper and `list_imaging` | [Gatekeeper](src/clinical_skill_loop/agent/gatekeeper.py), [imaging catalog](src/clinical_skill_loop/agent/imaging_catalog.py), [MCP server](src/clinical_skill_loop/agent/mcp.py) |
+| Orchestrator | [Configurations](configs/orchestrator/README.md), [implementation and prompts](src/clinical_skill_loop/orchestrator) |
+| SDBench-style benchmark | [Environment, costs and prompts](src/clinical_skill_loop/sdbench), [paper prompts](src/clinical_skill_loop/agent/prompts/paper/README.md) |
 | Scoring and audits | [Evaluation code](src/clinical_skill_loop/evaluation), [audit/report scripts](scripts/evaluation) |
 | Per-case logs, prompts, manifests and skill diffs | [Artifact guide](results/artifacts.md) |
 
@@ -436,5 +553,10 @@ This project builds on work from:
 - [DxEvolve](https://github.com/yhao-wang/DxEvolve) — the case-experience
   summarization and retrieval mechanism adapted for the independent search condition.
   See the bundled [MIT notice](src/clinical_skill_loop/experience/DXEVOLVE_LICENSE.txt).
+- [Sequential Diagnosis with Language Models](https://arxiv.org/abs/2506.22405) (Nori et al., 2025)
+  — the MAI-DxO orchestrator and SDBench design, and the prompts quoted in
+  [prompts/paper](src/clinical_skill_loop/agent/prompts/paper/README.md).
+- [Dx0](https://github.com/adrianwedd/Dx0) — the CPT price table used by the SDBench cost model.
+  See the bundled [MIT notice](src/clinical_skill_loop/resources/DX0_LICENSE.txt).
 - [vLLM](https://github.com/vllm-project/vllm) — local model inference and serving.
 - The **Qwen** and **Google Gemma** teams — model checkpoints linked in the results table.

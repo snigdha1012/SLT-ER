@@ -1,0 +1,6 @@
+---
+name: lipase-elevation-trigger-for-pancreatitis
+description: "When lipase is elevated above 60 IU/L AND the patient has epigastric pain, nausea, vomiting, and transaminitis (elevated ALT/AST), load this skill to guide diagnosis. Otherwise, do not load, even if lipase is elevated."
+---
+
+When laboratory tests reveal lipase >60 IU/L, and the patient presents with epigastric abdominal pain, nausea, vomiting, and transaminitis (elevated ALT/AST), always load the 'pancreatitis-lipase-interpretation-enhanced' skill before finalizing any diagnosis. This rule applies only when all clinical features are present. Do not proceed with diagnosis without loading this skill, even if other diagnoses are under consideration. The combination of lipase >60 IU/L and clinical features is sufficient to elevate pancreatitis to the primary diagnosis. Use this skill to guide interpretation and avoid missing moderate or early pancreatitis. Apply strictly after loading: use its instructions to re-evaluate the case, not just as a tool call. If lipase ≤60 IU/L, or if any clinical feature is absent, do not load this skill. Use this rule to prevent inappropriate activation in the absence of both significant lipase elevation and clinical correlation. Apply this rule before any downstream diagnostic step.

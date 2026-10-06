@@ -1,0 +1,6 @@
+---
+name: diagnose-cholecystitis-with-clinical-signs
+description: "Use only when gallstones are confirmed by imaging (ultrasound or CT), RUQ pain is persistent, and there is at least one sign of systemic inflammation (e.g., leukocytosis, fever, RUQ tenderness). Do not apply if imaging is unavailable or does not confirm gallstones."
+---
+
+When gallstones are confirmed by imaging (ultrasound or CT), the patient has persistent RUQ pain, and there is at least one sign of systemic inflammation (e.g., leukocytosis, fever, or positive physical exam finding such as RUQ tenderness), diagnose cholecystitis even if imaging lacks definitive signs of cholecystitis such as wall thickening, pericholecystic fluid, or sonographic Murphy's sign. CT findings of a distended gallbladder, pericholecystic fluid, or gallstones in the context of RUQ pain and systemic inflammation are sufficient to support this diagnosis. The presence of confirmed gallstones (even without classic sonographic signs) combined with inflammation markers is sufficient for diagnosis. Do not apply this skill to patients with RLQ pain, no gallstones, or negative imaging for gallstones. Do not apply if imaging is unavailable or does not confirm gallstones.

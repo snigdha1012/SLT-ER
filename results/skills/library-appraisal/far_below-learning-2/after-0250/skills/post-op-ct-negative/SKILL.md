@@ -1,0 +1,6 @@
+---
+name: post-op-ct-negative
+description: "When a post-operative patient with prior history of anastomotic leak presents with abdominal pain, and current CT imaging shows no evidence of leak (no free air, no fluid collection, no enhancing rim), diagnose alternative causes such as pancreatitis rather than assuming recurrent leak. This prevents diagnostic anchoring on prior history when imaging is negative."
+---
+
+When evaluating a post-operative patient with a history of anastomotic leak (e.g., duodenal stump leak) who presents with abdominal pain, review current imaging (e.g., CT abdomen) for signs of active leak or abscess: free air, fluid collection, or enhancing rim. If imaging shows no such findings, do not assume the leak has recurred. Instead, consider alternative diagnoses, such as pancreatitis, cholecystitis, or other causes of epigastric pain, especially if clinical signs and labs are supportive. Prioritize current imaging over historical events when the scan is negative. This prevents diagnostic anchoring on past pathology when current evidence is absent. Apply this rule when imaging is available and the diagnosis is uncertain, particularly in post-surgical patients with prior complications.

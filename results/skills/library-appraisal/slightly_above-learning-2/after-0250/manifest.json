@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendicitis-ct-standard-signs/SKILL.md": "55414c3e921d779cb20cb3d4cf3708c3fa8a1ccebd44c2feee230a9daf6589a1",
+    "appendicitis-perforation-ct-signs/SKILL.md": "c71a5b9537af034956c52891cd74e148f2539dd1485ef6fe4473aaed0d871cdc",
+    "cholecystitis-diagnosis-termination/SKILL.md": "1c91b76af7bf98c40048ae35d70b29c9394b836273b42894880d56c642c337d1",
+    "cholecystitis-non-stone-with-pericholecystic-fluid/SKILL.md": "62af5e76150f680492f731ead65033d032a32c2a015619ef93964d3a6a55d99e",
+    "cholecystitis-stones-and-lfts/SKILL.md": "cf67f5dad74746aa21391c08b21d71723131d22660db70fceff04037ad07b176",
+    "cholecystitis-stones-with-symptoms/SKILL.md": "caf18214cfafa4863b44516a89fa104c80329ca0767b00ad40688fedf669c3ed",
+    "diagnostic-workflow-termination/SKILL.md": "55fc6e45690d7cab55f83e1e5bb330a7d1d693c60bb5e391ddffc5cd51c07e74",
+    "diverticulitis-duodenal-with-abscess/SKILL.md": "2466ba74b18e792b268be4ff38ac60a25e1acbcf6e7c71a75a2132affe237877",
+    "diverticulitis-perforation-ct-signs/SKILL.md": "4467b37719769ec7c0ab5a537df88ee3c05575c9ed89d97c35facae54b970a07",
+    "laboratory-tests-name-resolution/SKILL.md": "731886de91806de175b44010ca98759471d9835080c9d83022021908fe6ff136",
+    "pancreatitis-lipase-10x-uln-with-risk-factors/SKILL.md": "fb916a1d5631c80c7adf22b44f92a7d36df53f3094a7856a22dffe3b1e0ba9ec",
+    "physical-exam-tool-enforcement/SKILL.md": "e70115b3826db29785b52af765d6ff935742d5b3cac620f7b4eded993df652e0"
+  },
+  "schema_version": 1,
+  "tree_sha256": "8170adb7e54b6ffc123f6e679595942684bd0d3c134452d634d0db9273ed0d80"
+}

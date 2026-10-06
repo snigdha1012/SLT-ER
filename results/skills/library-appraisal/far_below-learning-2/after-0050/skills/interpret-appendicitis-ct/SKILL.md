@@ -1,0 +1,6 @@
+---
+name: interpret-appendicitis-ct
+description: "When CT imaging shows a contained perforated appendix with a pericolonic fluid collection and a punctate calcific density (e.g., appendicolith), diagnose acute appendicitis, even if the appendix appears normal in size or lacks dilation. Use this to identify perforated appendicitis when imaging is otherwise suggestive of a localized abscess."
+---
+
+When abdominal CT with contrast reveals a contained perforated appendix, characterized by a pericolonic fluid collection with surrounding fat stranding and a punctate calcific density (e.g., appendicolith) adjacent to the cecum or in the right hemipelvis, diagnose acute appendicitis with high confidence. Do not require a dilated appendix or visible wall hyperemia. The fluid collection may be loculated and the appendix may appear normal in size (e.g., <6 mm) or collapsed. The presence of a calcific density within the fluid collection is highly suggestive of an appendicolith and supports the diagnosis. Prioritize these findings over alternative diagnoses such as diverticulitis. Apply this rule when imaging is available and the diagnosis is uncertain, particularly when the clinical presentation is ambiguous or atypical.

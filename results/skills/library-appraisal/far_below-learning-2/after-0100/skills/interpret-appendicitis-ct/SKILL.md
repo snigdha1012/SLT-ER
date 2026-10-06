@@ -1,0 +1,6 @@
+---
+name: interpret-appendicitis-ct
+description: "When CT imaging shows a dilated appendix (>6 mm) with wall hyperenhancement and surrounding soft tissue stranding, diagnose acute appendicitis, even if no perforation, fluid, or calcific density is present. Use this to identify non-perforated appendicitis when imaging is suggestive of inflammation."
+---
+
+When abdominal CT with contrast reveals an appendix dilated to greater than 6 mm with wall hyperenhancement and surrounding soft tissue stranding, diagnose acute appendicitis with high confidence. Do not require a punctate calcific density (e.g., appendicolith), pericolonic fluid collection, or signs of perforation (e.g., free air, abscess). The finding is highly specific and should be interpreted as definitive evidence of acute inflammation. Prioritize this imaging pattern over alternative diagnoses such as diverticulitis or ileitis. Apply this rule when imaging is available and the diagnosis is uncertain, particularly in patients with right lower quadrant abdominal pain and mild leukocytosis. This rule covers the most common presentation of acute appendicitis, which is typically non-perforated and lacks loculated fluid or calcifications.

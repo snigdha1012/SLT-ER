@@ -1,0 +1,6 @@
+---
+name: enforce-pancreatitis-threshold
+description: "Use when evaluating for acute pancreatitis. Verify that lipase is at least 3 times the upper limit of normal before considering the diagnosis. If lipase is below this threshold, reject pancreatitis as a diagnosis even if epigastric pain and other symptoms are present. This rule overrides all other clinical and lab findings."
+---
+
+When evaluating for acute pancreatitis, always check the lipase value against the upper limit of normal (ULN). If the lipase value is below 3 times the ULN, do not diagnose acute pancreatitis, regardless of the presence of epigastric or RUQ pain, leukocytosis, or any other clinical or laboratory findings. This is a hard filter that must be applied before considering any other diagnostic hypotheses. For example, if ULN is 60 IU/L, the lipase must be ≥180 IU/L to qualify. If the value is 51 IU/L (as in this case), the diagnosis of pancreatitis is invalid. This rule supersedes any other skill that may suggest a diagnosis based on symptoms alone. The presence of abdominal pain or leukocytosis is insufficient to override this threshold. Apply this check after obtaining lab results and before finalizing the diagnosis. Do not proceed with pancreatitis diagnosis if the threshold is not met, even if other skills are loaded.

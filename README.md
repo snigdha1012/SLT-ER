@@ -31,7 +31,8 @@ base of accumulated training cases.
 [Feedback conditions](#feedback-conditions) ·
 [Skill-learning results](#feedback-comparison) ·
 [Skill mechanisms](results/skill-mechanisms.md) ·
-[Fixed-appraisal experiment](results/trajectory-appraisal.md) ·
+[Fixed wording: trajectory-only](results/trajectory-appraisal.md) ·
+[Fixed wording: GT self-update](results/library-appraisal.md) ·
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
 [Run experiments](#getting-started)
 
@@ -66,6 +67,17 @@ constant evaluation sentence to trajectory-only reflection by Qwen3.8-27B-FP8.
 Across one learning trajectory per sentence, all four 250-case libraries finish
 below both historical no-appraisal runs and the matching empty library. Early
 gains do not persist; failures and historical-control limitations are reported.
+
+A [GT self-update follow-up](results/library-appraisal.md) tests four fixed
+evaluations of the current library with Qwen3-30B-A3B-Instruct-2507-FP8, two
+learning runs each and all four checkpoints. Negative wording produces more
+published edits in both runs, without a consistent accuracy advantage. At 250 cases,
+“slightly above” scores **88.125% / 86.875%**, versus **80.875% / 59.125%** for
+“far above”; the historical no-added-sentence references are **91.625% / 87.000%**.
+Each number is one learning run's two-inference-seed mean. All 64 evaluations
+passed artifact audits; unfinished sessions remain incorrect. The report
+separates execution failures from completed wrong diagnoses and links every
+checkpoint to its original skills.
 
 ## Feedback Conditions
 

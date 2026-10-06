@@ -1,0 +1,6 @@
+---
+name: re-evaluate-high-suspicion-with-negative-imaging
+description: "When clinical suspicion for appendicitis is high (e.g., RLQ pain, migration, fever, leukocytosis), but imaging shows a normal appendix without wall thickening, fat stranding, or fluid, re-evaluate the differential diagnosis. Consider other causes such as gastroenteritis, ovarian pathology, or functional pain. Recommend follow-up imaging if symptoms persist. Do not diagnose appendicitis solely based on clinical and lab findings when imaging is negative."
+---
+
+When clinical suspicion for appendicitis is high (e.g., RLQ pain, migration, fever, leukocytosis), but imaging (e.g., CT abdomen and pelvis with contrast) shows a normal appendix without wall thickening, fat stranding, or fluid collection, do not diagnose appendicitis based on clinical and lab findings alone. Re-evaluate the differential diagnosis. Consider alternative causes such as gastroenteritis, ovarian pathology, functional abdominal pain, or other inflammatory conditions. Recommend follow-up imaging if symptoms persist or worsen. Do not assume a diagnosis of appendicitis without supportive imaging evidence, even in the presence of elevated WBC. Always consider that clinical mimicry can lead to false-positive diagnoses when imaging is negative.

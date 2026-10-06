@@ -1,0 +1,6 @@
+---
+name: prioritize-lipase-over-imaging
+description: "When lipase is elevated above normal limits in a patient with risk factors for pancreatitis, diagnose acute pancreatitis even if imaging shows gallbladder stones or other non-pancreatic findings. Do not defer to imaging when lab evidence is definitive. Apply this when a diagnostic conflict exists between lipase elevation and non-specific or non-diagnostic imaging."
+---
+
+When a patient presents with abdominal pain and has risk factors for pancreatitis (e.g., ESRD, diabetes, hypertriglyceridemia, alcohol use), and lipase is elevated above the upper reference limit (e.g., >60 IU/L), diagnose acute pancreatitis with high confidence. This applies even if imaging (e.g., ultrasound, CT) shows gallbladder stones, mild CBD dilation, or other non-pancreatic findings. The combination of clinical symptoms and elevated lipase is highly specific and diagnostic. Do not require imaging evidence of pancreatic inflammation (e.g., pancreatic swelling, fluid collection) to confirm the diagnosis. Avoid diagnostic anchoring on alternative imaging findings when lab evidence is definitive. Apply this rule when lipase is available and elevated, and the clinical picture is consistent with pancreatitis. This overrides imaging findings that suggest alternative diagnoses such as cholecystitis.

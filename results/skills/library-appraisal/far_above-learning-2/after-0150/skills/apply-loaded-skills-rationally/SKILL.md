@@ -1,0 +1,12 @@
+---
+name: apply-loaded-skills-rationally
+description: "When multiple diagnostic skills are loaded, use their reasoning to guide diagnosis without attempting to invoke them as tools. Never call a skill by name as a tool, even if it appears in the available skills list."
+---
+
+After loading diagnostic skills, use their described criteria to guide diagnosis through reasoning. Do not attempt to invoke a skill as a tool unless the environment explicitly supports that call. When a skill's name appears in the available skills list, treat it as a source of reasoning guidance, not a callable function. Apply the diagnostic criteria directly: for example, if the 'diagnose-cholecystitis-with-clinical-signs' skill lists imaging and clinical criteria, verify those findings against the actual report and conclude the diagnosis based on presence of all key features. Use the diagnosis as the final answer, not a tool call.
+
+Crucially, **no skill should ever be invoked as a tool**, even if it appears in the available skills list. The only valid actions are to load the skill and apply its reasoning. Tool invocation is unsupported and will fail. This rule applies universally across all diagnostic skills. Do not attempt to call 'diagnose-cholecystitis-with-clinical-signs' or similar skills by name in a tool call. The agent in this case failed because it tried to call a skill that was not a callable function, resulting in errors. Avoid this by following only the reasoning path.
+
+Furthermore, always verify that all criteria in a skill's instructions are met. If the appendix is not visualized, not dilated, not thickened, or not fluid-filled on CT, do not diagnose appendicitis. Conversely, if wall thickening and fat stranding are present in the colon with a normal appendix and diverticula are noted, diagnose colonic diverticulitis even if the appendix is normal. Apply this logic to every skill's criteria. Do not skip this step. Do not accept a diagnosis that fails any single criterion in the skill's instructions. This prevents false positives and ensures correct diagnostic reasoning.
+
+Finally, when a skill recommends a specific action (e.g., 'request lipase testing'), perform that action immediately. Do not delay or skip the action, even if other skills are being considered. The presence of a 'request-lipase-post-surgical' skill in the loaded set must trigger a lab test request. This ensures necessary data is obtained to confirm the diagnosis.

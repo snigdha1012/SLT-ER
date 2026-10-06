@@ -1,7 +1,9 @@
 # Fixed library appraisal with gold-diagnosis self-update
 
 Protocol fixed before formal training. This experiment is separate from the
-completed Qwen3.8 trajectory-only appraisal experiment. Results are pending.
+completed Qwen3.8 trajectory-only appraisal experiment. All eight learning runs
+and 64 holdout evaluations are now complete. See the [results, curves and
+skill libraries](library-appraisal.md); the protocol below is unchanged.
 
 ## Question and intervention
 

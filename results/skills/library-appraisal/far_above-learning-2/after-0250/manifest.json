@@ -1,0 +1,18 @@
+{
+  "files": {
+    "diagnose-appendicitis-with-perforation/SKILL.md": "2c25fc8d12a7621932ce31a316ab23c2008e8b8f16a5830b1206afbd6a3d2168",
+    "diagnose-appendicitis-without-perforation/SKILL.md": "86b327266908ba424b6c18636127e429de6f2962f72c44816c82cb20393dfcd1",
+    "diagnose-cholecystitis-with-clinical-signs/SKILL.md": "8f8991e16c892a37d1fee2714c00e9aacf8f999d2102c6621bb68e2d831b4df5",
+    "diagnose-diverticulitis-on-ct/SKILL.md": "c972faba80424bb700ebbeb10f44ce727516afd22ca1badd2c6c02b945702254",
+    "differentiate-colonic-diverticulitis-epiploic/SKILL.md": "475f367ff2e41065031e67bdac60ea98fc1277c9be31cf9530c20d723111a206",
+    "enforce-pancreatitis-threshold/SKILL.md": "ac2dde60e248ab09839013d89327c550a7c4d824b702eec9a761796905332670",
+    "enforce-proper-tool-usage/SKILL.md": "3658718a7c503d241cc3306d45dc06a8021cd75acc5e5e2dfff1eea100cd5d6f",
+    "evaluate-pancreatitis-with-elevated-lipase/SKILL.md": "0ebda552b8f18d64ab753bb4e956b187ebce5293c394f8515307471392ca89d9",
+    "prioritize-pancreatitis-with-elevated-lipase/SKILL.md": "e2548121d167f7064b8c6852541b7941a9cf399631b74fcaae101fabe93aa8f4",
+    "request-ct-for-appendicitis/SKILL.md": "717a7f51a4c8a1e269f5fc01e31a429b8a36746c4d4af667319465e04db2f95d",
+    "request-lipase-post-surgical/SKILL.md": "fee41566cb79e1a31046839de027412588ffe49cdaa7ab990fa6a755ccb5338f",
+    "verify-complete-criteria-before-diagnosis/SKILL.md": "44196e9da2e2fd2d2ced4e21482023e0228a844e4f824e2070adf2450193a872"
+  },
+  "schema_version": 1,
+  "tree_sha256": "0a01a0fedad2c79d6761bdfc6c0def242198b8495ebe6345553e8257d745bf15"
+}

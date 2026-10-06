@@ -1,0 +1,18 @@
+{
+  "files": {
+    "confirm-appendicitis-with-imaging/SKILL.md": "3a61f05e8ea896f7d66dc98c0e980d791940b3d31699f679c43e9f4245b96605",
+    "confirm-gallstones-before-cholecystitis/SKILL.md": "697fb20e9c5edecf770ffd27c405e0ac0e624039bd1ecf400beb806b2dd2178a",
+    "diagnose-cecal-diverticulitis/SKILL.md": "c343ef48e1c481b955700ec142a1b4e1bde65ef35c71d356679bfbc6a48cc1be",
+    "diagnose-cholecystitis-with-imaging/SKILL.md": "1dbfdc268be4c3202529d2a5cb0a45f58c2210ddcd7aad7f59e39277d8b18941",
+    "diagnose-diverticulitis-with-abscess/SKILL.md": "df9af33cdb205792603b0dadb05f0d00fc4817991ee38e554c909c6450b0acfd",
+    "diagnose-diverticulitis-with-perforation/SKILL.md": "81b8f4ecccbf5bf62b7f7cd7b81379a70730051b9717fad6303bd56eba5786b7",
+    "diagnose-pancreatitis-with-elevated-lipase/SKILL.md": "078b38d6a4cd4cf41d57b0f1b6efafa6433ee4e81908ff7de0f028186452b3cc",
+    "differentiate-epiploic-appendagitis-from-diverticulitis/SKILL.md": "d3096d4cfa546300b2b96c5985618fdc27845c2d026eb4ee0f0949580853e7f6",
+    "ensure-tool-loading-protocol/SKILL.md": "adc0d3e9fa07171e7606e65fd7f3f8bcfffb94b141a0374b57fb58b9c67e0931",
+    "prioritize-appendicitis-with-clinical-suspicion/SKILL.md": "4ecbac260beaf17296f5f439c14cf4758d7724b7b6094c23ce8ed43b72298873",
+    "prioritize-cholecystitis-with-systemic-signs/SKILL.md": "1d777c3a9965162b6ac54f59a5fa45842c191c5d98522829246f807ba9701808",
+    "validate-lab-threshold/SKILL.md": "65c981e6c8ecbb52784f58306f540d69f8480f8210aeb359d516848dcae8da21"
+  },
+  "schema_version": 1,
+  "tree_sha256": "d39fc288aa86f004fc30adfab9d2d0e60c33fabe8d4a8b04030eb8b83076e4b3"
+}

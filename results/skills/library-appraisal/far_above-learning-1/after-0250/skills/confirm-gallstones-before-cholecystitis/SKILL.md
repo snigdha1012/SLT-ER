@@ -1,0 +1,6 @@
+---
+name: confirm-gallstones-before-cholecystitis
+description: "Before diagnosing cholecystitis, verify that gallstones are explicitly confirmed. If gallstones are absent or not detected on imaging, do not diagnose cholecystitis even with clinical findings. This prevents false-positive diagnoses in cases of symptom overlap."
+---
+
+In any case where gallstones are cited as a basis for diagnosing acute cholecystitis (e.g., in `diagnose-cholecystitis-with-imaging`, `prioritize-cholecystitis-with-gallstones`, or `prioritize-cholecystitis-with-systemic-signs`), first verify that the abdominal imaging report explicitly states the presence of gallstones. If no imaging report is available, if the report is incomplete, or if gallstones are not mentioned, do not proceed with these skills. Additionally, if the imaging report explicitly states that gallstones are absent (e.g., 'gallbladder appears normal' or 'no gallstones detected'), do not diagnose acute cholecystitis, even if clinical findings include RUQ tenderness, rebound, and leukocytosis. The absence of gallstones is a definitive exclusion criterion for cholecystitis. Use this skill to prevent false-positive diagnoses based on symptom mimicry. Only if gallstones are explicitly confirmed should cholecystitis diagnosis be considered.

@@ -1,0 +1,6 @@
+---
+name: prioritize-pancreatitis-after-lipase
+description: "After completing laboratory tests, if abdominal pain is epigastric or umbilical and serum lipase is elevated >3\u00d7 the upper reference limit, diagnose acute pancreatitis. Apply this immediately, even if imaging is normal or if other clinical features are atypical. Use this to override alternative diagnostic reasoning when lipase is significantly elevated."
+---
+
+After completing laboratory tests, if the patient has epigastric or umbilical abdominal pain and serum lipase is elevated greater than three times the upper reference limit, diagnose acute pancreatitis. Do not require imaging abnormalities, normal liver enzymes, or other supporting clinical features. The presence of clinical pain and a lipase >3× ULN is sufficient for diagnosis. Apply this rule even if imaging shows no abnormalities, if the patient has no signs of appendicitis, or if the patient's history includes biliary disease, alcohol use, or prior pancreatic disease. This step must be performed after lab results are available but before making any other diagnosis. Use this skill to override other diagnostic considerations when lipase is elevated and pain location is consistent with pancreatitis.

@@ -1,0 +1,6 @@
+---
+name: diagnose-appendicitis-with-appendiceal-thickening
+description: "When CT abdomen and pelvis with contrast shows a thickened appendix (\u22658 mm diameter) with periappendiceal fat stranding and the patient has RLQ tenderness, migration of pain, and leukocytosis, diagnose acute appendicitis. Use this rule even if the wall thickness is borderline or the appendix is only mildly dilated. A normal gallbladder does not rule out appendicitis. Do not delay diagnosis awaiting CRP or repeat lab tests when CT and clinical findings are concordant."
+---
+
+When CT abdomen and pelvis with contrast shows a thickened appendix (≥8 mm diameter) with periappendiceal fat stranding and the patient has RLQ tenderness, migration of pain, and leukocytosis, diagnose acute appendicitis. Use this rule even if the wall thickness is borderline (e.g., 8–9 mm), the appendix is only mildly dilated, or fat stranding is mild. A normal gallbladder does not rule out appendicitis. Do not delay diagnosis awaiting CRP or repeat lab tests when CT and clinical findings are concordant. This rule applies regardless of whether the appendix appears non-perforated or has minimal air in the lumen. Always prioritize this diagnosis over other conditions when imaging and clinical data align.

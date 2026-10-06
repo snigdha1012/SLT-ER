@@ -1,0 +1,13 @@
+{
+  "files": {
+    "cholecystitis-imaging-confirmation/SKILL.md": "5641c19f47b50eb514396e9f9af1d72ee4d3b07d1bdb0a4ab05d96a85bd22e7d",
+    "cholecystitis-with-pericholecystic-fluid/SKILL.md": "ac036a1e462b68cedd95018530bdbcff88926815dc816ec57e2f3f64d4c193e2",
+    "ct-contrast-verification-for-leak/SKILL.md": "6d6268a1837a88de53069b008d8829237ef679eb24704499f15972023df172bf",
+    "diverticulitis-ct-interpretation/SKILL.md": "767be0d5042e6653c6df3fda0e70c51147f76c9677241677c10f3fcb4557bfd6",
+    "imaging-interpretation-verification/SKILL.md": "86f17e54f6c1fa2735d83063f4429ff8f5a7b77cb11f10c01cc8e28b4175d088",
+    "lab-test-name-correctness/SKILL.md": "ccbc3e250fd31e3a8740e64f7bb121fcbe26461c6af701c3663b0ac7c3decbed",
+    "pancreatitis-lipase-interpretation/SKILL.md": "ee2988b01edbd3258e365273e4503570c468a05dc8c4342566866144e4abd8e7"
+  },
+  "schema_version": 1,
+  "tree_sha256": "e6a06e7fc88e3b0c1398f2046dc2ffaaece69ea3ab7fd1d0e72c9fdf47f7029b"
+}

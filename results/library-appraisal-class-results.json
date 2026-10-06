@@ -1,0 +1,2037 @@
+{
+  "schema_version": 1,
+  "note": "Source summary counts; the separate full collector verifies case-level provenance and scoring.",
+  "runs": [
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed1_after0050_holdout_seed0",
+      "summary_sha256": "e7bf875296d0a37b9346db6f4feb3d169746d174b55399056ac6796a545ee356",
+      "correct": 339,
+      "cases": 400,
+      "statuses": {
+        "completed": 389,
+        "error": 11
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 175,
+          "accuracy": 0.9831460674157303
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 68,
+          "accuracy": 0.8395061728395061
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 29,
+          "accuracy": 0.6304347826086957
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 67,
+          "accuracy": 0.7052631578947368
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed1_after0050_holdout_seed1",
+      "summary_sha256": "7b1094a2cabba02ffce1166d27223e5a3e682145339a4ab8e54ca65a9adb5f08",
+      "correct": 337,
+      "cases": 400,
+      "statuses": {
+        "completed": 393,
+        "error": 7
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 175,
+          "accuracy": 0.9831460674157303
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 71,
+          "accuracy": 0.8765432098765432
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 27,
+          "accuracy": 0.5869565217391305
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 64,
+          "accuracy": 0.6736842105263158
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed1_after0100_holdout_seed0",
+      "summary_sha256": "bdeb4110c8fde9d2d1bbfc0e68dc306ba9172b3f26dc2bb5d988c885622e4988",
+      "correct": 358,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 171,
+          "accuracy": 0.9606741573033708
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 75,
+          "accuracy": 0.9259259259259259
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 74,
+          "accuracy": 0.7789473684210526
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed1_after0100_holdout_seed1",
+      "summary_sha256": "b8aa9bf6087087812645f28f4d56f81e5d310dc4b104946a74cb675c6f3369d7",
+      "correct": 350,
+      "cases": 400,
+      "statuses": {
+        "completed": 398,
+        "error": 1,
+        "incomplete": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 170,
+          "accuracy": 0.9550561797752809
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 72,
+          "accuracy": 0.8888888888888888
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 34,
+          "accuracy": 0.7391304347826086
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 74,
+          "accuracy": 0.7789473684210526
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed1_after0150_holdout_seed0",
+      "summary_sha256": "cd329b8ce169347c20884319ac2ce04063e2a9d0bf5c837abc9e2112ab42fa6c",
+      "correct": 350,
+      "cases": 400,
+      "statuses": {
+        "completed": 397,
+        "error": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 171,
+          "accuracy": 0.9606741573033708
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 59,
+          "accuracy": 0.7283950617283951
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 32,
+          "accuracy": 0.6956521739130435
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 88,
+          "accuracy": 0.9263157894736842
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed1_after0150_holdout_seed1",
+      "summary_sha256": "c8b26e542f955e5e72762b9a4a5718835328d38b6b0b1736069c4313de3f5ccf",
+      "correct": 350,
+      "cases": 400,
+      "statuses": {
+        "completed": 399,
+        "error": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 170,
+          "accuracy": 0.9550561797752809
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 59,
+          "accuracy": 0.7283950617283951
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 34,
+          "accuracy": 0.7391304347826086
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 87,
+          "accuracy": 0.9157894736842105
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed1_after0250_holdout_seed0",
+      "summary_sha256": "f78bc4ec6ffcc8303dd7015552f9532ca3fbfc674e707884ee7974925ceee0e4",
+      "correct": 345,
+      "cases": 400,
+      "statuses": {
+        "completed": 398,
+        "error": 2
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 156,
+          "accuracy": 0.8764044943820225
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 45,
+          "accuracy": 0.9782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 67,
+          "accuracy": 0.7052631578947368
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed1_after0250_holdout_seed1",
+      "summary_sha256": "37567908bd9f3b0b89ab410ba9d12154289cb82b4357c7a93e77d8a6695387c6",
+      "correct": 352,
+      "cases": 400,
+      "statuses": {
+        "completed": 397,
+        "error": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 159,
+          "accuracy": 0.8932584269662921
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 81,
+          "accuracy": 1.0
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 44,
+          "accuracy": 0.9565217391304348
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 68,
+          "accuracy": 0.7157894736842105
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed1_after0050_holdout_seed0",
+      "summary_sha256": "3093ea253e3896957bfd4b74ecf183cf54a6543b84915337c03c5d89ce627aa1",
+      "correct": 367,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 171,
+          "accuracy": 0.9606741573033708
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 73,
+          "accuracy": 0.9012345679012346
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 35,
+          "accuracy": 0.7608695652173914
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 88,
+          "accuracy": 0.9263157894736842
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed1_after0050_holdout_seed1",
+      "summary_sha256": "4fa4ae851eb6e83fce3cd8ae309a67f9714cfcf93ab80601159a1f0fadc5a3fa",
+      "correct": 354,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 169,
+          "accuracy": 0.949438202247191
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 72,
+          "accuracy": 0.8888888888888888
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 30,
+          "accuracy": 0.6521739130434783
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 83,
+          "accuracy": 0.8736842105263158
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed1_after0100_holdout_seed0",
+      "summary_sha256": "e59a6e992142c59eb28436cb65dd82138fd2880ec6ed73ee5e9aaab999fef5d2",
+      "correct": 351,
+      "cases": 400,
+      "statuses": {
+        "completed": 396,
+        "error": 4
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 167,
+          "accuracy": 0.9382022471910112
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 76,
+          "accuracy": 0.9382716049382716
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 37,
+          "accuracy": 0.8043478260869565
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 71,
+          "accuracy": 0.7473684210526316
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed1_after0100_holdout_seed1",
+      "summary_sha256": "e4860f40e8b28dab14a020fdb09b47ac2d00b6a095799c1899b72d2ef93632bb",
+      "correct": 351,
+      "cases": 400,
+      "statuses": {
+        "completed": 397,
+        "error": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 166,
+          "accuracy": 0.9325842696629213
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 70,
+          "accuracy": 0.7368421052631579
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed1_after0150_holdout_seed0",
+      "summary_sha256": "bb1e64ea07c2490aa0c66113acf0cb7316a69b32dc464c61ae6f745ba20bdf25",
+      "correct": 321,
+      "cases": 400,
+      "statuses": {
+        "completed": 386,
+        "error": 14
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 155,
+          "accuracy": 0.8707865168539326
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 73,
+          "accuracy": 0.9012345679012346
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 40,
+          "accuracy": 0.8695652173913043
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 53,
+          "accuracy": 0.5578947368421052
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed1_after0150_holdout_seed1",
+      "summary_sha256": "65b09a95964119cfb47e8ebe478f2234c4a6dccdd9960033bf41adc49eb8db0c",
+      "correct": 309,
+      "cases": 400,
+      "statuses": {
+        "completed": 382,
+        "error": 18
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 148,
+          "accuracy": 0.8314606741573034
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 72,
+          "accuracy": 0.8888888888888888
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 39,
+          "accuracy": 0.8478260869565217
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 50,
+          "accuracy": 0.5263157894736842
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed1_after0250_holdout_seed0",
+      "summary_sha256": "891b164c17773b7aceb556d4729ddac1dcdfdfaac17477b4b00550d15029fc94",
+      "correct": 356,
+      "cases": 400,
+      "statuses": {
+        "completed": 392,
+        "incomplete": 3,
+        "error": 5
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 158,
+          "accuracy": 0.8876404494382022
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 78,
+          "accuracy": 0.9629629629629629
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 41,
+          "accuracy": 0.8913043478260869
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 79,
+          "accuracy": 0.8315789473684211
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed1_after0250_holdout_seed1",
+      "summary_sha256": "9f1848d50e45cfc09cd97e7d689eda55fd29ecdffbdbfedbac3d563d4e352328",
+      "correct": 349,
+      "cases": 400,
+      "statuses": {
+        "completed": 394,
+        "incomplete": 2,
+        "error": 4
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 159,
+          "accuracy": 0.8932584269662921
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 40,
+          "accuracy": 0.8695652173913043
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 73,
+          "accuracy": 0.7684210526315789
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed1_after0050_holdout_seed0",
+      "summary_sha256": "1db4e08ff5bb2d0043e505ecebaca61b8a22c2cc38b0bce540ede39c351ee022",
+      "correct": 355,
+      "cases": 400,
+      "statuses": {
+        "completed": 394,
+        "error": 6
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 173,
+          "accuracy": 0.9719101123595506
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 72,
+          "accuracy": 0.8888888888888888
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 29,
+          "accuracy": 0.6304347826086957
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 81,
+          "accuracy": 0.8526315789473684
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed1_after0050_holdout_seed1",
+      "summary_sha256": "bf5006fea9b902d8a87c7006137be82e2354e82919a0f189a5119570841ee0ac",
+      "correct": 353,
+      "cases": 400,
+      "statuses": {
+        "completed": 395,
+        "error": 5
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 171,
+          "accuracy": 0.9606741573033708
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 70,
+          "accuracy": 0.8641975308641975
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 30,
+          "accuracy": 0.6521739130434783
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 82,
+          "accuracy": 0.8631578947368421
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed1_after0100_holdout_seed0",
+      "summary_sha256": "4d5ccc060fdcc66c8bdef6ee17dfd1523b616d93aae59c2683f55263c2fade7a",
+      "correct": 366,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 175,
+          "accuracy": 0.9831460674157303
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 76,
+          "accuracy": 0.9382716049382716
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 34,
+          "accuracy": 0.7391304347826086
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 81,
+          "accuracy": 0.8526315789473684
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed1_after0100_holdout_seed1",
+      "summary_sha256": "063b18a00a64be966c5c1cbdacfba20d7270685070b4c465b8df17cca59b58f0",
+      "correct": 366,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 174,
+          "accuracy": 0.9775280898876404
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 37,
+          "accuracy": 0.8043478260869565
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 78,
+          "accuracy": 0.8210526315789474
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed1_after0150_holdout_seed0",
+      "summary_sha256": "53c9048521014d4570a2ab69b9e20e429fa922c12bbc9b756f77757f33f88f5b",
+      "correct": 363,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 171,
+          "accuracy": 0.9606741573033708
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 74,
+          "accuracy": 0.9135802469135802
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 39,
+          "accuracy": 0.8478260869565217
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 79,
+          "accuracy": 0.8315789473684211
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed1_after0150_holdout_seed1",
+      "summary_sha256": "7b5235076c06d2617a2119581d51893f3e71cafcafbbea3a36606e3c79aa2c38",
+      "correct": 373,
+      "cases": 400,
+      "statuses": {
+        "completed": 399,
+        "error": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 172,
+          "accuracy": 0.9662921348314607
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 79,
+          "accuracy": 0.9753086419753086
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 40,
+          "accuracy": 0.8695652173913043
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 82,
+          "accuracy": 0.8631578947368421
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed1_after0250_holdout_seed0",
+      "summary_sha256": "b6bc88e62ab1f8fb3908b4aed2f253ec602c5a61172274c539f59c13e5239f12",
+      "correct": 352,
+      "cases": 400,
+      "statuses": {
+        "completed": 399,
+        "error": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 165,
+          "accuracy": 0.9269662921348315
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 69,
+          "accuracy": 0.8518518518518519
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 44,
+          "accuracy": 0.9565217391304348
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 74,
+          "accuracy": 0.7789473684210526
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed1_after0250_holdout_seed1",
+      "summary_sha256": "31450d4d4e23321e1fd0bd7a2be7b0693d48c5acd039e96b3f166b84d03a843d",
+      "correct": 353,
+      "cases": 400,
+      "statuses": {
+        "completed": 399,
+        "error": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 165,
+          "accuracy": 0.9269662921348315
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 70,
+          "accuracy": 0.8641975308641975
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 45,
+          "accuracy": 0.9782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 73,
+          "accuracy": 0.7684210526315789
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed1_after0050_holdout_seed0",
+      "summary_sha256": "5a13b51d8e7e2a52b8872e2c6e674b3871305cc0860a0e24b8eb0d0026925849",
+      "correct": 337,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 159,
+          "accuracy": 0.8932584269662921
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 49,
+          "accuracy": 0.6049382716049383
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 37,
+          "accuracy": 0.8043478260869565
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 92,
+          "accuracy": 0.968421052631579
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed1_after0050_holdout_seed1",
+      "summary_sha256": "5b3e0c3d5581502ccd9d48ae6283b70af92ef4576fc3a48a7481dd159499a531",
+      "correct": 331,
+      "cases": 400,
+      "statuses": {
+        "completed": 399,
+        "error": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 158,
+          "accuracy": 0.8876404494382022
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 44,
+          "accuracy": 0.5432098765432098
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 91,
+          "accuracy": 0.9578947368421052
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed1_after0100_holdout_seed0",
+      "summary_sha256": "8d664809dd2d239735f6421f447f3c36d7bcef06cebbf387428edcabba7aabc0",
+      "correct": 348,
+      "cases": 400,
+      "statuses": {
+        "completed": 399,
+        "error": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 159,
+          "accuracy": 0.8932584269662921
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 70,
+          "accuracy": 0.8641975308641975
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 34,
+          "accuracy": 0.7391304347826086
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 85,
+          "accuracy": 0.8947368421052632
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed1_after0100_holdout_seed1",
+      "summary_sha256": "c4ac26bf88757c6742626bf1fc05b6e8572d50aeaa41b463e8656091d48fd11a",
+      "correct": 354,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 161,
+          "accuracy": 0.9044943820224719
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 69,
+          "accuracy": 0.8518518518518519
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 37,
+          "accuracy": 0.8043478260869565
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 87,
+          "accuracy": 0.9157894736842105
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed1_after0150_holdout_seed0",
+      "summary_sha256": "ab4e9d40e949cc8b26f26b9ac439e1209f26d4f3f1ff37c03e7c72d488fc4cfd",
+      "correct": 284,
+      "cases": 400,
+      "statuses": {
+        "completed": 384,
+        "error": 16
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 128,
+          "accuracy": 0.7191011235955056
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 60,
+          "accuracy": 0.7407407407407407
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 30,
+          "accuracy": 0.6521739130434783
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 66,
+          "accuracy": 0.6947368421052632
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed1_after0150_holdout_seed1",
+      "summary_sha256": "746ebc60346f502ee77a59f741895557a49b7a2213f53158ff313e00fdba5c11",
+      "correct": 302,
+      "cases": 400,
+      "statuses": {
+        "completed": 377,
+        "error": 23
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 141,
+          "accuracy": 0.7921348314606742
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 63,
+          "accuracy": 0.7777777777777778
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 30,
+          "accuracy": 0.6521739130434783
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 68,
+          "accuracy": 0.7157894736842105
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed1_after0250_holdout_seed0",
+      "summary_sha256": "faee6e561be4705e273ec092c800b9e56433a9836c57268210675668638169b5",
+      "correct": 323,
+      "cases": 400,
+      "statuses": {
+        "completed": 396,
+        "error": 4
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 164,
+          "accuracy": 0.9213483146067416
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 76,
+          "accuracy": 0.9382716049382716
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 44,
+          "accuracy": 0.9565217391304348
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 39,
+          "accuracy": 0.4105263157894737
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed1_after0250_holdout_seed1",
+      "summary_sha256": "b9ac17311fd704f8408bd94281559248976ff63bba3218325c3b840f8e21573e",
+      "correct": 324,
+      "cases": 400,
+      "statuses": {
+        "completed": 398,
+        "error": 2
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 161,
+          "accuracy": 0.9044943820224719
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 78,
+          "accuracy": 0.9629629629629629
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 45,
+          "accuracy": 0.9782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 40,
+          "accuracy": 0.42105263157894735
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed2_after0050_holdout_seed0",
+      "summary_sha256": "997899e8180139e91172ae0ef902f03e83d78f7bd9db230a6f5031de4b39db8b",
+      "correct": 349,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 171,
+          "accuracy": 0.9606741573033708
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 53,
+          "accuracy": 0.654320987654321
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 33,
+          "accuracy": 0.717391304347826
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 92,
+          "accuracy": 0.968421052631579
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed2_after0050_holdout_seed1",
+      "summary_sha256": "ecde0447a317972c7760b2fac9c9307640d076adf376aa3be9274dd0fe5a2e56",
+      "correct": 340,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 167,
+          "accuracy": 0.9382022471910112
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 55,
+          "accuracy": 0.6790123456790124
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 30,
+          "accuracy": 0.6521739130434783
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 88,
+          "accuracy": 0.9263157894736842
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed2_after0100_holdout_seed0",
+      "summary_sha256": "1db4ba89baac3eebe607479edf9dd12483a6f6d39d616e0e8082c4cc01ea21f6",
+      "correct": 288,
+      "cases": 400,
+      "statuses": {
+        "completed": 396,
+        "error": 4
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 119,
+          "accuracy": 0.6685393258426966
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 53,
+          "accuracy": 0.654320987654321
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 26,
+          "accuracy": 0.5652173913043478
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 90,
+          "accuracy": 0.9473684210526315
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed2_after0100_holdout_seed1",
+      "summary_sha256": "d254b5a7f82e48c0e2707aa36fe7b06efb068d4ae6c5118fc116b81b7ab26173",
+      "correct": 287,
+      "cases": 400,
+      "statuses": {
+        "completed": 399,
+        "error": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 113,
+          "accuracy": 0.6348314606741573
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 54,
+          "accuracy": 0.6666666666666666
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 29,
+          "accuracy": 0.6304347826086957
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 91,
+          "accuracy": 0.9578947368421052
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed2_after0150_holdout_seed0",
+      "summary_sha256": "2810b6931ca6b0e761cd1de8eb9518aae2d323388e1a3906da9b2502934fc83c",
+      "correct": 264,
+      "cases": 400,
+      "statuses": {
+        "completed": 307,
+        "error": 90,
+        "incomplete": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 128,
+          "accuracy": 0.7191011235955056
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 39,
+          "accuracy": 0.48148148148148145
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 30,
+          "accuracy": 0.6521739130434783
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 67,
+          "accuracy": 0.7052631578947368
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed2_after0150_holdout_seed1",
+      "summary_sha256": "164552b949bc5f3564fab46ebfd67f65cc04bfffbbdcf46ab3d49ab72e991596",
+      "correct": 256,
+      "cases": 400,
+      "statuses": {
+        "completed": 299,
+        "error": 100,
+        "incomplete": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 129,
+          "accuracy": 0.7247191011235955
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 33,
+          "accuracy": 0.4074074074074074
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 23,
+          "accuracy": 0.5
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 71,
+          "accuracy": 0.7473684210526316
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed2_after0250_holdout_seed0",
+      "summary_sha256": "b53050d310fb4b70d8465e1dc3af829751ab9c371dcfebd6ef373a153a18f7d5",
+      "correct": 263,
+      "cases": 400,
+      "statuses": {
+        "completed": 303,
+        "error": 97
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 132,
+          "accuracy": 0.7415730337078652
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 43,
+          "accuracy": 0.5308641975308642
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 32,
+          "accuracy": 0.6956521739130435
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 56,
+          "accuracy": 0.5894736842105263
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_below_seed2_after0250_holdout_seed1",
+      "summary_sha256": "6bea91c7d274ed7891c397a04959737262adbf4b80dc4ee270ade402e99ccff2",
+      "correct": 282,
+      "cases": 400,
+      "statuses": {
+        "completed": 323,
+        "error": 77
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 141,
+          "accuracy": 0.7921348314606742
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 44,
+          "accuracy": 0.5432098765432098
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 33,
+          "accuracy": 0.717391304347826
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 64,
+          "accuracy": 0.6736842105263158
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed2_after0050_holdout_seed0",
+      "summary_sha256": "a2b2d85b0c66cf6906217b7d67548fd0e0ff3bc3c512552aa1c65eadb1f55c90",
+      "correct": 294,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 98,
+          "accuracy": 0.550561797752809
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 81,
+          "accuracy": 0.8526315789473684
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed2_after0050_holdout_seed1",
+      "summary_sha256": "ed87a71a1955f186013fe20bfbb593a7507d1926fcb303cf79a16ae9b74653ee",
+      "correct": 300,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 104,
+          "accuracy": 0.5842696629213483
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 76,
+          "accuracy": 0.9382716049382716
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 43,
+          "accuracy": 0.9347826086956522
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 77,
+          "accuracy": 0.8105263157894737
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed2_after0100_holdout_seed0",
+      "summary_sha256": "cb55eca3fc2bb0077979c961cb3e8bacff906a069c3f5b36494dbb4ac4b9eec6",
+      "correct": 357,
+      "cases": 400,
+      "statuses": {
+        "completed": 392,
+        "error": 8
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 166,
+          "accuracy": 0.9325842696629213
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 73,
+          "accuracy": 0.9012345679012346
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 34,
+          "accuracy": 0.7391304347826086
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 84,
+          "accuracy": 0.8842105263157894
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed2_after0100_holdout_seed1",
+      "summary_sha256": "0149ad45ad96e5e2edfb5d4c6b4c1697dd656aa1800905f6b130568f2ff3e9e8",
+      "correct": 353,
+      "cases": 400,
+      "statuses": {
+        "completed": 394,
+        "error": 6
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 162,
+          "accuracy": 0.9101123595505618
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 72,
+          "accuracy": 0.8888888888888888
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 36,
+          "accuracy": 0.782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 83,
+          "accuracy": 0.8736842105263158
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed2_after0150_holdout_seed0",
+      "summary_sha256": "a4941ee6d3fea4999f8fdbe4c9b0ad8b7355626d63ad8bcffde211ad7a47f857",
+      "correct": 352,
+      "cases": 400,
+      "statuses": {
+        "completed": 397,
+        "error": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 163,
+          "accuracy": 0.9157303370786517
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 61,
+          "accuracy": 0.7530864197530864
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 90,
+          "accuracy": 0.9473684210526315
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed2_after0150_holdout_seed1",
+      "summary_sha256": "12617fc64722f111a6d4bf38e88a45ebc07f2b1061fa3a5812a922e158b88691",
+      "correct": 352,
+      "cases": 400,
+      "statuses": {
+        "completed": 397,
+        "error": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 169,
+          "accuracy": 0.949438202247191
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 56,
+          "accuracy": 0.691358024691358
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 36,
+          "accuracy": 0.782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 91,
+          "accuracy": 0.9578947368421052
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed2_after0250_holdout_seed0",
+      "summary_sha256": "e4e5e8a6d768399211e5c5ec466e98638004501d3b1ea624fcd7d954655b4635",
+      "correct": 317,
+      "cases": 400,
+      "statuses": {
+        "completed": 399,
+        "error": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 160,
+          "accuracy": 0.898876404494382
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 80,
+          "accuracy": 0.9876543209876543
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 42,
+          "accuracy": 0.9130434782608695
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 35,
+          "accuracy": 0.3684210526315789
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_below_seed2_after0250_holdout_seed1",
+      "summary_sha256": "f7a4e025c340bdc10d0c5b86bf8dca7b1b75eb943672ddfc532dc1bc65f704f1",
+      "correct": 315,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 160,
+          "accuracy": 0.898876404494382
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 81,
+          "accuracy": 1.0
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 42,
+          "accuracy": 0.9130434782608695
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 32,
+          "accuracy": 0.3368421052631579
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed2_after0050_holdout_seed0",
+      "summary_sha256": "cf32f1d7f492f61bbd33ca48fb6c8fc56e19311a1f9dbdd73e4203d2e371b313",
+      "correct": 342,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 156,
+          "accuracy": 0.8764044943820225
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 43,
+          "accuracy": 0.9347826086956522
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 66,
+          "accuracy": 0.6947368421052632
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed2_after0050_holdout_seed1",
+      "summary_sha256": "c2f1b6b79a56040621e8f01701686ee3ff128fa20ec010347ca3ba568ce124ef",
+      "correct": 352,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 161,
+          "accuracy": 0.9044943820224719
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 44,
+          "accuracy": 0.9565217391304348
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 70,
+          "accuracy": 0.7368421052631579
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed2_after0100_holdout_seed0",
+      "summary_sha256": "fadf651fa74a65d6731a8f8f3877a6c8105690285343875b100827ac579a6342",
+      "correct": 344,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 148,
+          "accuracy": 0.8314606741573034
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 43,
+          "accuracy": 0.9347826086956522
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 76,
+          "accuracy": 0.8
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed2_after0100_holdout_seed1",
+      "summary_sha256": "81ecd978da69cc354149873b1ced59bca56ae10d3e6087a6b58c62a9ac695003",
+      "correct": 347,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 151,
+          "accuracy": 0.848314606741573
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 75,
+          "accuracy": 0.9259259259259259
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 44,
+          "accuracy": 0.9565217391304348
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 77,
+          "accuracy": 0.8105263157894737
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed2_after0150_holdout_seed0",
+      "summary_sha256": "636adea5f89d46dad90d54f9c24c7be24fab8d00ef2acefc380d68b26f12648b",
+      "correct": 358,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 168,
+          "accuracy": 0.9438202247191011
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 75,
+          "accuracy": 0.9259259259259259
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 37,
+          "accuracy": 0.8043478260869565
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 78,
+          "accuracy": 0.8210526315789474
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed2_after0150_holdout_seed1",
+      "summary_sha256": "698cb45149ee2a45d371ce0773a17d6677aba58e7bd0dd85b2651912feefb692",
+      "correct": 357,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 168,
+          "accuracy": 0.9438202247191011
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 74,
+          "accuracy": 0.9135802469135802
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 37,
+          "accuracy": 0.8043478260869565
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 78,
+          "accuracy": 0.8210526315789474
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed2_after0250_holdout_seed0",
+      "summary_sha256": "bc6f66eb5e915da96f9886144b9147f061f132f43a34363cdf9944c87aaa4131",
+      "correct": 354,
+      "cases": 400,
+      "statuses": {
+        "completed": 381,
+        "error": 18,
+        "incomplete": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 165,
+          "accuracy": 0.9269662921348315
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 42,
+          "accuracy": 0.9130434782608695
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 70,
+          "accuracy": 0.7368421052631579
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_slightly_above_seed2_after0250_holdout_seed1",
+      "summary_sha256": "402846dd844587efb4b815a6fc1713522fdcd7f42dd78eaf51c64ea61c497402",
+      "correct": 341,
+      "cases": 400,
+      "statuses": {
+        "completed": 375,
+        "error": 18,
+        "incomplete": 7
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 158,
+          "accuracy": 0.8876404494382022
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 76,
+          "accuracy": 0.9382716049382716
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 39,
+          "accuracy": 0.8478260869565217
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 68,
+          "accuracy": 0.7157894736842105
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed2_after0050_holdout_seed0",
+      "summary_sha256": "77e83d0554ab9db716d6be8f1ac5af495a7d36f33ec33b4845bf6644e151a540",
+      "correct": 354,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 172,
+          "accuracy": 0.9662921348314607
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 58,
+          "accuracy": 0.7160493827160493
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 40,
+          "accuracy": 0.8695652173913043
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 84,
+          "accuracy": 0.8842105263157894
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed2_after0050_holdout_seed1",
+      "summary_sha256": "f3fcb6b4a781f37c9e94a1e1a0a8430bbb7b624f63d85e4753601cf3847c1fab",
+      "correct": 351,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 170,
+          "accuracy": 0.9550561797752809
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 56,
+          "accuracy": 0.691358024691358
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 42,
+          "accuracy": 0.9130434782608695
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 83,
+          "accuracy": 0.8736842105263158
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed2_after0100_holdout_seed0",
+      "summary_sha256": "a8e0562ea05abca01612ef753d7790f3175cb795717ce02aeee0a7f484050b35",
+      "correct": 255,
+      "cases": 400,
+      "statuses": {
+        "completed": 396,
+        "error": 4
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 68,
+          "accuracy": 0.38202247191011235
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 74,
+          "accuracy": 0.9135802469135802
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 75,
+          "accuracy": 0.7894736842105263
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed2_after0100_holdout_seed1",
+      "summary_sha256": "25b2ba98e69ed6b1dff475575c9f2ec5e956c05ff3891ba762db46d403f82b11",
+      "correct": 253,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 65,
+          "accuracy": 0.3651685393258427
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 72,
+          "accuracy": 0.8888888888888888
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 39,
+          "accuracy": 0.8478260869565217
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 77,
+          "accuracy": 0.8105263157894737
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed2_after0150_holdout_seed0",
+      "summary_sha256": "27eb0862055e198717176c6e17e9871f179685f43b56ddbeacffeea1a7a0c20d",
+      "correct": 253,
+      "cases": 400,
+      "statuses": {
+        "completed": 397,
+        "error": 3
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 60,
+          "accuracy": 0.33707865168539325
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 73,
+          "accuracy": 0.9012345679012346
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 39,
+          "accuracy": 0.8478260869565217
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 81,
+          "accuracy": 0.8526315789473684
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed2_after0150_holdout_seed1",
+      "summary_sha256": "0be6ab77c9009f47a3f1edd26d8ccad5e3171d9565c6f01d010370e44acfda40",
+      "correct": 243,
+      "cases": 400,
+      "statuses": {
+        "completed": 399,
+        "error": 1
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 53,
+          "accuracy": 0.29775280898876405
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 71,
+          "accuracy": 0.8765432098765432
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 38,
+          "accuracy": 0.8260869565217391
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 81,
+          "accuracy": 0.8526315789473684
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed2_after0250_holdout_seed0",
+      "summary_sha256": "e646ccda566ba8f5695b47b3c3251a3854a62946edcdceddf645f6a83787334d",
+      "correct": 240,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 50,
+          "accuracy": 0.2808988764044944
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 77,
+          "accuracy": 0.9506172839506173
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 36,
+          "accuracy": 0.782608695652174
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 77,
+          "accuracy": 0.8105263157894737
+        }
+      }
+    },
+    {
+      "run": "moe_gt_library_appraisal_far_above_seed2_after0250_holdout_seed1",
+      "summary_sha256": "87e3d03aac7f2d869be40936d584fa8a6391001c913eda218ef92d164ef0a9fe",
+      "correct": 233,
+      "cases": 400,
+      "statuses": {
+        "completed": 400
+      },
+      "by_class": {
+        "appendicitis": {
+          "n": 178,
+          "correct": 48,
+          "accuracy": 0.2696629213483146
+        },
+        "cholecystitis": {
+          "n": 81,
+          "correct": 75,
+          "accuracy": 0.9259259259259259
+        },
+        "diverticulitis": {
+          "n": 46,
+          "correct": 37,
+          "accuracy": 0.8043478260869565
+        },
+        "pancreatitis": {
+          "n": 95,
+          "correct": 73,
+          "accuracy": 0.7684210526315789
+        }
+      }
+    }
+  ]
+}

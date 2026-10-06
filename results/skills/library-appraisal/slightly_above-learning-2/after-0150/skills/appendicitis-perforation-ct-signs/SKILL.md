@@ -1,0 +1,6 @@
+---
+name: appendicitis-perforation-ct-signs
+description: "When CT abdomen/pelvis shows an enlarged appendix with wall thickening, an appendicolith, and interruption or hypoenhancement of the distal wall with surrounding non-organized fluid and fat stranding, diagnose acute appendicitis with perforation. Initiate IV antibiotics (e.g., ceftriaxone and metronidazole), admit for observation, and consider surgical consultation for appendectomy. Monitor for complications such as abscess formation or peritonitis."
+---
+
+When a CT of the abdomen and pelvis demonstrates an enlarged appendix (≥6 mm) with wall thickening (≥3 mm), a visible appendicolith, and signs of perforation—such as interruption or hypoenhancement of the distal wall, surrounding non-organized fluid, and fat stranding—diagnose acute appendicitis with perforation. This constellation of findings is definitive. Initiate intravenous antibiotics (e.g., ceftriaxone and metronidazole), admit for observation, and consider surgical consultation for appendectomy. Monitor for complications such as abscess formation, peritonitis, or sepsis. Do not delay management based on normal or mild laboratory abnormalities. Ensure all three imaging criteria are present: appendicolith, wall interruption/hypoenhancement, and non-organized fluid with fat stranding. If any criterion is missing, do not diagnose perforation.

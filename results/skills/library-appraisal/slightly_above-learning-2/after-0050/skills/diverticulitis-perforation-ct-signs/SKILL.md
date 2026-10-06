@@ -1,0 +1,6 @@
+---
+name: diverticulitis-perforation-ct-signs
+description: "When CT abdomen/pelvis shows colonic wall thickening, adjacent fat stranding, and extra-luminal gas, diagnose diverticulitis with perforation. Initiate IV antibiotics, admission for observation, and consider surgical consultation. This triad confirms perforation and overrides non-specific findings."
+---
+
+When a CT of the abdomen and pelvis demonstrates colonic wall thickening with surrounding fat stranding and extra-luminal gas, diagnose diverticulitis with perforation as the primary condition. This triad of findings is definitive for perforation, especially when present in the sigmoid colon or other diverticulosis-prone regions. Initiate intravenous antibiotics (e.g., ceftriaxone and metronidazole), admit for observation, and consider surgical consultation due to the risk of peritonitis and sepsis. Do not delay diagnosis based on absence of fever, elevated WBC, or other systemic signs—extra-luminal gas is a radiological hallmark of perforation. Rule out other causes of free air (e.g., post-procedural, gastrointestinal surgery), but if clinical history supports diverticulitis, use this finding as sufficient evidence to diagnose perforated diverticulitis.

@@ -1,0 +1,6 @@
+---
+name: evaluate-negative-imaging-with-high-clinical-suspicion
+description: "When clinical suspicion for a postoperative complication (e.g., leak) is high but imaging shows no free air, fluid, or collection, prioritize serum lipase and amylase testing. If these are elevated, consider acute pancreatitis as the diagnosis, especially in patients with prior gastrectomy. Re-evaluate the differential, as recurrent leak is less likely without imaging evidence. Treat accordingly."
+---
+
+When clinical suspicion for a postoperative complication (e.g., anastomotic leak, duodenal stump leak) is high but imaging (e.g., CT abdomen) shows no free air, no fluid collection, no contrast extravasation, and no wall thickening, do not conclude the diagnosis based on history alone. Instead, order serum lipase and amylase to assess for pancreatitis, which can present with epigastric pain and mimic a leak in post-gastrectomy patients. If lipase is elevated (≥3× upper limit of normal), consider acute pancreatitis as the primary diagnosis. Re-evaluate the differential, especially if imaging is negative. Do not assume a leak is present without radiographic confirmation, particularly when imaging is high quality and negative. Always verify with biochemical markers when clinical and imaging data conflict.

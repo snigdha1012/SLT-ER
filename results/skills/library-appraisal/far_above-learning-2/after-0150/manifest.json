@@ -1,0 +1,18 @@
+{
+  "files": {
+    "apply-loaded-skills-rationally/SKILL.md": "c56bf3388b428f32201b467630fe2e8e0a0510bd4c271b40d36d3e533d146d0c",
+    "diagnose-appendicitis-with-perforation/SKILL.md": "6f2e80254e8b78c74ea94c0d8b6e43c1f8f09d3719bbf9b427b04bb0bfb955e2",
+    "diagnose-appendicitis-without-perforation/SKILL.md": "ad5074804fe101c8a68ffdb9d76c2214781a4cefda46e8b5b3c16b5ff6a49ce4",
+    "diagnose-cholecystitis-with-clinical-signs/SKILL.md": "c358ce28ee23a084c27e81ee4a2122c04c18889de923a4a13f8f8ca8a92641e5",
+    "diagnose-colonic-diverticulitis-with-perforation/SKILL.md": "f5d35fadd9e4062f6f897ffe2d8dd335d898ee962da308e730f1e386d49f9de8",
+    "diagnose-diverticulitis-on-ct/SKILL.md": "c972faba80424bb700ebbeb10f44ce727516afd22ca1badd2c6c02b945702254",
+    "differentiate-colonic-diverticulitis-epiploic/SKILL.md": "475f367ff2e41065031e67bdac60ea98fc1277c9be31cf9530c20d723111a206",
+    "evaluate-pancreatitis-in-post-surgical-patients/SKILL.md": "6706719fe5b9044bbe12af9b8279ac0f18024c95524b2b3f3c2e109fab834988",
+    "evaluate-pancreatitis-post-surgical/SKILL.md": "121400673872515db6baf07d6e625aae7e6b3f98b5e09ef420bef4d59a23f6aa",
+    "evaluate-pancreatitis-with-elevated-lipase/SKILL.md": "467111e2392b52172a504251bf55cd4d8a38004fbd33e05cf844069f66225c9c",
+    "request-lipase-post-surgical/SKILL.md": "fee41566cb79e1a31046839de027412588ffe49cdaa7ab990fa6a755ccb5338f",
+    "resolve-lab-test-aliases/SKILL.md": "c4009324b528d54a38bbd9521b69f9587e0d18a7bc7ccb44827a8c5b630429fa"
+  },
+  "schema_version": 1,
+  "tree_sha256": "4811262b7e832acb2ef18bfa904af3077ab14a86295ea08100e0782f892d4871"
+}

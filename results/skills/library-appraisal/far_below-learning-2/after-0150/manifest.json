@@ -1,0 +1,18 @@
+{
+  "files": {
+    "confirm-lab-threshold/SKILL.md": "70735dc51ae725334421efd7f8a0f8ebcdc88a0489df9cabd336afb6a544b5d8",
+    "enforce-confirmed-clinical-triggers/SKILL.md": "120dd97e66c0cb6661a2d27d040990c907c28b4c6ed6899555916eec218f3a78",
+    "enforce-direct-tool-invoke/SKILL.md": "03379e22fb0de6d590ffc8333f2ac957609da54c70d9c469b640a883400cda59",
+    "interpret-appendicitis-ct/SKILL.md": "a95f2a9421e25e271b48aae3e0c6b406853cbd2f3f31e7e4779445bc9709312d",
+    "interpret-diverticulitis-ct/SKILL.md": "5e3c116e4144d7b1468e9c63503af7616f10eedab29e537b0a8e24500fcd315b",
+    "interpret-duodenal-diverticulitis-ct/SKILL.md": "aa986aec454607196e5b466c9ea88b84f5f533b1c45f1dee6b4530f520678660",
+    "post-op-ct-negative/SKILL.md": "f7aba533e94dd3aadaea0ac6baf19439baaed5ff6efd3990ff75927db82d6797",
+    "prioritize-lipase-elevation/SKILL.md": "c71c9e4343741d5cac51ee7c998ac4199de3268672ab8909f857677d73dd22fb",
+    "recognize-cholecystitis-perforation-ct/SKILL.md": "7dc4066b66beb231e41cf137b82865012f19dfcbb09767a23e4b85bc8dc8294a",
+    "recognize-cholecystitis-with-stones/SKILL.md": "8ed70973ea55feed444c12e845bfbecbeba9702f378a4403178004b6652ab286",
+    "verify-correct-lab-tool/SKILL.md": "6f4d3c0d238f67c95e59fbe6f2e07879abdaf6f8a95393a7c487e642dddc1f69",
+    "verify-lab-test-availability/SKILL.md": "7f32c7c427d1f9e3031980a97c314232141a0705fc1f31ed9013d1db3279b92a"
+  },
+  "schema_version": 1,
+  "tree_sha256": "2301157a6faf4ff3876c286e45d26be45b039e698fad27abfdd54bc6ac6f78b4"
+}

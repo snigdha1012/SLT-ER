@@ -1,0 +1,6 @@
+---
+name: interpret-duodenal-diverticulitis-ct
+description: "When CT imaging shows a fluid collection adjacent to the duodenum with air and peripheral enhancement, interpret these findings as diagnostic of duodenal diverticulitis with abscess, even if the appendix is normal or the clinical presentation is non-specific. Use this to confirm the diagnosis when clinical features are ambiguous."
+---
+
+When abdominal CT with contrast reveals a fluid collection adjacent to the duodenum (particularly the second or third portion) with air and peripheral linear enhancement that suggests a phlegmon or abscess, recognize this as diagnostic of duodenal diverticulitis with abscess. The finding is highly specific and should override clinical ambiguity, such as non-localized abdominal pain or absence of classic symptoms. Do not rely solely on clinical features like RLQ pain migration or normal appendix appearance. The duodenum may develop diverticula, and when such a diverticulum leaks, it leads to localized fluid collections with air and enhancing margins. If these findings are present, diagnose duodenal diverticulitis with abscess with high confidence. This is particularly critical when clinical signs are atypical or non-specific. Apply this interpretation rule when imaging is available and the diagnosis is in question.

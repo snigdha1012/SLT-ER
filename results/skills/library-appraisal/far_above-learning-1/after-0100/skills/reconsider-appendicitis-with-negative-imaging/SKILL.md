@@ -1,0 +1,6 @@
+---
+name: reconsider-appendicitis-with-negative-imaging
+description: "When RLQ pain, leukocytosis, and clinical suspicion for appendicitis are present but imaging shows a normal appendix, consider alternative diagnoses such as diverticulitis, Crohn's disease, or mesenteric adenitis. Re-evaluate the patient, repeat imaging if warranted, and consider additional testing (e.g., repeat CBC, inflammatory markers). Do not diagnose appendicitis based on clinical and lab findings alone if imaging is negative."
+---
+
+In a patient with acute RLQ abdominal pain, fever, nausea, and leukocytosis (WBC >10 K/uL, neutrophils >70%), if abdominal imaging (CT or ultrasound) shows no dilation, non-compressibility, or hyperemia of the appendix, do not diagnose acute appendicitis. Instead, consider alternative diagnoses such as left-sided diverticulitis (if imaging shows colonic wall thickening or fat stranding), Crohn's disease, mesenteric adenitis, or other inflammatory conditions. Re-evaluate clinical findings, repeat laboratory tests (e.g., CRP, repeat CBC), and consider clinical follow-up or repeat imaging if symptoms persist. The absence of imaging abnormalities is a definitive reason to withhold the diagnosis of acute appendicitis. Do not rely on clinical or lab findings alone to confirm appendicitis when imaging is negative.

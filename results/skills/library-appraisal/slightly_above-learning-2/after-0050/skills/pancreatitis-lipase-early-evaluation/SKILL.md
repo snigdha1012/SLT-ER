@@ -1,0 +1,6 @@
+---
+name: pancreatitis-lipase-early-evaluation
+description: "When a patient has a history of abdominal surgery and reports epigastric or periumbilical pain, prioritize lipase testing. If lipase is \u22655\u00d7 upper limit of normal, evaluate for acute pancreatitis, especially if other causes are unclear. Do not dismiss the diagnosis based on mild elevation or symptom overlap. This supplements the existing pancreatitis-lipase-elevated-post-surgical skill by extending the threshold and context."
+---
+
+When a patient has a history of abdominal surgery (e.g., IVDA-related abscess, gastrectomy, anastomosis) and presents with epigastric, periumbilical, or central abdominal pain, prioritize serum lipase testing. If lipase is ≥5× upper limit of normal (e.g., ≥300 IU/L if ULN is 60 IU/L), evaluate for acute pancreatitis. This includes clinical correlation with symptoms, imaging, and monitoring for complications. Do not delay diagnosis based on the absence of severe pain, fever, or imaging abnormalities. Apply this rule even if symptoms are non-specific or overlap with diverticulitis or appendicitis. This skill supplements the existing 'pancreatitis-lipase-elevated-post-surgical' skill by expanding the lipase threshold to ≥5× ULN in surgical patients with abdominal pain, preventing missed diagnosis of early or mild pancreatitis.

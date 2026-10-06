@@ -1,0 +1,6 @@
+---
+name: prioritize-pancreatitis-alcohol-related
+description: "When a patient has elevated lipase (>60 IU/L) and risk factors for alcohol-related pancreatitis (e.g., chronic alcohol use, cirrhosis), prioritize acute pancreatitis as the primary diagnosis, even if gallbladder imaging is non-diagnostic or shows only sludge. Use clinical context and lab findings to support the diagnosis, not surgical history."
+---
+
+When a patient presents with elevated lipase (>60 IU/L) and a history of chronic alcohol use or cirrhosis (e.g., from hepatitis C, alcohol abuse), prioritize acute pancreatitis as the primary diagnosis. Confirm with clinical context: the patient has epigastric or RUQ pain, no alternative explanation for pain (e.g., no evidence of cholecystitis, bowel obstruction, or diverticulitis). Do not require surgical history. Avoid defaulting to other diagnoses (e.g., cholecystitis) when pancreatitis markers are strongly elevated, even if imaging shows only gallbladder sludge or no specific abnormality. Use this skill when risk factors for alcohol-induced pancreatitis are present, regardless of imaging findings. This prevents diagnostic delay in patients with non-surgical etiologies of pancreatitis.

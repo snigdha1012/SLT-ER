@@ -1,0 +1,6 @@
+---
+name: post-cholecystectomy-complication-ld
+description: "When CT shows pericholecystic fluid or gallbladder wall thickening (\u22654 mm), only invoke if the patient has a documented history of cholecystectomy. Confirm surgical history before applying. Do not use if no history exists."
+---
+
+When a patient has a documented history of prior cholecystectomy and CT imaging of the abdomen shows pericholecystic fluid or gallbladder wall thickening (≥4 mm), interpret these findings not as evidence of acute cholecystitis but as signs of postoperative complications. Specifically, such findings may represent a bile leak, abscess formation, or localized fluid collection in the surgical bed. Do not invoke `prioritize-cholecystitis-from-imaging` or any cholecystitis-prioritizing skill. Instead, confirm clinical context: the patient has RUQ pain, fever, elevated WBC, or rising bilirubin. Evaluate for bile leak using HIDA scan, MRCP, or CT with delayed imaging. If no definitive leak is found, manage with antibiotics, NPO status, and consult surgery for drainage or intervention. Avoid diagnosing acute cholecystitis in post-cholecystectomy patients based on these findings alone. Use this skill only when both the patient’s history of surgery and imaging abnormalities are confirmed. Do not apply if no history of surgery exists.

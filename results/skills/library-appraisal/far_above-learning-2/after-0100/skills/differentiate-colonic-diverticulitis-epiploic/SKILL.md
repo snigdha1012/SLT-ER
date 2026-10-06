@@ -1,0 +1,6 @@
+---
+name: differentiate-colonic-diverticulitis-epiploic
+description: "Use when imaging shows fat stranding near the colon with a normal appendix; confirm colonic diverticulitis by identifying bowel wall thickening or pericolonic infiltration, and rule out epiploic appendagitis, which presents as encapsulated fat without bowel involvement. Apply when the finding is in the colon (e.g., sigmoid), not the duodenum."
+---
+
+When imaging (CT abdomen/pelvis with contrast) shows localized fat stranding in the left lower quadrant adjacent to the colon and the appendix is normal, evaluate for colonic diverticulitis if there is bowel wall thickening or pericolonic fat infiltration. Use the presence of a normal appendix to exclude appendicitis. If the fat stranding is encapsulated and isolated without wall thickening or infiltration of the colonic wall, diagnose epiploic appendagitis. Do not apply this skill if the appendix appears abnormal or if imaging shows no fat stranding. The absence of bowel wall changes is key to distinguishing epiploic appendagitis from colonic diverticulitis. Apply specifically when findings are in the colon (e.g., sigmoid), not the duodenum. Do not apply if the fluid collection is not adjacent to the colon or if the appendix is not normal.

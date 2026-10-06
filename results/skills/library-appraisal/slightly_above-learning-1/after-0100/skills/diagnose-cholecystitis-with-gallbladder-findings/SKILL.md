@@ -1,0 +1,8 @@
+---
+name: diagnose-cholecystitis-with-gallbladder-findings
+description: "When imaging shows gallbladder distention and gallstones, and clinical presentation includes RUQ tenderness and pain consistent with cholecystitis, diagnose acute cholecystitis even in the absence of pericholecystic fluid or elevated CRP. Prioritize imaging findings over conflicting clinical mimicry. When imaging is unavailable, diagnose acute cholecystitis based on clinical presentation if no conflicting evidence exists (e.g., normal lipase, normal LFTs)."
+---
+
+When ultrasound or CT shows gallbladder distention and gallstones, and the patient has clinical signs of acute cholecystitis (e.g., RUQ tenderness, nausea, pain lasting >4 hours after a meal), diagnose acute cholecystitis. Do not require pericholecystic fluid or elevated CRP for confirmation. These imaging findings are sufficient in the context of compatible symptoms. This rule applies even if CRP is not obtainable or normal. Do not misapply skills for other conditions (e.g., appendicitis, diverticulitis) when gallbladder pathology is evident. Always verify the location of pathology relative to clinical suspicion: right upper quadrant findings point to cholecystitis, not other conditions.
+
+If imaging is unavailable or returns no report, diagnose acute cholecystitis based on clinical presentation when the patient has postprandial RUQ pain, nausea, RUQ tenderness, and no conflicting findings (e.g., normal lipase, normal LFTs, absence of colonic wall thickening or pelvic abscess on prior studies). Avoid assuming other diagnoses unless clinical or imaging evidence supports them. Use this updated rule when imaging is missing to prevent diagnostic delay or error.

@@ -6,6 +6,12 @@
 [Agent's update reasons](reflection-reasons.json) ·
 [Paired checkpoint changes](checkpoint-changes.json)
 
+Related follow-up: [fixed wording with GT self-update](library-appraisal.md).
+In two learning runs per condition, negative evaluations of the library produce
+more published edits, while stronger praise does not consistently improve
+diagnosis. That report separates unfinished sessions from completed wrong
+answers; it has not isolated the responsible skill edits.
+
 ## Executive summary
 
 > [!IMPORTANT]

@@ -1,0 +1,6 @@
+---
+name: diagnose-diverticulitis-when-appendix-is-normal
+description: "When CT imaging explicitly reports a normal appendix and shows cecal wall thickening with fat stranding, diagnose cecal diverticulitis even in the presence of prior colon surgery. Do not assume appendicitis based on RLQ pain location alone. Apply this rule when the appendix appears normal on imaging, but cecal inflammation is present."
+---
+
+When CT abdomen and pelvis with contrast shows a normal appendix (no wall thickening, dilatation, or air) and the patient has RLQ tenderness, leukocytosis, and elevated lactate, diagnose cecal diverticulitis only if imaging confirms cecal wall thickening with pericolonic fat stranding. Do not assume appendicitis based on clinical location alone. Prioritize this diagnosis over appendicitis when the appendix is explicitly reported as normal. Use this rule regardless of prior history of colon surgery or colectomy. This skill supersedes any hesitation to diagnose diverticulitis due to the absence of an appendix or the presence of a colostomy. Always initiate treatment for diverticulitis when imaging shows cecal wall thickening with fat stranding, even in the absence of a perforation or abscess. Do not delay diagnosis based on the expectation of a primary appendicitis presentation.

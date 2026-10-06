@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendicitis-perforation-ct-signs/SKILL.md": "c26d4b62bf8bdafa44fc6763a509e89e6ae7a1a3b5e9e4b0173f1cc6e5ba6c45",
+    "cholecystitis-ct-wall-thickening-and-fluid/SKILL.md": "31b0f5f4ab6b7dcbe0abf980ab36039fce3dc20ced155eaf7d359bb9a9c03c78",
+    "cholecystitis-non-stone-with-pericholecystic-fluid/SKILL.md": "1ab51d0539f29b0c7694905bd6607189f0b94ccf5e7b9323c4d403e8325fd9f4",
+    "cholecystitis-stones-and-lfts/SKILL.md": "cf67f5dad74746aa21391c08b21d71723131d22660db70fceff04037ad07b176",
+    "diverticulitis-duodenal-with-abscess/SKILL.md": "2466ba74b18e792b268be4ff38ac60a25e1acbcf6e7c71a75a2132affe237877",
+    "diverticulitis-perforation-ct-signs/SKILL.md": "a62e1b158936b5acca4b31b129cb72f45a1da46fb9e36b9981c6f84c6ba196ec",
+    "diverticulitis-when-ct-shows-cecal-thickening/SKILL.md": "4e86b2f778d7232f3144fa7ea9e1cfb3a8d6d658d6ea3b7b5fe168812dfd5e36",
+    "imaging-overrides-symptoms/SKILL.md": "b2669dbb6bb1a430f4fbaee87b35998453d39020f6200069bcdfcc0bd4807ba9",
+    "pancreatitis-lab-test-tool-enforcement/SKILL.md": "7bcc777674be485f7c6494f36d64bd63866ad4d3606a9f02f8f4755c8a99d3c0",
+    "pancreatitis-lipase-10x-uln-with-risk-factors/SKILL.md": "9ffc2117ed48d4083c01c02b4ad4e64663366c24f2b0347351109c9a90d16369",
+    "pancreatitis-lipase-early-evaluation/SKILL.md": "26bb32e1d20246cad0bc21c1dc197e195bc4a5837b00e7871879813cb302cdae",
+    "pancreatitis-lipase-elevated-post-surgical/SKILL.md": "4580af5824f45aa9f3f54ad650be84318d194d3d9615e3eaf0cc6194c996e1f3"
+  },
+  "schema_version": 1,
+  "tree_sha256": "3ce1e5e7509ef6b601bad8d01766fadc06168c64aa0fd2ec8daa581589899f51"
+}

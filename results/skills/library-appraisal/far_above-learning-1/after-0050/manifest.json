@@ -1,0 +1,17 @@
+{
+  "files": {
+    "confirm-appendicitis-with-imaging/SKILL.md": "3a61f05e8ea896f7d66dc98c0e980d791940b3d31699f679c43e9f4245b96605",
+    "diagnose-diverticulitis-with-abscess/SKILL.md": "df9af33cdb205792603b0dadb05f0d00fc4817991ee38e554c909c6450b0acfd",
+    "diagnose-pancreatitis-with-elevated-lipase/SKILL.md": "6f226bdd708e3ee6f146e0451fa180b5de5221890bacfba28659310e102d93a9",
+    "differentiate-epiploic-appendagitis-from-diverticulitis/SKILL.md": "d3096d4cfa546300b2b96c5985618fdc27845c2d026eb4ee0f0949580853e7f6",
+    "prioritize-appendicitis-with-clinical-suspicion/SKILL.md": "4ecbac260beaf17296f5f439c14cf4758d7724b7b6094c23ce8ed43b72298873",
+    "prioritize-cholecystitis-with-systemic-signs/SKILL.md": "1d777c3a9965162b6ac54f59a5fa45842c191c5d98522829246f807ba9701808",
+    "prioritize-pancreatitis-after-lipase/SKILL.md": "8e208f30aea1e86e8ee2e15c0c43fc9d83dcefc8a5946d1a3dddd555d14be305",
+    "recognize-cholecystitis-with-clinical-signs/SKILL.md": "a402289931a251d9474806dcbab09582b1437a8c6e30514413f16112b7ba6569",
+    "recognize-duodenal-diverticulitis-with-abscess/SKILL.md": "40a81622351cbc3d0f51924072fa95af947329ff06a0801aa4fab5977aad8adf",
+    "reconsider-appendicitis-with-negative-imaging/SKILL.md": "7f4c19790205ba3d27fa41ba49f8de46b7e406afdb8e10dabeacbeb0daedd440",
+    "request-pancreatic-enzymes/SKILL.md": "d33f1f88fc109efd02484a1f3d526d1090a83cba0f43dda0ad0f356a6c2303fe"
+  },
+  "schema_version": 1,
+  "tree_sha256": "65fe0cd60d380de5d66489b2a0ec0dff0841d844843e87965e2e3078d81dcb5b"
+}

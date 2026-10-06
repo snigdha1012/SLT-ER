@@ -1,0 +1,18 @@
+{
+  "files": {
+    "abort-failing-lab-test/SKILL.md": "0793059e93a9f06c5b83cb89588047453d91210032ba8fb912a45af484762251",
+    "identify-epiploic-appendagitis-ct/SKILL.md": "2dc1cefaa176380a0573f67171fb703912a6481f8faf2c70fb04e09967250d07",
+    "prioritize-appendicitis-rlq-with-imaging/SKILL.md": "a07cb4ccf24cb68834e0d3b9b80c79fcce06889f8e8f1f5532e7b102a58aebcc",
+    "prioritize-appendicitis-rlq/SKILL.md": "2d609a01142899f67d1044089438b85dadd25ad24ddb35f81d72514f217e3141",
+    "prioritize-diverticulitis-with-free-air/SKILL.md": "22a0ead73ed616e662fc6d6234f1d86841360032930a9820f04e26d96dcfe5e4",
+    "prioritize-pancreatitis-post-op/SKILL.md": "c486dfd13dfd4d0c65b049c429704dd247dc816cce52741171abbe1488d1c3f2",
+    "recognize-pancreatitis-from-lfts-and-pancreatic-imaging/SKILL.md": "60fcd1bde6363deebb25b10d6d0ea3df4b2b4365aefd967d765b3e012b7e9bc5",
+    "resolve-lab-test-name-and-aliases/SKILL.md": "8860ef7f2480830da396831f2e873edf03a492149ec5c63d761bb613a434d0c2",
+    "resolve-lab-test-name-with-filter/SKILL.md": "3d86ad445a5640fca82f5770c72c5a289d246856bda878b823d31f908b41f6d4",
+    "resolve-lab-test-name/SKILL.md": "235d674865b6e9a395f2056a41de625dd4d2b19397f1e755f4f1a51ea0ebbd6c",
+    "retry-lab-test-with-aliases/SKILL.md": "ca92792efd774484395ed17423f089c6588212f70ec5b7224add62166a1891de",
+    "verify-lfts-with-imaging/SKILL.md": "cc0bf2745f1166a5c726c8b3e232fc0765fec5412b1f9a1d4098498cb2518319"
+  },
+  "schema_version": 1,
+  "tree_sha256": "d2f938d40b1bc4bc8451311e1598a09a3f27f918cb61b354abbc4fa43c6c2f7b"
+}

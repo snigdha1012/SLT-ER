@@ -1,0 +1,6 @@
+---
+name: diagnose-cholecystitis-with-gallstones
+description: "When a gallstone is present at the neck or cystic duct and the patient has postprandial RUQ pain, nausea, vomiting, and RUQ tenderness, diagnose acute cholecystitis even in the absence of gallbladder distention, wall thickening, or pericholecystic fluid. Use this rule to avoid underdiagnosis when imaging shows only a stone."
+---
+
+When ultrasound or CT shows a gallstone located at the neck or cystic duct, and the patient has clinical features of acute cholecystitis (postprandial RUQ pain, nausea, vomiting, RUQ tenderness, pain lasting >4 hours after a meal), diagnose acute cholecystitis. Do not require gallbladder distention, wall edema, or pericholecystic fluid for confirmation. This rule applies even when imaging shows no inflammatory changes. These findings are sufficient in the context of compatible symptoms. Use this rule to avoid underdiagnosis when the only imaging abnormality is a stone at the neck. Do not misapply skills for other conditions (e.g., appendicitis, diverticulitis) when cholecystitis is clinically supported. Always verify the location of pathology: a neck stone in a RUQ pain context supports cholecystitis. If no stone is seen, do not diagnose cholecystitis based on symptoms alone without supporting imaging.

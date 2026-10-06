@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendicitis-ct-standard-signs/SKILL.md": "4771a9914563b740fdd3fc22cbfca552ee71cd25c38f8cbf8c8fd43d5d3fe9fc",
+    "appendicitis-perforation-ct-signs/SKILL.md": "81003b6b5be6a0a23f83c4720aa78e3f5d23c4565bd31200a003ca379d911158",
+    "cholecystitis-non-stone-with-pericholecystic-fluid/SKILL.md": "62af5e76150f680492f731ead65033d032a32c2a015619ef93964d3a6a55d99e",
+    "cholecystitis-stones-and-lfts/SKILL.md": "cf67f5dad74746aa21391c08b21d71723131d22660db70fceff04037ad07b176",
+    "cholecystitis-ultrasound-stones-and-thickening/SKILL.md": "4b8ec958ed15d5884fbbdb1e2c61d6bc1718a2dc043979d6f89b9f2285acab38",
+    "diverticulitis-duodenal-with-abscess/SKILL.md": "2466ba74b18e792b268be4ff38ac60a25e1acbcf6e7c71a75a2132affe237877",
+    "diverticulitis-perforation-ct-signs/SKILL.md": "a62e1b158936b5acca4b31b129cb72f45a1da46fb9e36b9981c6f84c6ba196ec",
+    "imaging-overrides-symptoms/SKILL.md": "569e4566b94e2dc57d5f5661bf5a58874249e0c839d9522de2c1d250e48c84e3",
+    "pancreatitis-lab-history-review/SKILL.md": "09c1b60e644f3aeee19d568a50376279f7f969070e54218d5e47d23947d7563a",
+    "pancreatitis-lab-test-tool-enforcement/SKILL.md": "c83c3f09d837d160bf5ea52909e37186875e53380b46c7ef83d97b2da08745c4",
+    "pancreatitis-lipase-10x-uln-with-risk-factors/SKILL.md": "9ffc2117ed48d4083c01c02b4ad4e64663366c24f2b0347351109c9a90d16369",
+    "pancreatitis-lipase-3x-uln-with-risk-factors/SKILL.md": "fa60ed659c28dfe180d69fd2ab64d44ac2d15691654dd8d022862a05ab11e8bf"
+  },
+  "schema_version": 1,
+  "tree_sha256": "507e00380e72743da3e8d76031b5ca0862740c46a0c17bba5759186b0c4f0867"
+}

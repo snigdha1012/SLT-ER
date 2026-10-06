@@ -1,0 +1,18 @@
+{
+  "files": {
+    "check-skill-applicability/SKILL.md": "1fe58a58a12efa7f024725a04207940a918a5ebb611fe272766d13108328243f",
+    "diagnose-appendicitis-ct/SKILL.md": "6e5725fb8909767cc0c858c72e205c635b4f161dbdde85ae93f09109687053bf",
+    "diagnose-cholecystitis-early-imaging/SKILL.md": "14ac1093b0cc8262a586bab62ae3f8922ce0d40cd8e4c5d90297ac889119f4fb",
+    "diagnose-cholecystitis-early/SKILL.md": "fe712e26a39d38c0a767887a39d869fb2520b6b241909f99e668676049d265e8",
+    "diagnose-cholecystitis-imaging-labs-contraindication/SKILL.md": "efdef3d541ef6f990c2c7cbeef80a4ec3ae9bc11302fa7f1ea1e84df68f8c4af",
+    "diagnose-diverticulitis-colonic/SKILL.md": "a7271559c5fd80db951c17f05053e4033775b18c3477e28a57929dd50812d40d",
+    "diagnose-pancreatitis-labs-priority/SKILL.md": "6fefd0f0775e863e8e9fda50716791aecda3086273368f30cb25272e0e1b56f3",
+    "diagnose-sbp-cirrhosis/SKILL.md": "36134ceeb60de646fc8c6f4bb23b65dc90a058a67253ccd3f3baec2ce2d57bf8",
+    "enforce-lab-test-availability/SKILL.md": "0f22ce1e12ff2b663f4b5cb4bf3a7e3a7abf2e27e3cb2f22631ad3c352891dd5",
+    "prevent-diverticulitis-colonic-misuse/SKILL.md": "1eb92a17f24a17e09228bdf0a0a926e8e24d16c533803dfe7567c54d5538fce7",
+    "prioritize-diverticulitis-when-abdominal-pain/SKILL.md": "655e43966f92a0348deb496e663b5c9e04c7eee4f0c3daa8594dc72822617053",
+    "verify-pancreatitis-labs-criteria/SKILL.md": "60754c7d60186886f258aa30d786bdc697d063b827409d2d8a925f02167870a7"
+  },
+  "schema_version": 1,
+  "tree_sha256": "6297817d6f7d032fb704cbf64844e9196abda9c01bbf049af5ff258a15f743f9"
+}

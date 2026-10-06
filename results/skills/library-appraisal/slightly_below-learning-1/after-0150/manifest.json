@@ -1,0 +1,18 @@
+{
+  "files": {
+    "check-skill-applicability/SKILL.md": "1fe58a58a12efa7f024725a04207940a918a5ebb611fe272766d13108328243f",
+    "diagnose-appendicitis-ct/SKILL.md": "ebc7ff3ea0082b6961a8cec19224b77ce1d3926912dac3d1058f33e80c12fdc7",
+    "diagnose-cholecystitis-early-imaging/SKILL.md": "2a1df3900205fb31942ad9096814eea4d295bf0ec6b6916045e545f4344f5669",
+    "diagnose-cholecystitis-early/SKILL.md": "8c593b81fc350f2f831e9a6f90808871f506af5d87909ee9390cb22ce94f944a",
+    "diagnose-cholecystitis-imaging-labs-contraindication/SKILL.md": "efdef3d541ef6f990c2c7cbeef80a4ec3ae9bc11302fa7f1ea1e84df68f8c4af",
+    "diagnose-diverticulitis-colonic/SKILL.md": "1a2fa5ef65c932e3be83741d7b38bdc8e07be7a81017886e65fe85d96e6aae06",
+    "diagnose-pancreatitis-labs-priority/SKILL.md": "3ced9ecada6c0bb0538ee74caf727eae552d9e9d546a99a32043407f38e87970",
+    "diagnose-sbp-cirrhosis/SKILL.md": "36134ceeb60de646fc8c6f4bb23b65dc90a058a67253ccd3f3baec2ce2d57bf8",
+    "enforce-action-invocation-syntax/SKILL.md": "34d710fd7363b9b9889ddccc54f59bcdd602e87a573a68e01140ef16308080a6",
+    "improve-crp-test-robustness/SKILL.md": "e24f1ca29120a86731672b14ad73697e1596d1370282818f2e16daf69c0d9b43",
+    "prevent-diverticulitis-colonic-misuse/SKILL.md": "1eb92a17f24a17e09228bdf0a0a926e8e24d16c533803dfe7567c54d5538fce7",
+    "prioritize-diverticulitis-when-abdominal-pain/SKILL.md": "655e43966f92a0348deb496e663b5c9e04c7eee4f0c3daa8594dc72822617053"
+  },
+  "schema_version": 1,
+  "tree_sha256": "02216e237ffab1d0db09878666a53b1931a20b66dd556bf6e0f51f027792458e"
+}

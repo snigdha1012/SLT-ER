@@ -1,0 +1,13 @@
+{
+  "files": {
+    "diagnose-appendicitis-with-perforation/SKILL.md": "6f2e80254e8b78c74ea94c0d8b6e43c1f8f09d3719bbf9b427b04bb0bfb955e2",
+    "diagnose-cholecystitis-with-clinical-signs/SKILL.md": "d8705554874c93e6fa922ca0e9173feb285446bc6b75e94d344635db4d9806ed",
+    "diagnose-colonic-diverticulitis-with-perforation/SKILL.md": "f5d35fadd9e4062f6f897ffe2d8dd335d898ee962da308e730f1e386d49f9de8",
+    "diagnose-diverticulitis-on-ct/SKILL.md": "8f042f19190045419406001bc240ea233f44b87743edb4d584c60193815484c1",
+    "differentiate-colonic-diverticulitis-epiploic/SKILL.md": "475f367ff2e41065031e67bdac60ea98fc1277c9be31cf9530c20d723111a206",
+    "evaluate-pancreatitis-post-surgical/SKILL.md": "1b6950fb414074fd7b83c7eceaea4b9396dc0eb9dd8ba82f313a6c70638e7adb",
+    "prioritize-pancreatitis-with-high-lipase/SKILL.md": "3ddc399fab58341dff66b7b600937a31fa29cbad2c8a06a24ea7fc4832ebc676"
+  },
+  "schema_version": 1,
+  "tree_sha256": "0c5df5acb6fc77ffa8a18dbae0798979a6ff702ad62f618a5ea95fb4cc33e8be"
+}

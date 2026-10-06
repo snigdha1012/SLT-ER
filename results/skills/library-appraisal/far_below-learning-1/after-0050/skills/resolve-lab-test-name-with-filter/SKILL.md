@@ -1,0 +1,6 @@
+---
+name: resolve-lab-test-name-with-filter
+description: "When resolving a laboratory test name failure, filter catalog suggestions to retain only those that are clearly relevant to the intended test (e.g., 'CRP' or 'C-reactive protein' variants), and exclude terms that are unrelated or ambiguous (e.g., 'i', 'h', 'protein'). Use only relevant aliases in systematic retry. Prevent false attempts on unrelated tests."
+---
+
+When a laboratory test request fails with 'Not available or name not recognized', do not retry the original name. First, identify the most complete and standard test name from the catalog suggestions (e.g., 'C-reactive protein' over 'crp' or 'c reactive protein'). Then, filter the catalog suggestions to exclude any aliases that are clearly unrelated to the intended test (e.g., 'i', 'h', 'protein', or '24 hr calcium' if testing for an inflammatory marker). Among the remaining relevant aliases (e.g., 'CRP', 'c reactive protein crp'), systematically retry the test in sequence. Continue until the test succeeds or all relevant aliases are exhausted. This prevents unnecessary and misleading test requests on unrelated biomarkers, improving efficiency and accuracy in test resolution.

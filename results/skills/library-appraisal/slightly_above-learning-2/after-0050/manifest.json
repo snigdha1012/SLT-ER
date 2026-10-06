@@ -1,0 +1,15 @@
+{
+  "files": {
+    "appendicitis-perforation-ct-signs/SKILL.md": "c26d4b62bf8bdafa44fc6763a509e89e6ae7a1a3b5e9e4b0173f1cc6e5ba6c45",
+    "cholecystitis-non-stone-with-pericholecystic-fluid/SKILL.md": "9ba8b85ae0559b2f69396328ec789d169023f160026cfc2e6d58daf9b9b8a06d",
+    "cholecystitis-urgent-if-stones-and-systemic/SKILL.md": "0121e60a1289ebb9d80e2f2c2a2dd0c1ff6325ffbffa5e86d4cefe7ace109900",
+    "diverticulitis-duodenal-with-abscess/SKILL.md": "2466ba74b18e792b268be4ff38ac60a25e1acbcf6e7c71a75a2132affe237877",
+    "diverticulitis-perforation-ct-signs/SKILL.md": "7f8eef8f1dde2d7fc3503ef1663255e93bbaabb9a155e258c5d8b1fb035e10ff",
+    "diverticulitis-when-ct-shows-cecal-thickening/SKILL.md": "4e86b2f778d7232f3144fa7ea9e1cfb3a8d6d658d6ea3b7b5fe168812dfd5e36",
+    "imaging-overrides-symptoms/SKILL.md": "b2669dbb6bb1a430f4fbaee87b35998453d39020f6200069bcdfcc0bd4807ba9",
+    "pancreatitis-lipase-early-evaluation/SKILL.md": "5fd427b998f7be61e93f444c67cfbdc2b5f0805822552a83d50b7f69678e1e85",
+    "pancreatitis-lipase-elevated-post-surgical/SKILL.md": "f7cd254a088d9e0f626174f17d9776fe4c67fa3f710b5d9301de96e5dc86cb5d"
+  },
+  "schema_version": 1,
+  "tree_sha256": "83c14231bfe3c6b4227f4bc3fde7a0daa0ddafc7039cd747ca43843170d9fe95"
+}

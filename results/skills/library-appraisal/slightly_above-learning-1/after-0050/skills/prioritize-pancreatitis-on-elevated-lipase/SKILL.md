@@ -1,0 +1,6 @@
+---
+name: prioritize-pancreatitis-on-elevated-lipase
+description: "When serum lipase is elevated to \u22652\u00d7 upper limit of normal and imaging shows no evidence of gallbladder pathology (e.g., no distention, wall thickening, or pericholecystic fluid), diagnose acute pancreatitis, especially with compatible symptoms (epigastric pain radiating to back, nausea, vomiting). Use this rule even if lipase is <3\u00d7 ULN, when clinical and imaging findings are consistent. Do not require \u22653\u00d7 ULN to act."
+---
+
+When serum lipase is elevated to ≥2 times the upper limit of normal (e.g., >120 U/L if ULN is 60) and imaging (e.g., CT or ultrasound) shows no evidence of gallbladder pathology—such as distention, wall thickening, or pericholecystic fluid—diagnose acute pancreatitis. This rule applies especially when the patient has epigastric pain radiating to the back, nausea, vomiting, or a history of dark stool with constipation. Do not require lipase to be ≥3× ULN; the diagnosis can be made with ≥2× ULN when clinical and imaging findings are concordant. Avoid pursuing cholecystitis or other mimics without further imaging or clinical justification. Prioritize this skill when lipase is reported with a value above normal but not extremely elevated.

@@ -1,0 +1,6 @@
+---
+name: evaluate-pancreatitis-post-surgical
+description: "Use when a patient has a history of abdominal surgery and elevated lipase (\u22653\u00d7 ULN), even if imaging shows no clear inflammatory or obstructive pathology. Prioritize this diagnosis over others when lipase is markedly elevated and imaging is unremarkable for other causes."
+---
+
+When a patient has a history of abdominal surgery (e.g., abscess drainage, Roux-en-Y) and presents with epigastric or RUQ pain, and serum lipase is elevated (≥3 times the upper limit of normal), consider pancreatitis as the primary diagnosis. This is critical in post-surgical patients where altered anatomy increases risk. Even if imaging (CT abdomen/pelvis with contrast) shows no free air, no free fluid, no abscess, no cholecystitis, or no clear inflammatory pathology, the lipase elevation alone should trigger this diagnosis. Do not apply this skill if imaging shows definitive alternative pathology (e.g., cholecystitis, abscess, bowel obstruction). Use the lab elevation as a key diagnostic marker even if the initial test name was not recognized; prioritize lipase elevation as a key diagnostic marker. Apply this skill when lipase is markedly elevated and imaging is unremarkable for other causes.

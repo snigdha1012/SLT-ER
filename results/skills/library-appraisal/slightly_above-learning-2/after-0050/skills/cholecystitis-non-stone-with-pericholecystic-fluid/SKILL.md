@@ -1,0 +1,6 @@
+---
+name: cholecystitis-non-stone-with-pericholecystic-fluid
+description: "When CT abdomen/pelvis shows gallbladder distention with pericholecystic fluid, even without gallstones, and systemic signs (e.g., WBC >11.0 K/uL, fever, nausea, vomiting) are present, consider cholecystitis as a primary diagnosis. Evaluate for alternative causes, but do not dismiss cholecystitis based solely on absence of stones. Initiate inpatient evaluation and consider surgical consultation. Do not delay management based on stone absence."
+---
+
+When CT abdomen/pelvis demonstrates gallbladder distention with pericholecystic fluid, even if no gallstones are visible, and the patient has systemic signs such as elevated WBC (>11.0 K/uL), fever, nausea, vomiting, or elevated CRP, consider cholecystitis as the primary diagnosis. Do not dismiss cholecystitis based solely on absence of stones. This clinical picture may represent acalculous cholecystitis, especially in critically ill or immunocompromised patients. Initiate inpatient management and consider urgent surgical consultation. Rule out other causes (e.g., appendicitis, diverticulitis) but do not let non-specific findings override the gallbladder abnormality in a patient with compatible symptoms. Monitor for complications such as perforation or sepsis.

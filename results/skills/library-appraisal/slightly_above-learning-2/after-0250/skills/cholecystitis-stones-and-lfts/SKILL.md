@@ -1,0 +1,6 @@
+---
+name: cholecystitis-stones-and-lfts
+description: "When gallstones are present on imaging, obstructive LFTs are present (elevated bilirubin and ALP), and physical exam shows RUQ or epigastric tenderness, diagnose acute cholecystitis even without pericholecystic fluid or leukocytosis. Prioritize surgical consultation and inpatient management."
+---
+
+When gallstones are detected on ultrasound or CT, and obstructive liver function tests (elevated total bilirubin and alkaline phosphatase) are present, and physical examination reveals tenderness in the right upper quadrant or epigastrium, diagnose acute cholecystitis as the primary condition. This combination of findings is sufficient for diagnosis, even in the absence of gallbladder wall thickening, pericholecystic fluid, fever, or leukocytosis. Initiate inpatient management, consider urgent surgical consultation for cholecystectomy, and monitor for complications such as perforation or abscess. Do not delay treatment based on lack of imaging abnormalities in the gallbladder wall or lab values. Rule out other causes of elevated LFTs (e.g., choledocholithiasis, hepatitis), but use this constellation as definitive for cholecystitis when clinical symptoms and signs are consistent.

@@ -1,0 +1,6 @@
+---
+name: lab-test-name-correctness
+description: "When requesting laboratory tests, use the lowercase, full standard name (e.g., \"c reactive protein\"). If the test fails, use the exact suggested name from the error response, even if it appears inconsistent with standard usage. Retry until success. Do not retry with variations. Apply this skill after loading to avoid diagnostic delays."
+---
+
+When requesting laboratory tests, use the complete and officially recognized name in lowercase (e.g., "c reactive protein" instead of "CRP" or "C reactive protein", "liver function test" instead of "LFTs"). The system may not recognize uppercase or abbreviated versions. If a test call fails, check the 'catalog_suggestions' in the error response and retry with the exact suggested name. Never retry with variations; use the suggested name verbatim. Repeat until the test succeeds or the suggestions are exhausted. Use lowercase for all test names to prevent tool call failures. If the first suggestion is not accepted, retry with the next suggested name until success. Failure to follow this rule results in diagnostic delays and unnecessary repeated calls. Apply this rule strictly after loading the skill.

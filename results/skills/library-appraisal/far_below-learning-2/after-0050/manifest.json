@@ -1,0 +1,15 @@
+{
+  "files": {
+    "interpret-appendicitis-ct/SKILL.md": "a2918c80a6b5bffb8565b9b2cf0281eef64753e0a6487f8fb270bf13d55a98d7",
+    "interpret-diverticulitis-ct/SKILL.md": "396ac246e3dc412260aff46bda21a5001a597ba4e9b1bc8b275ec76133d276fb",
+    "interpret-duodenal-diverticulitis-ct/SKILL.md": "aa986aec454607196e5b466c9ea88b84f5f533b1c45f1dee6b4530f520678660",
+    "post-op-ct-negative/SKILL.md": "f7aba533e94dd3aadaea0ac6baf19439baaed5ff6efd3990ff75927db82d6797",
+    "prioritize-lipase-elevation/SKILL.md": "80feef1d828b5a5c7ab7b35720984e34edca99b8f1edff24119d207f4f717a3c",
+    "prioritize-lipase-over-imaging/SKILL.md": "012646cb5d26aa697b80bf03e5ab1872ed0527ad9f6f8dd13d62ba0ceac9b151",
+    "recognize-cholecystitis-with-stones/SKILL.md": "8ed70973ea55feed444c12e845bfbecbeba9702f378a4403178004b6652ab286",
+    "request-bilirubin-with-transaminitis/SKILL.md": "e50a8486b50dbb0773fd888eaa849c945436b87ffb0b5e191188212f1d1f5d0b",
+    "use-clinical-tools-directly/SKILL.md": "2a989f1277bdd3e182728950b2f30885d293baaf2134fe8ee686fb9068a37cf6"
+  },
+  "schema_version": 1,
+  "tree_sha256": "8f82bb3c28acf63941c74a1ea25c9d044601441a0eac51e202127574802b84f9"
+}

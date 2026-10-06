@@ -1,0 +1,6 @@
+---
+name: diagnose-cholecystitis-without-crp
+description: "When evaluating for acute cholecystitis and CRP testing fails repeatedly, prioritize imaging findings (e.g., gallbladder sludge, wall thickening, pericholecystic fluid) and pattern of liver enzyme elevation (e.g., AST > ALT, alkaline phosphatase > 40) as diagnostic evidence. Proceed with diagnosis based on clinical context and imaging if CRP remains unobtainable."
+---
+
+When a request for C-reactive protein (CRP) fails multiple times despite valid catalog suggestions (e.g., 'c reactive protein', 'crp'), and clinical suspicion for acute cholecystitis remains high based on RUQ pain, elevated transaminases, and ultrasound findings, proceed to diagnose using alternative evidence. Evaluate ultrasound for gallbladder sludge, wall thickening, pericholecystic fluid, or distension. If transaminases are markedly elevated (e.g., AST > 200 IU/L, ALT > 100 IU/L) and alkaline phosphatase is elevated (e.g., > 100 IU/L), this pattern supports biliary pathology. Even without CRP, use the combination of clinical presentation, imaging, and enzyme pattern to form the diagnosis. Do not persist in repeated CRP requests; instead, shift to diagnostic integration of available data.

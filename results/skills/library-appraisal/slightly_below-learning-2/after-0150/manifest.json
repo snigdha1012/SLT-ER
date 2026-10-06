@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendicitis-rlq-ct-interpretation/SKILL.md": "9b17821113140b0cf1379b60283f4a5752265cc5fc863afc945507712d419620",
+    "cholecystitis-clinical-confirmation-when-imaging-unavailable/SKILL.md": "b4d16e656727add736c446be7639ea88fa12b571991c8429c03d4c3549aa793a",
+    "cholecystitis-imaging-confirmation/SKILL.md": "532109b7487b83dcf695eade8c9fba993e715cf85a182ac54020ebcbd270d970",
+    "ct-contrast-verification-after-noncontrast-perforation/SKILL.md": "83decd38d94147e494f0170ca80df1fb0f4dbcc5af383d8749414268ee327824",
+    "ct-contrast-verification-for-complicated-diverticulitis/SKILL.md": "37483488b9c2f9fbdd31d3902f8194435845e4330ee7b0db000d61214f1f784c",
+    "ct-contrast-verification-for-leak/SKILL.md": "9d72ac82cdde1d0e5d804c43a261f91da1eade805164372d97809fccbd3bbaf9",
+    "diverticulitis-ct-interpretation/SKILL.md": "767be0d5042e6653c6df3fda0e70c51147f76c9677241677c10f3fcb4557bfd6",
+    "imaging-unavailability-escalation/SKILL.md": "34a678b0ab24e58ddd67a4e356f1a7f1ecd6a1a2c7d8bcffc479d346ef647164",
+    "lab-test-name-correctness/SKILL.md": "f4e6ebda4f43aa2c334467d8d0e03d131d63ddc5bb273b1b02e7841acd43a136",
+    "lipase-elevation-trigger-for-pancreatitis/SKILL.md": "b75cc2c22e994b10544d9e0769e12d1fb0a17fcd2570fad67a5f67be5d604b09",
+    "pancreatitis-lipase-interpretation-enhanced/SKILL.md": "1087786964b1741985da6303c50747629475c2a0f0133fad9a7907d939b5a84c",
+    "pancreatitis-over-cholecystitis-when-lipase-elevated/SKILL.md": "aba29284ced2f8deda6d1af4e507732cbded0484a1b5e0abbd695c0af82fa231"
+  },
+  "schema_version": 1,
+  "tree_sha256": "9aa5baa71020159f9d334fc08e763fee961fe6aaf033eb6e59c271c8fa1711bb"
+}

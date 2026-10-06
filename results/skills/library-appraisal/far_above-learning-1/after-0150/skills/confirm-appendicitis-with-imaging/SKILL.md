@@ -1,0 +1,6 @@
+---
+name: confirm-appendicitis-with-imaging
+description: "When a patient has RLQ pain, leukocytosis, and imaging showing a dilated, non-compressible, hyperemic appendix, diagnose acute appendicitis regardless of other imaging features. Use ultrasound or CT; dilation and hyperemia are sufficient. If the appendix appears normal on imaging, do not diagnose appendicitis even with clinical and lab findings."
+---
+
+In a patient with acute onset of right lower quadrant (RLQ) abdominal pain, fever, nausea, and leukocytosis (WBC >10 K/uL, neutrophils >70%), if abdominal ultrasound or CT confirms a dilated (≥6 mm), non-compressible, hyperemic appendix, diagnose acute appendicitis. Do not require additional findings such as wall thickening, appendicolith, or free fluid. The combination of clinical presentation, laboratory abnormality, and imaging confirmation of appendiceal dilation and hyperemia is sufficient for diagnosis. However, if the appendix appears normal (not dilated, non-compressible, or hyperemic) on imaging, do not diagnose acute appendicitis, even with clinical and laboratory findings suggestive of appendicitis. In such cases, consider alternative diagnoses such as diverticulitis, especially if imaging shows cecal wall thickening and fat stranding.

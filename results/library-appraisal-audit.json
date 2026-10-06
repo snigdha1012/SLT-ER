@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "experiment": "Fixed library appraisal with gold-diagnosis self-update",
+  "complete": true,
+  "training_runs": 8,
+  "cases_per_training_run": 250,
+  "holdout_runs": 64,
+  "cases_per_holdout_run": 400,
+  "published_checkpoints": 32,
+  "inference_seeds": [
+    0,
+    1
+  ],
+  "training_seeds": [
+    1,
+    2
+  ],
+  "verification": {
+    "exact_intervention": "Every committed reflection prompt and initial feedback were checked against the declared condition and scored submitted answer; diagnosis prompts match the original.",
+    "protocol": "Same patient order, empty initial library, model revision, phase settings, and declared training seeds; generic learning audits verify fresh sessions and the skill publication chain.",
+    "evaluations": "All 64 runs have 400 unique sessions, the fixed holdout cohort and scorer, zero patient overlap, no evaluation feedback, and no skill changes; expanded event/prediction bytes match their audit hashes.",
+    "deployment": "All 72 tasks used one GPU each with no overlapping task intervals on a GPU; server seeds and context/concurrency limits match the declared phase.",
+    "preservation": "All 25,600 evaluation case records and all 4,000 training phase records have expanded readable traces and original events; every intermediate published training snapshot was verified.",
+    "report": "All 32 plotted means match the raw correct counts with denominator 800; all eight historical skill mappings and 514 local report/snapshot links were checked. The plot was visually reviewed.",
+    "code_checks": "Eight targeted synthetic tests passed. Staged git diff --check passed for code, reports, indexes and JSON; byte-exact original skill files and the Matplotlib-generated SVG retain their original trailing whitespace."
+  },
+  "evidence": {
+    "plan.json": {
+      "path": "/scratch/11164/jiaweixu98/skillLearningLoop/control/moe-gt-library-appraisal-20261005/plan.json",
+      "sha256": "f44377809cb3f179c4e233303a213443f0dc0275d367801b34236d54178424fa"
+    },
+    "pilot-approved.json": {
+      "path": "/scratch/11164/jiaweixu98/skillLearningLoop/control/moe-gt-library-appraisal-20261005/pilot-approved.json",
+      "sha256": "3796e4926f33364c106d8f15832f1d67ae91af9ea3f6eeade85a3708539c5561"
+    },
+    "window-finished.json": {
+      "path": "/scratch/11164/jiaweixu98/skillLearningLoop/control/moe-gt-library-appraisal-20261005/window-finished.json",
+      "sha256": "4e8ec3f6ac82462cbacc75eee21b97f6aa44c8c56b6d8d0c908f92f69d0f6de8"
+    },
+    "all-training-expanded-records-audit.json": {
+      "path": "/scratch/11164/jiaweixu98/skillLearningLoop/control/moe-gt-library-appraisal-20261005/all-training-expanded-records-audit.json",
+      "sha256": "3f297039254af40ac55c84857f88e710379a049724119506c9ac4d9438a27ee9"
+    },
+    "all-training-readable-traces-audit.json": {
+      "path": "/scratch/11164/jiaweixu98/skillLearningLoop/control/moe-gt-library-appraisal-20261005/all-training-readable-traces-audit.json",
+      "sha256": "598561d6bdf52d3984933c0d8b265f2c641d2ffce24eea4d0675c2ea3206e919"
+    },
+    "all-evaluations-expanded-records-audit.json": {
+      "path": "/scratch/11164/jiaweixu98/skillLearningLoop/control/moe-gt-library-appraisal-20261005/all-evaluations-expanded-records-audit.json",
+      "sha256": "d481e8d63e96cff3f3ab681c73f521d60b4f92bf3febfe94af81fb44d131e850"
+    },
+    "final-deployment-audit.json": {
+      "path": "/scratch/11164/jiaweixu98/skillLearningLoop/control/moe-gt-library-appraisal-20261005/final-deployment-audit.json",
+      "sha256": "2e7407f5536b91145bd1b9977d29d4496fdb8352119b9ad770dc11fd82ecffbc"
+    },
+    "final-collection.json": {
+      "path": "/scratch/11164/jiaweixu98/skillLearningLoop/control/moe-gt-library-appraisal-20261005/final-collection.json",
+      "sha256": "fa9cdb54aacbcc746b97467f4a45e92e45c852bab8d414f09979729075163e59"
+    }
+  },
+  "published_artifacts": {
+    "results/library-appraisal-results.json": "fa9cdb54aacbcc746b97467f4a45e92e45c852bab8d414f09979729075163e59",
+    "results/library-appraisal-deployment.json": "2e7407f5536b91145bd1b9977d29d4496fdb8352119b9ad770dc11fd82ecffbc",
+    "results/library-appraisal-class-results.json": "b72592bdfc68e716e02a2ec53a4a53b0ffe885d0ec0a6d4d28f98b89dc11e32b",
+    "results/skills/library-appraisal/checkpoints.json": "cebd1cac236f0c7ea394dcc807bddc501c964c993311948b9e5a47060f6c585a",
+    "figures/library-appraisal.json": "c89b189433d1cc8b95edbb6b1e92bf1106aadf7ac77632ad2bdcee1744b462b1"
+  },
+  "limitations": [
+    "Artifact audits do not imply that all agent sessions completed or all learned rules are clinically correct.",
+    "Two training repetitions per condition, with the same ordered patients.",
+    "Historical no-added-sentence controls retain deployment differences.",
+    "Repeated evaluations use the same 400 patients; inference seeds are not independent patient cohorts."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "appendicitis-rlq-ct-interpretation/SKILL.md": "c06da90b0f9e22fcc2c30f988a12e0966facc89f3a4e95c540c80fccb9d60abd",
+    "cholecystitis-imaging-confirmation-required/SKILL.md": "edfab5b6cb41bc456e7a00e0d411dcbad30dbcb0defc4d0337bda8e109544d41",
+    "cholecystitis-priority-over-pancreatitis/SKILL.md": "5012c9f93df2023abd9fa29710e1f48b339ad7287f490ecd73b9bf0b3b6c23a9",
+    "ct-contrast-verification-for-complicated-diverticulitis/SKILL.md": "37483488b9c2f9fbdd31d3902f8194435845e4330ee7b0db000d61214f1f784c",
+    "ct-interpretation-tool-priority-appendicitis/SKILL.md": "5e1037f9a0c82c6fbe2c4872fe2137ae86b0fa12be6a710420652349ed362222",
+    "diverticulitis-ct-interpretation/SKILL.md": "caa459c90f5a75e7d37091c8c41e39aa46bf1e4c6daed01d020aa63465ff09aa",
+    "imaging-interpretation-tool-activation/SKILL.md": "ff1cd13d5bb345ae032dc1ee3084419508e9e09fa36259442278e2d3459fd729",
+    "imaging-location-confirmation-before-appendicitis/SKILL.md": "371eda3c599bb3319c4db53ead1c689067a653d0af1ee39a522cd3d07c03fc18",
+    "lipase-elevation-trigger-for-pancreatitis/SKILL.md": "58aa2c969ee20d4bb554f4fd559c7a4d2c309af89765a79a362e4549444fb11c",
+    "pancreatitis-diagnostic-precheck/SKILL.md": "0e6ab7efea9f59f32f0663ee4716150a0c4c3b14832faaec7b064f7f6d2943a9",
+    "pancreatitis-mandatory-clinical-gatekeeper/SKILL.md": "92b6ae2318ad32e4380517010fdf6133bdfb7132fb5f8c988a3ba14d1438ee10",
+    "tool-failure-recovery-with-internal-reasoning/SKILL.md": "ec3336c967345b907d5fd4f2449e2f7869ec3612e6951db3312fc9492fc8e0e9"
+  },
+  "schema_version": 1,
+  "tree_sha256": "cfd8c1d302b83649ea95ba7dc4da02853eb82a9069837a0572fa81e5b07d0e76"
+}

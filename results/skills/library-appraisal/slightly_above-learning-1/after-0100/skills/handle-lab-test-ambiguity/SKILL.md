@@ -1,0 +1,6 @@
+---
+name: handle-lab-test-ambiguity
+description: "When a lab test name is unrecognized, prioritize the first suggested match from the catalog, especially 'c reactive protein' for inflammatory markers. Do not repeat the same query; infer intent and adjust. Apply this rule before falling back to other tests."
+---
+
+When a lab test name is not recognized in the catalog, examine the catalog suggestions and match them to the most clinically plausible test based on the patient's symptoms. For example, if 'CRP' is rejected, try 'C-reactive protein' or 'high sensitivity CRP'. In a case with RLQ pain and tenderness, particularly with migration, fever, or leukocytosis, prioritize inflammatory markers even if the exact test name is not recognized. Do not repeat the same query without modification; infer intent and adjust the request. If a known inflammatory marker is suspected but not available, test the most likely synonym or variant based on clinical context. Do not assume the test is unavailable if the name is ambiguous; pursue the clinical meaning, not just the label. Always prioritize the first suggested match in the catalog (e.g., 'c reactive protein') over less direct variants (e.g., 'high sensitivity crp') unless the clinical context clearly favors the variant.

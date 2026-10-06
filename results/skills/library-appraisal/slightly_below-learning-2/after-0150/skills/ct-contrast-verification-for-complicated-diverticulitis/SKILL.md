@@ -1,0 +1,6 @@
+---
+name: ct-contrast-verification-for-complicated-diverticulitis
+description: "After receiving a CT abdomen and pelvis for suspected complicated diverticulitis, verify whether intravenous contrast was administered. If contrast is absent, recommend repeat imaging with contrast to assess for abscess, leak, or perforation. A non-contrast scan cannot reliably detect contrast extravasation, pericolonic enhancement, or air in phlegmon. Use this rule to prevent false negatives in high-risk patients, especially when imaging shows findings suggestive of complications."
+---
+
+After receiving a CT abdomen and pelvis for suspected complicated diverticulitis, explicitly verify whether intravenous contrast was administered. If the scan is reported as 'without contrast' or lacks contrast enhancement, recommend repeat imaging with contrast to assess for abscess, leak, or perforation. A non-contrast CT cannot reliably detect contrast extravasation, pericolonic enhancement, or air within a phlegmon. Use this rule to prevent false-negative interpretation, especially when imaging findings include wall thickening, pericolonic stranding, or air in a phlegmon. Apply this skill regardless of other findings. Do not invoke as a tool after loading—use for internal reasoning only. If the scan was not performed with contrast, escalate to the clinical team or request repeat imaging.

@@ -1,0 +1,6 @@
+---
+name: diagnose-cholecystitis-with-clinical-signs
+description: "Use when gallstones are confirmed by imaging or gallbladder sludge is confirmed by ultrasound. Diagnose cholecystitis only if imaging shows gallstones or sludge, combined with persistent RUQ pain and at least one systemic inflammation marker. Do not diagnose based on history of gallstones alone."
+---
+
+When gallstones are confirmed by imaging (ultrasound or CT), or gallbladder sludge is confirmed by ultrasound, and the patient has persistent RUQ pain with at least one sign of systemic inflammation (e.g., leukocytosis, fever, or positive physical exam finding such as RUQ tenderness), diagnose cholecystitis. The presence of confirmed gallstones or sludge is required for diagnosis. Do not diagnose cholecystitis based on a history of gallstones alone, even if clinical symptoms are present. Use the presence of sludge as equivalent to gallstones for diagnostic purposes. Confirm sludge via ultrasound, including pericholecystic fluid or wall thickening. Apply this skill only when imaging shows gallstones or sludge with clinical findings. The absence of imaging confirmation invalidates the diagnosis, even if the patient has a documented history of gallstones.

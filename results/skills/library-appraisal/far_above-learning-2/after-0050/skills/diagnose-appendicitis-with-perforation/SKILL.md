@@ -1,0 +1,6 @@
+---
+name: diagnose-appendicitis-with-perforation
+description: "Use only when CT abdomen/pelvis with contrast shows a visualized, dilated, fluid-filled appendix with wall thickening, appendicolith, and surrounding fat stranding with hypoenhancement or wall interruption at the tip. Do not apply if the appendix is not visualized or if imaging shows no signs of appendiceal inflammation."
+---
+
+When a patient presents with RLQ abdominal pain, nausea, and vomiting, and CT abdomen/pelvis with contrast reveals a visualized, dilated, fluid-filled appendix with wall thickening and a distal appendicolith, along with surrounding fat stranding and hypoenhancement or interruption of the distal appendiceal wall, diagnose appendicitis with perforation. The presence of a distal appendicolith supports the diagnosis. Hypoenhancement and wall interruption at the tip are key indicators of perforation. Use the absence of pneumoperitoneum to distinguish from generalized peritonitis. Do not apply this skill if the appendix is not visualized on imaging, if imaging shows no wall thickening or fat stranding, or if findings are not localized to the appendix. The appendix must be visible and abnormal to confirm the diagnosis.

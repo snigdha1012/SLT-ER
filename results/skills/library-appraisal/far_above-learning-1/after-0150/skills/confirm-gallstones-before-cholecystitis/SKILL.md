@@ -1,0 +1,6 @@
+---
+name: confirm-gallstones-before-cholecystitis
+description: "Before applying any skill that depends on the presence of gallstones for diagnosing cholecystitis, verify that the imaging report explicitly confirms gallstones. Do not assume gallstones are present if no imaging report is available or if it does not mention gallstones. Use this skill to prevent diagnostic errors when imaging findings are missing or incomplete."
+---
+
+In any case where gallstones are cited as a basis for diagnosing acute cholecystitis (e.g., in `diagnose-cholecystitis-with-imaging`, `prioritize-cholecystitis-with-gallstones`, or `prioritize-cholecystitis-with-systemic-signs`), first verify that the abdominal imaging report explicitly states the presence of gallstones. If no imaging report is available, if the report is incomplete, or if gallstones are not mentioned, do not proceed with these skills. Instead, request the imaging report or clarify the findings before proceeding. This ensures that the presence of gallstones is confirmed before making a diagnosis, preventing premature or incorrect diagnoses based on unverified assumptions. The presence of gallstones is a prerequisite for all gallstone-related cholecystitis diagnoses.

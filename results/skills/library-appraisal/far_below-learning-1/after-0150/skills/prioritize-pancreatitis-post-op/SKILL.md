@@ -1,0 +1,6 @@
+---
+name: prioritize-pancreatitis-post-op
+description: "In post-operative patients with elevated lipase and transaminases, consider acute pancreatitis when CT is non-diagnostic and lab name resolution fails; use clinical context and imaging findings to support the diagnosis."
+---
+
+When a patient has a history of recent surgery (e.g., gastrectomy) and presents with epigastric or RUQ pain, evaluate elevated lipase (e.g., >60 IU/L) and transaminases (ALT/AST >40) as strong indicators of acute pancreatitis, even if CT shows no acute findings. Do not rule out pancreatitis based on normal or non-diagnostic imaging. If lab test requests for lipase or amylase fail due to 'not recognized', systematically retry all suggested aliases (e.g., 'lipase', 'pancreatic lipase', 'amylase', 'pancreatic amylase') in sequence until successful. If all attempts fail but clinical features (e.g., pain, lab abnormalities, surgical history) are consistent, support the diagnosis of acute pancreatitis. Avoid defaulting to alternative diagnoses (e.g., small bowel obstruction) when pancreatitis remains a high-probability clinical explanation. Use this skill when the clinical picture strongly suggests pancreatitis despite imaging and lab hurdles.

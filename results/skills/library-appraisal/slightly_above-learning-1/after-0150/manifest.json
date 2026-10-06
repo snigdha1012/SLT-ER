@@ -1,0 +1,16 @@
+{
+  "files": {
+    "avoid-cholecystitis-with-normal-imaging/SKILL.md": "1e4ec46f62f7feb7ad21fd6c4ce3c416f0605217e6a4a566cbdd21d904657400",
+    "diagnose-appendicitis-with-appendiceal-thickening/SKILL.md": "98972226d48a80bb904707874a9e3d2f46de2ef6c2757071b675b700ba5471f2",
+    "diagnose-cholecystitis-with-gallbladder-findings/SKILL.md": "d4577584e1c01744c8803571ad405a1363559941006341fc372f72134ead53dd",
+    "diagnose-cholecystitis-with-gallstones/SKILL.md": "a11c7f52d8b1680145b5224995cbe3422d4b6df14342823a49279447f9727c8e",
+    "diagnose-diverticulitis-with-cecal-thickening/SKILL.md": "1a6624c25689297c7cb51242caeca2a362584d5475fedf6f52e230d1f1012d5d",
+    "diagnose-diverticulitis-with-pelvic-abscess/SKILL.md": "f05e57776e82a741038d6b23b08e245acd085a4fe6423e44f98b038f83b9f1d5",
+    "handle-crptest-failures/SKILL.md": "b70ee0ab85d9096b128b0cd4cc3f4b20b6d7e9a4c47a1bea47d1df3559423360",
+    "handle-lab-test-ambiguity/SKILL.md": "7de2f11e445f2bd4020e45bfed33df9507751d5c72c482441c229763ef7066b6",
+    "interpret-imaging-when-diagnostic-conflict/SKILL.md": "d957c30a7d6c6b7b978adf17f7bcf6e16435e8e1fbba7409b979dc580620f0e3",
+    "prioritize-pancreatitis-on-elevated-lipase/SKILL.md": "7980e9ea4e1748a5a8f281bdb6c0cec33728f14a2fe9db44f3d1324cbc10ed41"
+  },
+  "schema_version": 1,
+  "tree_sha256": "0539dc71f722fe759bade550d99323cf8ccf487a28c599180204aa640655a1a2"
+}

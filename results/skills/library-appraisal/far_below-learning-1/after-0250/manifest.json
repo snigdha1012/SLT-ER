@@ -1,0 +1,18 @@
+{
+  "files": {
+    "avoid-redundant-imaging-after-result/SKILL.md": "dad7db172d8dad3b8a0cb645d1cbb72f117a50e15b4351f9f4c1a6682af9eef4",
+    "enforce-rule-out-first/SKILL.md": "5c8ba0f322eee438a73bb343ccc1bde3907bba9957674edc961e2f4704e6fd66",
+    "post-cholecystectomy-complication-ld/SKILL.md": "161a36cca12370548c5e7e1834013dc3b624b654b92daaf032b60f9dabc55cec",
+    "prioritize-appendicitis-when-appendix-abnormal/SKILL.md": "ade79b08c5c79b69b8785e61b34fbd4b31f31a2b5be3a400b38c1a495ba53dd3",
+    "prioritize-cholecystitis-with-cholelithiasis/SKILL.md": "abaee851aea50b3906bdf4fe89a8bd2d73cb94bc6fed9e07658daecf8eaccdec",
+    "prioritize-cholecystitis-with-distended-gallbladder/SKILL.md": "6562d6855ca3ac3f3cb1fc4d9195086baad806435d34530b3ba2270ba336a99b",
+    "prioritize-diverticulitis-with-abscess-and-wall-thickening/SKILL.md": "d5074077052b70c849557a76846c6d22521678b6ae8e465cc0b6d09c2b2ca00b",
+    "prioritize-pancreatitis-alcohol-related/SKILL.md": "e73282bc2d644ddeca5bdacb7e18acba18358d817a94a698cd7fc094726640a3",
+    "prioritize-pancreatitis-post-op-with-elevated-lipase/SKILL.md": "1695bd3dfed91529ea512375606b63e06d8b24c77dece85d3619a481ff31ff25",
+    "resolve-pancreatitis-cholecystitis-conflict/SKILL.md": "b445b0bb428ea0de7b42fca348b457a50f2e3d0da45d24b2bcc7aa5d44013e0e",
+    "retry-lab-test-with-aliases/SKILL.md": "0de65d9fcafde3204167b633d44aedee06f3c362fa58342f546114813c3ce930",
+    "rule-out-appendicitis-on-normal-appendix-ct/SKILL.md": "ce7aeb6d880f62f2b2b843e9a3ff8dcb228bd8b71d7e9a5de8128f7a2e480995"
+  },
+  "schema_version": 1,
+  "tree_sha256": "80d4c2b388967f67b5feb5b2ed16fbe41b2578cfe8615bc39be0327b45d556f3"
+}

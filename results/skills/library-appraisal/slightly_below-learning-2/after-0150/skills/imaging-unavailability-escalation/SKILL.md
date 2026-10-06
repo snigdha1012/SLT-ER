@@ -1,0 +1,6 @@
+---
+name: imaging-unavailability-escalation
+description: "When CT abdomen imaging returns 'No further report available' after a second attempt, escalate to the clinical team to confirm scan completion and report availability. Do not finalize diagnosis without confirmed imaging access. Use this skill to prevent diagnostic errors in complex abdominal cases with pancreatic or biliary findings."
+---
+
+When a CT abdomen and pelvis is requested and the result returns 'No further report available' after at least one prior attempt, explicitly escalate to the clinical team to confirm that the scan was completed and that the imaging report is available. If no report exists, request repeat imaging with proper contrast, or confirm that the scan is being processed. Do not proceed with diagnosis based on clinical or lab findings alone if imaging was specifically ordered for anatomical confirmation, especially when findings such as pancreatic mass, biliary obstruction, or vascular compression are suspected. Use this rule to ensure diagnostic safety in high-risk cases where structural abnormalities require imaging confirmation. Apply this skill after loading and before finalizing diagnosis. Do not invoke as a tool after loading—use for internal reasoning only.

@@ -1,0 +1,6 @@
+---
+name: distinguish-epiploic-appendagitis
+description: "When CT abdomen and pelvis with contrast shows focal fat stranding with encapsulated fat in the mesentery, without colonic wall thickening, fat stranding adjacent to the colon, or a visible diverticulum, diagnose epiploic appendagitis and do not assume diverticulitis. This condition is a common mimic of diverticulitis but is benign and self-resolving. Avoid unnecessary surgical evaluation for diverticulitis when imaging shows isolated mesenteric fat involvement without colonic pathology."
+---
+
+When high-quality CT abdomen and pelvis with contrast shows focal fat stranding with encapsulated fat in the mesentery, and there is no wall thickening, fat stranding adjacent to the colon, or visible diverticulum in the colonic wall, diagnose epiploic appendagitis. This is a benign condition that mimics diverticulitis clinically and radiologically. It typically presents with localized LLQ pain and resolves spontaneously. Do not pursue a diagnosis of diverticulitis or surgical intervention unless imaging shows colonic wall thickening, mural gas, or a confirmed diverticulum. Always differentiate mesenteric fat pathology from colonic wall pathology on imaging. If the finding is isolated to the mesentery and lacks colonic involvement, prioritize epiploic appendagitis over diverticulitis in the differential.

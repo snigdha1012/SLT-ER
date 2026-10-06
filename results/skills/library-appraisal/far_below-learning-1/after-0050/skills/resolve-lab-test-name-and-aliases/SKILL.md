@@ -1,0 +1,6 @@
+---
+name: resolve-lab-test-name-and-aliases
+description: "When a laboratory test fails with 'Not available or name not recognized', first identify the most complete standard test name from catalog suggestions. Then, systematically retry the test using every alias listed in catalog_suggestions in sequence, including the standard name. Continue until the test succeeds or all aliases are exhausted. Use this skill to unify lab test name resolution and prevent redundant attempts."
+---
+
+When a laboratory test request fails with 'Not available or name not recognized', do not retry the original name. First, identify the most complete and standard test name from the catalog suggestions (e.g., 'C-reactive protein' over 'crp' or 'c reactive protein'). Then, systematically retry the test using every alias listed in catalog_suggestions in sequence, including the standard name. Continue until the test is successfully requested or all suggestions are exhausted. This prevents redundant attempts and ensures no valid alias is missed due to case sensitivity, abbreviation, or system-level naming variations. Use this skill whenever a lab test fails with a 'not recognized' error, regardless of prior attempts.

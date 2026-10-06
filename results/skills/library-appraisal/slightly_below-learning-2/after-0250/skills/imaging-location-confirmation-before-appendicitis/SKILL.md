@@ -1,0 +1,6 @@
+---
+name: imaging-location-confirmation-before-appendicitis
+description: "Before applying any appendicitis-related diagnostic skill, confirm that imaging was requested for the right lower quadrant (RLQ) and that clinical signs (e.g., RLQ tenderness, Rovsing's sign) are present. If not, do not proceed with appendicitis diagnosis and reassess for RUQ conditions like cholecystitis."
+---
+
+Before applying any skill related to acute appendicitis (e.g., `appendicitis-rlq-ct-interpretation`, `appendicitis-clinical-confirmation-when-imaging-unavailable`), verify two conditions: (1) the imaging request explicitly specified 'right lower quadrant (RLQ)' or 'abdomen and pelvis' with contrast, and (2) clinical findings include RLQ tenderness on physical exam and at least one systemic sign (e.g., leukocytosis, neutrophilia). If either condition is not met, do not invoke any appendicitis-specific skill. Instead, reassess the primary pain location: if pain is predominantly RUQ and no RLQ signs are present, prioritize cholecystitis and apply `cholecystitis-imaging-confirmation`. This rule prevents misdiagnosis in patients with RUQ pain or when imaging is mislocated. Apply this skill before loading any appendicitis-related tool or skill.

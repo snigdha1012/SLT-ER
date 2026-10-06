@@ -1,0 +1,6 @@
+---
+name: cholecystitis-stones-with-symptoms
+description: "When cholelithiasis is confirmed on imaging and the patient has epigastric or right upper quadrant pain with risk factors, diagnose acute cholecystitis as the primary condition even in the absence of pericholecystic fluid or gallbladder wall thickening. Prioritize surgical consultation and inpatient management."
+---
+
+When ultrasound or CT shows gallstones (cholelithiasis), epigastric or right upper quadrant (RUQ) pain is reported, and the patient has one or more risk factors (e.g., DM, HTN, hyperlipidemia), diagnose acute cholecystitis as the primary condition. This combination is sufficient for diagnosis, even if gallbladder wall thickening (≥3 mm), pericholecystic fluid, abnormal LFTs, or fever are absent. Initiate inpatient management and consider urgent surgical consultation for cholecystectomy. Monitor for complications such as perforation or abscess. Do not delay treatment based on lack of imaging signs of inflammation or mild laboratory results. Rule out other causes of abdominal pain, but use the presence of cholelithiasis with characteristic pain and risk factors as definitive evidence for cholecystitis when clinical symptoms are consistent. Apply this skill when cholelithiasis is visualized on imaging, pain is localized to the epigastrium or RUQ, and at least one risk factor is present.

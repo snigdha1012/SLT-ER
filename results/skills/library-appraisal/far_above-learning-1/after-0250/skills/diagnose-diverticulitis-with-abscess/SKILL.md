@@ -1,0 +1,6 @@
+---
+name: diagnose-diverticulitis-with-abscess
+description: "When imaging shows sigmoid colon wall thickening, pericolonic fat stranding, and inflamed diverticula, and the patient has clinical symptoms of lower abdominal pain and leukocytosis, diagnose acute sigmoid diverticulitis. Use this skill to confirm the diagnosis when these imaging features are present in the appropriate clinical context."
+---
+
+In a patient with left lower quadrant (LLQ) abdominal pain, fever, and leukocytosis (WBC >10 K/uL, neutrophils >70%), if abdominal CT demonstrates sigmoid colon wall thickening, surrounding pericolonic fat stranding, and inflamed diverticula (e.g., with associated fascial thickening or pericolic stranding), diagnose acute sigmoid diverticulitis. The presence of colonic wall thickening and fat stranding indicates inflammation, and the identification of inflamed diverticula confirms the diagnosis. Do not require evidence of a fluid collection, abscess, or rim enhancement. A fluid collection may be present, but its absence does not rule out diverticulitis. Use this diagnosis when imaging findings are consistent and clinical symptoms and lab abnormalities support an inflammatory process. If a fluid collection with rim enhancement is present, consider diverticulitis with pericolonic abscess. The absence of such features does not exclude diverticulitis.

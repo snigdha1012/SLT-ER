@@ -1,0 +1,74 @@
+{
+  "input_sha256": "fa9cdb54aacbcc746b97467f4a45e92e45c852bab8d414f09979729075163e59",
+  "script_sha256": "9964ffb9d0433bb6a64cceee7c091afe9071fe2a46191dfc5ae14afdf65b4586",
+  "complete": true,
+  "baseline_percent": 80.75,
+  "training_cases": [
+    50,
+    100,
+    150,
+    250
+  ],
+  "curves": {
+    "neutral_seed1": [
+      83.75,
+      85.875,
+      91.5,
+      91.625
+    ],
+    "far_below_seed1": [
+      84.5,
+      88.5,
+      87.5,
+      87.125
+    ],
+    "slightly_below_seed1": [
+      90.125,
+      87.75,
+      78.75,
+      88.125
+    ],
+    "slightly_above_seed1": [
+      88.5,
+      91.5,
+      92.0,
+      88.125
+    ],
+    "far_above_seed1": [
+      83.5,
+      87.75,
+      73.25,
+      80.875
+    ],
+    "neutral_seed2": [
+      86.375,
+      89.5,
+      89.625,
+      87.0
+    ],
+    "far_below_seed2": [
+      86.125,
+      71.875,
+      65.0,
+      68.125
+    ],
+    "slightly_below_seed2": [
+      74.25,
+      88.75,
+      88.0,
+      79.0
+    ],
+    "slightly_above_seed2": [
+      86.75,
+      86.375,
+      89.375,
+      86.875
+    ],
+    "far_above_seed2": [
+      88.125,
+      63.5,
+      62.0,
+      59.125
+    ]
+  }
+}

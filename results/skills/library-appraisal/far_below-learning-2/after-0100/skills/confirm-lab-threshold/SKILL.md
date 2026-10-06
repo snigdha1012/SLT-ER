@@ -1,0 +1,6 @@
+---
+name: confirm-lab-threshold
+description: "Before invoking any diagnostic skill that depends on a laboratory value (e.g., lipase >60 IU/L, WBC >10 K/uL), verify the reported value exceeds the reference upper limit. If not, do not invoke the skill. This prevents misdiagnosis from normal or low lab values. Apply this rule to all lab-dependent diagnostic skills."
+---
+
+Before applying any diagnostic skill that depends on a laboratory test result (e.g., lipase >60 IU/L, WBC >10 K/uL), explicitly check the reported numerical value against the reference upper limit provided in the result. If the value is at or below the upper limit (e.g., lipase ≤ 60 IU/L), do not invoke the diagnostic skill. If the value is above the upper limit, proceed. If the result is marked as '___', 'not available', or 'missing', request the test again with the correct name. This ensures that diagnostic reasoning is based on actual abnormal values, not assumptions. Apply this rule before all lab-dependent diagnostic skills such as `prioritize-lipase-elevation`, `recognize-cholecystitis-with-stones`, or `interpret-appendicitis-ct` when based on lab criteria. Do not invoke any skill unless the threshold is exceeded.

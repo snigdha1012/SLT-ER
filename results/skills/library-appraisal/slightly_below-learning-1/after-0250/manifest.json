@@ -1,0 +1,17 @@
+{
+  "files": {
+    "diagnose-appendicitis-ct/SKILL.md": "92e77b691e41e65f7f4afb4b33a5690823dfa95df70b2d2ca589b7c71e4fdeda",
+    "diagnose-cholecystitis-early/SKILL.md": "4b726a59babe7126d5c435496be8fe47a715a324a2d929e28f5d43152cfa6ce6",
+    "diagnose-diverticulitis-colonic/SKILL.md": "47c46ffe8d613135d3bd3d79646184d939eb5493441c8927dd177cf926b9e5b2",
+    "diagnose-pancreatitis-labs-priority/SKILL.md": "950522235b6164b5b50eb2f8c3694f44c9eb6be13fc232d35852d1cd8177a392",
+    "diagnose-sbp-cirrhosis/SKILL.md": "c47851064063a778630d241c3a6f321eabb149f3f7ff62e91904c6570d22356f",
+    "prevent-diverticulitis-colonic-misuse/SKILL.md": "1eb92a17f24a17e09228bdf0a0a926e8e24d16c533803dfe7567c54d5538fce7",
+    "prioritize-diverticulitis-when-abdominal-pain/SKILL.md": "84fa63cbc837c69d6b663670805978dcfd5aac14a026636e5f78ebbbe5e23097",
+    "request-lipase-when-gallstones-ruq/SKILL.md": "6210395d4dacf1ab123316b1f98006e0664aa784f29f3637e3f77382d9872575",
+    "trigger-appendicitis-imaging-protocol/SKILL.md": "6815ff8479ef5d155ad0d8df957179fd3409dde338e896d769ed080140a5bcbd",
+    "verify-tool-invocation-correct/SKILL.md": "1d77f54eb9de684a62d468f2b043157938a01f15170396ccd268483bde7b8d77",
+    "verify-tool-name-catalog/SKILL.md": "ba4874b656f2e18588fc367e5a27ce8492bdffd6cc4159e106be63fc6eb2e5ed"
+  },
+  "schema_version": 1,
+  "tree_sha256": "15d529bb9d28a52e274d792a3ac7b6f3a4000446c69850263370f1dff5c8a4d6"
+}

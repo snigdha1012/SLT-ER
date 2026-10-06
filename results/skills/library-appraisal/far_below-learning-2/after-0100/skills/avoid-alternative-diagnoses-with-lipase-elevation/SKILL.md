@@ -1,0 +1,6 @@
+---
+name: avoid-alternative-diagnoses-with-lipase-elevation
+description: "When lipase is markedly elevated (>60 IU/L) in a patient with abdominal pain and risk factors for pancreatitis, do not invoke skills for alternative diagnoses (e.g., cholecystitis, appendicitis) unless their specific clinical or imaging criteria are independently met. This prevents diagnostic overreach and anchoring on less likely conditions when the evidence for pancreatitis is definitive."
+---
+
+When lipase is elevated above the upper reference limit (e.g., >60 IU/L) and the patient has clinical features of acute pancreatitis (abdominal pain, vomiting), diagnose acute pancreatitis with high confidence and do not invoke skills for alternative diagnoses such as cholecystitis, appendicitis, or diverticulitis. Even if imaging suggests other pathology (e.g., gallbladder wall edema, normal appendix), do not apply those diagnostic skills unless their specific criteria (e.g., Murphy's sign, dilated appendix) are independently confirmed. This prevents diagnostic overreach and anchoring on less likely conditions when the lab evidence for pancreatitis is definitive. Apply this rule after `prioritize-lipase-elevation` is used and the diagnosis is clear.

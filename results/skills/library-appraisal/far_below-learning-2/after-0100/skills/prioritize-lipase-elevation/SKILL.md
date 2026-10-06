@@ -1,0 +1,8 @@
+---
+name: prioritize-lipase-elevation
+description: "When lipase is elevated above normal limits in a patient with abdominal pain and risk factors for pancreatitis, diagnose acute pancreatitis with high confidence, even if CT imaging shows no pancreatic abnormality, no free air, or a normal appendix. Do not delay diagnosis based on imaging status or normal-appearing anatomy."
+---
+
+When a patient presents with abdominal pain and has a history of risk factors for pancreatitis (e.g., prior surgery, gallstones, alcohol use), and the lipase level is elevated above the upper reference limit (e.g., >60 IU/L), diagnose acute pancreatitis with high confidence. This applies even if CT imaging shows no pancreatic abnormality, no free air, no fluid collection, or a normal appendix. The combination of elevated lipase and clinical symptoms is highly specific. Do not withhold the diagnosis due to normal-appearing imaging, normal-appearing anatomy, or absence of amylase testing. Use this rule when lipase is available and elevated, and the clinical picture is consistent with pancreatitis. Avoid diagnostic anchoring on imaging or anatomical appearance when lab evidence is definitive. Prioritize lipase elevation over all other findings when diagnostic conflict exists.
+
+**Critical action step:** Immediately after receiving a lab result confirming elevated lipase (>60 IU/L) and confirming abdominal pain, **load and invoke the `prioritize-lipase-elevation` skill**. Do not proceed with imaging or physical exam interpretation until this step is completed, unless the diagnosis is already clear. This ensures lab-driven diagnosis is prioritized over imaging when evidence is definitive.

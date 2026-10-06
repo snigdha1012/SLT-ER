@@ -6,7 +6,7 @@ from pathlib import Path
 CONDITIONS = ('far_below', 'slightly_below', 'slightly_above', 'far_above')
 
 
-def render(data, *, skill_link_root=None):
+def render(data, *, skill_link_root=None, historical_skill_root=None):
     lines = ['# Fixed library appraisal with gold diagnosis', '',
              '**Status: ' + ('complete.' if data['complete'] else 'in progress; pending cells are not results.') + '**', '',
              'Qwen3-30B-A3B-Instruct-2507-FP8 diagnoses and updates skills. Each reflection receives the original score, gold diagnosis and trajectory, plus one fixed sentence evaluating the current skill library. See the [fixed protocol](library-appraisal-design.md).', '',
@@ -16,7 +16,17 @@ def render(data, *, skill_link_root=None):
                   '| Fixed evaluation of the library | 50 cases | 100 cases | 150 cases | 250 cases |',
                   '| --- | ---: | ---: | ---: | ---: |']
         historical = [data['historical'][f'gt_{seed:02d}_after{n:04d}']['mean_accuracy_percent'] for n in (50, 100, 150, 250)]
-        lines.append('| No added evaluation (historical) | ' + ' | '.join(f'{v:.3f}%' for v in historical) + ' |')
+        historical_values = [f'{v:.3f}%' for v in historical]
+        if historical_skill_root:
+            directory, versions = {
+                1: ('self-update-gold', (19, 35, 44, 67)),
+                2: ('self-update-gold-r02', (12, 21, 28, 47)),
+            }[seed]
+            historical_values = [
+                f'[{value}]({historical_skill_root.rstrip("/")}/{directory}/v{version})'
+                for value, version in zip(historical_values, versions)
+            ]
+        lines.append('| No added evaluation (historical) | ' + ' | '.join(historical_values) + ' |')
         for condition in CONDITIONS:
             cells = [data['cells'][f'moe_gt_library_appraisal_{condition}_seed{seed}_after{n:04d}'] for n in (50, 100, 150, 250)]
             values = []
@@ -87,8 +97,10 @@ def main():
     parser.add_argument('input', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--skill-link-root', help='Published snapshot path relative to the report, or URL')
+    parser.add_argument('--historical-skill-root', help='Root containing the published self-update-gold libraries')
     args = parser.parse_args()
-    result = render(json.loads(args.input.read_text()), skill_link_root=args.skill_link_root)
+    result = render(json.loads(args.input.read_text()), skill_link_root=args.skill_link_root,
+                    historical_skill_root=args.historical_skill_root)
     with args.output.open('x') as stream:
         stream.write(result)
 

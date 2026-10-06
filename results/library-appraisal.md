@@ -44,7 +44,7 @@ Empty-library historical mean: **80.750%**.
 
 ## Evaluation completion and cost
 
-Completed: 64/64 evaluations. Token counts and elapsed seconds below are per case; unfinished cases remain included.
+Completed: 64/64 evaluations. Token counts and elapsed seconds below are per case; unfinished cases remain included. Input tokens sum all calls in a case, so they can exceed the context-window limit without any individual call exceeding it.
 
 | Appraisal | Learning seed | Cases learned | Inference seed | Accuracy | Unfinished / 400 | Failure reasons | Mean input tokens | Mean output tokens | Mean seconds |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |

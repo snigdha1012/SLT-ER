@@ -96,7 +96,8 @@ def run_session(root: Path, endpoint: str, settings: HarnessSettings,
                 patches=(str(patch_path),), provider="local-qwen", model=settings.model,
                 reasoning_effort=settings.reasoning_effort, max_tokens=settings.max_tokens,
                 env={"LOCAL_LLM_API_KEY": "local", "DSH_AGENTS_HOME": str(runtime / "empty-agents")},
-                initialize_timeout_seconds=180,  # 60 s failed when 32 sessions started together request_timeout_seconds=settings.timeout_seconds,
+                initialize_timeout_seconds=180,  # 60 s failed when 32 sessions started together
+                request_timeout_seconds=settings.timeout_seconds,
             ) as harness:
                 output, extra = driver(harness, message, session_id, record)
             result.update(extra)

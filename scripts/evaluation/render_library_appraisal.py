@@ -44,6 +44,20 @@ def render(data):
             else:
                 counts = training['execution']['update_outcomes']
                 lines.append(f"| {condition.replace('_', ' ')} | {seed} | {counts.get('accepted', 0)} | {counts.get('unchanged', 0)} | {counts.get('rejected', 0)} | {training['elapsed_case_seconds']:.1f} |")
+    lines += ['', '## Training session failures', '',
+              'A session can finish without publishing a valid skill update. This table describes session completion; the update table above separately records publication decisions. Error details describe the same unfinished sessions and must not be added to their counts.', '',
+              '| Appraisal | Learning seed | Phase | Completed / 250 | Unfinished finish reasons | Additional error details |',
+              '| --- | ---: | --- | ---: | --- | --- |']
+    for condition in CONDITIONS:
+        for seed in (1, 2):
+            training = data['training'][f'moe_gt_library_appraisal_{condition}_seed{seed}']
+            if training['status'] != 'complete':
+                continue
+            for phase, execution in training['execution']['phases'].items():
+                reasons = ', '.join(f'{k}: {v}' for k, v in execution['incomplete_finish_reasons'].items()) or 'None'
+                errors = ', '.join(f'{k}: {v}' for k, v in execution['error_types'].items()) or 'None recorded'
+                phase_label = 'Diagnosis' if phase == 'solve' else 'Reflection'
+                lines.append(f"| {condition.replace('_', ' ')} | {seed} | {phase_label} | {execution['statuses'].get('completed', 0)} | {reasons} | {errors} |")
     lines += ['', '## Recorded training cost', '',
               'Token totals below are recorded usage, not estimates. Missing usage is reported explicitly. Case seconds sum phase durations and are not whole-job wall time.', '',
               '| Appraisal | Learning seed | Phase | Input tokens | Output tokens | Cases missing usage | Case seconds |',

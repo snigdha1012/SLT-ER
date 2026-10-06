@@ -16,7 +16,13 @@ def main() -> None:
     parser.add_argument("observations", type=Path)
     parser.add_argument("--gatekeeper-endpoint", help="Model server that picks history sentences; keywords if absent")
     parser.add_argument("--gatekeeper-model")
+    parser.add_argument("--benchmark", choices=["standard", "sdbench"], default="standard")
+    parser.add_argument("--variant", default="no_budget")
+    parser.add_argument("--budget", type=float)
+    parser.add_argument("--no-synthetic", action="store_true")
     args = parser.parse_args()
+    if args.benchmark == "sdbench":
+        return serve_sdbench(args)
     tools = ClinicalTools(Observations(**json.loads(args.observations.read_text())))
     gatekeeper = Gatekeeper(tools.case.history, args.gatekeeper_endpoint, args.gatekeeper_model)
     mcp = FastMCP("clinical-observations")
@@ -62,6 +68,29 @@ def main() -> None:
         region and modality. An empty list means no imaging was recorded.
         """
         return catalog(tools.case)
+
+    mcp.run(transport="stdio")
+
+
+def serve_sdbench(args) -> None:
+    """SDBench mode: the agent can only ask questions and order tests through the Gatekeeper."""
+    from ..sdbench.environment import SDBenchCase
+    case = SDBenchCase(Observations(**json.loads(args.observations.read_text())),
+                       args.observations.parent / "sdbench-log.jsonl", args.gatekeeper_endpoint,
+                       args.gatekeeper_model, args.variant, args.budget, not args.no_synthetic)
+    mcp = FastMCP("clinical-observations")
+
+    @mcp.tool()
+    def ask_question(question: str) -> dict:
+        """Ask the patient or the examining physician one specific question about the history or
+        the physical examination."""
+        return case.ask_question(question)
+
+    @mcp.tool()
+    def order_test(test: str) -> dict:
+        """Order one specific diagnostic test by name (a laboratory test, or imaging with modality
+        and body region, e.g. "CT abdomen and pelvis with contrast")."""
+        return case.order_test(test)
 
     mcp.run(transport="stdio")
 

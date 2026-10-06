@@ -102,6 +102,20 @@ class Ledger:
                                          for x in abdominal}
         elif name == "ask_question":
             self.questions_asked += 1
+        elif name == "order_test":                     # SDBench benchmark mode
+            try:
+                result = json.loads(result_text or "{}")
+            except json.JSONDecodeError:
+                result = {}
+            kind, test = result.get("kind"), str(arguments.get("test", ""))
+            if kind == "exam":
+                self.exam = True
+            elif kind == "lab":
+                self.labs_requested.add(normalize(test))
+            elif kind == "imaging" and _region(str(result.get("region", ""))) == "abdomen":
+                self.abdominal_imaging_obtained.add(_modality(str(result.get("modality", ""))))
+            if kind:
+                self._note(self.obtained, test)
         elif name == "laboratory_tests":
             try:
                 rows = json.loads(result_text or "{}").get("tests", [])
@@ -146,7 +160,7 @@ class Ledger:
     def text(self) -> str:
         if not (self.obtained or self.unavailable):
             return ""
-        return (f"Checklist ledger. Already obtained (do not repeat): {', '.join(self.obtained) or 'none'}. "
+        return (f"Ledger. Already obtained (do not repeat): {', '.join(self.obtained) or 'none'}. "
                 f"Not recorded for this patient (do not re-request under other names): "
                 f"{', '.join(self.unavailable) or 'none'}.\n")
 
@@ -182,7 +196,7 @@ def next_prompt(decision: Decision, ordered: int, panel: PanelSettings, state: P
             return None
         if state.evidence_rounds < panel.min_evidence_rounds:
             return header + (
-                f"Checklist: only {state.evidence_rounds} evidence round(s) so far; "
+                f"Only {state.evidence_rounds} evidence round(s) so far; "
                 f"{panel.min_evidence_rounds} are required before committing. Order the observations "
                 "that best separate the top of the differential.")
         if decision.confidence is None or decision.confidence < panel.confidence_threshold:
@@ -194,33 +208,33 @@ def next_prompt(decision: Decision, ordered: int, panel: PanelSettings, state: P
         if missing and state.workup_nudges < panel.max_workup_nudges:
             state.workup_nudges += 1
             return header + (
-                "Checklist: the core acute abdominal pain workup is incomplete: " + "; ".join(missing)
+                "The core acute abdominal pain workup is incomplete: " + "; ".join(missing)
                 + ". Order these before committing; a study reported as not recorded counts as done.")
         if panel.challenger_review and not state.challenged:
             state.challenged = True
             return header + (
-                "Dr. Challenger review before commitment: state the strongest evidence against "
+                "Challenger review before commitment: state the strongest evidence against "
                 f"'{decision.leading_diagnosis or 'the leading diagnosis'}' and the observation that could "
                 "falsify it. If that observation is recorded but not yet obtained, order it now. If it is "
                 "already obtained or not recorded for this patient, weigh only the evidence in hand (an "
                 "unrecorded test is evidence neither for nor against) and give an updated DECISION line.")
         return None
     if over_budget:
-        return header + ("Budget: the budget is exhausted. No further observations; "
+        return header + ("The budget is exhausted. No further observations; "
                          "give your notes and a diagnose DECISION line.")
     if decision.action == "ask_questions" and ordered == 0:
-        return header + ("Checklist: you chose ask_questions but asked nothing. Ask your questions with the "
+        return header + ("You chose ask_questions but asked nothing. Ask your questions with the "
                          "ask_question tool now, or take another action.")
     if decision.action == "order_tests" and ordered == 0:
-        return header + ("Checklist: no observation was ordered in the last round. If a recorded observation "
+        return header + ("No observation was ordered in the last round. If a recorded observation "
                          "not yet obtained could still change the differential, call the tool for it now; "
                          "otherwise decide on the evidence in hand with a diagnose DECISION line.")
     if decision.action == "missing":
-        return header + ("Checklist: the round did not end with a valid DECISION line. Continue the "
+        return header + ("The round did not end with a valid DECISION line. Continue the "
                          "case and end with your notes and the DECISION line in the required form.")
     return header + ("Update the differential with the new findings, then take the next action.")
 
 
-FINAL_PROMPT = ("[Orchestrator] The panel has concluded. Return only one JSON object with two string "
+FINAL_PROMPT = ("[Orchestrator] Time for the final answer. Return only one JSON object with two string "
                 'fields: {"diagnosis": "one most likely primary diagnosis", "treatment": "proposed treatment"}. '
                 "Do not call tools and do not list differential diagnoses.")

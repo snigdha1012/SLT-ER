@@ -1,0 +1,11 @@
+# Faithful MAI-DxO (No Budget variant): the paper's five personas role-played by one model
+# (prompts/panel-mai-dxo.md), at most 5 questions and 3 tests per round, diagnosis once certainty
+# exceeds the threshold (the paper gives no value). None of our additions: no minimum evidence
+# rounds, no separate Challenger round, no checklist gate.
+[panel]
+max_rounds = 12
+min_evidence_rounds = 0
+confidence_threshold = 0.85
+max_tests_per_round = 3
+challenger_review = false
+workup_check = false

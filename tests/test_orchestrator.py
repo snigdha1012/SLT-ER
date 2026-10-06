@@ -44,7 +44,7 @@ class PanelTests(unittest.TestCase):
     def test_checklist_catches_missing_calls_and_budget_forces_diagnosis(self):
         panel = PanelSettings(budget_usd=500)
         state = PanelState(round=1)
-        self.assertIn("no observation was ordered", next_prompt(parse_decision(decision_text("order_tests")), 0, panel, state))
+        self.assertIn("No observation was ordered", next_prompt(parse_decision(decision_text("order_tests")), 0, panel, state))
         state.spent_usd = 600
         self.assertIn("budget is exhausted", next_prompt(parse_decision(decision_text("order_tests")), 1, panel, state))
         self.assertIsNone(next_prompt(parse_decision(decision_text("diagnose", 0.1)), 0, panel, state))

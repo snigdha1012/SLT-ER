@@ -31,8 +31,13 @@ def _round_calls(output) -> list[dict]:
             arguments = json.loads(data.get("arguments") or "{}")
         except json.JSONDecodeError:
             arguments = {}
-        calls.append({"name": data.get("name"), "arguments": arguments, "result": results.get(data.get("callId")),
-                      "cost_usd": call_cost(str(data.get("name")), arguments if isinstance(arguments, dict) else {})})
+        result = results.get(data.get("callId"))
+        cost = call_cost(str(data.get("name")), arguments if isinstance(arguments, dict) else {})
+        try:   # SDBench budgeted mode reports the actual price of each order
+            cost = float(json.loads(result or "{}").get("cost_usd", cost))
+        except (json.JSONDecodeError, AttributeError, TypeError, ValueError):
+            pass
+        calls.append({"name": data.get("name"), "arguments": arguments, "result": result, "cost_usd": cost})
     return calls
 
 

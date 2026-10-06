@@ -33,8 +33,8 @@ def load_panel(path: Path) -> PanelSettings:
     if unknown:
         raise ValueError(f"Unknown panel settings: {sorted(unknown)}")
     panel = PanelSettings(**values)
-    if not 1 <= panel.min_evidence_rounds <= panel.max_rounds:
-        raise ValueError("Require 1 <= min_evidence_rounds <= max_rounds")
+    if not 0 <= panel.min_evidence_rounds <= panel.max_rounds:
+        raise ValueError("Require 0 <= min_evidence_rounds <= max_rounds")
     if not 0 < panel.confidence_threshold <= 1:
         raise ValueError("confidence_threshold must be in (0, 1]")
     if panel.max_tests_per_round < 1:

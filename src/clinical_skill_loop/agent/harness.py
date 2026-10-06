@@ -27,13 +27,16 @@ def single_turn(harness, message: str, session_id: str, on_notification) -> tupl
 def run_case(observations: Observations, root: Path, endpoint: str,
              settings: HarnessSettings = HarnessSettings(),
              system_prompt: str | None = None,
-             skill_source: Path | None = None, driver=single_turn) -> dict:
+             skill_source: Path | None = None, driver=single_turn, message: str | None = None,
+             mcp_extra: tuple[str, ...] = (), allowed_tools: set[str] | None = None) -> dict:
     root = root.resolve()
     root.mkdir(parents=True, exist_ok=False)
     (root / "observations.json").write_text(json.dumps(observations.to_dict()))
     return run_session(root, endpoint, settings, system_prompt,
-                       case_message(observations.history),
-                       skill_source=skill_source, driver=driver)
+                       message if message is not None else case_message(observations.history),
+                       skill_source=skill_source, driver=driver,
+                       patch_factory=lambda *a: baseline_patch(*a, mcp_extra=tuple(mcp_extra)),
+                       allowed_tools=allowed_tools if allowed_tools is not None else ALLOWED_TOOLS)
 
 
 def run_session(root: Path, endpoint: str, settings: HarnessSettings,

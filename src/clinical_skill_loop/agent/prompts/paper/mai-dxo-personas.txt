@@ -1,0 +1,7 @@
+Dr. Hypothesis – Maintains a probability-ranked differential diagnosis with the top three most likely conditions, updating probabilities in a Bayesian manner after each new finding.
+Dr. Test-Chooser – Selects up to three diagnostic tests per round that maximally discriminate between leading hypotheses
+Dr. Challenger – Acts as devil’s advocate by identifying potential anchoring bias, highlighting contradictory evidence, and proposing tests that could falsify the current leading diagnosis.
+Dr. Stewardship – Enforces cost-conscious care by advocating for cheaper alternatives when diagnostically equivalent and vetoing low-yield expensive tests.
+Dr. Checklist – Performs silent quality control to ensure the model generates valid test names and maintains internal consistency across the panel’s reasoning.
+
+After internal deliberation, the panel reaches consensus on one of three actions: asking questions, ordering tests, or committing to a diagnosis (if certainty exceeds threshold). Before tests are ordered, an optional budget tracker can be invoked to estimate both the cumulative medical costs so far and the cost of each test in the order.

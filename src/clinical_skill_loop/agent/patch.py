@@ -9,9 +9,12 @@ from .settings import HarnessSettings, render_prompt
 # Must match the tools registered in mcp.py (plus the Harness skill tool) exactly.
 ALLOWED_TOOLS = {"mcp__clinical__physical_examination", "mcp__clinical__laboratory_tests",
                  "mcp__clinical__imaging", "mcp__clinical__list_imaging", "mcp__clinical__ask_question", "skill"}
+# SDBench benchmark mode (mcp.py --benchmark sdbench): only the two SDBench actions.
+SDBENCH_TOOLS = {"mcp__clinical__ask_question", "mcp__clinical__order_test", "skill"}
 
 
-def baseline_patch(root: Path, endpoint: str, settings: HarnessSettings, system_prompt: str | None = None) -> list[dict]:
+def baseline_patch(root: Path, endpoint: str, settings: HarnessSettings, system_prompt: str | None = None,
+                   mcp_extra: tuple[str, ...] = ()) -> list[dict]:
     parsed = urlsplit(endpoint)
     if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
         raise ValueError("Baseline requires a local inference endpoint")
@@ -38,7 +41,8 @@ def baseline_patch(root: Path, endpoint: str, settings: HarnessSettings, system_
             "serverName": "clinical", "transport": "stdio", "command": sys.executable,
             "args": ["-m", "clinical_skill_loop.agent.mcp", str(root / "observations.json"),
                      # The Gatekeeper uses the agent's own model server to pick history sentences.
-                     "--gatekeeper-endpoint", endpoint, "--gatekeeper-model", settings.model],
+                     "--gatekeeper-endpoint", endpoint, "--gatekeeper-model", settings.model,
+                     *mcp_extra],   # later options override earlier ones (e.g. a fixed Gatekeeper model)
             "failOnStartupError": True,
         }},
         {"id": "skills", "name": "@deepseek-ai/dsh-skill"},

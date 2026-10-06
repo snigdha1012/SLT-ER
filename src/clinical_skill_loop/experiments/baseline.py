@@ -15,6 +15,7 @@ from ..agent.tools import ObservationRepository
 from ..data.archive import CDMArchive, sha256_file
 from ..evaluation.diagnosis import score_response, summarize
 from ..agent.harness import run_case
+from ..agent.patch import SDBENCH_TOOLS
 from ..agent.skills import verify_snapshot, snapshot
 from ..agent.settings import render_prompt
 from ..data.validation import validate_split
@@ -42,8 +43,27 @@ def main() -> None:
     parser.add_argument("--reasoning-effort", choices=["low", "none"])
     parser.add_argument("--orchestrator", type=Path,
                         help="Panel TOML: run each case as MAI-DxO-style panel rounds (use the orchestrator prompt)")
+    parser.add_argument("--benchmark", choices=["standard", "sdbench"], default="standard",
+                        help="sdbench: case abstract, ask_question/order_test Gatekeeper, synthetic results, costs")
+    parser.add_argument("--abstracts", type=Path, help="sdbench: cached case abstracts (sdbench.abstracts)")
+    parser.add_argument("--variant", choices=["no_budget", "question_only", "budgeted", "instant"], default="no_budget")
+    parser.add_argument("--budget", type=float, help="sdbench budgeted variant: maximum spend in USD")
+    parser.add_argument("--no-synthetic", action="store_true", help="sdbench: 'Not available.' instead of synthetic results")
+    parser.add_argument("--gatekeeper-endpoint", help="sdbench: Gatekeeper model server (default: the agent's)")
+    parser.add_argument("--gatekeeper-model", help="sdbench: Gatekeeper model (default: the agent's)")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    sdbench = None
+    if args.benchmark == "sdbench":
+        if not args.abstracts:
+            parser.error("--benchmark sdbench needs --abstracts")
+        if args.variant == "budgeted" and args.budget is None:
+            parser.error("the budgeted variant needs --budget")
+        from ..sdbench.abstracts import load as load_abstracts
+        from ..sdbench.variants import instant_turn
+        sdbench = {"abstracts": load_abstracts(args.abstracts), "variant": args.variant, "budget": args.budget,
+                   "synthetic": not args.no_synthetic, "gatekeeper_model": args.gatekeeper_model,
+                   "abstracts_sha256": sha256_file(args.abstracts)}
     config = load_config(args.config)
     settings = config.agent
     if args.model and args.model != settings.model and not args.model_revision:
@@ -66,7 +86,8 @@ def main() -> None:
     skill_mode = "frozen-library" if skill_manifest else "empty-frozen"
     resolved_config = {"agent": asdict(settings), "model_revision": model_revision,
                        "prompt_sha256": prompt_sha256, "skills": skill_mode,
-                       **({"orchestrator": asdict(panel)} if panel else {})}
+                       **({"orchestrator": asdict(panel)} if panel else {}),
+                       **({"benchmark": {k: v for k, v in sdbench.items() if k != "abstracts"}} if sdbench else {})}
     resolved_bytes = (json.dumps(resolved_config, indent=2) + "\n").encode()
     split = json.loads(args.split.read_text())
     archive = CDMArchive(args.archive)
@@ -101,6 +122,11 @@ def main() -> None:
                              for p in ["deepseek-harness-sdk", "deepseek-harness-runtime-bin", "mcp"]},
                 "metric": "single-final-JSON-primary-diagnosis-v2",
                 "skills": skill_mode, "feedback": "none"}
+    if sdbench:
+        manifest["benchmark"] = {k: v for k, v in sdbench.items() if k != "abstracts"}
+        missing = [c["admission_id"] for c in cases if c["admission_id"] not in sdbench["abstracts"]]
+        if missing:
+            parser.error(f"{len(missing)} cases have no abstract; build them with sdbench.abstracts")
     if panel:
         manifest["inference"] = "orchestrator-panel"
         manifest["orchestrator"] = {"panel": asdict(panel), "config_sha256": sha256_file(args.orchestrator)}
@@ -131,6 +157,20 @@ def main() -> None:
 
     progress_lock = threading.Lock()
 
+    def sdbench_case_args(case) -> dict:
+        extra = ["--benchmark", "sdbench", "--variant", sdbench["variant"]]
+        extra += ["--budget", str(sdbench["budget"])] if sdbench["budget"] is not None else []
+        extra += [] if sdbench["synthetic"] else ["--no-synthetic"]
+        if args.gatekeeper_endpoint:
+            extra += ["--gatekeeper-endpoint", args.gatekeeper_endpoint]
+        if args.gatekeeper_model:
+            extra += ["--gatekeeper-model", args.gatekeeper_model]
+        kwargs = {"message": "Patient presentation:\n" + sdbench["abstracts"][case["admission_id"]],
+                  "mcp_extra": tuple(extra), "allowed_tools": SDBENCH_TOOLS}
+        if sdbench["variant"] == "instant":
+            kwargs["driver"] = instant_turn
+        return kwargs
+
     def worker(endpoint, assigned, slot):
         output = []
         started_first = False
@@ -145,7 +185,9 @@ def main() -> None:
                     time.sleep(slot * STAGGER_SECONDS)
                     started_first = True
                 result = run_case(repo.get(case["admission_id"]), directory, endpoint, settings, system_prompt=system_prompt,
-                                  skill_source=skill_source, **({"driver": driver} if panel else {}))
+                                  skill_source=skill_source,
+                                  **{**({"driver": driver} if panel else {}),
+                                     **(sdbench_case_args(case) if sdbench else {})})   # instant overrides the panel
                 result["position"] = position
                 result["admission_id"] = case["admission_id"]
                 result["expected_label"] = case["pathology"]

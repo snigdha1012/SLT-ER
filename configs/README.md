@@ -1,5 +1,12 @@
 # Agent configuration
 
+For the **current paper main table**, use the
+[main run instructions](../README.md#run-clinical-experiments): original training
+pool, frozen libraries after 250 cases, confirmation holdout, and 32K evaluation.
+The examples below include historical pilot and original-holdout runs; their
+split arguments and 16K evaluation settings are not the current main-table recipe.
+Training still uses 16K diagnosis and 64K reflection contexts.
+
 Edit `baseline.toml` to set the model revision, reasoning mode, and solve budgets.
 The `prompt` path is relative to the TOML file, so the checkout can move between
 machines. The default prompt lives in

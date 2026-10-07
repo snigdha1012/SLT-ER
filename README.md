@@ -36,6 +36,12 @@ base of accumulated training cases.
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
 [Run experiments](#getting-started)
 
+**Current paper main table:** evaluate frozen libraries learned from 250 training
+cases on the **confirmation holdout (400 patients), with a 32K diagnosis context**.
+Follow the [main instructions](#run-clinical-experiments). Instructions for the
+original holdout and its 16K evaluations are in the
+[appendix](#appendix-original-holdout-instructions).
+
 ## Main findings
 
 - **Learning changes the agent, but more cases do not guarantee improvement.**
@@ -147,9 +153,12 @@ We test two ways to update its skills:
 ## Experiment
 
 - **Data:** MIMIC-CDM 1.1 covers appendicitis, cholecystitis, diverticulitis and
-  pancreatitis. The [fixed split](splits/README.md) contains an ordered pool of
-  1,000 training patients and **400 holdout patients**, with one admission per
-  patient and no patient overlap.
+  pancreatitis. The [fixed splits](splits/README.md) preserve an ordered pool of
+  1,000 training patients. The current paper main table uses the first 250 for
+  learning and a **separate confirmation holdout of 400 patients** for evaluation.
+  The original 400-patient holdout remains the source of historical comparisons
+  and learning curves. Both holdouts exclude training patients; the confirmation
+  holdout also excludes the original holdout.
 
 - **Diagnose:** read the history, consult relevant skills, request clinical
   observations through tools, and decide what to do next. DeepSeek Harness runs
@@ -166,8 +175,10 @@ We test two ways to update its skills:
   Training is sequential: each case waits for the previous update decision.
   Changed content creates a new library version; no change retains the old one.
 
-- **Evaluate:** freeze a library and run the diagnosis loop on all 400 holdouts
-  with inference seeds **0 and 1**. The agent can use skills and clinical tools,
+- **Evaluate:** freeze a library and run the diagnosis loop on all 400 patients
+  in the selected holdout with inference seeds **0 and 1**. The current main
+  table uses the confirmation holdout and a 32K diagnosis context; historical
+  original-holdout evaluations use 16K. The agent can use skills and clinical tools,
   but receives no feedback and cannot update skills. Identical libraries can reuse
   matched evaluations; fresh repeats are identified separately. Holdout errors
   never guide updates within a learning trajectory. Separately labeled post-hoc
@@ -665,10 +676,22 @@ python3.12 -m venv .venv-harness
 
 ### Run clinical experiments
 
-Install the Harness environment shown above before running experiments.
+These instructions target the **current paper main table**. Install the Harness
+environment shown above before running experiments.
 
-1. Obtain an authorized MIMIC-CDM 1.1 ZIP. Validate it and use the
-   [fixed experiment splits](splits/README.md) included in this repository:
+| Stage | Split and settings |
+| --- | --- |
+| Learn | `splits/train1000-holdout400-seed42.json`, training partition; first 250 cases in saved order; 16K diagnosis context and 64K reflection context |
+| Evaluate | `splits/confirmation400-matchedmix-seed20260924.json`, holdout partition; all 400 patients; `configs/diagnosis-32k-probe.toml` (32,768-token diagnosis context) |
+| Repeat | Two independent learning runs per condition; evaluate each frozen final library with inference seeds 0 and 1 |
+| Baseline | No skills, evaluated on the same confirmation holdout with the same 32K config and both inference seeds |
+
+The confirmation split changes evaluation patients, **not the training pool**.
+Use the library retained after case 250, not a checkpoint selected by holdout
+accuracy. The diagnosis model is Qwen3-30B-A3B-Instruct-2507-FP8 for every condition;
+the updater and feedback vary. The config pins the diagnosis model revision.
+
+1. Obtain an authorized MIMIC-CDM 1.1 ZIP and validate the inputs:
 
    ```bash
    export CDM_ARCHIVE=/path/to/mimic-cdm-1.1.zip
@@ -676,22 +699,58 @@ Install the Harness environment shown above before running experiments.
    (cd splits && sha256sum -c SHA256SUMS)
    ```
 
-2. Install vLLM in a separate environment. The recorded dependencies are in
-   [requirements/](requirements/); the [serving script](scripts/serving/launch.sh)
-   accepts model, revision, parser, and device settings through environment variables.
-   Preview a command with `GPU_IDS=0 bash scripts/serving/launch.sh --dry-run`.
-3. Use `.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline --help` for run
-   arguments. Pass `--split splits/pilot-seed42.json` for the original pilot or
-   `--split splits/train1000-holdout400-seed42.json` for the 1,000-case experiment.
-   Holdout runs also require a serving manifest from
-   [serving recorder](scripts/serving/record.py). Start the
-   [timer](scripts/experiments/time_run.py) while the run is live; afterward, use
-   [audit script](scripts/evaluation/audit.py) and
-   [report script](scripts/evaluation/report.py) to verify and summarize it.
-4. For sequential learning and checkpoint evaluation, follow the
-   [skill-learning commands](configs/README.md#sequential-skill-learning),
-   [independent update-model configuration](configs/README.md#independent-skill-update-model),
-   or [experience-search commands](configs/experience/README.md), depending on the condition.
+2. Install vLLM in a separate environment using the recorded
+   [dependencies](requirements/). Configure the
+   [serving script](scripts/serving/launch.sh) for the diagnosis model and revision
+   pinned in `configs/diagnosis-32k-probe.toml`, with `MAX_MODEL_LEN=32768`.
+   Record the live server with the [serving recorder](scripts/serving/record.py).
+   Evaluation seeds belong to the model server: run with `ENGINE_SEED=0` and
+   then `ENGINE_SEED=1`, recording each with the matching `--engine-seed`.
+   Restart the server for each library/seed evaluation; changing an output
+   directory name does not change the inference seed.
+
+3. Evaluate a published frozen library. This example uses the first learning
+   run with reference-diagnosis feedback and the Qwen3-30B-A3B updater:
+
+   ```bash
+   .venv-harness/bin/python -m clinical_skill_loop.experiments.baseline "$CDM_ARCHIVE" \
+     --split splits/confirmation400-matchedmix-seed20260924.json \
+     --config configs/diagnosis-32k-probe.toml \
+     --partition holdout \
+     --skills-snapshot results/skills/self-update-gold/v67 \
+     --endpoints http://127.0.0.1:8000/v1 --workers-per-endpoint 4 \
+     --serving-manifest /path/to/diagnosis-seed0-serving.json \
+     --output runs/confirmation32k-self-gold-learning1-eval0
+   ```
+
+   Repeat with the seed-1 server, its manifest and a new output directory.
+   Omit `--skills-snapshot` for the no-skill baseline. The
+   [feedback evaluation plan](results/feedback-value-plan.json) lists the baseline
+   and eight final libraries for reference-diagnosis and correctness feedback.
+   For trajectory-only feedback, use the final snapshots:
+   [Qwen3 learning run 1](results/skills/self-update-trajectory-only-learning1/v100),
+   [Qwen3 learning run 2](results/skills/self-update-trajectory-only-learning2/v99),
+   [Qwen3.8 learning run 1](results/skills/qwen38-editor-trajectory-only-learning1/v51),
+   and [Qwen3.8 learning run 2](results/skills/qwen38-editor-trajectory-only-learning2/v19).
+   Together these cover the three completed feedback conditions and two updaters.
+   Average the four evaluations per learned condition (two learning runs × two
+   inference seeds); average only the two inference seeds for the baseline.
+   The two proposed feedback extensions have no results yet.
+
+4. To regenerate libraries, follow the
+   [skill-learning commands](configs/README.md#sequential-skill-learning) and
+   [independent updater setup](configs/README.md#independent-skill-update-model),
+   using the original training split above and `--stop-after 250`. Start each
+   learning run with empty skills; use learning server seeds 1 and 2 with the
+   same patient order. Preserve the condition-specific feedback configs and
+   16K diagnosis / 64K reflection budgets. The 32K config is for the frozen
+   confirmation evaluation, not for retraining.
+
+Start the [timer](scripts/experiments/time_run.py) while a run is live; afterward,
+use the [audit script](scripts/evaluation/audit.py) and
+[report script](scripts/evaluation/report.py) to verify and summarize it. Compare
+with the [uniform 32K results](#uniform-32k-follow-up-on-the-same-separate-cohort).
+Historical learning curves use a different holdout and context budget.
 
 Clinical source data, weights, case-level traces and local planning notes are
 **not included in this repository**. Published results are in [results/](results/).
@@ -732,3 +791,43 @@ This project builds on work from:
   See the bundled [MIT notice](src/clinical_skill_loop/experience/DXEVOLVE_LICENSE.txt).
 - [vLLM](https://github.com/vllm-project/vllm) — local model inference and serving.
 - The **Qwen** and **Google Gemma** teams — model checkpoints linked in the results table.
+
+## Appendix: Original holdout instructions
+
+These instructions reproduce historical pilot and original-holdout experiments,
+including the original learning curves. They do **not** reproduce the current
+paper main table. The original holdout contains 400 patients and uses a 16K
+diagnosis context for these comparisons. Both original split files contain the
+same holdout; they differ in training-pool size. Keep the original configs and
+explicit split arguments when reproducing those results.
+
+Install the Harness environment shown above before running experiments.
+
+1. Obtain an authorized MIMIC-CDM 1.1 ZIP. Validate it and use the
+   [fixed experiment splits](splits/README.md) included in this repository:
+
+   ```bash
+   export CDM_ARCHIVE=/path/to/mimic-cdm-1.1.zip
+   .venv/bin/clinical-loop audit-data "$CDM_ARCHIVE"
+   (cd splits && sha256sum -c SHA256SUMS)
+   ```
+
+2. Install vLLM in a separate environment. The recorded dependencies are in
+   [requirements/](requirements/); the [serving script](scripts/serving/launch.sh)
+   accepts model, revision, parser, and device settings through environment variables.
+   Preview a command with `GPU_IDS=0 bash scripts/serving/launch.sh --dry-run`.
+3. Use `.venv-harness/bin/python -m clinical_skill_loop.experiments.baseline --help` for run
+   arguments. Pass `--split splits/pilot-seed42.json` for the original pilot or
+   `--split splits/train1000-holdout400-seed42.json` for the 1,000-case experiment.
+   Holdout runs also require a serving manifest from
+   [serving recorder](scripts/serving/record.py). Start the
+   [timer](scripts/experiments/time_run.py) while the run is live; afterward, use
+   [audit script](scripts/evaluation/audit.py) and
+   [report script](scripts/evaluation/report.py) to verify and summarize it.
+4. For sequential learning and checkpoint evaluation, follow the
+   [skill-learning commands](configs/README.md#sequential-skill-learning),
+   [independent update-model configuration](configs/README.md#independent-skill-update-model),
+   or [experience-search commands](configs/experience/README.md), depending on the condition.
+
+Clinical source data, weights, case-level traces and local planning notes are
+**not included in this repository**. Published results are in [results/](results/).

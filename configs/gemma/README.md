@@ -22,17 +22,19 @@ an ordinary DxSkill serving manifest, as described in the main README.
 
 Vista snapshot: `d3fbb87beb19ef76be3116cf0315e5c7a97180d5`.
 
-- `reflection-gemma.md` explicitly describes the two proposal fields, forbids extra
+- `reflection-gemma.md` explicitly describes required changes and optional rationale, forbids extra
   `title`, shows trajectory pagination, and reserves steps for validation/submission.
 - Gemma reflection selects `--explicit-interface`: `read_case.offset` is required,
   with a concrete `next_offset` example; `validate_skills.proposal` exposes its schema.
 - Invalid proposal/description errors name the offending fields and length.
-- Strict acceptance, actual Harness discovery/loading, full-evidence-read checks,
+- Actual Harness discovery/loading, full-trajectory and targeted-skill-read checks,
   and the feedback visibility boundary remain unchanged.
 
-The historical reflection prompt and Qwen tool defaults are retained. Existing
-remote experiment checkouts are not changed by this code release. Error messages
-are more descriptive for all models, but no invalid proposal is newly accepted.
+New runs now use the native catalog/`skill` reflection interface documented in
+[the shared protocol](../README.md). The 12-skill cap remains, the byte cap is
+removed, and `rationale` is optional. Existing remote experiment checkouts are not
+changed by this code release. Start a new empty-library run; do not resume historical
+bulk-read runs with this implementation.
 These fixes concern DxSkill's tools; native DxEvolve does not use `validate_skills`.
 
 ## Run entry points

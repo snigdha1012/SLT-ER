@@ -77,11 +77,11 @@ class FeedbackReader:
                 for record in [json.loads((Path(directory) / "prediction.json").read_text())]]
 
 
-def evidence_was_read(access_log: Path, position: int, length: int) -> bool:
+def evidence_was_read(access_log: Path, position: int, length: int, *, require_library: bool = True) -> bool:
     if not access_log.exists():
         return False
     records = [json.loads(line) for line in access_log.read_text().splitlines()]
-    if not any(r.get("library") for r in records):
+    if require_library and not any(r.get("library") for r in records):
         return False
     covered = 0
     for record in sorted((r for r in records if r.get("position") == position), key=lambda r: r["start"]):
@@ -90,6 +90,43 @@ def evidence_was_read(access_log: Path, position: int, length: int) -> bool:
         covered = max(covered, record["stop"])
     return covered >= length
 
+
+
+def loaded_native_skills(events: Path) -> set[str]:
+    """Only successful native loads in this main session count as evidence reads."""
+    if not events.exists():
+        return set()
+    calls, loaded = {}, set()
+    def blocks(value):
+        if isinstance(value, dict):
+            yield value
+            for child in value.values():
+                yield from blocks(child)
+        elif isinstance(value, list):
+            for child in value:
+                yield from blocks(child)
+    for line in events.read_text().splitlines():
+        event = json.loads(line)
+        data = event.get("data", {})
+        if event["type"] == "tool/call" and data.get("name") == "skill":
+            args = data.get("arguments", {})
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except ValueError:
+                    continue
+            if isinstance(args, dict) and isinstance(args.get("name"), str):
+                calls[data.get("callId", data.get("id"))] = args["name"]
+        elif event["type"] == "tool/result":
+            message = data.get("message", {})
+            call_id = message.get("source", {}).get("callId")
+            name = calls.get(call_id)
+            parts = list(blocks(message.get("content", [])))
+            if name and not data.get("error") and not any(x.get("isError") for x in parts):
+                marker = f'<skill_content name="{name}">'
+                if any(marker in x.get("text", "") for x in parts):
+                    loaded.add(name)
+    return loaded
 
 def main() -> None:
     from mcp.server.fastmcp import FastMCP
@@ -126,10 +163,11 @@ def main() -> None:
         """
         return reader.read_case(position, offset)
 
-    @mcp.tool()
-    def read_library() -> dict:
-        """Read every current skill's complete Markdown, including its description."""
-        return reader.read_library()
+    if reader.context.get("skill_interface") != "native-v1":
+        @mcp.tool()
+        def read_library() -> dict:
+            """Legacy interface: read every skill in full."""
+            return reader.read_library()
 
     @mcp.tool()
     def list_history() -> list[dict]:
@@ -138,8 +176,8 @@ def main() -> None:
 
     @register()
     def validate_skills(proposal: dict) -> dict:
-        """Test a proposed library change without publishing it. Proposal has rationale
-        and changes (upsert: action/name/description/body; delete: action/name).
+        """Test a proposed library change without publishing it. Proposal has optional rationale
+        and required changes (upsert: action/name/description/body; delete: action/name).
         Returns format errors or real Harness discovery/loading results. On failure,
         fix the proposal and call again. Empty changes means keep the current library.
         Each call applies to the current library, not the preceding candidate.
@@ -149,7 +187,7 @@ def main() -> None:
     @mcp.tool()
     def submit_skills(validation_id: str) -> dict:
         """Select a successfully tested candidate for publication when reflection finishes.
-        Read the full current trajectory and library first. A rejected submission
+        Read the full current trajectory and load existing skills being changed first. A rejected submission
         can be repaired and retried. Only one successful submission is allowed.
         """
         return workshop.submit_skills(validation_id)

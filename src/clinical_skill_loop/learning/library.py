@@ -8,21 +8,25 @@ from pathlib import Path
 from ..agent.skills import snapshot, verify_snapshot
 
 MAX_SKILLS = 12
-MAX_LIBRARY_BYTES = 32000
+def library_stats(source: Path) -> dict:
+    files = list(source.glob("*/SKILL.md"))
+    return {"skill_count": len(files), "total_bytes": sum(p.stat().st_size for p in files),
+            "max_skills": MAX_SKILLS, "remaining_slots": max(0, MAX_SKILLS - len(files))}
+
 
 
 def apply_proposal(source: Path, destination: Path, proposal: dict) -> None:
     """Stage a validated proposal. Never modify the source library."""
     if not isinstance(proposal, dict):
-        raise ValueError("proposal must be an object with exactly rationale and changes")
-    missing = {"rationale", "changes"} - set(proposal)
+        raise ValueError("proposal must be an object with changes and optional rationale")
+    missing = {"changes"} - set(proposal)
     extra = set(proposal) - {"rationale", "changes"}
     if missing or extra:
-        raise ValueError("proposal requires exactly rationale and changes. "
+        raise ValueError("proposal requires changes; rationale is optional. "
                          f"Missing fields: {sorted(missing)}; remove extra fields: {sorted(extra)}. "
                          "Return the corrected object under the proposal argument.")
-    if not isinstance(proposal["rationale"], str) or not proposal["rationale"].strip():
-        raise ValueError("Reflection must explain its decision")
+    if "rationale" in proposal and not isinstance(proposal["rationale"], str):
+        raise ValueError("rationale must be a string when provided")
     changes = proposal["changes"]
     if not isinstance(changes, list) or len(changes) > MAX_SKILLS * 2:
         raise ValueError("Invalid changes list")
@@ -55,8 +59,9 @@ def apply_proposal(source: Path, destination: Path, proposal: dict) -> None:
                               + body.strip() + "\n")
         else:
             raise ValueError("Invalid skill operation")
-    if len(contents) > MAX_SKILLS or sum(len(t.encode()) for t in contents.values()) > MAX_LIBRARY_BYTES:
-        raise ValueError("Library exceeds 12 skills or 32000 bytes")
+    if len(contents) > MAX_SKILLS:
+        raise ValueError(f"Candidate has {len(contents)} skills; maximum is {MAX_SKILLS}. "
+                         "Revise an existing skill or include a deletion in the same proposal.")
     destination.mkdir(parents=True, exist_ok=False)
     for name, body in contents.items():
         directory = destination / name

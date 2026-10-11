@@ -95,8 +95,18 @@ stays unchanged until reflection completes. Retries share the reflection step
 and time budgets. The controller writes frontmatter from the proposal; a deterministic
 synthetic server then drives the **installed Harness runtime** to discover and load
 each skill before publication. This validates compatibility, not clinical advice.
-The 12-skill / 32000-byte library cap and 64-character name limit are experiment
-choices, not upstream requirements.
+New runs use the native skill catalog and `skill(name)` in reflection, just as in
+diagnosis. Initial metadata reports skill count, bytes and remaining slots. Only
+relevant bodies are loaded; an existing skill must be successfully loaded before
+it can be edited or deleted. There is no exposed bulk `read_library` tool in new
+reflection sessions. The 12-skill cap and 64-character name limit remain; the
+32,000-byte cap is removed. Context/output/time budgets still apply. `changes`
+is required; `rationale` is optional. Technical validation does not assess medical
+correctness. These are experiment choices, not upstream requirements.
+
+The learning manifest records `skill_update_protocol`; old runs cannot silently
+resume under the new protocol. Use a new run directory and start from empty skills
+for comparisons. Archived results retain their original settings.
 
 Open `runs/<experiment>/index.md` for links to every case's actual prompts, tool
 schemas, trajectory, score, reflection decision, skill version, and diff. Inspect

@@ -15,7 +15,9 @@ returned next_offset until null. Pass both position and offset explicitly:
 read_case(position=0, offset=0), then if next_offset is 6000,
 read_case(position=0, offset=6000). Use the actual current case position;
 repeating offset=0 only returns the first page again.
-Read the current library with read_library.
+Review the native skill catalog and use skill(name) to load relevant full instructions.
+Before editing or deleting an existing skill, load its current full text.
+You do not need to load unrelated skills.
 Once next_offset is null and the library has been read, proceed to a decision;
 do not restart the same reads unless you need a specific missing detail.
 You may use list_history and read_case to inspect ANY previously completed
@@ -70,8 +72,8 @@ files, external tools, or resources that are not actually available. Do not add
 invocation flags that hide a skill from the model. Optional Harness metadata is
 unnecessary here. The controller supplies valid frontmatter, then checks every
 skill with the installed Harness discovery and loading tools before publication.
-The limits of 12 skills, 64-character names, and 32000 total bytes are experiment
-limits; they are not claimed as Harness requirements.
+The limits of 12 skills and 64-character names are experiment
+limits; there is no total-byte cap; they are not claimed as Harness requirements.
 
 ## Test, repair, and submit
 
@@ -79,8 +81,8 @@ You have at most {{max_steps}} model steps. Use the tools to test your proposed
 changes during this reflection; do not merely print a proposed JSON object.
 Reserve steps for validation, submission, and the final response.
 
-1. After reading the current trajectory and library, call `validate_skills` with
-   a proposal object with exactly two top-level fields, rationale and changes (no title or other extra fields):
+1. After reading the current trajectory and relevant skills, call `validate_skills` with
+   a proposal object with required changes and optional rationale (no other extra fields):
    {"rationale": "Evidence-based explanation, including limits",
     "changes": [{"action": "upsert", "name": "kebab-case-name",
                  "description": "When to load this skill", "body": "Markdown instructions"}]}

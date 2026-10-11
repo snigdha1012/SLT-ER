@@ -48,6 +48,13 @@ original holdout and its 16K evaluations are in the
   [setup, dependencies, fresh training and confirmation evaluation](baselines/dxevolve/README.md).
   This is distinct from the older Harness experience adapter below. Gemma must learn
   its own two experience stores; do not reuse the Qwen stores.
+- **Native reflection skill interface (new runs):** diagnosis and reflection both
+  receive the Harness name/description catalog and load bodies with `skill(name)`.
+  Reflection reports count/bytes/free slots and checks reads before editing existing
+  skills. The 12-skill cap remains; the byte cap is removed and `rationale` is optional.
+  See [protocol and migration notes](configs/README.md). Reported historical results
+  retain their original bulk-read and 32,000-byte settings; this change does not
+  rerun them or modify active deployments.
 - **Gemma DxSkill self-reflection with repaired skill tools:**
   [three phase configurations and commands](configs/gemma/README.md).
   Explicit proposal schemas and trajectory pagination are enabled for Gemma;

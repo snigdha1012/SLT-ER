@@ -83,3 +83,21 @@ class LearningTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class NativeLibraryLimitsTests(unittest.TestCase):
+    def test_no_byte_limit_optional_rationale_but_twelve_skill_limit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); empty = root / 'empty'; empty.mkdir()
+            changes = [{'action': 'upsert', 'name': 'skill-' + chr(97+i),
+                        'description': 'Synthetic', 'body': 'x' * 4000} for i in range(12)]
+            apply_proposal(empty, root / 'large', {'changes': changes})
+            from clinical_skill_loop.learning.library import library_stats
+            self.assertGreater(library_stats(root / 'large')['total_bytes'], 32000)
+            self.assertEqual(library_stats(root / 'large')['remaining_slots'], 0)
+            new = {'action': 'upsert', 'name': 'thirteenth', 'description': 'Synthetic', 'body': 'body'}
+            with self.assertRaisesRegex(ValueError, '13 skills; maximum is 12'):
+                apply_proposal(root / 'large', root / 'bad', {'changes': [new]})
+            self.assertFalse((root / 'bad').exists())
+            apply_proposal(root / 'large', root / 'replace', {'changes': [
+                {'action': 'delete', 'name': 'skill-a'}, new]})
+            self.assertEqual(library_stats(root / 'replace')['skill_count'], 12)

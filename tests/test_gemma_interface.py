@@ -45,7 +45,7 @@ class GemmaInterfaceTests(unittest.TestCase):
         schemas={tool.name:tool.inputSchema for tool in asyncio.run(server.list_tools())}
         self.assertEqual(set(schemas['read_case']['required']),{'position','offset'})
         proposal=schemas['validate_skills']['properties']['proposal']
-        self.assertEqual(set(proposal['required']),{'rationale','changes'})
+        self.assertEqual(set(proposal['required']),{'changes'})
         self.assertIs(proposal['additionalProperties'],False)
 
 if __name__=='__main__':unittest.main()

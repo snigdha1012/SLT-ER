@@ -10,12 +10,12 @@ def explicit_annotations(function):
     elif function.__name__ == "validate_skills":
         function.__annotations__["proposal"] = Annotated[dict, Field(json_schema_extra={
         "type": "object", "properties": {
-            "rationale": {"type": "string", "description": "Nonempty explanation"},
+            "rationale": {"type": "string", "description": "Optional explanation"},
             "changes": {"type": "array", "items": {"type": "object", "properties": {
                 "action": {"type": "string", "enum": ["upsert", "delete"]},
                 "name": {"type": "string"}, "description": {"type": "string", "maxLength": 500},
                 "body": {"type": "string"}}, "required": ["action", "name"],
                 "additionalProperties": False,
                 "description": "upsert requires action,name,description,body; delete requires only action,name"}}},
-        "required": ["rationale", "changes"], "additionalProperties": False
+        "required": ["changes"], "additionalProperties": False
     })]

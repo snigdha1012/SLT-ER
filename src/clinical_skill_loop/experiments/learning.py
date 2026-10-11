@@ -125,6 +125,7 @@ def main() -> None:
                 "reflection_serving": reflection_serving,
                 "prompt_sha256": hashlib.sha256(solve.prompt_template.encode()).hexdigest(),
                 "reflection_prompt_sha256": hashlib.sha256(feedback.prompt_template.encode()).hexdigest(),
+                "skill_update_protocol": "native-v1-count12-no-byte-cap-optional-rationale",
                 "config_sha256": sha256_file(args.config), "feedback_config_sha256": sha256_file(args.feedback_config),
                 "packages": {p: importlib.metadata.version(p)
                              for p in ["deepseek-harness-sdk", "deepseek-harness-runtime-bin", "mcp"]},
@@ -230,8 +231,13 @@ def main() -> None:
         try:
             if reflection["status"] != "completed":
                 raise ValueError("Reflection did not complete")
-            if not evidence_was_read(step_root / "reflection/access.jsonl", position, len(text)):
-                raise ValueError("Reflection did not read the complete current trajectory and library")
+            context_path = reflection_root / "context.json"
+            context = json.loads(context_path.read_text()) if context_path.exists() else {}
+            native = context.get("skill_interface") == "native-v1"
+            if not evidence_was_read(step_root / "reflection/access.jsonl", position, len(text),
+                                     require_library=not native):
+                raise ValueError("Reflection did not read the complete current trajectory"
+                                 + ("" if native else " and library"))
             selected_path = step_root / "reflection/selected.json"
             if not selected_path.exists():
                 raise ValueError("No validated proposal submitted through submit_skills")
@@ -241,6 +247,10 @@ def main() -> None:
             if skill_manifest["tree_sha256"] != selected["tree_sha256"]:
                 raise ValueError("Submitted skill snapshot changed")
             proposal = json.loads((attempt / "proposal.json").read_text())
+            if native:
+                from ..learning.workshop import SkillWorkshop
+                SkillWorkshop(context, reflection_root).check_loaded_skills(proposal)
+            record["rationale_provided"] = "rationale" in proposal
             write_json(step_root / "proposal.json", proposal)
             record["validation_id"] = selected["validation_id"]
             record["validation_attempts"] = len(list((step_root / "reflection/attempts").iterdir()))

@@ -26,6 +26,7 @@ from clinical_skill_loop.experiments.serving import validate_serving, validate_p
 from clinical_skill_loop.learning.feedback import FEEDBACK_MODES, trajectory, evidence_was_read, loaded_native_skills
 from clinical_skill_loop.learning.library import apply_proposal
 from clinical_skill_loop.learning.reflection import REFLECTION_TOOLS
+from clinical_skill_loop.learning.teacher import TOOLS as TEACHER_TOOLS, validate_advice
 from clinical_skill_loop.agent.patch import ALLOWED_TOOLS
 if __package__:
     from .initialization import verify_unstarted_session
@@ -175,9 +176,30 @@ def main():
         native = context.get("skill_interface") == "native-v1"
         assert native == (manifest.get("skill_update_protocol") ==
                           "native-v1-count12-no-byte-cap-optional-rationale")
-        for phase, allowed, settings, prompt_name in [
+        phases = [
             (solve, ALLOWED_TOOLS, manifest["settings"], "solve-prompt.md"),
-            (reflection, reflection_tools(context), manifest["reflection_settings"], "reflection-prompt.md")]:
+            (reflection, reflection_tools(context), manifest["reflection_settings"], "reflection-prompt.md")]
+        if manifest.get("personalized_protocol") == "native-teacher-advice-v1":
+            teacher = directory / "teacher"
+            teacher_context = read(teacher / "context.json")
+            assert teacher_context["cases"] == context["cases"]
+            assert teacher_context["library_hash"] == before["tree_sha256"]
+            assert step["teacher_library_hash"] == step["reflection_library_hash"] == before["tree_sha256"]
+            assert read(teacher / "result.json")["status"] == "completed"
+            for frozen in ("source-skills", "skills-before", "skills-after"):
+                assert verify_snapshot(teacher / frozen) == before
+            advice = read(teacher / "advice.json")
+            assert read(reflection / "teacher-advice.json") == advice
+            assert sha256_file(root / "teacher.toml") == manifest["teacher_config_sha256"]
+            assert sha256_file(root / "teacher-prompt.md") == manifest["teacher_prompt_sha256"]
+            # Validate relocated evidence without altering saved absolute references.
+            relocated = dict(teacher_context, cases=[str(root / "steps" / f"{i:04d}/solve") for i in range(position + 1)])
+            validate_advice(teacher, relocated, advice)
+            teacher_config = saved_config("teacher.toml", "teacher-prompt.md", manifest["teacher_settings"])
+            assert teacher_config.model_revision == manifest["teacher_model_revision"]
+            validate_serving(manifest["teacher_serving"], teacher_config, manifest["teacher_endpoint"])
+            phases.append((teacher, TEACHER_TOOLS, manifest["teacher_settings"], "teacher-prompt.md"))
+        for phase, allowed, settings, prompt_name in phases:
             raw = read(phase / "result.json")
             assert raw["session_id"] not in sessions
             sessions.add(raw["session_id"])
@@ -186,9 +208,16 @@ def main():
             patch = read(phase / "patch.yml")
             if manifest.get("schema_version", 1) >= 2:
                 endpoint = manifest["endpoint"] if phase == solve else manifest["reflection_endpoint"]
+                if phase.name == "teacher":
+                    endpoint = manifest["teacher_endpoint"]
                 validate_phase_connection(patch, raw, settings, endpoint)
             assert next(p["config"]["personaPrefix"] for p in patch if p.get("id") == "system-prompt") == prompt
             events = [json.loads(line) for line in (phase / "events.jsonl").read_text().splitlines()]
+            if manifest.get("personalized_protocol") and phase == reflection:
+                user_text = "\n".join(b.get("text", "") for event in events if event["type"] == "user/message"
+                                      for b in event["data"].get("message", event["data"])["content"])
+                assert (reflection / "input.md").read_text() in user_text
+                assert json.dumps(advice, indent=2) in user_text
             if verify_unstarted_session(raw, events):
                 # No request header or tool catalog exists before initialization.
                 assert not (phase / "tools.json").exists()

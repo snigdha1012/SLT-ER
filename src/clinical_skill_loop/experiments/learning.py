@@ -16,7 +16,7 @@ from ..data.archive import CDMArchive, sha256_file
 from ..data.validation import validate_split
 from ..evaluation.diagnosis import score_response, summarize
 from ..learning.feedback import FEEDBACK_MODES, evidence_was_read, trajectory
-from ..learning.library import publish
+from ..learning.library import publish, library_stats
 from ..learning.reflection import reflect
 from ..learning.report import write_index, write_diff, write_training_summary
 from ..learning.state import parent_state, inherit, committed_steps, preserve_incomplete
@@ -61,6 +61,9 @@ def main() -> None:
     parser.add_argument("--serving-manifest", type=Path, required=True)
     parser.add_argument("--reflection-endpoint", help="Independent skill-update endpoint; defaults to the solver")
     parser.add_argument("--reflection-serving-manifest", type=Path)
+    parser.add_argument("--teacher-config", type=Path)
+    parser.add_argument("--teacher-endpoint")
+    parser.add_argument("--teacher-serving-manifest", type=Path)
     parser.add_argument("--publication-policy-config", type=Path, help="Optional deterministic publication policy TOML")
     parser.add_argument("--update-gate-config", type=Path, help="Optional training-only replay gate TOML")
     parser.add_argument("--replay-endpoint", action="append", default=[], help="Dedicated replay endpoint; repeat for parallel workers")
@@ -76,6 +79,19 @@ def main() -> None:
     if args.stop_after is not None and args.stop_after <= 0:
         parser.error("--stop-after must be positive")
     solve, feedback = load_config(args.config), load_config(args.feedback_config)
+    teacher_flags = (args.teacher_config, args.teacher_endpoint, args.teacher_serving_manifest)
+    if any(teacher_flags) and not all(teacher_flags):
+        parser.error("Pair --teacher-config, --teacher-endpoint and --teacher-serving-manifest")
+    teacher = load_config(args.teacher_config) if args.teacher_config else None
+    teacher_serving = json.loads(args.teacher_serving_manifest.read_text()) if teacher else None
+    if teacher:
+        if args.continue_from or args.feedback_mode != "score-gold-trajectory" or args.update_gate_config or args.publication_policy_config:
+            parser.error("Personalized native protocol starts empty and requires gold feedback without extra publication gates")
+        if (solve.agent.model, solve.model_revision) != (feedback.agent.model, feedback.model_revision):
+            parser.error("Student diagnosis and reflection must use the same weights")
+        if any(c.agent.max_tokens > 8192 for c in (solve, feedback, teacher)):
+            parser.error("Personalized protocol caps per-response output at 8192")
+        validate_serving(teacher_serving, teacher, args.teacher_endpoint)
     different_model = (solve.agent.model, solve.model_revision) != (feedback.agent.model, feedback.model_revision)
     if different_model and (not args.reflection_endpoint or not args.reflection_serving_manifest):
         parser.error("A different reflection model requires its own endpoint and serving manifest")
@@ -135,6 +151,12 @@ def main() -> None:
                                   if p.is_file() and "__pycache__" not in p.parts},
                 "serving": serving,
                 "metric": "single-final-JSON-primary-diagnosis-v2", "started_unix": time.time()}
+    if teacher:
+        manifest.update(teacher_settings=asdict(teacher.agent), teacher_model_revision=teacher.model_revision,
+                        teacher_serving=teacher_serving, teacher_endpoint=args.teacher_endpoint,
+                        teacher_config_sha256=sha256_file(args.teacher_config),
+                        teacher_prompt_sha256=hashlib.sha256(teacher.prompt_template.encode()).hexdigest(),
+                        personalized_protocol="native-teacher-advice-v1", reflection_interval=1)
     if publication_policy:
         manifest.update(publication_policy=asdict(publication_policy),
                         publication_policy_config_sha256=sha256_file(args.publication_policy_config))
@@ -147,18 +169,21 @@ def main() -> None:
             "previous_settings": parent["manifest"]["reflection_settings"], "current_settings": asdict(feedback.agent)}
     if args.resume:
         saved = json.loads((root / "manifest.json").read_text())
-        ignored = {"started_unix", "source_commit", "serving", "reflection_serving", "replay_serving"}
+        ignored = {"started_unix", "source_commit", "serving", "reflection_serving", "replay_serving", "teacher_serving"}
         if {k: v for k, v in saved.items() if k not in ignored} != {k: v for k, v in manifest.items() if k not in ignored}:
             raise ValueError("Resume source, data, prompt, or configuration differs from the saved run")
         check_serving_resume(saved["serving"], manifest["serving"])
         check_serving_resume(saved["reflection_serving"], manifest["reflection_serving"])
+        if teacher:
+            check_serving_resume(saved["teacher_serving"], manifest["teacher_serving"])
         for previous, current in zip(saved.get("replay_serving", []), replay_serving):
             check_serving_resume(previous, current)
         restarts = root / "restarts"
         restarts.mkdir(exist_ok=True)
         write_json(restarts / f"{time.time_ns()}.json", {"time_unix": time.time(), "serving": manifest["serving"],
                                                        "reflection_serving": manifest["reflection_serving"],
-                                                       "replay_serving": replay_serving})
+                                                       "replay_serving": replay_serving,
+                                                       "teacher_serving": teacher_serving})
         manifest = saved
     else:
         if parent:
@@ -168,6 +193,9 @@ def main() -> None:
     (root / "reflection-prompt.md").write_text(feedback.prompt_template)
     (root / "config.toml").write_bytes(args.config.read_bytes())
     (root / "feedback.toml").write_bytes(args.feedback_config.read_bytes())
+    if teacher:
+        (root / "teacher.toml").write_bytes(args.teacher_config.read_bytes())
+        (root / "teacher-prompt.md").write_text(teacher.prompt_template, encoding="utf-8")
     if publication_policy:
         (root / "publication-policy.toml").write_bytes(args.publication_policy_config.read_bytes())
     if gate_config:
@@ -219,15 +247,38 @@ def main() -> None:
         record = {"position": position, "training_cases": position + 1, "version_before": version,
                   "correct": result["score"]["correct"], "solve_status": result["status"]}
         reflection_root = step_root / "reflection"
+        teacher_advice = None
+        frozen_hash = verify_snapshot(versions / f"v{version}")["tree_sha256"]
+        if teacher:
+            from ..learning.teacher import advise, validate_advice
+            teacher_root = step_root / "teacher"
+            if (teacher_root / "result.json").exists():
+                teacher_result = json.loads((teacher_root / "result.json").read_text())
+                if teacher_result["status"] != "completed" or teacher_result["skill_hash_before"] != frozen_hash or teacher_result["skill_hash_after"] != frozen_hash:
+                    raise ValueError("Teacher failed or used a different frozen library; inspect before resuming")
+                teacher_advice = json.loads((teacher_root / "advice.json").read_text())
+                validate_advice(teacher_root, json.loads((teacher_root / "context.json").read_text()), teacher_advice)
+            else:
+                preserve_incomplete(teacher_root)
+                teacher_advice = advise(teacher_root, args.teacher_endpoint, teacher, completed, library, frozen_hash)
+            record.update(teacher_status="completed", teacher_library_hash=frozen_hash)
         if (reflection_root / "result.json").exists():
             reflection = json.loads((reflection_root / "result.json").read_text())
         else:
             preserve_incomplete(reflection_root)
             mode_options = ({"feedback_mode": args.feedback_mode}
                             if args.feedback_mode != "score-gold-trajectory" else {})
+            if teacher:
+                mode_options["teacher_advice"] = teacher_advice
             reflection = reflect(reflection_root, reflection_endpoint, feedback.agent,
                                  feedback.prompt_template, completed, library, **mode_options)
         record["reflection_status"] = reflection["status"]
+        if teacher:
+            if reflection.get("skill_hash_before") != frozen_hash or reflection.get("skill_hash_after") != frozen_hash:
+                raise ValueError("Teacher/student frozen library mismatch; stop before publication")
+            if json.loads((reflection_root / "teacher-advice.json").read_text()) != teacher_advice:
+                raise ValueError("Student did not receive the recorded teacher advice")
+            record["reflection_library_hash"] = frozen_hash
         try:
             if reflection["status"] != "completed":
                 raise ValueError("Reflection did not complete")
@@ -277,6 +328,7 @@ def main() -> None:
             skill_manifest = json.loads((versions / f"v{version}/manifest.json").read_text())
         record.update(version_after=version, tree_sha256=skill_manifest["tree_sha256"],
                       elapsed_seconds=round(max(time.monotonic() - step_start, result["elapsed_seconds"] + reflection["elapsed_seconds"]), 3))
+        record["library_stats"] = library_stats(versions / f"v{version}/skills")
         write_diff(library, versions / f"v{version}/skills", step_root / "skills.diff")
         steps.append(record)
         write_json(step_root / "step.json", record)
@@ -292,6 +344,7 @@ def main() -> None:
     summary.update(training_cases=completed_count, planned_training_cases=len(cases),
                    training_complete=completed_count == len(cases), skill_versions=version,
                    accepted_updates=sum(s["update_status"] == "accepted" for s in steps),
+                   unchanged_updates=sum(s["update_status"] == "unchanged" for s in steps),
                    rejected_updates=sum(s["update_status"] == "rejected" for s in steps),
                    elapsed_seconds=round(sum(s["elapsed_seconds"] for s in steps), 3),
                    inherited_training_cases=inherited_count, new_training_cases=completed_count - inherited_count,

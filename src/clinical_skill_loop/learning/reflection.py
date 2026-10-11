@@ -27,7 +27,7 @@ def reflection_patch(root, endpoint, settings, prompt):
 
 
 def reflect(root: Path, endpoint: str, settings: HarnessSettings, prompt: str,
-            cases: list[Path], library: Path, *, feedback_mode="score-gold-trajectory") -> dict:
+            cases: list[Path], library: Path, *, feedback_mode="score-gold-trajectory", teacher_advice=None) -> dict:
     root.mkdir(parents=True, exist_ok=False)
     context = {"cases": [str(p.resolve()) for p in cases], "library": str(library.resolve()), "skill_interface": "native-v1"}
     if feedback_mode != "score-gold-trajectory":
@@ -48,5 +48,10 @@ def reflect(root: Path, endpoint: str, settings: HarnessSettings, prompt: str,
                "No total-byte cap; context, output and step budgets still apply. "
                "Use validate_skills and submit_skills to submit your decision, including no-change decisions. "
                + introduction + json.dumps(prediction, indent=2))
+    if teacher_advice is not None:
+        (root / "teacher-advice.json").write_text(json.dumps(teacher_advice, indent=2), encoding="utf-8")
+        message += ("\nTeacher advice follows. Verify it against the trajectory and native skills; "
+                    "you decide the actual update and may disagree:\n" + json.dumps(teacher_advice, indent=2))
+    (root / "input.md").write_text(message, encoding="utf-8")
     return run_session(root, endpoint, settings, prompt, message,
                        skill_source=library, patch_factory=reflection_patch, allowed_tools=REFLECTION_TOOLS)

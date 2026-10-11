@@ -97,12 +97,21 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("context", type=Path)
+    parser.add_argument("--explicit-interface", action="store_true")
     args = parser.parse_args()
     reader = FeedbackReader(json.loads(args.context.read_text()), args.context.parent / "access.jsonl")
     workshop = SkillWorkshop(reader.context, args.context.parent)
     mcp = FastMCP("training-feedback")
 
-    @mcp.tool(description=("Read a completed training case's submitted answer, correctness, and full trajectory. "
+    def register(**kwargs):
+        def decorate(function):
+            if args.explicit_interface:
+                from .interface import explicit_annotations
+                explicit_annotations(function)
+            return mcp.tool(**kwargs)(function)
+        return decorate
+
+    @register(description=("Read a completed training case's submitted answer, correctness, and full trajectory. "
                           "No gold diagnosis is provided. Continue at next_offset until null. "
                           "Positions are zero-based; no future or holdout cases are accessible."
                           if reader.mode == "score-only-trajectory" else
@@ -127,7 +136,7 @@ def main() -> None:
         """List all completed training cases available for optional review."""
         return reader.list_history()
 
-    @mcp.tool()
+    @register()
     def validate_skills(proposal: dict) -> dict:
         """Test a proposed library change without publishing it. Proposal has rationale
         and changes (upsert: action/name/description/body; delete: action/name).

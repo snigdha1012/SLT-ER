@@ -13,8 +13,14 @@ MAX_LIBRARY_BYTES = 32000
 
 def apply_proposal(source: Path, destination: Path, proposal: dict) -> None:
     """Stage a validated proposal. Never modify the source library."""
-    if not isinstance(proposal, dict) or set(proposal) != {"rationale", "changes"}:
-        raise ValueError("Expected rationale and changes")
+    if not isinstance(proposal, dict):
+        raise ValueError("proposal must be an object with exactly rationale and changes")
+    missing = {"rationale", "changes"} - set(proposal)
+    extra = set(proposal) - {"rationale", "changes"}
+    if missing or extra:
+        raise ValueError("proposal requires exactly rationale and changes. "
+                         f"Missing fields: {sorted(missing)}; remove extra fields: {sorted(extra)}. "
+                         "Return the corrected object under the proposal argument.")
     if not isinstance(proposal["rationale"], str) or not proposal["rationale"].strip():
         raise ValueError("Reflection must explain its decision")
     changes = proposal["changes"]
@@ -37,8 +43,12 @@ def apply_proposal(source: Path, destination: Path, proposal: dict) -> None:
             del contents[name]
         elif change.get("action") == "upsert" and set(change) == {"action", "name", "description", "body"}:
             description, body = change["description"], change["body"]
-            if not isinstance(description, str) or not 1 <= len(description.strip()) <= 500:
-                raise ValueError("Invalid skill description")
+            if not isinstance(description, str):
+                raise ValueError(f"Skill {name}: description must be a string")
+            length = len(description.strip())
+            if not 1 <= length <= 500:
+                raise ValueError(f"Skill {name}: description has {length} characters; "
+                                 "expected 1-500. Edit description, not body, then validate again.")
             if not isinstance(body, str) or not body.strip() or body.lstrip().startswith("---"):
                 raise ValueError("Provide a nonempty Markdown body without frontmatter")
             contents[name] = (f"---\nname: {name}\ndescription: {json.dumps(description.strip(), ensure_ascii=True)}\n---\n\n"

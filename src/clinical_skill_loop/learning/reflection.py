@@ -19,7 +19,8 @@ def reflection_patch(root, endpoint, settings, prompt):
     plugins[:] = [plugin for plugin in plugins if plugin["id"] == "llm-local"]
     plugins.append({"id": "feedback-mcp", "name": "@deepseek-ai/dsh-mcp-client", "config": {
         "serverName": "feedback", "transport": "stdio", "command": sys.executable,
-        "args": ["-m", "clinical_skill_loop.learning.feedback", str(root / "context.json")],
+        "args": ["-m", "clinical_skill_loop.learning.feedback", str(root / "context.json")]
+                + (["--explicit-interface"] if settings.model == "google/gemma-4-12B-it" else []),
         "failOnStartupError": True}})
     return patch
 

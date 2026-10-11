@@ -42,6 +42,17 @@ Follow the [main instructions](#run-clinical-experiments). Instructions for the
 original holdout and its 16K evaluations are in the
 [appendix](#appendix-original-holdout-instructions).
 
+## Colleague run entry points
+
+- **Native DxEvolve (LangChain), including Gemma 4 12B-it:**
+  [setup, dependencies, fresh training and confirmation evaluation](baselines/dxevolve/README.md).
+  This is distinct from the older Harness experience adapter below. Gemma must learn
+  its own two experience stores; do not reuse the Qwen stores.
+- **Gemma DxSkill self-reflection with repaired skill tools:**
+  [three phase configurations and commands](configs/gemma/README.md).
+  Explicit proposal schemas and trajectory pagination are enabled for Gemma;
+  historical Qwen prompt/tool defaults are preserved.
+
 ## Main findings
 
 - **Learning changes the agent, but more cases do not guarantee improvement.**

@@ -1,0 +1,2 @@
+# Upstream patch context intentionally retains upstream whitespace.
+baselines/dxevolve/native-adapter.patch -whitespace

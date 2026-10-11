@@ -57,3 +57,21 @@ class NativeReflectionGuards(unittest.TestCase):
             f.write_text('Changed outside reflection')
             with self.assertRaisesRegex(ValueError, 'Source library changed'):
                 workshop.check_loaded_skills({'changes':[]})
+
+    def test_offline_audit_distinguishes_legacy_and_native_interfaces(self):
+        from scripts.evaluation.audit_learning import reflection_tools, audit_reflection_reads
+        self.assertIn('skill', reflection_tools({'skill_interface': 'native-v1'}))
+        self.assertNotIn('mcp__feedback__read_library', reflection_tools({'skill_interface': 'native-v1'}))
+        self.assertIn('mcp__feedback__read_library', reflection_tools({}))
+        with tempfile.TemporaryDirectory() as tmp:
+            r = Path(tmp); source = r/'source'; source.mkdir()
+            reflection = r/'reflection'; reflection.mkdir()
+            for name in ['source-skills','skills-before','skills-after']:
+                snapshot(source, reflection/name)
+            (reflection/'access.jsonl').write_text(json.dumps({'position':0,'start':0,'stop':3})+'\n')
+            audit_reflection_reads(reflection, source, {'changes':[]}, 0, 3, native=True)
+            with self.assertRaises(AssertionError):
+                audit_reflection_reads(reflection, source, {'rationale':'reason','changes':[]}, 0, 3, native=False)
+            with (reflection/'access.jsonl').open('a') as f:
+                f.write(json.dumps({'library':True})+'\n')
+            audit_reflection_reads(reflection, source, {'rationale':'reason','changes':[]}, 0, 3, native=False)

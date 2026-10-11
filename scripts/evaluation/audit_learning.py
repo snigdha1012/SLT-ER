@@ -23,7 +23,7 @@ from clinical_skill_loop.learning.publication import PublicationPolicy, audit_pu
 from clinical_skill_loop.experiments.learning import checkpoint_plan
 from clinical_skill_loop.experiments.config import ExperimentConfig
 from clinical_skill_loop.experiments.serving import validate_serving, validate_phase_connection
-from clinical_skill_loop.learning.feedback import FEEDBACK_MODES, trajectory, evidence_was_read
+from clinical_skill_loop.learning.feedback import FEEDBACK_MODES, trajectory, evidence_was_read, loaded_native_skills
 from clinical_skill_loop.learning.library import apply_proposal
 from clinical_skill_loop.learning.reflection import REFLECTION_TOOLS
 from clinical_skill_loop.agent.patch import ALLOWED_TOOLS
@@ -43,6 +43,31 @@ def validate_context_paths(context, recorded_root, position, version):
         recorded_root / "steps" / f"{i:04d}/solve" for i in range(position + 1)]
     assert Path(context["library"]) == recorded_root / f"skills/v{version}/skills"
 
+
+
+def reflection_tools(context):
+    if context.get("skill_interface") == "native-v1":
+        return REFLECTION_TOOLS
+    return (REFLECTION_TOOLS - {"skill"}) | {"mcp__feedback__read_library"}
+
+
+def audit_reflection_reads(reflection, source, proposal, position, length, *, native):
+    assert evidence_was_read(reflection / "access.jsonl", position, length,
+                             require_library=not native)
+    if native:
+        # Use relocated paths while keeping the archived context unchanged.
+        original = verify_snapshot(reflection / "source-skills")
+        assert verify_snapshot(reflection / "skills-before") == original
+        assert verify_snapshot(reflection / "skills-after") == original
+        with tempfile.TemporaryDirectory() as temporary:
+            assert snapshot(source, Path(temporary) / "source") == original
+        existing = {p.parent.name for p in source.glob("*/SKILL.md")}
+        required = {c["name"] for c in proposal["changes"]} & existing
+        assert required <= loaded_native_skills(reflection / "events.jsonl")
+    else:
+        # Accepted historical proposals must still satisfy the old schema.
+        assert set(proposal) == {"rationale", "changes"}
+        assert isinstance(proposal["rationale"], str) and proposal["rationale"].strip()
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -147,9 +172,12 @@ def main():
         context = read(reflection / "context.json")
         assert context.get("feedback_mode", "score-gold-trajectory") == manifest["feedback"]
         validate_context_paths(context, recorded_root, position, version)
+        native = context.get("skill_interface") == "native-v1"
+        assert native == (manifest.get("skill_update_protocol") ==
+                          "native-v1-count12-no-byte-cap-optional-rationale")
         for phase, allowed, settings, prompt_name in [
             (solve, ALLOWED_TOOLS, manifest["settings"], "solve-prompt.md"),
-            (reflection, REFLECTION_TOOLS, manifest["reflection_settings"], "reflection-prompt.md")]:
+            (reflection, reflection_tools(context), manifest["reflection_settings"], "reflection-prompt.md")]:
             raw = read(phase / "result.json")
             assert raw["session_id"] not in sessions
             sessions.add(raw["session_id"])
@@ -190,11 +218,15 @@ def main():
         assert "publication_policy" not in step or policy is not None
         if step["update_status"] in {"accepted", "unchanged", "blocked"} or "replay_gate" in step:
             assert read(reflection / "result.json")["status"] == "completed"
-            assert evidence_was_read(reflection / "access.jsonl", position, len(trajectory(solve)))
             selected = read(reflection / "selected.json")
             attempt = reflection / "attempts" / selected["validation_id"]
             assert read(attempt / "validation.json")["status"] == "passed"
+            proposal = read(attempt / "proposal.json")
+            audit_reflection_reads(reflection, root / f"skills/v{version}/skills", proposal,
+                                   position, len(trajectory(solve)), native=native)
             proposed = verify_snapshot(attempt / "snapshot")
+            if not native:
+                assert sum(p.stat().st_size for p in (attempt / "snapshot/skills").glob("*/SKILL.md")) <= 32000
             assert selected["tree_sha256"] == proposed["tree_sha256"]
             with tempfile.TemporaryDirectory() as temporary:
                 temp = Path(temporary)

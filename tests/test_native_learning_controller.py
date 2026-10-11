@@ -18,6 +18,12 @@ from test_dual_model import serving
 @unittest.skipUnless(importlib.util.find_spec('deepseek_harness'), 'Install baseline extra')
 class NativeLearningControllerTests(unittest.TestCase):
     def test_two_cases_resume_and_full_offline_audit(self):
+        self.run_controller("score-gold-trajectory")
+
+    def test_guideline_learning_resume_and_full_offline_audit(self):
+        self.run_controller("score-gold-guideline-trajectory")
+
+    def run_controller(self, feedback_mode):
         requests = []
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
@@ -72,7 +78,7 @@ class NativeLearningControllerTests(unittest.TestCase):
                 args=['learning',str(r/'archive.zip'),'--split',str(r/'split.json'),
                     '--config',str(r/'config.toml'),'--feedback-config',str(r/'config.toml'),
                     '--serving-manifest',str(r/'serving.json'),'--endpoint',endpoint,
-                    '--output',str(output),'--stop-after','1']
+                    '--feedback-mode',feedback_mode,'--output',str(output),'--stop-after','1']
                 with patch('sys.argv',args), patch.object(learning,'validate_split'), \
                      patch.object(learning,'ObservationRepository') as repository,contextlib.redirect_stdout(io.StringIO()):
                     repository.return_value.get.return_value=synthetic_case('controller')

@@ -397,3 +397,12 @@ available. The reflection prompt and `read_case` description state this evidence
 boundary. Correct feedback still confirms the model's submitted diagnosis;
 this is weaker supervision, not an unsupervised condition. Scalar scoring stays
 1/0; this experiment changes the information supplied during reflection.
+
+## Clinical-guideline feedback
+
+Use `feedback-gold-guideline-64k.toml` together with
+`--feedback-mode score-gold-guideline-trajectory`. This attaches the fixed guideline
+for the completed training case's gold diagnosis only during reflection. New runs
+use native skill discovery/loading, a 12-skill cap, no byte cap and optional
+`rationale`. See the [complete rerun recipe](GUIDELINES_RERUN.md)
+for preflight, seeds, frozen confirmation evaluation and provenance.

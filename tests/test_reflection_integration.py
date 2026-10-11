@@ -22,6 +22,9 @@ class ReflectionIntegrationTests(unittest.TestCase):
     def test_agent_receives_failure_repairs_and_submits_validated_skill(self):
         self.run_reflection("score-gold-trajectory")
 
+    def test_guideline_uses_native_skills_and_does_not_leak_into_diagnosis(self):
+        self.run_reflection("score-gold-guideline-trajectory")
+
     def test_score_only_hides_gold_from_initial_message_and_both_feedback_tools(self):
         self.run_reflection("score-only-trajectory")
 
@@ -87,6 +90,8 @@ class ReflectionIntegrationTests(unittest.TestCase):
                 before = snapshot(library, root / "original")
                 original = {"expected_label": "SECRET_GOLD_SENTINEL", "score": {"correct": False},
                             "future_gold_field": "SECRET_GOLD_SENTINEL", "final_response": "My own diagnosis"}
+                if feedback_mode == "score-gold-guideline-trajectory":
+                    original["expected_label"] = "appendicitis"
                 (case / "prediction.json").write_text(json.dumps(original))
                 (case / "trajectory.json").write_text("Synthetic full trajectory")
                 result = reflect(root / "reflection", f"http://127.0.0.1:{server.server_port}/v1",
@@ -108,7 +113,7 @@ class ReflectionIntegrationTests(unittest.TestCase):
                 names = {x["function"]["name"] for x in requests[0]["tools"]}
                 self.assertIn("skill", names)
                 self.assertNotIn("mcp__feedback__read_library", names)
-                if feedback_mode != "score-gold-trajectory":
+                if feedback_mode in {"score-only-trajectory", "trajectory-only"}:
                     self.assertNotIn("SECRET_GOLD_SENTINEL", json.dumps(requests))
                     self.assertNotIn("expected_label", json.dumps(requests))
                     self.assertIn("My own diagnosis", json.dumps(requests))
@@ -119,6 +124,10 @@ class ReflectionIntegrationTests(unittest.TestCase):
                         self.assertNotIn('"score"', wire)
                 else:
                     self.assertIn("SECRET_GOLD_SENTINEL", json.dumps(requests))
+                if feedback_mode == "score-gold-guideline-trajectory":
+                    self.assertIn("WSES Jerusalem", json.dumps(requests[0]))
+                    self.assertIn("clinical_guideline", json.dumps(requests))
+                    self.assertNotIn("Tokyo Guidelines", json.dumps(requests))
                 self.assertEqual(json.loads((case / "prediction.json").read_text()), original)
                 self.assertEqual(snapshot(library, root / "after"), before)
                 # Publish and use the learned snapshot in a fresh diagnostic session.
@@ -141,6 +150,7 @@ class ReflectionIntegrationTests(unittest.TestCase):
                 self.assertNotIn("UNRELATED_BODY_MUST_NOT_BE_LOADED", json.dumps(requests))
                 self.assertNotIn("mcp__feedback__", json.dumps(requests[0]["tools"]))
                 self.assertNotIn("SECRET_GOLD_SENTINEL", json.dumps(requests))
+                self.assertNotIn("WSES Jerusalem", json.dumps(requests))
         finally:
             server.shutdown(); thread.join(); server.server_close()
 

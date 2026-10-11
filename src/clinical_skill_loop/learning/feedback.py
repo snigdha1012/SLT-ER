@@ -4,8 +4,11 @@ import argparse
 import json
 from pathlib import Path
 
+from .guidelines import guideline_for
+
 PAGE_SIZE = 6000
-FEEDBACK_MODES = ("score-gold-trajectory", "score-only-trajectory", "trajectory-only")
+FEEDBACK_MODES = ("score-gold-trajectory", "score-gold-guideline-trajectory",
+                  "score-only-trajectory", "trajectory-only")
 
 
 def visible_prediction(prediction: dict, mode: str) -> dict:
@@ -14,6 +17,8 @@ def visible_prediction(prediction: dict, mode: str) -> dict:
         raise ValueError("Unknown feedback mode")
     if mode == "score-gold-trajectory":
         return prediction
+    if mode == "score-gold-guideline-trajectory":
+        return {**prediction, "clinical_guideline": guideline_for(prediction["expected_label"])}
     # An allowlist also excludes future evaluator fields that might reveal gold.
     visible = {key: prediction[key] for key in ("position", "status", "final_response")
                if key in prediction}
@@ -155,7 +160,10 @@ def main() -> None:
                           "Read a completed training case's submitted answer, execution status, and full trajectory. "
                           "No correctness score or gold diagnosis is provided. Continue at next_offset until null. "
                           "Positions are zero-based; no future or holdout cases are accessible."
-                          if reader.mode == "trajectory-only" else None))
+                          if reader.mode == "trajectory-only" else
+                          "Read a completed training case's score, gold diagnosis, the guideline for that diagnosis, "
+                          "and full trajectory. Continue at next_offset until null. No future or holdout cases are accessible."
+                          if reader.mode == "score-gold-guideline-trajectory" else None))
     def read_case(position: int, offset: int = 0) -> dict:
         """Read a completed training case's score, gold diagnosis, and full trajectory.
         Continue at next_offset until null to read all actions and observations.

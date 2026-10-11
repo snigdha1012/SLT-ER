@@ -694,6 +694,10 @@ python3.12 -m venv .venv-harness
 
 ### Run clinical experiments
 
+For the clinical-guideline feedback rerun with native skill loading, a 12-skill
+limit, no byte cap and optional rationale, follow the complete
+[rerun instructions](configs/GUIDELINES_RERUN.md).
+
 These instructions target the **current paper main table**. Install the Harness
 environment shown above before running experiments.
 

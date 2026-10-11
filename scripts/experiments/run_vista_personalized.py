@@ -1,4 +1,5 @@
 """Start the verified seed-1 training order only after a complete native preflight."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -10,10 +11,13 @@ from clinical_skill_loop.learning.feedback import loaded_native_skills
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--variant', default='', choices=['', '-graphs'])
+    variant = parser.parse_args().variant
     repo = Path(__file__).resolve().parents[2]
     os.chdir(repo)
     root = Path('/work/11873/yimingxiong321/personalized-native-20261011-artifacts')
-    preflight = root / 'preflight-seed1'
+    preflight = root / ('preflight-seed1' + variant)
     audit = json.loads((preflight / 'audit.json').read_text())
     steps = json.loads((preflight / 'steps.json').read_text())
     if audit['verified_training_cases'] != 3 or not audit['training_complete']:
@@ -38,9 +42,9 @@ def main():
     command = [sys.executable, '-m', 'clinical_skill_loop.experiments.learning',
         '/work/11873/yimingxiong321/mimic-iv.zip', '--split', str(root / 'provenance-seed1/confirmation.json'),
         '--config', 'configs/learning.toml', '--feedback-config', 'configs/feedback-64k.toml',
-        '--endpoint', 'http://127.0.0.1:8031/v1', '--serving-manifest', str(root / 'serving/student-seed1/serving.json'),
+        '--endpoint', 'http://127.0.0.1:8031/v1', '--serving-manifest', str(root / f'serving/student-seed1{variant}/serving.json'),
         '--teacher-config', 'configs/personalized-teacher-native.toml', '--teacher-endpoint', 'http://127.0.0.1:8032/v1',
-        '--teacher-serving-manifest', str(root / 'serving/teacher-seed1/serving.json'),
+        '--teacher-serving-manifest', str(root / f'serving/teacher-seed1{variant}/serving.json'),
         '--limit', '250', '--output', str(output)]
     (root / 'formal-command.json').write_text(json.dumps(command, indent=2) + '\n')
     subprocess.run(command, check=True)

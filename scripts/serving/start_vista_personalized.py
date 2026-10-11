@@ -17,6 +17,9 @@ def main():
     p.add_argument('--port', type=int, required=True)
     p.add_argument('--memory', type=float, required=True)
     p.add_argument('--seed', type=int, default=1)
+    p.add_argument('--cuda-graphs', action='store_true', help='Decode-only graph capture; preserve sampling and budgets')
+    p.add_argument('--context-window', type=int, default=65536)
+    p.add_argument('--max-num-seqs', type=int, default=1)
     args = p.parse_args()
     teacher = args.role == 'teacher'
     model, revision = (
@@ -29,13 +32,18 @@ def main():
     cuda = environment / 'lib/python3.12/site-packages/nvidia/cu13'
     command = [str(environment / 'bin/python3.12'), str(environment / 'bin/vllm'), 'serve', str(args.weights),
         '--served-model-name', model, '--revision', revision, '--host', '127.0.0.1', '--port', str(args.port),
-        '--tensor-parallel-size', '1', '--max-model-len', '65536', '--max-num-seqs', '1',
+        '--tensor-parallel-size', '1', '--max-model-len', str(args.context_window), '--max-num-seqs', str(args.max_num_seqs),
         '--gpu-memory-utilization', str(args.memory), '--dtype', 'bfloat16', '--kv-cache-dtype', 'auto',
-        '--seed', str(args.seed), '--enforce-eager', '--enable-auto-tool-choice',
+        '--seed', str(args.seed), '--enable-auto-tool-choice',
         '--tool-call-parser', 'qwen3_xml' if teacher else 'hermes',
         '--default-chat-template-kwargs', json.dumps({'enable_thinking': teacher}),
         '--override-generation-config', json.dumps({'temperature': 1.0, 'top_p': 0.95, 'top_k': 20}),
         '--trust-remote-code']
+    if args.cuda_graphs:
+        command += ['--compilation-config', json.dumps({'mode': 0, 'cudagraph_mode': 'FULL_DECODE_ONLY',
+            'cudagraph_capture_sizes': list(range(1, args.max_num_seqs + 1)), 'max_cudagraph_capture_size': args.max_num_seqs})]
+    else:
+        command.append('--enforce-eager')
     if teacher:
         command += ['--reasoning-parser', 'qwen3', '--language-model-only']
     env = dict(os.environ, CUDA_VISIBLE_DEVICES='0', HF_HUB_OFFLINE='1',

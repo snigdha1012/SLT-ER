@@ -4,10 +4,27 @@ import unittest
 from pathlib import Path
 from clinical_skill_loop.agent.skills import snapshot
 from clinical_skill_loop.learning.library import apply_proposal
-from clinical_skill_loop.learning.teacher import validate_advice
+from clinical_skill_loop.learning.teacher import validate_advice, read_advice
 
 
 class PersonalizedTeacherTests(unittest.TestCase):
+    def test_token_exhaustion_recovery_is_narrow_and_preserves_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            result = dict(status='incomplete', finish_reason='max-tokens',
+                          skill_hash_before='frozen', skill_hash_after='frozen')
+            path = root / 'result.json'
+            path.write_text(json.dumps(result))
+            original = path.read_bytes()
+            self.assertIsNone(read_advice(root, 'frozen'))
+            self.assertEqual(path.read_bytes(), original)
+            for change in ({'finish_reason': 'timeout'}, {'status': 'error'},
+                           {'skill_hash_after': 'changed'}, {'error': 'connection lost'}):
+                with self.subTest(change=change):
+                    path.write_text(json.dumps(dict(result, **change)))
+                    with self.assertRaises(ValueError):
+                        read_advice(root, 'frozen')
+
     def test_capacity_and_optional_rationale(self):
         with tempfile.TemporaryDirectory() as tmp:
             r = Path(tmp); source = r / 'empty'; source.mkdir()

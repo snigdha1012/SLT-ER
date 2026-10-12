@@ -3,6 +3,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
 import tempfile
 import threading
 import unittest
@@ -18,6 +19,12 @@ from test_dual_model import serving
 @unittest.skipUnless(importlib.util.find_spec('deepseek_harness'), 'Install baseline extra')
 class PersonalizedNativeControllerTests(unittest.TestCase):
     def test_two_cases_resume_and_full_offline_audit(self):
+        self.run_controller(False)
+
+    def test_teacher_token_limit_continues_then_resumes_and_audits(self):
+        self.run_controller(True)
+
+    def run_controller(self, exhaust_teacher):
         requests = []
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
@@ -29,7 +36,7 @@ class PersonalizedNativeControllerTests(unittest.TestCase):
                 count = sum(m['role']=='tool' for m in messages)
                 if 'mcp__teacher__read_case' in tools:
                     initial = next(str(m['content']) for m in messages if m['role']=='user' and 'Advise on completed' in str(m['content']))
-                    position = 1 if 'position 1.' in initial else 0
+                    position = int(re.search(r'position (\d+)\.', initial).group(1))
                     offsets = [0]
                     for message in messages:
                         if message['role'] != 'tool': continue
@@ -47,7 +54,7 @@ class PersonalizedNativeControllerTests(unittest.TestCase):
                 elif 'mcp__feedback__read_case' in tools:
                     assert 'Teacher advice follows' in str(messages)
                     initial = next(str(m['content']) for m in messages if m['role']=='user' and 'Reflect on completed' in str(m['content']))
-                    position = 1 if 'position 1.' in initial else 0
+                    position = int(re.search(r'position (\d+)\.', initial).group(1))
                     offsets = [0]
                     for message in messages:
                         if message['role'] != 'tool':continue
@@ -71,6 +78,8 @@ class PersonalizedNativeControllerTests(unittest.TestCase):
                         'type':'function','function':{'name':name,'arguments':json.dumps(args)}}]}
                     finish = 'tool_calls'
                 else: delta,finish = {'role':'assistant','content':final},'stop'
+                if exhaust_teacher and 'mcp__teacher__read_case' in tools and position == 1:
+                    delta, finish = {'role': 'assistant', 'content': 'Truncated teacher output'}, 'length'
                 self.send_response(200);self.send_header('Content-Type','text/event-stream');self.end_headers()
                 for content,reason in [(delta,None),({},finish)]:
                     self.wfile.write(('data: '+json.dumps({'id':'synthetic','object':'chat.completion.chunk',
@@ -83,7 +92,7 @@ class PersonalizedNativeControllerTests(unittest.TestCase):
                 r=Path(tmp); port=server.server_port; endpoint=f'http://127.0.0.1:{port}/v1'
                 (r/'prompt.md').write_text('Synthetic test {{max_steps}}')
                 (r/'config.toml').write_text('model_revision="fixed"\nprompt="prompt.md"\n[agent]\nmodel="synthetic"\ncontext_window=65536\nreasoning_effort="none"\n')
-                cases=[{'admission_id':str(i),'patient_id':str(i),'pathology':'appendicitis'} for i in range(2)]
+                cases=[{'admission_id':str(i),'patient_id':str(i),'pathology':'appendicitis'} for i in range(3 if exhaust_teacher else 2)]
                 (r/'split.json').write_text(json.dumps({'archive_sha256':'synthetic','train':cases,'holdout':[]}))
                 (r/'serving.json').write_text(json.dumps(serving('synthetic',port,65536,False)))
                 output=r/'run'
@@ -98,14 +107,24 @@ class PersonalizedNativeControllerTests(unittest.TestCase):
                     repository.return_value.get.return_value=synthetic_case('controller')
                     learning.main()
                     original=(output/'steps/0000/step.json').read_bytes()
-                    args[-1]='2';args.append('--resume');learning.main()
+                    args[-1]='3' if exhaust_teacher else '2';args.append('--resume');learning.main()
+                    if exhaust_teacher:
+                        skipped = json.loads((output/'steps/0001/step.json').read_text())
+                        self.assertEqual(skipped['reflection_status'], 'skipped')
+                        self.assertEqual(skipped['teacher_finish_reason'], 'max-tokens')
+                        self.assertFalse((output/'steps/0001/reflection').exists())
+                        self.assertEqual(skipped['tree_sha256'], json.loads(original)['tree_sha256'])
+                        skipped_bytes = (output/'steps/0001/step.json').read_bytes()
+                        learning.main()
+                        self.assertEqual((output/'steps/0001/step.json').read_bytes(), skipped_bytes)
                     self.assertEqual((output/'steps/0000/step.json').read_bytes(),original)
                     steps=json.loads((output/'steps.json').read_text())
-                    self.assertEqual([s['update_status'] for s in steps],['accepted','accepted'])
-                    self.assertEqual([s['version_after'] for s in steps],[1,2])
+                    self.assertEqual([s['update_status'] for s in steps],['accepted','rejected','accepted'] if exhaust_teacher else ['accepted','accepted'])
+                    self.assertEqual([s['version_after'] for s in steps],[1,1,2] if exhaust_teacher else [1,2])
                     for step in steps:
-                        self.assertEqual(step['teacher_library_hash'],step['reflection_library_hash'])
-                    for i in range(2):
+                        if step['reflection_status'] != 'skipped':
+                            self.assertEqual(step['teacher_library_hash'],step['reflection_library_hash'])
+                    for i in range(len(cases)):
                         tools=json.loads((output/f'steps/{i:04d}/teacher/tools.json').read_text())
                         self.assertEqual({t['name'] for t in tools}, {'skill','mcp__teacher__read_case','mcp__teacher__submit_advice'})
                     self.assertEqual(json.loads((output/'steps/0001/solve/result.json').read_text())['tool_calls'],{'skill':1})

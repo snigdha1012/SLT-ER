@@ -58,6 +58,20 @@ def teacher_patch(root, endpoint, settings, prompt):
     return patch
 
 
+def read_advice(root, library_hash):
+    """Recover a completed session; token exhaustion skips this update, never retries."""
+    result = json.loads((root / "result.json").read_text())
+    if result["skill_hash_before"] != library_hash or result["skill_hash_after"] != library_hash:
+        raise ValueError("Teacher frozen library hash mismatch")
+    if result["status"] == "incomplete" and result.get("finish_reason") == "max-tokens" and not result.get("error"):
+        return None
+    if result["status"] != "completed":
+        raise ValueError("Teacher session failed: " + str(result.get("error", result.get("finish_reason"))))
+    advice = json.loads((root / "advice.json").read_text())
+    validate_advice(root, json.loads((root / "context.json").read_text()), advice)
+    return advice
+
+
 def advise(root, endpoint, config, cases, library, library_hash):
     root.mkdir(parents=True, exist_ok=False)
     context = {"cases": [str(p.resolve()) for p in cases], "library_hash": library_hash}
@@ -72,13 +86,7 @@ def advise(root, endpoint, config, cases, library, library_hash):
     (root / "input.md").write_text(message, encoding="utf-8")
     result = run_session(root, endpoint, config.agent, config.prompt_template, message,
                          skill_source=library, patch_factory=teacher_patch, allowed_tools=TOOLS)
-    if result["status"] != "completed":
-        raise ValueError("Teacher session failed: " + str(result.get("error", result.get("finish_reason"))))
-    if result["skill_hash_before"] != library_hash or result["skill_hash_after"] != library_hash:
-        raise ValueError("Teacher frozen library hash mismatch")
-    advice = json.loads((root / "advice.json").read_text())
-    validate_advice(root, context, advice)
-    return advice
+    return read_advice(root, library_hash)
 
 
 def main():

@@ -170,31 +170,53 @@ def main():
             score["correct"] = False
         assert result["score"] == score and step["correct"] == score["correct"]
         results.append(result)
-        context = read(reflection / "context.json")
-        assert context.get("feedback_mode", "score-gold-trajectory") == manifest["feedback"]
-        validate_context_paths(context, recorded_root, position, version)
-        native = context.get("skill_interface") == "native-v1"
-        assert native == (manifest.get("skill_update_protocol") ==
-                          "native-v1-count12-no-byte-cap-optional-rationale")
-        phases = [
-            (solve, ALLOWED_TOOLS, manifest["settings"], "solve-prompt.md"),
-            (reflection, reflection_tools(context), manifest["reflection_settings"], "reflection-prompt.md")]
+        skipped = step.get("reflection_status") == "skipped"
+        phases = [(solve, ALLOWED_TOOLS, manifest["settings"], "solve-prompt.md")]
+        if skipped:
+            assert manifest.get("personalized_protocol") == "native-teacher-advice-v1"
+            assert manifest.get("teacher_failure_policy") == "max-tokens-reject-update-continue-v1"
+            assert not reflection.exists()
+            assert step["teacher_status"] == "incomplete"
+            assert step["teacher_finish_reason"] == "max-tokens"
+            assert step["update_status"] == "rejected" and step["rejection_reason"]
+            assert step["version_after"] == version and step["tree_sha256"] == before["tree_sha256"]
+        else:
+            context = read(reflection / "context.json")
+            assert context.get("feedback_mode", "score-gold-trajectory") == manifest["feedback"]
+            validate_context_paths(context, recorded_root, position, version)
+            native = context.get("skill_interface") == "native-v1"
+            assert native == (manifest.get("skill_update_protocol") ==
+                              "native-v1-count12-no-byte-cap-optional-rationale")
+            phases.append((reflection, reflection_tools(context), manifest["reflection_settings"], "reflection-prompt.md"))
         if manifest.get("personalized_protocol") == "native-teacher-advice-v1":
             teacher = directory / "teacher"
             teacher_context = read(teacher / "context.json")
-            assert teacher_context["cases"] == context["cases"]
+            assert [Path(p) for p in teacher_context["cases"]] == [
+                recorded_root / "steps" / f"{i:04d}/solve" for i in range(position + 1)]
             assert teacher_context["library_hash"] == before["tree_sha256"]
-            assert step["teacher_library_hash"] == step["reflection_library_hash"] == before["tree_sha256"]
-            assert read(teacher / "result.json")["status"] == "completed"
+            assert step["teacher_library_hash"] == before["tree_sha256"]
+            teacher_result = read(teacher / "result.json")
+            assert teacher_result["skill_hash_before"] == teacher_result["skill_hash_after"] == before["tree_sha256"]
+            if skipped:
+                assert teacher_result["status"] == "incomplete"
+                assert teacher_result["finish_reason"] == "max-tokens" and not teacher_result.get("error")
+                teacher_events = [json.loads(line) for line in (teacher / "events.jsonl").read_text().splitlines()]
+                endings = [e for e in teacher_events if e["type"] == "turn/end"]
+                assert endings[-1]["data"]["reason"]["kind"] == "max-tokens"
+            else:
+                assert step["reflection_library_hash"] == before["tree_sha256"]
+                assert teacher_result["status"] == "completed"
             for frozen in ("source-skills", "skills-before", "skills-after"):
                 assert verify_snapshot(teacher / frozen) == before
-            advice = read(teacher / "advice.json")
-            assert read(reflection / "teacher-advice.json") == advice
+            if not skipped:
+                advice = read(teacher / "advice.json")
+                assert read(reflection / "teacher-advice.json") == advice
             assert sha256_file(root / "teacher.toml") == manifest["teacher_config_sha256"]
             assert sha256_file(root / "teacher-prompt.md") == manifest["teacher_prompt_sha256"]
             # Validate relocated evidence without altering saved absolute references.
             relocated = dict(teacher_context, cases=[str(root / "steps" / f"{i:04d}/solve") for i in range(position + 1)])
-            validate_advice(teacher, relocated, advice)
+            if not skipped:
+                validate_advice(teacher, relocated, advice)
             teacher_config = saved_config("teacher.toml", "teacher-prompt.md", manifest["teacher_settings"])
             assert teacher_config.model_revision == manifest["teacher_model_revision"]
             validate_serving(manifest["teacher_serving"], teacher_config, manifest["teacher_endpoint"])

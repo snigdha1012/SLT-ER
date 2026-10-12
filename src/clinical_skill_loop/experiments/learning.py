@@ -156,7 +156,8 @@ def main() -> None:
                         teacher_serving=teacher_serving, teacher_endpoint=args.teacher_endpoint,
                         teacher_config_sha256=sha256_file(args.teacher_config),
                         teacher_prompt_sha256=hashlib.sha256(teacher.prompt_template.encode()).hexdigest(),
-                        personalized_protocol="native-teacher-advice-v1", reflection_interval=1)
+                        personalized_protocol="native-teacher-advice-v1", reflection_interval=1,
+                        teacher_failure_policy="max-tokens-reject-update-continue-v1")
     if publication_policy:
         manifest.update(publication_policy=asdict(publication_policy),
                         publication_policy_config_sha256=sha256_file(args.publication_policy_config))
@@ -250,19 +251,22 @@ def main() -> None:
         teacher_advice = None
         frozen_hash = verify_snapshot(versions / f"v{version}")["tree_sha256"]
         if teacher:
-            from ..learning.teacher import advise, validate_advice
+            from ..learning.teacher import advise, read_advice
             teacher_root = step_root / "teacher"
             if (teacher_root / "result.json").exists():
-                teacher_result = json.loads((teacher_root / "result.json").read_text())
-                if teacher_result["status"] != "completed" or teacher_result["skill_hash_before"] != frozen_hash or teacher_result["skill_hash_after"] != frozen_hash:
-                    raise ValueError("Teacher failed or used a different frozen library; inspect before resuming")
-                teacher_advice = json.loads((teacher_root / "advice.json").read_text())
-                validate_advice(teacher_root, json.loads((teacher_root / "context.json").read_text()), teacher_advice)
+                teacher_advice = read_advice(teacher_root, frozen_hash)
             else:
                 preserve_incomplete(teacher_root)
                 teacher_advice = advise(teacher_root, args.teacher_endpoint, teacher, completed, library, frozen_hash)
-            record.update(teacher_status="completed", teacher_library_hash=frozen_hash)
-        if (reflection_root / "result.json").exists():
+            record.update(teacher_status="completed" if teacher_advice is not None else "incomplete",
+                          teacher_library_hash=frozen_hash)
+        teacher_exhausted = teacher is not None and teacher_advice is None
+        if teacher_exhausted:
+            record["teacher_finish_reason"] = "max-tokens"
+            if reflection_root.exists():
+                raise ValueError("Unexpected reflection artifacts after failed teacher session")
+            reflection = {"status": "skipped", "elapsed_seconds": 0}
+        elif (reflection_root / "result.json").exists():
             reflection = json.loads((reflection_root / "result.json").read_text())
         else:
             preserve_incomplete(reflection_root)
@@ -273,13 +277,15 @@ def main() -> None:
             reflection = reflect(reflection_root, reflection_endpoint, feedback.agent,
                                  feedback.prompt_template, completed, library, **mode_options)
         record["reflection_status"] = reflection["status"]
-        if teacher:
+        if teacher and not teacher_exhausted:
             if reflection.get("skill_hash_before") != frozen_hash or reflection.get("skill_hash_after") != frozen_hash:
                 raise ValueError("Teacher/student frozen library mismatch; stop before publication")
             if json.loads((reflection_root / "teacher-advice.json").read_text()) != teacher_advice:
                 raise ValueError("Student did not receive the recorded teacher advice")
             record["reflection_library_hash"] = frozen_hash
         try:
+            if teacher_exhausted:
+                raise ValueError("Teacher output budget exhausted (max-tokens); reflection skipped")
             if reflection["status"] != "completed":
                 raise ValueError("Reflection did not complete")
             context_path = reflection_root / "context.json"

@@ -16,13 +16,16 @@ def write_index(root: Path, steps: list[dict]) -> None:
         position = row["position"]
         prefix = f"steps/{position:04d}"
         before, after = row["version_before"], row["version_after"]
+        reflection_links = (f"[prompt]({prefix}/reflection/prompt.md), [tools]({prefix}/reflection/tools.json), "
+                            f"[trace]({prefix}/reflection/trace.md), [decision]({prefix}/reflection/result.json), "
+                            f"[attempts]({prefix}/reflection/attempts/)")
+        if row.get("reflection_status") == "skipped":
+            reflection_links = f"Skipped: teacher max-tokens ([result]({prefix}/teacher/result.json))"
         lines.append(f"| {position + 1} | {row['correct']} | [v{before}](skills/v{before}/skills/) → "
                      f"[v{after}](skills/v{after}/skills/) | {row['update_status']} | "
                      f"[prompt]({prefix}/solve/prompt.md), [tools]({prefix}/solve/tools.json), "
                      f"[trace]({prefix}/solve/trace.md), [score]({prefix}/solve/prediction.json) | "
-                     f"[prompt]({prefix}/reflection/prompt.md), [tools]({prefix}/reflection/tools.json), "
-                     f"[trace]({prefix}/reflection/trace.md), [decision]({prefix}/reflection/result.json), "
-                     f"[attempts]({prefix}/reflection/attempts/) | "
+                     f"{reflection_links} | "
                      f"[diff]({prefix}/skills.diff) |")
     lines.extend(["", "## Checkpoints", "", "[Evaluation plan](checkpoints.json)", "",
                   "Empty libraries reuse the existing baseline; duplicate library hashes share one holdout evaluation.", ""])
@@ -81,6 +84,10 @@ def write_training_summary(root: Path, steps: list[dict], summary: dict) -> None
                   "| ---: | --- | --- | --- | --- |"])
     for step in wrong:
         prefix = f"steps/{step['position']:04d}"
+        if step.get("reflection_status") == "skipped":
+            lines.append(f"| {step['training_cases']} | {step['update_status']} | v{step['version_before']} → v{step['version_after']} | "
+                         f"Skipped: [teacher result]({prefix}/teacher/result.json) | 0 |")
+            continue
         lines.append(f"| {step['training_cases']} | {step['update_status']} | v{step['version_before']} → v{step['version_after']} | "
                      f"[full trace]({prefix}/reflection/trace.md) | [attempts]({prefix}/reflection/attempts/) |")
     (root / "training.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

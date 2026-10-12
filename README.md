@@ -853,3 +853,9 @@ Install the Harness environment shown above before running experiments.
 
 Clinical source data, weights, case-level traces and local planning notes are
 **not included in this repository**. Published results are in [results/](results/).
+
+## Reflection without a step cap
+
+For new unlimited-reflection experiments, use the `*-unlimited.toml` feedback
+configs described in [configs/UNLIMITED_REFLECTION.md](configs/UNLIMITED_REFLECTION.md).
+Historical configs retain their 20-step limit; diagnosis and evaluation are unchanged.

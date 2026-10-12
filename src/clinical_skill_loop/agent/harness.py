@@ -1,6 +1,8 @@
 """A fresh, restricted DeepSeek Harness runtime for every baseline case."""
 
 import json
+import signal
+from contextlib import contextmanager, nullcontext
 import shutil
 import time
 import uuid
@@ -12,6 +14,27 @@ from .trace import render_trace
 from .skills import snapshot
 from .settings import HarnessSettings, render_prompt
 from .patch import ALLOWED_TOOLS, baseline_patch
+
+
+@contextmanager
+def wall_time_limit(seconds):
+    """Bound unlimited reflection even while the SDK waits without notifications.
+
+    Learning runs each lane in its own main-thread process. Never install this
+    process-wide timer in diagnosis/evaluation worker threads.
+    """
+    def expired(signum, frame):
+        raise TimeoutError("Case wall-time budget exhausted")
+    previous = signal.signal(signal.SIGALRM, expired)
+    if signal.getitimer(signal.ITIMER_REAL) != (0.0, 0.0):
+        signal.signal(signal.SIGALRM, previous)
+        raise RuntimeError("An existing wall-time alarm must not be overwritten")
+    signal.setitimer(signal.ITIMER_REAL, max(0.001, seconds))
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
 
 
 class StepBudgetExceeded(RuntimeError):
@@ -71,13 +94,14 @@ def run_session(root: Path, endpoint: str, settings: HarnessSettings,
                 visible = {t["name"] for t in event["data"]["header"]["tools"]}
                 if visible != allowed_tools:
                     raise RuntimeError(f"Unexpected model tool catalog: {sorted(visible)}")
-            if event["type"] == "step/start" and event["data"]["step"] > settings.max_steps:
+            if not settings.unlimited_steps and event["type"] == "step/start" and event["data"]["step"] > settings.max_steps:
                 raise StepBudgetExceeded("Model step budget exhausted")
             if time.monotonic() - started > settings.timeout_seconds:
                 raise TimeoutError("Case wall-time budget exhausted")
 
         try:
-            with DeepSeekHarness(
+            with (wall_time_limit(settings.timeout_seconds - (time.monotonic() - started))
+                  if settings.unlimited_steps else nullcontext()), DeepSeekHarness(
                 dsh_home=str(runtime / "home"), cwd=str(runtime / "workspace"), profile="sdk-minimal",
                 patches=(str(patch_path),), provider="local-qwen", model=settings.model,
                 reasoning_effort=settings.reasoning_effort, max_tokens=settings.max_tokens,
@@ -90,6 +114,14 @@ def run_session(root: Path, endpoint: str, settings: HarnessSettings,
                           status="completed" if output.finish_reason == "completed" else "incomplete")
         except Exception as exc:
             result.update(error_type=type(exc).__name__, error=str(exc))
+    if settings.unlimited_steps and result["status"] == "incomplete":
+        for event in reversed(events):
+            if event["type"] == "turn/end":
+                failure = event.get("data", {}).get("reason", {}).get("error", {})
+                if failure.get("code") == "CONTEXT_WINDOW_EXCEEDED":
+                    result.update(status="error", error_type="ContextBudgetExceeded",
+                                  error=failure.get("message", "Context window exceeded"))
+                break
     after = snapshot(root / "working-skills", root / "skills-after")
     result.update(elapsed_seconds=round(time.monotonic() - started, 3),
                   skill_hash_before=before["tree_sha256"], skill_hash_after=after["tree_sha256"],

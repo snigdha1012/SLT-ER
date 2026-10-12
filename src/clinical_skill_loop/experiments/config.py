@@ -31,6 +31,8 @@ def load_config(path: Path) -> ExperimentConfig:
     if effort not in {"low", "none"}:
         raise ValueError("reasoning_effort must be low or none")
     values["reasoning_effort"] = None if effort == "none" else effort
+    if type(values.get("unlimited_steps", False)) is not bool:
+        raise ValueError("unlimited_steps must be a boolean")
     settings = HarnessSettings(**values)
     for name in ("max_tokens", "context_window", "max_steps"):
         value = getattr(settings, name)

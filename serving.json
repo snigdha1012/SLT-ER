@@ -1,0 +1,75 @@
+{
+  "replicas": 1,
+  "gpu_count": 1,
+  "tensor_parallel_sizes": [
+    1
+  ],
+  "servers": [
+    {
+      "pid": 3024564,
+      "argv": [
+        "/scratch/11861/lpaladugula/venvs/vllm/bin/python3.12",
+        "/scratch/11861/lpaladugula/venvs/vllm/bin/vllm",
+        "serve",
+        "Qwen/Qwen3-8B",
+        "--served-model-name",
+        "Qwen/Qwen3-8B",
+        "--revision",
+        "b968826d9c46dd6066d109eabc6255188de91218",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--tensor-parallel-size",
+        "1",
+        "--max-model-len",
+        "16384",
+        "--max-num-seqs",
+        "1",
+        "--gpu-memory-utilization",
+        "0.85",
+        "--dtype",
+        "bfloat16",
+        "--kv-cache-dtype",
+        "auto",
+        "--seed",
+        "0",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "hermes",
+        "--language-model-only",
+        "--default-chat-template-kwargs",
+        "{\"enable_thinking\": false}",
+        "--enforce-eager"
+      ],
+      "gpu_ids": "0",
+      "cuda_home": "/opt/apps/cuda/12.8",
+      "environment": {}
+    }
+  ],
+  "packages": {
+    "vllm": "0.29.0+cu129",
+    "torch": "2.13.0+cu129",
+    "transformers": "5.17.0",
+    "flashinfer-python": "0.6.18"
+  },
+  "driver": "570.195.03",
+  "model_manifest": {
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "engine_seed": 0,
+  "generation_defaults": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "enable_thinking": false,
+    "reasoning_effort": null
+  },
+  "validation": {
+    "check.json": "771e6b1a066f919e3147eefde1440f73b17b453ded86d3654b821606e15d7b07"
+  },
+  "serving_lock_sha256": "f8d588ee23546e9d41a82c58b46734f549c2c4b7d074983d9fb20024293f91eb",
+  "harness_lock_sha256": "024110ccc6f561af7813f50b387e85d8568b9e1642c2c12f778677b2b4c81221",
+  "launcher_sha256": "2009c29e46f39322e389a11084dde9c54b761fb2f48b8b080c4fa445ea21326d"
+}

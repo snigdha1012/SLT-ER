@@ -4,8 +4,8 @@ from dataclasses import asdict
 from .archive import CDMArchive, sha256_file
 
 
-def validate_split(archive: CDMArchive, split: dict) -> None:
-    if sha256_file(archive.path) != split["archive_sha256"]:
+def validate_split(archive: CDMArchive, split: dict, *, check_archive_hash: bool = True) -> None:
+    if check_archive_hash and sha256_file(archive.path) != split["archive_sha256"]:
         raise ValueError("Archive checksum differs from the saved split")
     index = {c.admission_id: c for c in archive.index()}
     patient_groups = []

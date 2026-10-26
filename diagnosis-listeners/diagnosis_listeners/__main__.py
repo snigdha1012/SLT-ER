@@ -81,7 +81,7 @@ def main():
     p.add_argument('--max-steps', type=int, default=8)
     p.add_argument('--max-tokens', type=int, default=4096)
     p.add_argument('--seed', type=int, default=42)
-    p.add_argument('--feedback-mode', choices=['consensus', 'gold-verified'], default='consensus')
+    p.add_argument('--feedback-mode', choices=['gold-supervised', 'consensus', 'gold-verified'], default='gold-supervised')
     p.add_argument('--no-learning', action='store_true')
     p.add_argument('--include-intermediate-reasoning', action='store_true')
     p.add_argument('--generate-sources', action='store_true',
@@ -122,9 +122,11 @@ def main():
     # Record the actual archive; cross-check labels and history independently of saved predictions.
     index = {c.admission_id: c.pathology for c in archive.index()}
     observations = ObservationRepository(archive)
-    client = Client(a.endpoint, a.model, a.output, a.max_tokens, resume=a.resume)
     source_files = {str(x.relative_to(Path(__file__).parent)): hashlib.sha256(x.read_bytes()).hexdigest()
                     for x in Path(__file__).parent.glob('*.py')}
+    if a.resume and source_files != old_manifest['code_sha256']:
+        raise ValueError('Resume would change code; use a fresh output directory for the revised protocol')
+    client = Client(a.endpoint, a.model, a.output, a.max_tokens, resume=a.resume)
     manifest = dict(protocol='partial-diagnosis-listeners-v1',
         arguments={k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items()},
         model=a.model, endpoint=a.endpoint, hostname=__import__('socket').gethostname(),
@@ -136,7 +138,7 @@ def main():
         split_policy='ceil(completed clinical tool rounds * fraction)',
         source_collection_min_rounds=4 if a.generate_sources else None,
         feedback_mode=a.feedback_mode, gold_visible_to_listeners=False,
-        gold_visible_to_updater=a.feedback_mode == 'gold-verified')
+        gold_visible_to_updater=a.feedback_mode in {'gold-supervised', 'gold-verified'})
     write(a.output / ('resume-manifest.json' if a.resume else 'manifest.json'), manifest)
     skills, records = [], []
     if a.resume and (a.output / 'records.json').exists():
@@ -189,6 +191,7 @@ def main():
         result, skills = run_case(client, trajectory, factory, TOOL_SCHEMAS, skills,
             a.output / 'cases' / case_id,
             expected=expected if a.feedback_mode == 'gold-verified' else None,
+            gold_label=expected if a.feedback_mode == 'gold-supervised' else None,
             include_reasoning=a.include_intermediate_reasoning, max_steps=a.max_steps,
             seed=a.seed + case_number * 1000, learn=not a.no_learning)
         result.update(case=case_id, gold=expected, source_label=source_label,

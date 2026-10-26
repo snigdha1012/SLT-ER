@@ -12,10 +12,187 @@ The experiment imports observation tools and the dataset reader from the
 `skillLearningLoop` checkout specified by `--clinical-repo`.
 Python 3.11+ and the standard library are sufficient for this orchestrator.
 
+## Compare 4B/8B agent assignments
+
+`scripts/run_agent_matrix.py` runs separate experiments for independent choices
+of speaker, listener, teacher, and reflection models. All three training
+listeners use the selected listener model. Every condition starts with an empty
+skill library and uses the same pilot split, seed, budgets, and two-case windows:
+100 training cases with listeners and learning, then 400 frozen main-agent-only
+holdout cases. Configurations run sequentially, reusing the existing services;
+the script never starts or stops a model server.
+
+The default six conditions are:
+
+| Configuration | Speaker | Listeners | Teacher | Reflection |
+|---|---|---|---|---|
+| `s4-l4-t8-r4` | 4B | 4B | 8B | 4B |
+| `s4-l4-t4-r4` | 4B | 4B | 4B | 4B |
+| `s4-l8-t8-r4` | 4B | 8B | 8B | 4B |
+| `s8-l4-t8-r4` | 8B | 4B | 8B | 4B |
+| `s4-l4-t8-r8` | 4B | 4B | 8B | 8B |
+| `s8-l8-t8-r8` | 8B | 8B | 8B | 8B |
+
+List or preview without contacting servers or running experiments:
+
+```bash
+diag_py=/data/lp29938/skillLearningLoop/.venv-harness/bin/python
+"$diag_py" scripts/run_agent_matrix.py --list
+"$diag_py" scripts/run_agent_matrix.py --dry-run
+```
+
+Run the six default conditions as a detached batch on Miata:
+
+```bash
+cd /data/lp29938/skillLearningLoop/diagnosis-listeners
+diag_py=/data/lp29938/skillLearningLoop/.venv-harness/bin/python
+matrix_tag=matrix-$(TZ=America/Chicago date +%Y%m%d-%H%M%S)
+"$diag_py" scripts/run_detached.py "$PWD/runs/job-$matrix_tag" \
+  "$diag_py" scripts/run_agent_matrix.py --output "$PWD/runs/$matrix_tag"
+```
+
+Select conditions with `--configs s4-l4-t8-r4 s8-l8-t8-r8`, or use `--all`
+for all 16 assignments. Each condition is a separate 500-case experiment, so
+the default batch contains 3,000 case evaluations and the full matrix 8,000.
+`--limit 2` provides a labeled preflight; it does not estimate holdout accuracy.
+
+The defaults use Qwen3-4B on GPU 7 at `:20977` and Qwen3-8B on GPU 6 at `:8108`.
+The script verifies their model/process/GPU records. A shared request gate limits
+concurrency across roles using the same endpoint; the default cap of four is
+reduced if the servers declare lower capacity. Each role's model, endpoint, and
+request stream is recorded and checked by the artifact audit.
+
+Each condition writes `experiment/`, `runner.log`, `exit.json`, and (after a
+complete 500-case run) `reports/` beneath its configuration directory. Reports
+retain the established Word and CSV layouts and show actual role models.
+`comparison.csv` summarizes held-out main-agent accuracy, training listener
+accuracy, skipped updates, and rule counts. `matrix-progress.json` identifies
+the active condition. No skills or observations are shared between conditions.
+
+By default the batch stops on a failed condition; `--continue-on-error` proceeds
+to other conditions. After the runner exits, resume using the original arguments
+plus `--resume --output runs/MATRIX_DIRECTORY`. Successful conditions are skipped;
+partial conditions use their exact checkpoints. Service settings and experiment
+code/arguments must remain unchanged. Holdout comparisons are descriptive; this
+script does not select a best checkpoint or feed holdout results into learning.
+
+## Windowed 4B student with an 8B teacher on Miata
+
+The optional window protocol matches these model roles:
+
+| Role | Model | Endpoint | Work per training window |
+|---|---|---|---|
+| Speakers (main agents) | Qwen3-4B | `http://127.0.0.1:20977/v1` | One independent case session per window member |
+| Listeners | Qwen3-4B | `http://127.0.0.1:20977/v1` | Three independent sessions per case |
+| Teacher | Qwen3-8B | `http://127.0.0.1:8108/v1` | One advice-only session covering every case |
+| Student reflection | Qwen3-4B | `http://127.0.0.1:20977/v1` | One session assessing advice and submitting skill rules |
+
+All cases inside a window share a frozen skill snapshot. Only after every speaker
+and listener finishes do the teacher and student see the window's gold labels,
+answers, and observations. The teacher has no tools and can return only one
+`advice` field. The student must assess that advice and propose one to four rules,
+and may submit multiple rules for the same gold class. Publication validates
+classes, nonempty instructions/rationales, evidence existence, and at least one
+cited case with matching gold. Only validated student rules enter the bounded
+library, which the next window receives. This checks provenance and output
+structure, not medical validity. Evaluation remains frozen and invokes neither
+teacher nor reflection. The 400 holdout cases run only the speaker/main agent;
+listeners and consensus are not scheduled. The training cases retain all three
+listeners and the teacher/student learning windows.
+
+On Miata, with Qwen3-8B running on GPU 6 at port 8108 and Qwen3-4B running
+on GPU 7 at port 20977:
+
+```bash
+cd /data/lp29938/skillLearningLoop/diagnosis-listeners
+bash scripts/run_windowed_miata.sh
+```
+
+The launcher verifies both services' models, processes, and GPU assignments and
+reuses them. It uses
+`splits/pilot-seed42.json`, two cases per training window, two concurrent case
+workers, three listener workers, and eight in-flight 4B requests. Omit `LIMIT`
+for exactly **500 admissions**: the pilot split supplies 100 training admissions
+and 400 holdout admissions. `--case-scope split` excludes every admission outside
+those saved lists and preserves the training and holdout orders. The
+launcher prints the exact progress and log commands.
+
+`--evaluation-listeners none` is the default and is explicit in the launcher.
+The pilot therefore schedules 500 main-agent diagnoses and 300 training listener
+continuations, rather than running listeners on the holdout. `not_run` listener
+markers are scheduling metadata, not model calls or failures. Listener accuracy
+uses training cases only; holdout listener/consensus accuracy is N/A. Main-agent
+accuracy is reported separately for all cases, training, and holdout. Historical
+listener-on-holdout runs can be reproduced with `--evaluation-listeners all`.
+
+After completion, generate the Word report and case CSV in the established layout:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/report_run.py
+```
+
+The generator defaults to the latest job; `--run runs/full-RUN_TAG` selects a
+specific completed run. It retains the existing case-by-case columns and marks
+unscheduled holdout listeners and consensus as N/A, with blank correctness flags
+in the CSV. Existing completed reports remain historical records of their runs.
+
+For a two-case smoke run, use `LIMIT=2 bash scripts/run_windowed_miata.sh`.
+For a different window size, use `WINDOW_SIZE=4 CASE_WORKERS=4 bash scripts/run_windowed_miata.sh`.
+The launcher does not stop an existing service. If the 4B server has not been
+started, `START_STUDENT_SERVER=1 bash scripts/run_windowed_miata.sh` can launch
+it on idle GPU 7. `STUDENT_PORT=8107` overrides the default student port when
+needed. GPU verification uses compute-process ancestry; reading a protected
+server environment is not required. `--window-context-chars` bounds serialized reflection input
+and fails visibly if a window is too large; smaller windows may be required.
+
+Window artifacts are stored in `windows/00000/`, including frozen skills,
+gold-labeled inputs, teacher advice, the student's advice assessment/submission,
+and the committed rules. Teacher HTTP logs are isolated under `teacher/requests/`;
+4B request logs remain under `requests/`.
+
+The student prompt gives concrete allowed classes and an example drawn from the
+current window. Its vLLM JSON schema constrains output structure, disease classes,
+and evidence IDs to the current window's allowed values. Multiple rules may share
+a disease class. Invalid student JSON, class names, or citations receive up to two
+repair turns within the same reflection session. Each response and validation
+error is preserved in `student-attempt-*.json`; only a fully validated submission
+can publish rules. After three invalid submissions, the window commits a
+`skipped` update, preserves the previous skills, and continues to the next window.
+Its saved error and rejected submissions remain available for review. Resume
+reuses that skipped checkpoint. `skipped_window_updates` in progress and summary
+files counts these events; diagnostic cases still count as processed. The audit
+verifies that skipped updates contain no rules and do not change the library.
+Service outages and checkpoint-integrity errors still stop the runner.
+
+Window inputs store repeated observations once per case, with
+`evidence_aliases` retaining every original evidence ID. A citation quoting a full
+observation uses `quote_ref` to reference that observation instead of repeating
+the entire text. No observation text is truncated. Before every teacher/student
+generation, including repair turns, the client calls that server's `/tokenize`
+endpoint using the actual messages and chat-template settings. It reserves a
+64-token margin and caps output tokens to fit the server's reported context
+limit. Requests with less than 256 tokens of output space stop with an explicit
+budget error rather than sending an oversized inference request. Each request
+stores its measured budget in `context-budget.json`; the audit checks it. HTTP
+error artifacts also retain the server response body for diagnosis.
+
+The last case in each window records
+the shared publication; earlier cases record deferred updates. `published_updates`
+counts publication events, while `published_skill_rules` counts individual rules.
+Resume with the exact original arguments plus `--resume` after the runner has
+exited. Completed roles, teacher advice, and window commits are reused; code,
+models, endpoints, split, and window settings cannot change during resume.
+
 ## Entire dataset and separate fraction reports
 
-`python -m diagnosis_listeners.full_dataset` processes **all 2,400 admissions** in
-the archive exactly once, including the admissions outside the saved split. The
+The runner defaults to `--case-scope split`: only the saved training and holdout
+admissions are processed. With `splits/pilot-seed42.json`, that is exactly 100
+training plus 400 frozen holdout cases. It does not process the other 1,900
+admissions. The audit verifies exact membership and order for both partitions.
+
+Explicit `python -m diagnosis_listeners.full_dataset --case-scope archive`
+processes **all 2,400 admissions** in the archive exactly once, including
+admissions outside the saved split. This is the historical full-dataset option. The
 saved split supplies 1,000 training admissions, 400 patient-disjoint holdout
 admissions, and 1,000 other admissions. The other group contains five admissions
 from patients also represented in training, so it must not be described as another
@@ -28,7 +205,13 @@ has its own accuracy denominator, failure counts, agreement with the main agent,
 class-specific results, confusion matrix, predictions CSV, and evidence exports.
 Main-agent answers and gold labels are withheld from all listeners. Listeners share
 the same frozen skill snapshot for their case; results are reported separately,
-while training consensus supplies one shared skill update.
+while each training case supplies one shared, gold-supervised skill update.
+The updater sees the gold diagnosis only after the main agent and all listeners
+finish. It can learn corrective rules when consensus is wrong or abstains; gold
+is never supplied to the current case's diagnostic conversations. A published
+update is applied before the next training case starts. Holdout and remaining
+cases keep skills frozen. `--feedback-mode gold-supervised` is the default;
+`--feedback-mode consensus` retains the historical pseudo-label policy.
 
 Training cases remain ordered: all three listeners finish before the skill update,
 and that update finishes before the next main-agent trajectory starts. Frozen
@@ -52,6 +235,8 @@ settings are recorded in the full-run manifest and differ from the original pilo
   --clinical-repo /data/lp29938/skillLearningLoop \
   --archive /data/lp29938/skillLearningLoop/data/mimic-cdm.zip \
   --split /data/lp29938/skillLearningLoop/splits/train1000-holdout400-seed42.json \
+  --case-scope archive \
+  --evaluation-listeners all \
   --serving-record runs/full-dataset-batched-serving-gpu7/process.json \
   --output runs/full-dataset-2400 \
   --listener-workers 3 --case-workers 4 --max-inflight 8
@@ -103,23 +288,37 @@ currently support evidence-only prefixes. No hidden reasoning is reconstructed.
 Skills stay frozen across a case's three listeners. Two matching valid disease
 classes form a majority; three-way disagreement or fewer than two matching valid
 answers abstain. The source diagnosis is not a voter. One subsequent model request
-uses consensus, listener answers, and winning cited evidence to produce a reusable
-skill instruction. Updates include evidence provenance and are applied to the next
-case. Citation validation checks evidence existence and exact quoted text, not the
+uses the configured supervision, listener answers, and observed evidence to produce
+a reusable skill instruction. Updates include evidence provenance and are applied
+to the next case. Citation validation checks evidence existence and exact quoted text, not the
 medical validity or causal importance of the interpretation.
-If the model paraphrases a quote, the runner offers a format-repair candidate that
-preserves its disease class and interpretation and replaces invalid quotation spans
-with exact substrings from the same cited observations. The model must return a
-valid answer before it can vote. Every original response, repair prompt, and repair
-count is saved; the runner never substitutes a different disease class during repair.
+If the model supplies a nonempty string quote that is not verbatim, the runner
+replaces that quote with the complete observation from the same evidence ID and
+validates the resulting answer. It preserves the disease class, diagnosis,
+interpretation, and evidence ID. This avoids fragile model retries and meaningless
+short substring matches. `result.json` records the original and corrected answers
+in `quote_corrections`; request artifacts preserve original model responses.
+Already valid quotes remain unchanged. Missing quotes, unavailable evidence IDs,
+invalid disease classes, and other structural errors still require model repair
+(up to two attempts) and can fail. Copying an observation verifies provenance,
+not whether it clinically supports the interpretation or diagnosis.
 
-`--feedback-mode consensus` is the default: the updater sees no gold label or
-correctness score. Its output is explicitly marked a **consensus pseudo-label**.
-Gold labels are used separately for evaluation. An incorrect majority can therefore
-publish a rule; this is measured rather than silently treated as correct feedback.
-`--feedback-mode gold-verified` exposes gold to reflection and skips updates when
-consensus contradicts it. `--no-learning` disables updates; training updates are
-refused for source runs not explicitly marked `partition: train`.
+Both entry points now default to `--feedback-mode gold-supervised`. The updater
+receives the training gold label, listener answers, and observed evidence. Published
+rules use the gold disease class and `supervision: gold-supervised`; observations
+can explain uncertainty or misleading differentials as well as positive findings.
+Updates must cite supplied evidence and remain bounded by the skill-library limit.
+Cases without observed listener evidence skip the update; invalid updater responses
+are recorded as errors without changing the library.
+
+The historical `--feedback-mode consensus` hides gold from reflection and can
+publish a rule following incorrect consensus. The pilot also retains
+`--feedback-mode gold-verified`, which skips updates when consensus contradicts
+gold rather than teaching a correction. `--no-learning` disables pilot updates;
+pilot training updates require source runs explicitly marked `partition: train`.
+Use a fresh output directory for this revised protocol: resume checks reject code
+or supervision changes. Historical run artifacts and reported scores are preserved;
+the new policy requires a new run to measure its effects.
 
 ## Miata GPU 7 pilot
 
@@ -149,6 +348,10 @@ python3 scripts/serve_miata.py \
 ```
 
 The launcher checks GPU idleness and never stops another process. The server uses
+the `qwen3` reasoning parser and `hermes` tool-call parser. Thinking remains
+disabled by the chat-template default and by experiment requests; configuring
+a reasoning parser does not by itself enable thinking.
+The pilot configuration uses
 only GPU 7, one active sequence, and the native sampler to avoid Miata's incompatible
 FlashInfer JIT toolchain. It listens on loopback port 20977. To stop a service, first
 verify its saved PID and command still match the live process before sending SIGTERM.

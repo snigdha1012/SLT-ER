@@ -125,7 +125,12 @@ def validate_answer(answer, evidence):
 
 
 def quote_repair_candidate(answer, evidence):
-    """Offer verbatim source spans for format repair, preserving the model's class."""
+    """Replace invalid string quotes with their complete cited observation.
+
+    Preserve the diagnosis, interpretation, and evidence ID. A full observation
+    avoids presenting a coincidental three-letter match as supporting evidence.
+    This repairs provenance only; it does not verify clinical support.
+    """
     candidate = copy.deepcopy(answer)
     available = {e['id']: e['observation'] for e in evidence}
     for citation in candidate.get('supporting_evidence', []):
@@ -136,10 +141,8 @@ def quote_repair_candidate(answer, evidence):
         quote = citation.get('quote')
         if isinstance(quote, str) and quote in source and len(quote.strip()) >= 3:
             continue
-        match = SequenceMatcher(None, quote if isinstance(quote, str) else '', source,
-                                autojunk=False).find_longest_match(0, len(quote or ''), 0, len(source))
-        span = source[match.b:match.b + match.size].strip()
-        citation['quote'] = span if len(span) >= 3 else source[:120]
+        if isinstance(quote, str) and quote.strip():
+            citation['quote'] = source
     return candidate
 
 
@@ -147,6 +150,10 @@ def consensus(listeners, expected=None):
     """Two of the three scheduled listeners must agree; invalid runs do not vote."""
     if len(listeners) != 3:
         raise ValueError('Exactly three listeners required')
+    if all(r['status'] == 'not_run' for r in listeners):
+        return dict(status='not_run', disease_class=None, votes={}, agreeing_listeners=0,
+                    scheduled_listeners=0, valid_listeners=0, agreement_fraction=None,
+                    supervision='not-applicable', correct=None, expected_label=None)
     votes = Counter(r['answer']['disease_class'] for r in listeners if r['status'] == 'completed')
     label, count = votes.most_common(1)[0] if votes else (None, 0)
     label = label if count >= 2 else None

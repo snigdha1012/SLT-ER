@@ -18,6 +18,7 @@ def main():
     p.add_argument('--cuda-graphs', action='store_true')
     p.add_argument('--max-num-seqs', type=int, default=1)
     p.add_argument('--max-num-batched-tokens', type=int, default=2048)
+    p.add_argument('--reasoning-parser', default='qwen3')
     a = p.parse_args()
     used = int(subprocess.check_output(['nvidia-smi', '-i', str(a.gpu),
         '--query-gpu=memory.used', '--format=csv,noheader,nounits'], text=True).strip())
@@ -30,6 +31,7 @@ def main():
         '--max-num-batched-tokens', str(a.max_num_batched_tokens), '--gpu-memory-utilization', '0.85',
         '--dtype', 'bfloat16', '--seed', '42', '--enable-auto-tool-choice',
         '--tool-call-parser', 'hermes',
+        '--reasoning-parser', a.reasoning_parser,
         '--default-chat-template-kwargs', '{"enable_thinking": false}']
     if a.cuda_graphs:
         sizes = [i for i in (1, 2, 4, 8, 16, 32) if i <= a.max_num_seqs]

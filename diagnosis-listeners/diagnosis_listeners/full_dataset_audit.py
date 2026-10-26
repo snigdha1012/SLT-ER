@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 from .core import FRACTIONS, consensus, digest, make_prefix, validate_answer
-from .reporting import condition_summary, in_group
+from .reporting import condition_summary, in_group, main_agent_summary
 from .runner import write
 
 
@@ -16,6 +16,15 @@ def peak_concurrency(intervals):
         current += change
         peak = max(peak, current)
     return peak
+
+
+def check_context_budget(folder, request):
+    budget = json.loads((folder / 'context-budget.json').read_text())
+    if (budget['output_tokens'] != request['max_tokens'] or
+            budget['output_tokens'] > budget['requested_output_tokens'] or
+            budget['safety_margin'] < 64 or
+            budget['input_tokens'] + budget['output_tokens'] + budget['safety_margin'] > budget['context_limit']):
+        raise ValueError('Request exceeds recorded token budget')
 
 
 def audit(output):
@@ -36,6 +45,12 @@ def audit(output):
     if len({c['admission_id'] for c in plan}) != len(plan):
         errors.append('Duplicate admissions')
     split = json.loads(Path(args['split']).read_text())
+    if args.get('case_scope') == 'split' or manifest['scope'] == 'saved-split':
+        expected_order = [str(c['admission_id']) for c in split['train'] + split['holdout']]
+        if args.get('limit') is not None:
+            expected_order = expected_order[:args['limit']]
+        if [c['admission_id'] for c in plan] != expected_order:
+            errors.append('Plan differs from the saved train/holdout membership or order')
     train_ids = {str(c['admission_id']) for c in split['train']}
     holdout_ids = {str(c['admission_id']) for c in split['holdout']}
     skills, records, prior_training_end = [], [], 0
@@ -45,7 +60,12 @@ def audit(output):
     limits = {s['id']: s['arguments'].get('max_inflight', 1) for s in segments}
     case_limits = {s['id']: s['arguments'].get('case_workers', 1) for s in segments}
     case_intervals = {s['id']: [] for s in segments}
-    source_failures, listener_failures = 0, 0
+    source_failures, listener_failures, scheduled_listeners = 0, 0, 0
+    window_size = manifest.get('window_size', 0)
+    training = [c for c in plan if c['partition'] == 'train']
+    boundaries = {items[-1]['case']: (i // window_size, items) for i in range(0, len(training), window_size)
+                  if (items := training[i:i + window_size])} if window_size else {}
+    training_intervals = {s['id']: [] for s in segments}
     frozen = None
     for item in plan:
         case = root / 'cases' / item['case']
@@ -81,9 +101,17 @@ def audit(output):
             folder = case / f'listener-{int(100 * fraction)}'
             result = json.loads((folder / 'result.json').read_text())
             listeners.append(result)
+            should_run = item['partition'] == 'train' or manifest.get('evaluation_listeners', 'all') == 'all'
+            scheduled_listeners += int(should_run)
             if result['skill_hash'] != digest(before):
                 errors.append(f'{item["case"]}/{fraction}: listener skills changed')
-            if result['status'] == 'source_failed':
+            if result['status'] == 'not_run':
+                if should_run or not result.get('reason'):
+                    errors.append(f'{item["case"]}/{fraction}: incorrectly unscheduled listener')
+                if (any(k in result for k in ('answer', 'evidence', 'rounds')) or
+                        {p.name for p in folder.iterdir()} != {'result.json'}):
+                    errors.append(f'{item["case"]}/{fraction}: unscheduled listener contains inference artifacts')
+            elif result['status'] == 'source_failed':
                 if len(trajectory['rounds']) >= 4:
                     errors.append(f'{item["case"]}/{fraction}: incorrect source-failure marker')
             else:
@@ -104,7 +132,9 @@ def audit(output):
                         validate_answer(result['answer'], result['evidence'])
                     except (ValueError, TypeError, KeyError) as exc:
                         errors.append(f'{item["case"]}/{fraction}: {exc}')
-            if result['status'] != 'completed':
+            if not should_run and result['status'] != 'not_run':
+                errors.append(f'{item["case"]}/{fraction}: listener ran during main-agent-only evaluation')
+            if result['status'] not in {'completed', 'not_run'}:
                 listener_failures += 1  # Model failures count in metrics, not as artifact corruption.
             if record['listeners'][i].get('answer') != result.get('answer') or record['listeners'][i]['status'] != result['status']:
                 errors.append(f'{item["case"]}/{fraction}: reported answer differs from saved answer')
@@ -118,17 +148,40 @@ def audit(output):
             errors.append(f'{item["case"]}: consensus mismatch')
         update = json.loads((case / 'update.json').read_text())
         if record['partition'] == 'train':
-            if policy['case_workers'] != 1:
+            if not window_size and policy['case_workers'] != 1:
                 errors.append(f'{item["case"]}: training case concurrency changed learning order')
-            prior_training_end = record['completed_unix']
+            if not window_size or item['case'] in boundaries:
+                prior_training_end = record['completed_unix']
             if frozen is not None:
                 errors.append(f'{item["case"]}: training resumed after freezing')
-            if update['status'] == 'published':
-                allowed = {f'L{i}:{e["evidence_id"]}' for i, r in enumerate(listeners)
-                    if r['status'] == 'completed' and r['answer']['disease_class'] == c['disease_class']
-                    for e in r['answer']['supporting_evidence']}
+            if window_size:
+                segment_id = record.get('execution_segment', 'sequential-original')
+                training_intervals[segment_id].append((leader['started_unix'], record['completed_unix']))
+                if item['case'] in boundaries:
+                    from .windows import audit_window
+                    number, items = boundaries[item['case']]
+                    try:
+                        audit_window(root / 'windows' / f'{number:05d}', items, root, before,
+                                     after, update, manifest['max_skills'])
+                    except (ValueError, KeyError, TypeError, OSError) as exc:
+                        errors.append(f'{item["case"]}: invalid training window: {exc}')
+                elif update['status'] != 'deferred' or after != before:
+                    errors.append(f'{item["case"]}: skills changed inside training window')
+            elif update['status'] == 'published':
+                if manifest.get('feedback') == 'gold-supervised':
+                    allowed = {f'L{i}:{e["id"]}' for i, r in enumerate(listeners)
+                               for e in r.get('evidence', [])}
+                    feedback = json.loads((case / 'feedback.json').read_text())
+                    if (feedback.get('gold_label') != item['gold'] or
+                            update['rule']['disease_class'] != item['gold'] or
+                            update['rule']['supervision'] != 'gold-supervised'):
+                        errors.append(f'{item["case"]}: gold-supervised update label mismatch')
+                else:
+                    allowed = {f'L{i}:{e["evidence_id"]}' for i, r in enumerate(listeners)
+                        if r['status'] == 'completed' and r['answer']['disease_class'] == c['disease_class']
+                        for e in r['answer']['supporting_evidence']}
                 if not set(update['rule']['evidence_ids']) <= allowed:
-                    errors.append(f'{item["case"]}: skill cites nonwinning evidence')
+                    errors.append(f'{item["case"]}: skill cites unavailable or disallowed evidence')
                 if after != (before + [update['rule']])[-manifest['max_skills']:]:
                     errors.append(f'{item["case"]}: skill revision mismatch')
             elif after != before:
@@ -154,44 +207,101 @@ def audit(output):
             expected = condition_summary([r for r in records if in_group(r, group)], i)
             if summary['fractions'][str(fraction)][group] != expected:
                 errors.append(f'{fraction}/{group}: fraction report mismatch')
-    request_count, interrupted, transport_errors = 0, 0, 0
+    for group, reported in summary.get('main_agent', {}).items():
+        if reported != main_agent_summary([r for r in records if in_group(r, group)]):
+            errors.append(f'{group}: main-agent report mismatch')
+    streams = manifest.get('request_streams') or dict(speaker=dict(
+        directory='.', model=manifest['model'], endpoint=manifest.get('endpoint')))
+    if window_size and 'teacher' not in streams:
+        streams['teacher'] = dict(directory='teacher', **manifest['roles']['teacher'], max_inflight=1)
     request_intervals = {s['id']: [] for s in segments}
-    for folder in sorted((root / 'requests').iterdir()):
-        if not folder.is_dir():
-            continue
-        request_count += 1
-        if (folder / 'interrupted.json').exists():
-            interrupted += 1
-            continue
-        timing = json.loads((folder / 'timing.json').read_text())
-        execution_path = folder / 'execution.json'
-        execution = json.loads(execution_path.read_text()) if execution_path.exists() else dict(
-            segment_id='sequential-original', max_inflight=1)
-        segment_id = execution['segment_id']
-        if segment_id not in limits or execution['max_inflight'] != limits.get(segment_id):
-            errors.append(f'{folder.name}: unknown or mismatched request execution policy')
-        else:
-            request_intervals[segment_id].append((timing['start'], timing['end']))
-        request = json.loads((folder / 'request.json').read_text())
-        if request['model'] != manifest['model']:
-            errors.append(f'{folder.name}: model changed')
-        if not (folder / 'response.json').exists():
-            if (folder / 'error.json').exists():
+    endpoint_intervals = {}
+    request_counts, model_counts = {}, {}
+    interrupted = transport_errors = teacher_successes = 0
+    teacher_intervals = []
+    for role, spec in streams.items():
+        request_counts[role] = 0
+        for folder in sorted((root / spec['directory'] / 'requests').glob('*')):
+            if not folder.is_dir():
+                continue
+            request_counts[role] += 1
+            request = json.loads((folder / 'request.json').read_text())
+            model_counts[request['model']] = model_counts.get(request['model'], 0) + 1
+            if request['model'] != spec['model']:
+                errors.append(f'{role}/{folder.name}: role model changed')
+            if manifest.get('request_streams'):
+                system = request['messages'][0]['content']
+                actual_role = ('teacher' if system.startswith('You are the diagnostic teacher') else
+                               'student_reflection' if system.startswith('You are the student reflecting') else
+                               'speaker' if 'MAIN diagnostic agent' in system else 'listener')
+                if actual_role != role:
+                    errors.append(f'{role}/{folder.name}: request conversation belongs to {actual_role}')
+            if role in {'teacher', 'student_reflection'} and request.get('tools'):
+                errors.append(f'{role}/{folder.name}: unexpected role tools')
+            if (folder / 'interrupted.json').exists():
+                interrupted += 1
+                continue
+            timing = json.loads((folder / 'timing.json').read_text())
+            execution_path = folder / 'execution.json'
+            execution = json.loads(execution_path.read_text()) if execution_path.exists() else dict(
+                segment_id='sequential-original', max_inflight=1)
+            segment_id = execution['segment_id']
+            expected_limit = spec.get('max_inflight', limits.get(segment_id))
+            if segment_id not in limits or execution['max_inflight'] != expected_limit:
+                errors.append(f'{role}/{folder.name}: mismatched request execution policy')
+                continue
+            if manifest.get('request_streams') and execution.get('endpoint') != spec['endpoint']:
+                errors.append(f'{role}/{folder.name}: role endpoint changed')
+            interval = (timing['start'], timing['end'])
+            endpoint = spec.get('endpoint') or 'legacy'
+            endpoint_intervals.setdefault((segment_id, endpoint), []).append(interval)
+            if role == 'teacher':
+                teacher_intervals.append(interval)
+            else:
+                request_intervals[segment_id].append(interval)
+            if (folder / 'response.json').exists():
+                if role == 'teacher':
+                    teacher_successes += 1
+                if role in {'teacher', 'student_reflection'} or (window_size and
+                        request['messages'][0]['content'].startswith('You are the student reflecting')):
+                    try:
+                        check_context_budget(folder, request)
+                    except (OSError, KeyError, ValueError) as exc:
+                        errors.append(f'{role}/{folder.name}: invalid context budget: {exc}')
+            elif (folder / 'error.json').exists():
                 transport_errors += 1
             else:
-                errors.append(f'{folder.name}: missing response and error record')
+                errors.append(f'{role}/{folder.name}: missing response and error record')
     peaks = {s: peak_concurrency(intervals) for s, intervals in request_intervals.items()}
     case_peaks = {s: peak_concurrency(intervals) for s, intervals in case_intervals.items()}
+    training_peaks = {s: peak_concurrency(intervals) for s, intervals in training_intervals.items()}
+    endpoint_peaks = {}
+    for (segment_id, endpoint), intervals in endpoint_intervals.items():
+        endpoint_peaks.setdefault(segment_id, {})[endpoint] = peak_concurrency(intervals)
+        if manifest.get('request_streams') and peak_concurrency(intervals) > limits[segment_id]:
+            errors.append(f'{segment_id}/{endpoint}: shared endpoint concurrency exceeded recorded bound')
     for segment_id, peak in peaks.items():
-        if peak > limits[segment_id]:
+        if not manifest.get('request_streams') and peak > limits[segment_id]:
             errors.append(f'{segment_id}: HTTP concurrency exceeded recorded bound')
         if case_peaks[segment_id] > case_limits[segment_id]:
             errors.append(f'{segment_id}: frozen case concurrency exceeded recorded bound')
+        if training_peaks[segment_id] > case_limits[segment_id]:
+            errors.append(f'{segment_id}: window training concurrency exceeded recorded bound')
+    teacher_requests = request_counts.get('teacher', 0)
+    if window_size:
+        if teacher_successes < len(boundaries):
+            errors.append('Missing teacher requests for training windows')
+        if peak_concurrency(teacher_intervals) > 1:
+            errors.append('Teacher sessions overlapped')
     result = dict(passed=not errors, scope=manifest['scope'], archive_cases=len(archive_index),
-        covered_cases=len(records), scheduled_listeners=3 * len(records), source_failures=source_failures,
-        listener_failures=listener_failures, requests=request_count, interrupted_requests=interrupted,
-        transport_errors=transport_errors, request_peak_by_segment=peaks,
-        frozen_case_peak_by_segment=case_peaks, errors=errors)
+        covered_cases=len(records), scheduled_listeners=scheduled_listeners, source_failures=source_failures,
+        listener_failures=listener_failures, requests=sum(v for k,v in request_counts.items() if k!='teacher'),
+        interrupted_requests=interrupted, transport_errors=transport_errors, request_peak_by_segment=peaks,
+        frozen_case_peak_by_segment=case_peaks, requests_by_role=request_counts,
+        requests_by_model=model_counts, endpoint_peak_by_segment=endpoint_peaks, errors=errors)
+    if window_size:
+        result.update(training_windows=len(boundaries), teacher_requests=teacher_requests,
+                      training_case_peak_by_segment=training_peaks)
     write(root / 'audit.json', result)
     return result
 

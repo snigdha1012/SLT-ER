@@ -15,6 +15,8 @@ def in_group(record, group):
 
 
 def condition_summary(records, index):
+    not_run = sum(r['listeners'][index]['status'] == 'not_run' for r in records)
+    records = [r for r in records if r['listeners'][index]['status'] != 'not_run']
     rows = [r['listeners'][index] for r in records]
     n = len(records)
     valid = sum(r['status'] == 'completed' for r in rows)
@@ -32,11 +34,23 @@ def condition_summary(records, index):
         total = sum(confusion[label].values())
         hits = confusion[label][label]
         by_class[label] = dict(cases=total, correct=hits, accuracy=hits / total if total else None)
-    return dict(cases=n, valid=valid, failures=n - valid, correct=correct,
+    result = dict(cases=n, valid=valid, failures=n - valid, correct=correct,
         accuracy=correct / n if n else None,
         source_agreement_pairs=len(source_pairs), source_agreement_count=matches,
         source_agreement=matches / len(source_pairs) if source_pairs else None,
         by_class=by_class, confusion_matrix=confusion)
+    if not_run:
+        result['not_run'] = not_run
+    return result
+
+
+def main_agent_summary(records):
+    adapted = [{**r, 'listeners': [dict(status=r['source_status'], answer=dict(disease_class=r['source_label']))]}
+               for r in records]
+    result = condition_summary(adapted, 0)
+    for key in ('source_agreement_pairs', 'source_agreement_count', 'source_agreement'):
+        result.pop(key)
+    return result
 
 
 def fraction_report(records, output, expected_cases=None, complete=False):
@@ -47,13 +61,24 @@ def fraction_report(records, output, expected_cases=None, complete=False):
                for i, fraction in enumerate((25, 50, 75))}
     summary = dict(status='complete' if complete else 'running', expected_cases=expected_cases,
         processed_cases=len(records), fractions=results,
+        main_agent={group: main_agent_summary(rows) for group, rows in grouped.items()},
         execution_segments=dict(Counter(r.get('execution_segment', 'sequential-original') for r in records)),
         source_correct=sum(r['source_label'] == r['gold'] for r in records),
         source_failures=sum(r['source_status'] != 'completed' for r in records),
         consensus_correct=sum(r['consensus']['disease_class'] == r['gold'] for r in records),
-        consensus_abstentions=sum(r['consensus']['disease_class'] is None for r in records),
+        consensus_cases=sum(r['consensus'].get('status') != 'not_run' for r in records),
+        consensus_abstentions=sum(r['consensus'].get('status') != 'not_run' and
+            r['consensus']['disease_class'] is None for r in records),
         published_updates=sum(r['skill_update']['status'] == 'published' for r in records),
+        skipped_window_updates=sum(r['skill_update']['status'] == 'skipped' and
+            'window' in r['skill_update'] for r in records),
+        gold_supervised_updates=sum(r['skill_update']['status'] == 'published' and
+            all(rule.get('supervision') == 'gold-supervised' for rule in
+                r['skill_update'].get('rules', [r['skill_update'].get('rule', {})])) for r in records),
+        published_skill_rules=sum(len(r['skill_update'].get('rules', [r['skill_update'].get('rule')]))
+            for r in records if r['skill_update']['status'] == 'published'),
         incorrect_consensus_updates=sum(r['skill_update']['status'] == 'published' and
+            'window' not in r['skill_update'] and
             r['consensus']['disease_class'] != r['gold'] for r in records))
     write(output / 'fraction-summary.json', summary)
     table = ['| Split | Prefix | Cases | Valid answers | Correct | Accuracy | Agreement with main agent |',
@@ -68,7 +93,11 @@ def fraction_report(records, output, expected_cases=None, complete=False):
     (output / 'fraction-results.md').write_text(
         f"Status: {summary['status']}; processed {len(records)}/{expected_cases} cases.\n\n" +
         '\n'.join(table) + '\n\nFailures count as incorrect. Agreement uses pairs with valid listener '
-        'and main-agent classes. Frozen evaluation uses skills learned from the training split only.\n')
+        'and main-agent classes. Unscheduled listeners are excluded from denominators and shown as N/A. '
+        'Frozen evaluation uses skills learned from the training split only.\n\n' +
+        '| Split | Main-agent cases | Correct | Accuracy |\n|---|---:|---:|---:|\n' +
+        '\n'.join(f"| {group} | {s['cases']} | {s['correct']} | {percent(s['accuracy'])} |"
+                  for group, s in summary['main_agent'].items()) + '\n')
     for i, fraction in enumerate((25, 50, 75)):
         folder = output / f'fraction-{fraction}'
         write(folder / 'summary.json', results[str(fraction)])
@@ -81,7 +110,7 @@ def fraction_report(records, output, expected_cases=None, complete=False):
                 predicted = listener.get('answer', {}).get('disease_class')
                 writer.writerow(dict(case=r['case'], partition=r['partition'], gold=r['gold'], main_agent=r['source_label'],
                     status=listener['status'], predicted=predicted,
-                    correct=listener['status'] == 'completed' and predicted == r['gold'],
+                    correct='' if listener['status'] == 'not_run' else listener['status'] == 'completed' and predicted == r['gold'],
                     source_rounds=listener.get('source_rounds'), prefix_rounds=listener.get('prefix_rounds'),
                     actual_fraction=listener.get('actual_fraction'), artifact=listener['artifact'],
                     execution_segment=r.get('execution_segment', 'sequential-original')))

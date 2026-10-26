@@ -84,8 +84,16 @@ def audit(root):
         if update['status'] == 'published':
             allowed = set()
             for i, listener in enumerate(listeners):
-                if listener['status'] == 'completed' and listener['answer']['disease_class'] == recomputed['disease_class']:
+                if manifest['feedback_mode'] == 'gold-supervised':
+                    allowed.update(f'L{i}:{e["id"]}' for e in listener.get('evidence', []))
+                elif listener['status'] == 'completed' and listener['answer']['disease_class'] == recomputed['disease_class']:
                     allowed.update(f'L{i}:{e["evidence_id"]}' for e in listener['answer']['supporting_evidence'])
+            if manifest['feedback_mode'] == 'gold-supervised':
+                feedback = json.loads((case / 'feedback.json').read_text())
+                if (feedback.get('gold_label') != record['gold'] or
+                        update['rule']['disease_class'] != record['gold'] or
+                        update['rule']['supervision'] != 'gold-supervised'):
+                    errors.append(f'{case_id}: gold-supervised update label mismatch')
             if not set(update['rule']['evidence_ids']) <= allowed:
                 errors.append(f'{case_id}: skill cites nonwinning evidence')
             if after != before + [update['rule']]:

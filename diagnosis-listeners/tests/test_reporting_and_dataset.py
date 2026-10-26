@@ -1,4 +1,5 @@
 import json
+import csv
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -19,6 +20,26 @@ def record(case, gold, labels, partition='train', source='appendicitis'):
 
 
 class FractionTests(unittest.TestCase):
+    def test_unscheduled_holdout_outputs_are_not_failures_or_accuracy_denominators(self):
+        train=record('0','appendicitis',['appendicitis']*3)
+        heldout=record('1','appendicitis',[None]*3,partition='holdout')
+        for listener in heldout['listeners']:listener['status']='not_run';listener.pop('answer')
+        heldout['consensus']=dict(status='not_run',disease_class=None)
+        both=condition_summary([train,heldout],0)
+        self.assertEqual((both['cases'],both['correct'],both['failures'],both['not_run']),(1,1,0,1))
+        self.assertEqual(both['accuracy'],1.0)
+        only=condition_summary([heldout],0)
+        self.assertIsNone(only['accuracy'])
+        self.assertEqual((only['cases'],only['failures']),(0,0))
+        with tempfile.TemporaryDirectory() as d:
+            s=fraction_report([train,heldout],Path(d),2,complete=True)
+            self.assertEqual(s['main_agent']['holdout']['accuracy'],1.0)
+            self.assertEqual(s['consensus_cases'],1)
+            self.assertEqual(s['consensus_abstentions'],0)
+            with (Path(d)/'fraction-25/predictions.csv').open() as stream:rows=list(csv.DictReader(stream))
+            self.assertEqual(rows[1]['status'],'not_run')
+            self.assertEqual(rows[1]['correct'],'')
+
     def test_fractions_are_reported_independently_and_failures_count(self):
         rows = [record('0', 'appendicitis', ['appendicitis', 'cholecystitis', None]),
                 record('1', 'cholecystitis', ['cholecystitis', 'cholecystitis', 'cholecystitis'], 'holdout')]
@@ -45,11 +66,26 @@ class FractionTests(unittest.TestCase):
         index = [SimpleNamespace(admission_id=str(i), pathology='appendicitis') for i in range(4)]
         split = dict(train=[dict(admission_id='1', pathology='appendicitis')],
                      holdout=[dict(admission_id='2', pathology='appendicitis')])
-        plan = build_plan(index, split, 42)
+        plan = build_plan(index, split, 42, case_scope='archive')
         self.assertEqual(len(plan), 4)
         self.assertEqual(plan[0]['partition'], 'train')
         self.assertEqual({r['admission_id'] for r in plan}, {'0', '1', '2', '3'})
         self.assertEqual(sum(r['partition'] == 'remaining' for r in plan), 2)
+
+    def test_default_plan_uses_only_saved_split_and_preserves_both_orders(self):
+        index = [SimpleNamespace(admission_id=str(i), pathology='appendicitis') for i in range(8)]
+        split = dict(train=[dict(admission_id=str(i), pathology='appendicitis') for i in [4,1]],
+                     holdout=[dict(admission_id=str(i), pathology='appendicitis') for i in [6,2]])
+        plan = build_plan(index, split, 42)
+        self.assertEqual([c['admission_id'] for c in plan], ['4','1','6','2'])
+        self.assertEqual([c['partition'] for c in plan], ['train','train','holdout','holdout'])
+        self.assertEqual(plan, build_plan(index, split, 999))
+
+    def test_duplicate_holdout_is_rejected(self):
+        index = [SimpleNamespace(admission_id='1', pathology='appendicitis')]
+        row = dict(admission_id='1', pathology='appendicitis')
+        with self.assertRaises(ValueError):
+            build_plan(index, dict(train=[], holdout=[row,row]), 42)
 
     def test_split_overlap_is_rejected(self):
         index = [SimpleNamespace(admission_id='1', pathology='appendicitis')]
@@ -98,7 +134,9 @@ class FractionTests(unittest.TestCase):
         class Client:
             def __init__(self):
                 self.updates = 0
+                self.calls = 0
             def chat(self, messages, tools=None, **kwargs):
+                self.calls += 1
                 if 'You revise reusable diagnostic skills' in messages[0]['content']:
                     self.updates += 1
                     return dict(content=json.dumps(dict(instruction='Verify findings',
@@ -115,7 +153,11 @@ class FractionTests(unittest.TestCase):
             train = dict(case='00000', admission_id='1', gold='appendicitis', partition='train')
             test = dict(case='00001', admission_id='2', gold='appendicitis', partition='holdout')
             _, learned = one_case(train, client, SimpleNamespace(history='abdominal pain'), schemas, Tools, [], args)
+            previous_calls=client.calls
             record, frozen = one_case(test, client, SimpleNamespace(history='abdominal pain'), schemas, Tools, learned, args)
+            self.assertEqual(client.calls-previous_calls,5)  # Four main-agent tool turns plus its final answer.
+            self.assertEqual([r['status'] for r in record['listeners']],['not_run']*3)
+            self.assertEqual(record['consensus']['status'],'not_run')
             self.assertEqual(client.updates, 1)
             self.assertEqual(frozen, learned)
             self.assertEqual(record['skill_update']['status'], 'disabled')

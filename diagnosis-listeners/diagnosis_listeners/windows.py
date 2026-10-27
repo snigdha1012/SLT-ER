@@ -55,7 +55,7 @@ def window_payload(items, root, skills):
         listeners = []
         for i, f in enumerate((25, 50, 75)):
             result = json.loads((folder / f'listener-{f}/result.json').read_text())
-            listeners.append(dict(fraction=f, status=result['status'], answer=result.get('answer'),
+            listeners.append(dict(fraction=round(result.get('requested_fraction', f / 100) * 100), status=result['status'], answer=result.get('answer'),
                                   error=result.get('error')))
             for e in result.get('evidence', []):
                 evidence.append(dict(id=f'C{item["case"]}:L{i}:{e["id"]}', case=item['case'],

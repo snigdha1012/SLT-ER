@@ -32,7 +32,12 @@ corrections=Counter()
 for p,r in roles:
  corrections[p.parent.name]+=len(r.get('quote_corrections',[]))
 assert sum(r['status']!='not_run' for p,r in roles)==500+audit['scheduled_listeners']
-outputs=['main','listener_25','listener_50','listener_75','consensus']
+prefixes=m.get('fractions',[25,50,75])
+fixed_prefix=len(set(prefixes))==1
+listener_names=[f'Listener {i+1} ({f}% prefix)' for i,f in enumerate(prefixes)]
+output_names=['Main agent']+listener_names+['Consensus']
+short_names=[f'L{i+1}' for i in range(3)] if fixed_prefix else ['L25','L50','L75']
+outputs=['main']+(['listener_1','listener_2','listener_3'] if fixed_prefix else ['listener_25','listener_50','listener_75'])+['consensus']
 labels=['appendicitis','cholecystitis','diverticulitis','pancreatitis']
 codes=dict(zip(labels,['A','C','D','P']))
 def predictions(r):
@@ -104,7 +109,7 @@ h('Completion and scope')
 p('The run completed exactly 100 training cases and 400 held-out cases from splits/pilot-seed42.json. The 1,900 archive admissions outside these lists were excluded. The artifact audit passed, and the runner exited with code 0.')
 p('Started: '+stamp(m['started_unix'])+'\nCompleted: '+stamp(complete['completed_unix'])+'\nElapsed: '+str(datetime.fromtimestamp(complete['completed_unix'])-datetime.fromtimestamp(m['started_unix'])).split('.')[0],'Small')
 h('Primary results: 400-case frozen holdout')
-table(['Output','Correct / cases','Accuracy'],[[name,f'{correct(holdout,i)}/{len(eligible(holdout,i))}' if eligible(holdout,i) else 'Not run',percent(correct(holdout,i),len(eligible(holdout,i)))] for i,name in enumerate(['Main agent','25% listener','50% listener','75% listener','Consensus'])],[3900,2700,2760])
+table(['Output','Correct / cases','Accuracy'],[[name,f'{correct(holdout,i)}/{len(eligible(holdout,i))}' if eligible(holdout,i) else 'Not run',percent(correct(holdout,i),len(eligible(holdout,i)))] for i,name in enumerate(output_names)],[3900,2700,2760])
 if main_only:
  p('Only the main agent ran on the 400 holdout cases, using the final frozen skills. Listeners, consensus, teacher advice, and student reflection were not run during holdout evaluation. Their holdout results are N/A, not failures or abstentions.')
 else:
@@ -123,11 +128,12 @@ p('Teacher advice and student reflection received training gold labels only afte
 
 page();p('Protocol and learning results','Title')
 h('Accuracy by split')
-table(['Output','Training (100)','Holdout (400)','All cases (500)'],[[name,score(training,i),score(holdout,i),score(records,i)] for i,name in enumerate(['Main agent','25% listener','50% listener','75% listener','Consensus'])],[2350,2180,2415,2415])
+table(['Output','Training (100)','Holdout (400)','All cases (500)'],[[name,score(training,i),score(holdout,i),score(records,i)] for i,name in enumerate(output_names)],[2350,2180,2415,2415])
 p('Training accuracy describes an evolving skill library, while holdout accuracy describes the final frozen library. Primary evaluation is the 400-case holdout. Each output uses only its scheduled cases as its denominator; unscheduled outputs are N/A. The combined main-agent score mixes training and holdout conditions.')
 h('Window protocol')
-p('Training used 50 ordered windows of two cases. Cases within a window shared a frozen skill snapshot. Each main agent collected four clinical tool rounds. Three fresh listeners received the first one, two, or three rounds (25%, 50%, 75%), then continued independently. Two matching valid listener classes formed consensus; otherwise consensus abstained.')
+p('Training used 50 ordered windows of two cases. Cases within a window shared a frozen skill snapshot. Each main agent collected four clinical tool rounds. Three fresh listeners used the prefixes specified below, then continued independently. Two matching valid listener classes formed consensus; otherwise consensus abstained.')
 p(f"One {role_specs['teacher']['model']} teacher advice session reviewed every case in each training window, including gold labels. A separate {role_specs['student_reflection']['model']} student reflection assessed the advice and proposed evidence-linked rules. Only validated student submissions changed the library for the next window.")
+p('Listener prefixes: '+', '.join(listener_names)+'. Each listener used a fresh conversation and a distinct recorded seed.')
 h('Skill publication')
 repairs=sum(w.get('student_format_repairs',0) for w in windows)
 repair_windows=sum(w.get('student_format_repairs',0)>0 for w in windows)
@@ -142,8 +148,8 @@ rows=[]
 for label in labels:
  selected=[r for r in holdout if r['gold']==label]
  rows.append([label.capitalize(),str(len(selected))]+[f'{correct(selected,i)} ({percent(correct(selected,i),len(selected))})' if eligible(selected,i) else 'N/A' for i in range(5)])
-table(['Disease','Cases','Main','L25','L50','L75','Consensus'],rows,[2100,600,1332,1332,1332,1332,1332],small=True)
-p('L25, L50, and L75 identify the three listener prefix fractions. Each class denominator includes every case in that class; consensus abstentions are incorrect.','Small')
+table(['Disease','Cases','Main']+short_names+['Consensus'],rows,[2100,600,1332,1332,1332,1332,1332],small=True)
+p('Listener columns identify the three conversations using the configured prefixes. Each class denominator includes every case in that class; consensus abstentions are incorrect.','Small')
 h(('Main-agent' if main_only else 'Consensus')+' confusion matrix: holdout')
 rows=[]
 for label in labels:
@@ -164,7 +170,7 @@ table(['Check','Recorded result'],[['Covered cases / scheduled listeners',f'{len
 p('Generation counts exclude the additional /tokenize calls used for teacher/student context checks. The audit checked split membership/order, output validation, skill lineage, window publication, frozen evaluation, token budgets, and request/case concurrency.')
 h('Quotation handling')
 p(f'{sum(corrections.values()):,} main-agent/listener outputs received automatic quotation correction. A non-verbatim quote was replaced with its complete cited observation, preserving the disease class, diagnosis, interpretation, and evidence ID. The original and corrected answers are retained in the role result artifacts. This verifies quotation provenance, not clinical support.')
-table(['Role','Outputs with quote corrections'],[[name,str(corrections[key])] for key,name in [('main-agent','Main agent'),('listener-25','25% listener'),('listener-50','50% listener'),('listener-75','75% listener')]],[6300,3060])
+table(['Role','Outputs with quote corrections'],[[name,str(corrections[key])] for key,name in [('main-agent','Main agent')]+list(zip(['listener-25','listener-50','listener-75'],listener_names))],[6300,3060])
 h('Source artifacts')
 p('This report contains case IDs and diagnostic class predictions, without patient histories, patient identifiers, or clinical observation quotations. The CSV uses full class names and includes correctness flags and local record paths.')
 for f in ['manifest.json','complete.json','fraction-summary.json','audit.json']:
@@ -180,7 +186,7 @@ for split,title in [('train','Training'),('holdout','Holdout')]:
   chunk=selected[start:start+40];page();p(f'{title}: case-by-case results','Title')
   p(f'Cases {chunk[0]["case"]}–{chunk[-1]["case"]} | '+('Evolving training skills' if split=='train' else 'Final frozen skills'),'Subtitle')
   p('A = appendicitis; C = cholecystitis; D = diverticulitis; P = pancreatitis.\n+ = correct; - = incorrect; ABST = consensus abstention; N/A = not run.','Small')
-  table(['Case','Gold','Main','L25','L50','L75','Consensus'],[
+  table(['Case','Gold','Main']+short_names+['Consensus'],[
    [r['case'],codes[r['gold']]]+[cell(r,i) for i in range(5)]
    for r in chunk],[1200,1000,1350,1350,1350,1350,1760],small=True)
   primary=0 if split=='holdout' and main_only else 4
@@ -213,7 +219,7 @@ with csv_path.open() as stream:
  rows=list(csv.DictReader(stream))
  assert len(rows)==500 and len({r['case'] for r in rows})==500
  assert sum(r['consensus_correct']=='True' for r in rows)==correct(records,4)
- assert sum(r['split']=='holdout' and r['listener_75_correct']=='True' for r in rows)==correct(holdout,3)
+ assert sum(r['split']=='holdout' and r[outputs[3]+'_correct']=='True' for r in rows)==correct(holdout,3)
 print('Word report:',docx_path)
 print('Case CSV:',csv_path)
 print('Validated 500 case rows in both files; metrics match final run summaries.')

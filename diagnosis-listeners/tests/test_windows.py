@@ -17,7 +17,7 @@ from diagnosis_listeners.full_dataset import resolve_case
 from diagnosis_listeners.full_dataset_audit import audit
 from diagnosis_listeners.reporting import fraction_report
 from diagnosis_listeners.windows import (training_windows, validate_proposal, reflect_window,
-    student_response_format, audit_window)
+    student_response_format, audit_window, window_payload)
 
 
 class Tools:
@@ -79,7 +79,7 @@ class WindowTests(unittest.TestCase):
     def test_independent_models_route_all_four_roles_and_pass_audit(self):
         self.test_routing_windows_gold_freezing_resume_and_audit(independent=True)
 
-    def test_routing_windows_gold_freezing_resume_and_audit(self, independent=False):
+    def test_routing_windows_gold_freezing_resume_and_audit(self, independent=False, fixed_prefix=None):
         calls=[]; lock=threading.Lock()
         class Opener:
             def open(self, request, timeout):
@@ -111,7 +111,8 @@ class WindowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch('diagnosis_listeners.client.build_opener',return_value=Opener()):
             root=Path(d)
             args=SimpleNamespace(output=root,seed=42,max_steps=8,max_skills=3,window_size=2,
-                listener_workers=3,case_workers=2,max_inflight=8,window_context_chars=100000,reflection_max_tokens=2048)
+                listener_workers=3,case_workers=2,max_inflight=8,window_context_chars=100000,reflection_max_tokens=2048,
+                listener_prefix=fixed_prefix)
             student=Client('http://127.0.0.1:8107/v1','Qwen/Qwen3-4B',root,max_inflight=8)
             teacher=Client('http://127.0.0.1:8108/v1','Qwen/Qwen3-8B',root/'teacher')
             role_manifest=None
@@ -155,6 +156,17 @@ class WindowTests(unittest.TestCase):
             self.assertEqual(holdout['consensus']['status'],'not_run')
             self.assertEqual(frozen,skills); self.assertEqual(holdout['skill_update']['status'],'disabled')
             records.append(holdout)
+            if fixed_prefix is not None:
+                for record in records:
+                    self.assertEqual([r['requested_fraction'] for r in record['listeners']], [fixed_prefix/100]*3)
+                    self.assertEqual(len({r['seed'] for r in record['listeners']}),3)
+                    if record['partition']=='train':
+                        folder=root/'cases'/record['case']
+                        prefixes=[json.loads((folder/f'listener-{f}'/'prefix.json').read_text()) for f in (25,50,75)]
+                        self.assertEqual(prefixes[0],prefixes[1]); self.assertEqual(prefixes[1],prefixes[2])
+                        self.assertEqual(prefixes[0]['prefix_rounds'],fixed_prefix//25)
+                payload=window_payload(plan[:2],root,[])
+                self.assertTrue(all(l['fraction']==fixed_prefix for c in payload['cases'] for l in c['listeners']))
             teacher_calls=[p for url,p in calls if 'You are the diagnostic teacher' in p['messages'][0]['content']]
             reflection_calls=[p for url,p in calls if 'You are the student reflecting' in p['messages'][0]['content']]
             self.assertEqual(len(teacher_calls),2); self.assertEqual(len(reflection_calls),2)
@@ -174,7 +186,8 @@ class WindowTests(unittest.TestCase):
             (root/'split.json').write_text(json.dumps(split))
             manifest=dict(arguments=dict(clinical_repo=d,archive='fake',split=str(root/'split.json'),max_inflight=8,case_workers=2),
                 archive_sha256='hash',scope='preflight',plan=plan,max_skills=3,feedback='gold-supervised',window_size=2,
-                model='Qwen/Qwen3-4B',evaluation_listeners='none',roles=dict(teacher=dict(model='Qwen/Qwen3-8B')))
+                model='Qwen/Qwen3-4B',evaluation_listeners='none',roles=dict(teacher=dict(model='Qwen/Qwen3-8B')),
+                fractions=[25,50,75] if fixed_prefix is None else [fixed_prefix]*3)
             if independent:manifest.update(role_manifest,model='Qwen/Qwen3-8B')
             (root/'manifest.json').write_text(json.dumps(manifest))
             (root/'complete.json').write_text(json.dumps(dict(processed_cases=4,final_skill_hash=digest(skills))))
@@ -197,6 +210,11 @@ class WindowTests(unittest.TestCase):
                     path.write_text(json.dumps(advice))
                     self.assertTrue(any('Teacher advice context mismatch' in e for e in audit(root)['errors']))
             finally: sys.path[:]=old_path
+
+    def test_same_prefix_all_three_levels_preserve_isolation_freezing_resume_and_audit(self):
+        for prefix in [25,50,75]:
+            with self.subTest(prefix=prefix):
+                self.test_routing_windows_gold_freezing_resume_and_audit(fixed_prefix=prefix)
 
     def test_student_validation_rejects_fabricated_ids_wrong_gold_and_unassessed_advice(self):
         payload=dict(cases=[dict(gold_label='pancreatitis')],evidence=[dict(id='C0:S:E0',gold_label='pancreatitis')])

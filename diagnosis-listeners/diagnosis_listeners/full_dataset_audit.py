@@ -97,10 +97,15 @@ def audit(output):
         listeners = []
         prior_end = leader['ended_unix']
         listener_intervals = []
-        for i, fraction in enumerate(FRACTIONS):
-            folder = case / f'listener-{int(100 * fraction)}'
+        for i, slot in enumerate((25, 50, 75)):
+            fraction = manifest.get('fractions', [25, 50, 75])[i] / 100
+            folder = case / f'listener-{slot}'
             result = json.loads((folder / 'result.json').read_text())
             listeners.append(result)
+            if result.get('requested_fraction') != fraction:
+                errors.append(f'{item["case"]}/listener-{i+1}: wrong requested prefix')
+            if 'seed' in args and result.get('seed') != args['seed'] + int(item['case']) * 1000 + i * 100:
+                errors.append(f'{item["case"]}/listener-{i+1}: wrong independent seed')
             should_run = item['partition'] == 'train' or manifest.get('evaluation_listeners', 'all') == 'all'
             scheduled_listeners += int(should_run)
             if result['skill_hash'] != digest(before):

@@ -59,7 +59,9 @@ def fraction_report(records, output, expected_cases=None, complete=False):
     grouped = {group: [r for r in records if in_group(r, group)] for group in GROUPS}
     results = {str(fraction): {group: condition_summary(rows, i) for group, rows in grouped.items()}
                for i, fraction in enumerate((25, 50, 75))}
-    summary = dict(status='complete' if complete else 'running', expected_cases=expected_cases,
+    prefixes = [round(records[0]['listeners'][i].get('requested_fraction', f / 100) * 100)
+                for i, f in enumerate((25, 50, 75))] if records else [25, 50, 75]
+    summary = dict(listener_prefix_percentages=prefixes, listener_slots=[25, 50, 75], status='complete' if complete else 'running', expected_cases=expected_cases,
         processed_cases=len(records), fractions=results,
         main_agent={group: main_agent_summary(rows) for group, rows in grouped.items()},
         execution_segments=dict(Counter(r.get('execution_segment', 'sequential-original') for r in records)),
@@ -86,15 +88,18 @@ def fraction_report(records, output, expected_cases=None, complete=False):
     def percent(value):
         return f'{value:.2%}' if value is not None else 'N/A'
     for group in GROUPS:
-        for fraction in (25, 50, 75):
+        for i, fraction in enumerate((25, 50, 75)):
             s = results[str(fraction)][group]
-            table.append(f"| {group} | {fraction}% | {s['cases']} | {s['valid']} | {s['correct']} | "
+            label = f'Listener {i+1} ({prefixes[i]}%)'
+            table.append(f"| {group} | {label} | {s['cases']} | {s['valid']} | {s['correct']} | "
                          f"{percent(s['accuracy'])} | {percent(s['source_agreement'])} |")
     (output / 'fraction-results.md').write_text(
         f"Status: {summary['status']}; processed {len(records)}/{expected_cases} cases.\n\n" +
         '\n'.join(table) + '\n\nFailures count as incorrect. Agreement uses pairs with valid listener '
         'and main-agent classes. Unscheduled listeners are excluded from denominators and shown as N/A. '
-        'Frozen evaluation uses skills learned from the training split only.\n\n' +
+        'Frozen evaluation uses skills learned from the training split only. '
+        'Legacy fraction-25/50/75 paths and summary keys identify listener slots 1/2/3; '
+        'listener_prefix_percentages records the actual evidence prefix for each slot.\n\n' +
         '| Split | Main-agent cases | Correct | Accuracy |\n|---|---:|---:|---:|\n' +
         '\n'.join(f"| {group} | {s['cases']} | {s['correct']} | {percent(s['accuracy'])} |"
                   for group, s in summary['main_agent'].items()) + '\n')

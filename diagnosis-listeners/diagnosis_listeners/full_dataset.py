@@ -95,10 +95,12 @@ def one_case(item, client, observations, schemas, tools_class, skills, args):
     listeners = []
     trajectory = dict(history=initial['evidence'][0]['observation'], rounds=leader['rounds'])
     write(case / 'trajectory.json', trajectory)
+    fixed_prefix = getattr(args, 'listener_prefix', None)
+    listener_fractions = FRACTIONS if fixed_prefix is None else (fixed_prefix / 100,) * 3
     evaluate_listeners = item['partition'] == 'train' or getattr(args, 'evaluation_listeners', 'none') == 'all'
     if not evaluate_listeners:
-        for i, fraction in enumerate(FRACTIONS):
-            folder = case / f'listener-{int(fraction * 100)}'
+        for i, fraction in enumerate(listener_fractions):
+            folder = case / f'listener-{(25, 50, 75)[i]}'
             result = dict(status='not_run', reason='Frozen evaluation uses the main agent only',
                 requested_fraction=fraction, seed=seed + i * 100, skill_hash=digest(skills),
                 source_rounds=len(leader['rounds']), prefix_rounds=None, actual_fraction=None)
@@ -107,7 +109,7 @@ def one_case(item, client, observations, schemas, tools_class, skills, args):
     elif len(leader['rounds']) >= 4:
         def listener_work(pair):
             i, fraction = pair
-            folder = case / f'listener-{int(fraction * 100)}'
+            folder = case / f'listener-{(25, 50, 75)[i]}'
             prefix = make_prefix(trajectory, fraction)
             return role(folder, skills, seed + i * 100,
                 lambda: run_listener(listener_client, prefix, factory, schemas,
@@ -115,12 +117,12 @@ def one_case(item, client, observations, schemas, tools_class, skills, args):
         workers = getattr(args, 'listener_workers', 1)
         if workers > 1:
             with ThreadPoolExecutor(max_workers=workers) as pool:
-                listeners = list(pool.map(listener_work, enumerate(FRACTIONS)))
+                listeners = list(pool.map(listener_work, enumerate(listener_fractions)))
         else:
-            listeners = [listener_work(pair) for pair in enumerate(FRACTIONS)]
+            listeners = [listener_work(pair) for pair in enumerate(listener_fractions)]
     else:
-        for i, fraction in enumerate(FRACTIONS):
-            folder = case / f'listener-{int(fraction * 100)}'
+        for i, fraction in enumerate(listener_fractions):
+            folder = case / f'listener-{(25, 50, 75)[i]}'
             result = dict(status='source_failed', error='Main agent did not collect four clinical rounds',
                 requested_fraction=fraction, seed=seed + i * 100, skill_hash=digest(skills),
                 source_rounds=len(leader['rounds']), prefix_rounds=None, actual_fraction=None)
@@ -234,6 +236,8 @@ def main():
     p.add_argument('--split', type=Path, required=True)
     p.add_argument('--case-scope', choices=['split', 'archive'], default='split',
                    help='Use only saved train/holdout admissions (default), or explicitly include the full archive')
+    p.add_argument('--listener-prefix', type=int, choices=[25, 50, 75],
+                   help='Give all three training listeners this same prefix percentage; omit for mixed 25/50/75')
     p.add_argument('--evaluation-listeners', choices=['none', 'all'], default='none',
                    help='Frozen evaluation uses the main agent only by default; all reproduces historical listener evaluation')
     p.add_argument('--serving-record', type=Path, required=True)
@@ -324,7 +328,8 @@ def main():
         clinical_commit=subprocess.check_output(['git', '-C', str(args.clinical_repo), 'rev-parse', 'HEAD'], text=True).strip(),
         serving_record=json.loads(args.serving_record.read_text()),
         source_rounds=4, sequential=args.listener_workers == 1 and args.case_workers == 1,
-        fractions=[25, 50, 75], feedback=args.feedback_mode,
+        fractions=[25, 50, 75] if args.listener_prefix is None else [args.listener_prefix] * 3,
+        listener_slots=[25, 50, 75], feedback=args.feedback_mode,
         gold_visible_to_listeners=False, gold_visible_to_updater=args.feedback_mode == 'gold-supervised',
         frozen_evaluation=True, evaluation_listeners=args.evaluation_listeners,
         max_skills=args.max_skills, started_unix=time.time())

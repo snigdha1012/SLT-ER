@@ -48,6 +48,8 @@ def command_for(name, config, args, output, records, max_inflight, resume=False)
         prefix='' if role=='speaker' else role+'-'
         command += ['--'+prefix+'model',MODELS[size],'--'+prefix+'endpoint',endpoint(size),
                     '--'+prefix+'serving-record',str(records[size])]
+    if getattr(args, 'listener_prefix', None) is not None:
+        command += ['--listener-prefix', str(args.listener_prefix)]
     if args.limit is not None:command+=['--limit',str(args.limit)]
     if resume:command+=['--resume']
     return command
@@ -73,7 +75,9 @@ def record_services(args, root, resume):
 
 
 def comparison_row(name, config, run, exit_code):
-    row=dict(configuration=name,**{role:MODELS[size] for role,size in config.items()},
+    manifest_path=run/'manifest.json'
+    prefix=json.loads(manifest_path.read_text()).get('arguments',{}).get('listener_prefix') if manifest_path.exists() else None
+    row=dict(configuration=name,listener_prefix=prefix if prefix is not None else 'mixed',**{role:MODELS[size] for role,size in config.items()},
              status='failed',exit_code=exit_code,run=str(run))
     if not (run/'complete.json').exists() or not (run/'audit.json').exists():return row
     audit=json.loads((run/'audit.json').read_text())
@@ -86,14 +90,17 @@ def comparison_row(name, config, run, exit_code):
                holdout_accuracy=summary['main_agent']['holdout']['accuracy'],
                skipped_updates=summary['skipped_window_updates'],published_rules=summary['published_skill_rules'])
     for f in ('25','50','75'):
-        row['train_listener_'+f+'_accuracy']=summary['fractions'][f]['train']['accuracy']
+        key=f if prefix is None else str(('25','50','75').index(f)+1)
+        row['train_listener_'+key+'_accuracy']=summary['fractions'][f]['train']['accuracy']
     return row
 
 
 def save_comparison(root, rows):
-    fields=['configuration',*ROLE_NAMES,'status','exit_code','train_correct','train_cases',
-            'holdout_correct','holdout_cases','holdout_accuracy','train_listener_25_accuracy',
-            'train_listener_50_accuracy','train_listener_75_accuracy','skipped_updates','published_rules','run']
+    fixed=bool(rows) and rows[0]['listener_prefix']!='mixed'
+    listener_keys=('1','2','3') if fixed else ('25','50','75')
+    fields=['configuration','listener_prefix',*ROLE_NAMES,'status','exit_code','train_correct','train_cases',
+            'holdout_correct','holdout_cases','holdout_accuracy',
+            *['train_listener_'+key+'_accuracy' for key in listener_keys],'skipped_updates','published_rules','run']
     with (root/'comparison.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader();writer.writerows(rows)
 
@@ -116,6 +123,8 @@ def main():
     p.add_argument('--endpoint-8b',default='http://127.0.0.1:8108/v1')
     p.add_argument('--gpu-4b',type=int,default=7)
     p.add_argument('--gpu-8b',type=int,default=6)
+    p.add_argument('--listener-prefix',type=int,choices=[25,50,75],
+                   help='All three listeners receive this prefix; default uses mixed 25/50/75')
     p.add_argument('--window-size',type=int,default=2)
     p.add_argument('--case-workers',type=int,default=2)
     p.add_argument('--max-inflight',type=int,default=4,help='Shared cap per model endpoint; also limited by server capacity')

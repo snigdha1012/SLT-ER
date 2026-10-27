@@ -374,3 +374,49 @@ They contain clinical data and remain local. A run is complete only when
 automatically restarted or overwritten. Pilot tables should be reported as measured,
 including invalid listeners and incorrect consensus, without claiming that an update
 has improved held-out accuracy.
+
+
+### Three listeners at the same prefix
+
+`scripts/run_same_prefix_miata.py` runs the 25%, 50%, and 75% conditions as
+separate experiments. Within each condition, all three listeners receive the
+same completed speaker prefix, with separate conversations, seeds, and artifact
+folders. Consensus is calculated from those three same-prefix votes. Each
+prefix/model configuration starts with an empty library; gold-supervised
+updates occur after each two-case training window. The existing 12-rule cap
+is preserved. Evaluation is still exactly 100 training + 400 main-agent-only
+holdout cases from `pilot-seed42.json`, with frozen holdout skills.
+
+Run from this repository with the harness Python:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_same_prefix_miata.py --configs s4-l4-t8-r4
+```
+
+That command runs three separate conditions for the original model assignment.
+Use `--configs s8-l8-t8-r4` for the highest-scoring previous assignment, or
+`--all` for all 16 assignments at each prefix (48 independent runs).
+Omitting `--configs`/`--all` uses the existing six matrix presets (18 runs).
+`--prefixes 25 50 75` is the default; select fewer conditions with, for example,
+`--prefixes 50`. `--dry-run` prints every command without contacting model
+services or creating output directories. Existing GPU 7/4B and GPU 6/8B services
+are reused and verified; this launcher does not start or stop servers.
+
+Use a named output directory for monitoring and exact resume:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_same_prefix_miata.py --all --output runs/same-prefix-pilot
+watch -n 5 cat runs/same-prefix-pilot/progress.json
+```
+
+Each prefix has its own `prefix-25`, `prefix-50`, or `prefix-75` matrix directory,
+containing `matrix-progress.json`, `comparison.csv`, and per-configuration
+`experiment/progress.json`, logs, and Word/CSV reports. Resume with the identical
+arguments plus `--resume`. For compatibility, internal `listener-25/50/75` and
+`fraction-25/50/75` paths identify listener slots 1/2/3; they are not the actual
+prefix in a same-prefix run. The manifest `fractions`, result
+`requested_fraction`, summary `listener_prefix_percentages`, Word labels, and
+comparison CSV `listener_prefix` identify the actual prefix. Same-prefix
+comparison columns use `train_listener_1_accuracy` through
+`train_listener_3_accuracy`. Existing mixed-prefix runs remain the default for
+`run_agent_matrix.py` and `full_dataset.py` without `--listener-prefix`.

@@ -420,3 +420,49 @@ comparison CSV `listener_prefix` identify the actual prefix. Same-prefix
 comparison columns use `train_listener_1_accuracy` through
 `train_listener_3_accuracy`. Existing mixed-prefix runs remain the default for
 `run_agent_matrix.py` and `full_dataset.py` without `--listener-prefix`.
+
+### Selected configurations with 120 retained rules
+
+`scripts/run_selected_retention_miata.py` runs exactly these nine conditions,
+sequentially, without starting or stopping model servers:
+
+| Prefix condition | Configurations (execution order) |
+| --- | --- |
+| Mixed 25/50/75 | `s8-l8-t8-r4`, `s8-l4-t8-r4`, `s8-l8-t4-r8` |
+| All 25% | `s8-l8-t4-r4`, `s8-l8-t8-r8` |
+| All 50% | `s8-l4-t4-r8`, `s8-l4-t8-r4` |
+| All 75% | `s8-l8-t8-r8`, `s8-l8-t8-r4` |
+
+The default retained-rule cap is **120**. Each condition starts with empty skills
+and generates its own rules during the same ordered 100 training cases; the cap
+is a maximum, not 120 preloaded rules. The final library is frozen for the 400
+main-agent-only holdout cases. Gold-supervised two-case windows, latest-rule
+retention, inference budgets, seed 42 and model-role assignments match the
+previous protocol. Existing GPU 6/8B and GPU 7/4B endpoints are verified and reused.
+No previous experiment or model folders are removed.
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_selected_retention_miata.py --max-skills 120 --output runs/selected-rules120-pilot
+```
+
+This runs nine independent 500-case conditions, or 4,500 case evaluations total.
+For a preview, add `--dry-run`; it creates no output directories and does not
+contact model services. To resume, use identical arguments plus `--resume`.
+Changing `--max-skills` selects a different cap for a fresh batch; the ordinary
+matrix launcher also accepts this option and retains its default of 12.
+
+The output contains `mixed`, `prefix-25`, `prefix-50` and `prefix-75` directories,
+each with its own matrix progress, model service records, per-configuration
+experiment artifacts, logs and reports. A top-level `comparison.csv` is refreshed
+at group boundaries and records the configured cap and actual final active rule
+count, which can be below the cap if fewer rules were published. The top-level
+`progress.json` likewise counts configurations completed at group boundaries;
+use the active group's matrix file for live within-group progress.
+
+```bash
+watch -n 5 cat runs/selected-rules120-pilot/progress.json
+watch -n 5 cat runs/selected-rules120-pilot/mixed/matrix-progress.json
+```
+
+Run in a persistent terminal session, or use the existing `scripts/run_detached.py`
+launcher with a fresh job directory when a detached process is desired.

@@ -42,7 +42,7 @@ def command_for(name, config, args, output, records, max_inflight, resume=False)
         '--window-size',str(args.window_size),'--case-workers',str(args.case_workers),
         '--listener-workers','3','--max-inflight',str(max_inflight),'--seed',str(args.seed),
         '--max-tokens','1024','--teacher-max-tokens','2048','--reflection-max-tokens','2048',
-        '--max-skills','12','--output',str(output)]
+        '--max-skills',str(getattr(args, 'max_skills', 12)),'--output',str(output)]
     for role in ROLE_NAMES:
         size=config[role]
         prefix='' if role=='speaker' else role+'-'
@@ -83,7 +83,9 @@ def comparison_row(name, config, run, exit_code):
     audit=json.loads((run/'audit.json').read_text())
     if not audit['passed'] or exit_code!=0:return row
     summary=json.loads((run/'fraction-summary.json').read_text())
-    row.update(status='complete',train_correct=summary['main_agent']['train']['correct'],
+    row.update(max_skills=json.loads((run/'manifest.json').read_text())['max_skills'],
+               final_active_rules=len(json.loads((run/'final-skills.json').read_text())),
+               status='complete',train_correct=summary['main_agent']['train']['correct'],
                train_cases=summary['main_agent']['train']['cases'],
                holdout_correct=summary['main_agent']['holdout']['correct'],
                holdout_cases=summary['main_agent']['holdout']['cases'],
@@ -99,7 +101,7 @@ def save_comparison(root, rows):
     fixed=bool(rows) and rows[0]['listener_prefix']!='mixed'
     listener_keys=('1','2','3') if fixed else ('25','50','75')
     fields=['configuration','listener_prefix',*ROLE_NAMES,'status','exit_code','train_correct','train_cases',
-            'holdout_correct','holdout_cases','holdout_accuracy',
+            'holdout_correct','holdout_cases','holdout_accuracy','max_skills','final_active_rules',
             *['train_listener_'+key+'_accuracy' for key in listener_keys],'skipped_updates','published_rules','run']
     with (root/'comparison.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader();writer.writerows(rows)
@@ -125,6 +127,7 @@ def main():
     p.add_argument('--gpu-8b',type=int,default=6)
     p.add_argument('--listener-prefix',type=int,choices=[25,50,75],
                    help='All three listeners receive this prefix; default uses mixed 25/50/75')
+    p.add_argument('--max-skills',type=int,default=12,help='Maximum retained rules; each configuration starts empty')
     p.add_argument('--window-size',type=int,default=2)
     p.add_argument('--case-workers',type=int,default=2)
     p.add_argument('--max-inflight',type=int,default=4,help='Shared cap per model endpoint; also limited by server capacity')
@@ -140,7 +143,7 @@ def main():
         return
     names=list(choices) if args.all else list(args.configs or DEFAULTS)
     if len(names)!=len(set(names)):p.error('Duplicate configurations')
-    if min(args.window_size,args.case_workers,args.max_inflight)<1 or (args.limit is not None and args.limit<1):
+    if min(args.window_size,args.case_workers,args.max_inflight,args.max_skills)<1 or (args.limit is not None and args.limit<1):
         p.error('Worker/window/limit settings must be positive')
     if args.resume and args.output is None:p.error('--resume requires --output')
     tag=datetime.now(ZoneInfo('America/Chicago')).strftime('%Y%m%d-%H%M%S')

@@ -83,7 +83,9 @@ def comparison_row(name, config, run, exit_code):
     audit=json.loads((run/'audit.json').read_text())
     if not audit['passed'] or exit_code!=0:return row
     summary=json.loads((run/'fraction-summary.json').read_text())
-    row.update(status='complete',train_correct=summary['main_agent']['train']['correct'],
+    row.update(max_skills=json.loads((run/'manifest.json').read_text())['max_skills'],
+               final_active_rules=len(json.loads((run/'final-skills.json').read_text())),
+               status='complete',train_correct=summary['main_agent']['train']['correct'],
                train_cases=summary['main_agent']['train']['cases'],
                holdout_correct=summary['main_agent']['holdout']['correct'],
                holdout_cases=summary['main_agent']['holdout']['cases'],
@@ -99,7 +101,7 @@ def save_comparison(root, rows):
     fixed=bool(rows) and rows[0]['listener_prefix']!='mixed'
     listener_keys=('1','2','3') if fixed else ('25','50','75')
     fields=['configuration','listener_prefix',*ROLE_NAMES,'status','exit_code','train_correct','train_cases',
-            'holdout_correct','holdout_cases','holdout_accuracy',
+            'holdout_correct','holdout_cases','holdout_accuracy','max_skills','final_active_rules',
             *['train_listener_'+key+'_accuracy' for key in listener_keys],'skipped_updates','published_rules','run']
     with (root/'comparison.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader();writer.writerows(rows)

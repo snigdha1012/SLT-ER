@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reuse the 4B service on GPU 7 and the advice-only 8B service on GPU 6.
+# Reuse the 4B service on GPU 7 and the skill-updating 8B service on GPU 6.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 clinical_repo=/data/lp29938/skillLearningLoop
@@ -51,6 +51,11 @@ else
 fi
 
 extra_args=()
+case "${THINKING:-on}" in
+  on) extra_args+=(--thinking) ;;
+  off) extra_args+=(--no-thinking) ;;
+  *) echo 'THINKING must be on or off' >&2; exit 1 ;;
+esac
 # Optional preflight. Omit LIMIT for exactly 100 training + 400 holdout admissions.
 if [[ -n "${LIMIT:-}" ]]; then
   extra_args+=(--limit "$LIMIT")
@@ -70,8 +75,8 @@ fi
   --teacher-endpoint http://127.0.0.1:8108/v1 \
   --teacher-model Qwen/Qwen3-8B \
   --window-size "$window_size" \
+  --max-tokens 2048 \
   --teacher-max-tokens 2048 \
-  --reflection-max-tokens 2048 \
   --feedback-mode gold-supervised \
   --listener-workers 3 \
   --case-workers "$case_workers" \

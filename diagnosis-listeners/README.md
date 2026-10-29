@@ -15,23 +15,28 @@ Python 3.11+ and the standard library are sufficient for this orchestrator.
 ## Compare 4B/8B agent assignments
 
 `scripts/run_agent_matrix.py` runs separate experiments for independent choices
-of speaker, listener, teacher, and reflection models. All three training
+of speaker, listener, and teacher models. The teacher gives advice and then
+updates skills in the same conversation; there is no separate reflection agent. All three training
 listeners use the selected listener model. Every condition starts with an empty
 skill library and uses the same pilot split, seed, budgets, and two-case windows:
 100 training cases with listeners and learning, then 400 frozen main-agent-only
 holdout cases. Configurations run sequentially, reusing the existing services;
 the script never starts or stops a model server.
 
-The default six conditions are:
+The default five conditions are:
 
-| Configuration | Speaker | Listeners | Teacher | Reflection |
-|---|---|---|---|---|
-| `s4-l4-t8-r4` | 4B | 4B | 8B | 4B |
-| `s4-l4-t4-r4` | 4B | 4B | 4B | 4B |
-| `s4-l8-t8-r4` | 4B | 8B | 8B | 4B |
-| `s8-l4-t8-r4` | 8B | 4B | 8B | 4B |
-| `s4-l4-t8-r8` | 4B | 4B | 8B | 8B |
-| `s8-l8-t8-r8` | 8B | 8B | 8B | 8B |
+| Configuration | Speaker | Listeners | Teacher (advice + skills) |
+|---|---|---|---|
+| `s4-l4-t8` | 4B | 4B | 8B |
+| `s4-l4-t4` | 4B | 4B | 4B |
+| `s4-l8-t8` | 4B | 8B | 8B |
+| `s8-l4-t8` | 8B | 4B | 8B |
+| `s8-l8-t8` | 8B | 8B | 8B |
+
+New runs use protocol `windowed-teacher-rule-store-v3` and three-role names
+(`s8-l8-t8`, without an `-r` suffix). Historical four-role runs retain their
+original results and audit support. Start a fresh output directory: changing
+the learning protocol cannot resume an old reflection-based run.
 
 List or preview without contacting servers or running experiments:
 
@@ -41,7 +46,7 @@ diag_py=/data/lp29938/skillLearningLoop/.venv-harness/bin/python
 "$diag_py" scripts/run_agent_matrix.py --dry-run
 ```
 
-Run the six default conditions as a detached batch on Miata:
+Run the five default conditions as a detached batch on Miata:
 
 ```bash
 cd /data/lp29938/skillLearningLoop/diagnosis-listeners
@@ -51,9 +56,9 @@ matrix_tag=matrix-$(TZ=America/Chicago date +%Y%m%d-%H%M%S)
   "$diag_py" scripts/run_agent_matrix.py --output "$PWD/runs/$matrix_tag"
 ```
 
-Select conditions with `--configs s4-l4-t8-r4 s8-l8-t8-r8`, or use `--all`
-for all 16 assignments. Each condition is a separate 500-case experiment, so
-the default batch contains 3,000 case evaluations and the full matrix 8,000.
+Select conditions with `--configs s4-l4-t8 s8-l8-t8`, or use `--all`
+for all eight assignments. Each condition is a separate 500-case experiment, so
+the default batch contains 2,500 case evaluations and the full matrix 4,000.
 `--limit 2` provides a labeled preflight; it does not estimate holdout accuracy.
 
 The defaults use Qwen3-4B on GPU 7 at `:20977` and Qwen3-8B on GPU 6 at `:8108`.
@@ -76,29 +81,105 @@ partial conditions use their exact checkpoints. Service settings and experiment
 code/arguments must remain unchanged. Holdout comparisons are descriptive; this
 script does not select a best checkpoint or feed holdout results into learning.
 
-## Windowed 4B student with an 8B teacher on Miata
+## Windowed 4B diagnosis with an 8B skill-updating teacher on Miata
 
-The optional window protocol matches these model roles:
+The default two-case window protocol uses these model roles:
 
 | Role | Model | Endpoint | Work per training window |
 |---|---|---|---|
 | Speakers (main agents) | Qwen3-4B | `http://127.0.0.1:20977/v1` | One independent case session per window member |
 | Listeners | Qwen3-4B | `http://127.0.0.1:20977/v1` | Three independent sessions per case |
-| Teacher | Qwen3-8B | `http://127.0.0.1:8108/v1` | One advice-only session covering every case |
-| Student reflection | Qwen3-4B | `http://127.0.0.1:20977/v1` | One session assessing advice and submitting skill rules |
+| Teacher | Qwen3-8B | `http://127.0.0.1:8108/v1` | Advice followed by skill updates in the same conversation |
 
-All cases inside a window share a frozen skill snapshot. Only after every speaker
-and listener finishes do the teacher and student see the window's gold labels,
-answers, and observations. The teacher has no tools and can return only one
-`advice` field. The student must assess that advice and propose one to four rules,
-and may submit multiple rules for the same gold class. Publication validates
-classes, nonempty instructions/rationales, evidence existence, and at least one
-cited case with matching gold. Only validated student rules enter the bounded
-library, which the next window receives. This checks provenance and output
-structure, not medical validity. Evaluation remains frozen and invokes neither
-teacher nor reflection. The 400 holdout cases run only the speaker/main agent;
-listeners and consensus are not scheduled. The training cases retain all three
-listeners and the teacher/student learning windows.
+All cases inside a window share a frozen skill snapshot. After every speaker
+and listener finishes, the teacher receives both cases' gold diagnoses, structured
+answers, listener consensus, observed evidence, and current active rules (class
+and instruction). It first returns one JSON `advice` field. A second turn in the
+same conversation includes that advice as the teacher's previous assistant message
+and asks the same model to submit one to four evidence-linked rules. There is no
+separate reflection model or advice-assessment step, and the teacher has no
+clinical tools. Publication validates classes, nonempty instructions/rationales,
+evidence existence, and at least one cited case with matching gold. Only validated
+teacher rules enter the candidate store. The policy below consolidates sources and
+selects the active library for the next window; it replaces FIFO retention.
+
+The speaker/listeners use `--max-tokens` (default 2,048). Both teacher advice
+and skill-update requests use `--teacher-max-tokens` (default 2,048) independently.
+Thinking is enabled by default for every role. Pass `--thinking` or `--no-thinking`
+to `run_agent_matrix.py`, `run_same_prefix_miata.py`, `run_rule_capacity_ablation.py`,
+or `python -m diagnosis_listeners.full_dataset` to switch it on or off for all
+models together. For `run_windowed_miata.sh`, use `THINKING=on` (default) or
+`THINKING=off`. Each request explicitly sets `chat_template_kwargs.enable_thinking`,
+overriding the server default; tokenization uses the same setting. Thinking and
+the final answer share the output-token budget. The manifest records the switch,
+and the audit verifies every role's requests against it. Changing this setting
+requires a fresh run rather than resuming a run with different generation settings.
+Frozen holdout cases run only the speaker; listeners,
+consensus, teacher advice, and skill updates are not scheduled.
+
+### Rule-update policy: balanced evidence and diversity
+
+The active library has **up to 30 distinct rules per disease class**, at most
+120 across appendicitis, cholecystitis, diverticulitis, and pancreatitis. These are
+ceilings, not targets. If diverticulitis has only 18 adequately supported distinct
+rules, it keeps at most 18; unused slots are not filled by another class. Record
+active counts by class as a coverage/fairness check.
+
+After each batched training window:
+
+1. **Compare within the same disease class.** The teacher sees stable rule IDs,
+   instructions, and applicability conditions for existing active and inactive
+   candidates of the classes present in this window. It labels relevant relations
+   as equivalent, complementary, or contradictory, with a reason. Equivalence
+   requires the same action, conditions, and exceptions; shared wording is not
+   enough. Exact normalized instruction/condition matches also consolidate
+   automatically. Numeric comparisons and negation are preserved.
+2. **Consolidate sources, not repeated wording.** An equivalent proposal adds
+   its cited evidence, supporting case IDs, and source records to the existing
+   rule. `case_ids` contains the original case IDs; `evidence_ids` contains both
+   scoped observation citations and case-level IDs such as `C00042`. Each source
+   records the window, case, citations, evidence grade, and rationale. Repeated
+   observations, listeners, or publications from one case do not create extra
+   independent case votes. For example, ten equivalent appendicitis proposals
+   supported by ten distinct cases become one candidate with ten recorded cases.
+3. **Retain complementary candidates; quarantine contradictions.** A complementary
+   rule remains a separate candidate. A contradictory proposal is saved in the
+   pending review queue with its conflicting rule IDs and reasons. It does not
+   merge evidence into or automatically replace the existing rule. Review flags
+   persist until separately resolved; the training loop does not approve them.
+4. **Rank support and applicability within each class.** A candidate must have
+   at least one matching-gold cited training case and explicit applicability
+   conditions. The teacher grades its observation support as `direct`, `indirect`,
+   or `uncertainty`, weighted 1.0, 0.5, and 0.25. These grades are teacher judgments,
+   not verified medical entailment or measured holdout utility. For each case,
+   only its strongest recorded grade counts. With `n` distinct supporting cases,
+   `s` their mean grade, and `a` the number of distinct non-stopword applicability
+   terms divided by six and capped at one, quality is:
+   `Q = 0.55*n/(n+2) + 0.30*s + 0.15*a`.
+5. **Select a diverse active set.** Greedy MMR runs separately per class:
+   `MMR = 0.7*Q - 0.3*max_similarity_to_selected`.
+   Similarity is Jaccard overlap of instruction/applicability content tokens;
+   it is a transparent diversity heuristic, never the semantic-equivalence
+   classifier. Stop at 30 rules or when no positive-score supported candidate
+   remains. Stable rule IDs break ties deterministically. Counts may differ
+   across classes when their available support or diversity differs.
+6. **Retain useful older knowledge.** Age never appears in ranking. A rule loses
+   its active slot only through support/diversity selection. Inactive candidates
+   and their sources stay in the archive, so later supporting cases can restore
+   them to the active library. Holdout cases never contribute support or updates.
+
+`--max-skills` defaults to 120. Smaller capacity ablations must be multiples of
+four from 4 to 120 and reserve an equal ceiling for each class (e.g., 24 total
+means at most six per class). They never borrow unused class slots.
+
+Each window atomically records `rule_store_before`, `rule_store_after`, accepted
+proposals, merge/review decisions, MMR scores, per-class counts, and deactivated
+rule IDs in `result.json`. `rule-store-before.json` preserves its input snapshot.
+The final store, including inactive candidates and pending reviews, is exported
+as `final-rule-store.json`; `final-skills.json` contains only active rules.
+The audit replays consolidation and selection and checks store lineage. Resume
+reuses committed windows without merging their sources twice. Historical FIFO
+runs remain auditable but require a fresh output directory for this policy.
 
 On Miata, with Qwen3-8B running on GPU 6 at port 8108 and Qwen3-4B running
 on GPU 7 at port 20977:
@@ -142,20 +223,20 @@ The launcher does not stop an existing service. If the 4B server has not been
 started, `START_STUDENT_SERVER=1 bash scripts/run_windowed_miata.sh` can launch
 it on idle GPU 7. `STUDENT_PORT=8107` overrides the default student port when
 needed. GPU verification uses compute-process ancestry; reading a protected
-server environment is not required. `--window-context-chars` bounds serialized reflection input
+server environment is not required. `--window-context-chars` bounds serialized teacher input
 and fails visibly if a window is too large; smaller windows may be required.
 
 Window artifacts are stored in `windows/00000/`, including frozen skills,
-gold-labeled inputs, teacher advice, the student's advice assessment/submission,
+gold-labeled inputs, teacher advice, teacher skill-update messages/submission,
 and the committed rules. Teacher HTTP logs are isolated under `teacher/requests/`;
 4B request logs remain under `requests/`.
 
-The student prompt gives concrete allowed classes and an example drawn from the
+The teacher skill-update prompt gives concrete allowed classes and an example drawn from the
 current window. Its vLLM JSON schema constrains output structure, disease classes,
 and evidence IDs to the current window's allowed values. Multiple rules may share
-a disease class. Invalid student JSON, class names, or citations receive up to two
-repair turns within the same reflection session. Each response and validation
-error is preserved in `student-attempt-*.json`; only a fully validated submission
+a disease class. Invalid teacher JSON, class names, or citations receive up to two
+repair turns within the same teacher conversation. Each response and validation
+error is preserved in `teacher-attempt-*.json`; only a fully validated submission
 can publish rules. After three invalid submissions, the window commits a
 `skipped` update, preserves the previous skills, and continues to the next window.
 Its saved error and rejected submissions remain available for review. Resume
@@ -167,7 +248,7 @@ Service outages and checkpoint-integrity errors still stop the runner.
 Window inputs store repeated observations once per case, with
 `evidence_aliases` retaining every original evidence ID. A citation quoting a full
 observation uses `quote_ref` to reference that observation instead of repeating
-the entire text. No observation text is truncated. Before every teacher/student
+the entire text. No observation text is truncated. Before every teacher
 generation, including repair turns, the client calls that server's `/tokenize`
 endpoint using the actual messages and chat-template settings. It reserves a
 64-token margin and caps output tokens to fit the server's reported context
@@ -221,10 +302,11 @@ tool instances, seeds, and request logs. Configure these limits with
 `--listener-workers 3 --case-workers 4 --max-inflight 8`. The server must allow the
 same capacity; launch it with `--max-num-seqs 8 --max-num-batched-tokens 8192`.
 
-For this longer protocol the skill library retains the latest 12 evidence-linked
-rules. Evicted rules remain in case update records. Compact prompts omit old rule
-provenance and ask for concise interpretations. The generation budget is 1,024
-tokens per request, up to eight continuation rounds, with two quotation repairs.
+The historical longer protocol retained the latest 12 evidence-linked
+rules; current windowed runs use the balanced rule-store policy above. Evicted rules remain in case update records. Compact prompts omit old rule
+provenance and ask for concise interpretations. Historical runs used 1,024
+tokens per request; the current default is 2,048, with up to eight continuation
+rounds and two quotation repairs.
 Source collection forces four single-tool turns before the final response. These
 settings are recorded in the full-run manifest and differ from the original pilot.
 
@@ -348,9 +430,10 @@ python3 scripts/serve_miata.py \
 ```
 
 The launcher checks GPU idleness and never stops another process. The server uses
-the `qwen3` reasoning parser and `hermes` tool-call parser. Thinking remains
-disabled by the chat-template default and by experiment requests; configuring
-a reasoning parser does not by itself enable thinking.
+the `qwen3` reasoning parser and `hermes` tool-call parser. Historical runs
+disabled thinking. Current experiment requests enable thinking by default and
+support `--no-thinking` to disable it for every role; configuring a reasoning
+parser does not by itself enable thinking.
 The pilot configuration uses
 only GPU 7, one active sequence, and the native sampler to avoid Miata's incompatible
 FlashInfer JIT toolchain. It listens on loopback port 20977. To stop a service, first
@@ -383,20 +466,19 @@ separate experiments. Within each condition, all three listeners receive the
 same completed speaker prefix, with separate conversations, seeds, and artifact
 folders. Consensus is calculated from those three same-prefix votes. Each
 prefix/model configuration starts with an empty library; gold-supervised
-updates occur after each two-case training window. The existing 12-rule cap
-is preserved. Evaluation is still exactly 100 training + 400 main-agent-only
+updates occur after each two-case training window. The default is up to 30 distinct active rules per disease class (120 total). Evaluation is still exactly 100 training + 400 main-agent-only
 holdout cases from `pilot-seed42.json`, with frozen holdout skills.
 
 Run from this repository with the harness Python:
 
 ```bash
-/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_same_prefix_miata.py --configs s4-l4-t8-r4
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_same_prefix_miata.py --configs s4-l4-t8
 ```
 
-That command runs three separate conditions for the original model assignment.
-Use `--configs s8-l8-t8-r4` for the highest-scoring previous assignment, or
-`--all` for all 16 assignments at each prefix (48 independent runs).
-Omitting `--configs`/`--all` uses the existing six matrix presets (18 runs).
+That command runs three separate conditions with the revised three-role protocol.
+Use `--configs s8-l8-t8` to use 8B for all three roles, or
+`--all` for all eight assignments at each prefix (24 independent runs).
+Omitting `--configs`/`--all` uses the five matrix presets (15 runs).
 `--prefixes 25 50 75` is the default; select fewer conditions with, for example,
 `--prefixes 50`. `--dry-run` prints every command without contacting model
 services or creating output directories. Existing GPU 7/4B and GPU 6/8B services

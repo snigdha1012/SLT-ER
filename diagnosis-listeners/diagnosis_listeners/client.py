@@ -15,13 +15,15 @@ class NoRedirect(HTTPRedirectHandler):
 
 class Client:
     def __init__(self, endpoint, model, output, max_tokens=4096, timeout=300, resume=False,
-                 max_inflight=1, execution_segment='sequential-original', endpoint_gate=None):
+                 max_inflight=1, execution_segment='sequential-original', endpoint_gate=None,
+                 enable_thinking=True):
         p = urlsplit(endpoint)
         if (p.scheme != 'http' or p.hostname not in {'localhost', '127.0.0.1', '::1'}
                 or p.username or p.password or p.query or p.fragment):
             raise ValueError('Use an unauthenticated loopback vLLM endpoint')
         self.endpoint, self.model, self.output = endpoint.rstrip('/'), model, Path(output)
         self.max_tokens, self.timeout = max_tokens, timeout
+        self.enable_thinking = enable_thinking
         if max_inflight < 1:
             raise ValueError('max_inflight must be positive')
         self._local = threading.local()
@@ -56,7 +58,7 @@ class Client:
             sequence = self.sequence
         payload = dict(model=self.model, messages=messages, max_tokens=self.max_tokens if max_tokens is None else max_tokens,
                        temperature=0.7, top_p=0.95, seed=seed,
-                       chat_template_kwargs={'enable_thinking': False})
+                       chat_template_kwargs={'enable_thinking': self.enable_thinking})
         if response_format is not None:
             payload['response_format'] = response_format
         if tools:

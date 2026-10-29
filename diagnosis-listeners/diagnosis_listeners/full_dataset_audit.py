@@ -33,6 +33,9 @@ def audit(output):
     complete = json.loads((root / 'complete.json').read_text())
     errors = []
     args = manifest['arguments']
+    teacher_updates = manifest.get('protocol') in {'windowed-teacher-update-v2', 'windowed-teacher-rule-store-v3'}
+    if teacher_updates and set(manifest.get('roles', {})) != {'speaker', 'listener', 'teacher'}:
+        errors.append('Teacher-update protocol requires exactly speaker, listener, and teacher roles')
     sys.path.insert(0, str(Path(args['clinical_repo']) / 'src'))
     from clinical_skill_loop.data.archive import CDMArchive, sha256_file
     if sha256_file(Path(args['archive'])) != manifest['archive_sha256']:
@@ -166,6 +169,12 @@ def audit(output):
                     from .windows import audit_window
                     number, items = boundaries[item['case']]
                     try:
+                        if teacher_updates:
+                            saved = json.loads((root / 'windows' / f'{number:05d}' / 'result.json').read_text())
+                            if manifest.get('protocol') == 'windowed-teacher-rule-store-v3' and saved.get('rule_store_policy') != 'balanced-evidence-mmr-v1':
+                                raise ValueError('Balanced rule-store policy missing')
+                            if saved.get('updater') != 'teacher' or 'student_proposal' in saved:
+                                raise ValueError('Only the teacher may update skills in this protocol')
                         audit_window(root / 'windows' / f'{number:05d}', items, root, before,
                                      after, update, manifest['max_skills'])
                     except (ValueError, KeyError, TypeError, OSError) as exc:
@@ -206,6 +215,12 @@ def audit(output):
         skills = after
     if complete['processed_cases'] != len(plan) or complete['final_skill_hash'] != digest(skills):
         errors.append('Completion marker disagrees with artifacts')
+    if manifest.get('protocol') == 'windowed-teacher-rule-store-v3' and training:
+        last_window = (len(training) - 1) // window_size
+        last_store = json.loads((root / 'windows' / f'{last_window:05d}' / 'result.json').read_text())['rule_store_after']
+        store_path = root / 'final-rule-store.json'
+        if not store_path.exists() or json.loads(store_path.read_text()) != last_store:
+            errors.append('Final rule-store snapshot differs from the last training window')
     summary = json.loads((root / 'fraction-summary.json').read_text())
     for i, fraction in enumerate((25, 50, 75)):
         for group in summary['fractions'][str(fraction)]:
@@ -231,6 +246,8 @@ def audit(output):
                 continue
             request_counts[role] += 1
             request = json.loads((folder / 'request.json').read_text())
+            if 'thinking' in args and request.get('chat_template_kwargs', {}).get('enable_thinking') != args['thinking']:
+                errors.append(f'{role}/{folder.name}: thinking setting differs from the run manifest')
             model_counts[request['model']] = model_counts.get(request['model'], 0) + 1
             if request['model'] != spec['model']:
                 errors.append(f'{role}/{folder.name}: role model changed')
@@ -294,7 +311,7 @@ def audit(output):
             errors.append(f'{segment_id}: window training concurrency exceeded recorded bound')
     teacher_requests = request_counts.get('teacher', 0)
     if window_size:
-        if teacher_successes < len(boundaries):
+        if teacher_successes < len(boundaries) * (2 if teacher_updates else 1):
             errors.append('Missing teacher requests for training windows')
         if peak_concurrency(teacher_intervals) > 1:
             errors.append('Teacher sessions overlapped')

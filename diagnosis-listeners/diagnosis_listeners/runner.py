@@ -57,6 +57,10 @@ def run_listener(client, prefix, tools_factory, schemas, skills, output, seed,
         invoke(tools, call['name'], call['arguments'])
     evidence = list(prefix['evidence'])
     context = [dict(disease_class=r['disease_class'], instruction=r['instruction']) for r in skills] if compact else skills
+    if compact:
+        for entry, rule in zip(context, skills):
+            if rule.get('applicability'):
+                entry['applicability'] = rule['applicability']
     system = SYSTEM + ('\nFrozen learned skills:\n' + json.dumps(context) if context else '')
     if compact:
         system += '\nKeep each interpretation under 25 words and each quote under 12 words. Be concise.'

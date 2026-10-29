@@ -1,6 +1,6 @@
 """Run independent 4B/8B role configurations sequentially on existing Miata services.
 
-Default: six comparisons. --all selects all 16 speaker/listener/teacher/reflection
+Default: five comparisons. --all selects all eight speaker/listener/teacher
 assignments. All three training listeners share the listener model. Holdout uses
 only the speaker. --list and --dry-run never contact servers or start a run.
 """
@@ -19,14 +19,13 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {'4': 'Qwen/Qwen3-4B', '8': 'Qwen/Qwen3-8B'}
-ROLE_NAMES = ('speaker', 'listener', 'teacher', 'reflection')
-DEFAULTS = ('s4-l4-t8-r4', 's4-l4-t4-r4', 's4-l8-t8-r4',
-            's8-l4-t8-r4', 's4-l4-t8-r8', 's8-l8-t8-r8')
+ROLE_NAMES = ('speaker', 'listener', 'teacher')
+DEFAULTS = ('s4-l4-t8', 's4-l4-t4', 's4-l8-t8', 's8-l4-t8', 's8-l8-t8')
 
 
 def configurations():
-    return {f's{s}-l{l}-t{t}-r{r}': dict(zip(ROLE_NAMES, (s,l,t,r)))
-            for s,l,t,r in itertools.product(('4','8'), repeat=4)}
+    return {f's{s}-l{l}-t{t}': dict(zip(ROLE_NAMES, (s,l,t)))
+            for s,l,t in itertools.product(('4','8'), repeat=3)}
 
 
 def write(path, value):
@@ -41,8 +40,9 @@ def command_for(name, config, args, output, records, max_inflight, resume=False)
         '--case-scope','split','--evaluation-listeners','none','--feedback-mode','gold-supervised',
         '--window-size',str(args.window_size),'--case-workers',str(args.case_workers),
         '--listener-workers','3','--max-inflight',str(max_inflight),'--seed',str(args.seed),
-        '--max-tokens','1024','--teacher-max-tokens','2048','--reflection-max-tokens','2048',
-        '--max-skills','12','--output',str(output)]
+        '--max-tokens',str(getattr(args, 'max_tokens', 2048)),'--teacher-max-tokens','2048',
+        '--max-skills',str(getattr(args, 'max_skills', 120)),'--output',str(output)]
+    command += ['--thinking' if getattr(args, 'thinking', True) else '--no-thinking']
     for role in ROLE_NAMES:
         size=config[role]
         prefix='' if role=='speaker' else role+'-'
@@ -110,7 +110,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     select=p.add_mutually_exclusive_group()
     select.add_argument('--configs',nargs='+',choices=choices)
-    select.add_argument('--all',action='store_true',help='All 16 role assignments; each is a separate 500-case run')
+    select.add_argument('--all',action='store_true',help='All eight role assignments; each is a separate 500-case run')
     p.add_argument('--list',action='store_true',help='List configurations and exit without launching anything')
     p.add_argument('--dry-run',action='store_true',help='Print planned commands; no files, server checks, or experiments')
     p.add_argument('--output',type=Path)
@@ -129,19 +129,28 @@ def main():
     p.add_argument('--case-workers',type=int,default=2)
     p.add_argument('--max-inflight',type=int,default=4,help='Shared cap per model endpoint; also limited by server capacity')
     p.add_argument('--seed',type=int,default=42)
+    p.add_argument('--max-tokens',type=int,default=2048,help='Speaker/listener output token limit (includes thinking)')
+    p.add_argument('--thinking',action=argparse.BooleanOptionalAction,default=True,
+                   help='Thinking on for all roles by default; --no-thinking turns it off for all')
+    p.add_argument('--max-skills',type=int,default=120,
+                   help='Balanced active rule cap (4..120, multiple of four); default 30 per class')
     p.add_argument('--limit',type=int,help='Optional preflight case limit; omit for 100 train + 400 holdout')
     args=p.parse_args()
     args.endpoint_4b=args.endpoint_4b.rstrip('/')
     args.endpoint_8b=args.endpoint_8b.rstrip('/')
     if args.list:
-        print('Configuration       Speaker   Listeners   Teacher   Reflection')
+        print('Configuration       Speaker   Listeners   Teacher')
         for name,c in choices.items():
             print(f'{name:20s} '+ '   '.join(c[r]+'B' for r in ROLE_NAMES)+('  * preset' if name in DEFAULTS else ''))
         return
     names=list(choices) if args.all else list(args.configs or DEFAULTS)
     if len(names)!=len(set(names)):p.error('Duplicate configurations')
-    if min(args.window_size,args.case_workers,args.max_inflight)<1 or (args.limit is not None and args.limit<1):
+    if min(args.window_size,args.case_workers,args.max_inflight,args.max_skills)<1 or (args.limit is not None and args.limit<1):
         p.error('Worker/window/limit settings must be positive')
+    if args.max_skills > 120 or args.max_skills % 4:
+        p.error('--max-skills must be a multiple of four from 4 to 120')
+    if args.max_tokens < 256:
+        p.error('--max-tokens must be at least 256')
     if args.resume and args.output is None:p.error('--resume requires --output')
     tag=datetime.now(ZoneInfo('America/Chicago')).strftime('%Y%m%d-%H%M%S')
     root=(args.output or ROOT/'runs'/f'matrix-{tag}').resolve()

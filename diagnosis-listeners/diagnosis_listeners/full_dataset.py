@@ -84,7 +84,6 @@ def one_case(item, client, observations, schemas, tools_class, skills, args):
     write(before, skills)
     factory = lambda: tools_class(observations)
     listener_client = getattr(client, 'listener', client)
-    reflection_client = getattr(client, 'reflection', client)
     initial = dict(requested_fraction=0, source_rounds=0, prefix_rounds=0, actual_fraction=0,
         evidence=[dict(id='E0000', kind='history', observation='Patient history:\n' + observations.history)],
         replay_calls=[], intermediate=[])
@@ -132,7 +131,7 @@ def one_case(item, client, observations, schemas, tools_class, skills, args):
     write(case / 'consensus.json', aggregation)
     update_started = time.time()
     if item['partition'] == 'train' and getattr(args, 'window_size', 0):
-        updated, update = skills, dict(status='deferred', reason='Reflection at training window boundary')
+        updated, update = skills, dict(status='deferred', reason='Teacher update at training window boundary')
         write(case / 'update.json', update)
     elif item['partition'] == 'train':
         update_path = case / 'update.json'
@@ -140,7 +139,7 @@ def one_case(item, client, observations, schemas, tools_class, skills, args):
             update = json.loads(update_path.read_text())
             updated = json.loads((case / 'skills-after.json').read_text())
         else:
-            updated, update = update_skills(reflection_client, listeners, aggregation, skills, case,
+            updated, update = update_skills(client, listeners, aggregation, skills, case,
                 max_skills=args.max_skills, compact=True,
                 gold_label=item['gold'] if getattr(args, 'feedback_mode', 'gold-supervised') == 'gold-supervised' else None)
     else:
@@ -244,21 +243,22 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--endpoint', default='http://127.0.0.1:20977/v1')
     p.add_argument('--model', default='Qwen/Qwen3-4B')
-    for role in ('listener', 'reflection'):
+    for role in ('listener',):
         p.add_argument(f'--{role}-model', help='Independent role model; requires endpoint and serving record')
         p.add_argument(f'--{role}-endpoint')
         p.add_argument(f'--{role}-serving-record', type=Path)
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--max-steps', type=int, default=8)
-    p.add_argument('--max-tokens', type=int, default=1024)
-    p.add_argument('--max-skills', type=int, default=12)
-    p.add_argument('--window-size', type=int, default=0,
-                   help='Training cases sharing frozen skills before one teacher/student reflection; 0 uses per-case updates')
+    p.add_argument('--max-tokens', type=int, default=2048)
+    p.add_argument('--thinking', action=argparse.BooleanOptionalAction, default=True,
+                   help='Enable thinking for speaker, listeners, and teacher (default); --no-thinking disables it for all')
+    p.add_argument('--max-skills', type=int, default=120)
+    p.add_argument('--window-size', type=int, default=2,
+                   help='Training cases sharing frozen skills before teacher advice and skill updates; must be positive')
     p.add_argument('--teacher-endpoint', default='http://127.0.0.1:8108/v1')
     p.add_argument('--teacher-model', default='Qwen/Qwen3-8B')
     p.add_argument('--teacher-serving-record', type=Path)
     p.add_argument('--teacher-max-tokens', type=int, default=2048)
-    p.add_argument('--reflection-max-tokens', type=int, default=2048)
     p.add_argument('--window-context-chars', type=int, default=100000)
     p.add_argument('--feedback-mode', choices=['gold-supervised', 'consensus'], default='gold-supervised',
                    help='Training supervision; gold is supplied only after all diagnoses finish')
@@ -273,14 +273,16 @@ def main():
     args = p.parse_args()
     if args.max_steps < 4 or args.max_skills < 1 or args.report_every < 1 or args.max_tokens < 256:
         p.error('Invalid generation or checkpoint budget')
+    from .windows import policy_cap
+    policy_cap(args.max_skills)
     if args.limit is not None and args.limit < 1:
         p.error('Preflight limit must be positive')
-    if args.window_size < 0 or args.teacher_max_tokens < 256 or args.reflection_max_tokens < 256 or args.window_context_chars < 1000:
+    if args.window_size < 1 or args.teacher_max_tokens < 256 or args.window_context_chars < 1000:
         p.error('Invalid teacher/window budgets')
     if args.window_size and (args.teacher_serving_record is None or args.feedback_mode != 'gold-supervised'):
         p.error('Windowed training requires --teacher-serving-record and --feedback-mode gold-supervised')
     separate_roles = any(getattr(args, f'{role}_{field}') is not None
-                         for role in ('listener', 'reflection') for field in ('model', 'endpoint', 'serving_record'))
+                         for role in ('listener',) for field in ('model', 'endpoint', 'serving_record'))
     if separate_roles and not args.window_size:
         p.error('Independent role models currently require windowed training')
     if not 1 <= args.listener_workers <= 3 or args.case_workers < 1 or args.max_inflight < 1:
@@ -335,10 +337,10 @@ def main():
         max_skills=args.max_skills, started_unix=time.time())
     manifest['admissions_sharing_training_patients'] = overlap
     if args.window_size:
-        manifest.update(window_size=args.window_size, protocol='windowed-teacher-student-v1',
+        manifest.update(window_size=args.window_size, protocol='windowed-teacher-rule-store-v3',
+            rule_store_policy='balanced-evidence-mmr-v1', rules_per_class=policy_cap(args.max_skills),
             roles=dict(speaker=dict(model=args.model, endpoint=args.endpoint),
                        listener=dict(model=args.model, endpoint=args.endpoint),
-                       student_reflection=dict(model=args.model, endpoint=args.endpoint),
                        teacher=dict(model=args.teacher_model, endpoint=args.teacher_endpoint)),
             teacher_serving_record=json.loads(args.teacher_serving_record.read_text()))
         for record, endpoint, model in [(manifest['serving_record'], args.endpoint, args.model),
@@ -356,10 +358,12 @@ def main():
         client, teacher = create_clients(args, manifest)
     else:
         client = Client(args.endpoint, args.model, args.output, args.max_tokens, resume=args.resume,
-                        max_inflight=args.max_inflight, execution_segment=args.execution_segment)
+                        max_inflight=args.max_inflight, execution_segment=args.execution_segment,
+                        enable_thinking=args.thinking)
         if args.window_size:
             teacher = Client(args.teacher_endpoint, args.teacher_model, args.output / 'teacher',
-                args.teacher_max_tokens, resume=args.resume, max_inflight=1, execution_segment=args.execution_segment)
+                args.teacher_max_tokens, resume=args.resume, max_inflight=1, execution_segment=args.execution_segment,
+                enable_thinking=args.thinking)
     if not (args.output / 'progress.json').exists():
         write(args.output / 'progress.json', dict(processed_cases=0, expected_cases=len(plan),
             updated_unix=time.time(), requests=client.sequence, teacher_requests=0,
@@ -394,6 +398,10 @@ def main():
             result = resolve_case(item, client, repository, TOOL_SCHEMAS, ClinicalTools, skills, args)
             skills = result[1]
             checkpoint(result)
+    if training:
+        from .windows import previous_store
+        next_window = args.output / 'windows' / f'{(len(training) + args.window_size - 1) // args.window_size:05d}'
+        write(args.output / 'final-rule-store.json', previous_store(next_window))
     write(args.output / 'frozen-skills.json', skills)
     frozen = skills
     def evaluation_work(item):

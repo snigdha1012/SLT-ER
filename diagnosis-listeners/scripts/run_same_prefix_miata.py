@@ -19,7 +19,7 @@ from run_agent_matrix import ROOT, write
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__, epilog='Example: --configs s4-l4-t8-r4; use --all for all 48 prefix/model combinations.')
+    parser=argparse.ArgumentParser(description=__doc__, epilog='Example: --configs s4-l4-t8; use --all for all 24 prefix/model combinations.')
     parser.add_argument('--prefixes',type=int,nargs='+',choices=[25,50,75],default=[25,50,75])
     parser.add_argument('--output',type=Path)
     parser.add_argument('--resume',action='store_true')

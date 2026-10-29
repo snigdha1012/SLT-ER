@@ -26,10 +26,27 @@ class ContextTests(unittest.TestCase):
             c.chat(messages,fit_context=True)
             self.assertEqual(calls[0][0],'http://127.0.0.1:8108/tokenize')
             self.assertEqual(calls[0][1]['messages'],messages)
-            self.assertEqual(calls[0][1]['chat_template_kwargs'],dict(enable_thinking=False))
+            self.assertEqual(calls[0][1]['chat_template_kwargs'],dict(enable_thinking=True))
             self.assertEqual(calls[1][1]['max_tokens'],1467)
             budget=json.loads((Path(d)/'requests/00001/context-budget.json').read_text())
             self.assertLessEqual(budget['input_tokens']+budget['output_tokens']+budget['safety_margin'],budget['context_limit'])
+
+    def test_thinking_on_and_off_match_tokenization_and_generation(self):
+        for enabled in [True, False]:
+            with self.subTest(thinking=enabled):
+                calls=[]
+                class Opener:
+                    def open(self,request,timeout):
+                        calls.append(json.loads(request.data))
+                        response = dict(count=100,max_model_len=32768) if request.full_url.endswith('/tokenize') else dict(
+                            choices=[dict(finish_reason='stop',message=dict(content='{}'))])
+                        return io.BytesIO(json.dumps(response).encode())
+                with tempfile.TemporaryDirectory() as d,patch('diagnosis_listeners.client.build_opener',return_value=Opener()):
+                    client=Client('http://127.0.0.1:8108/v1','model',d,max_tokens=2048,enable_thinking=enabled)
+                    client.chat([dict(role='user',content='Evidence')],fit_context=True)
+                    self.assertEqual(len(calls),2)
+                    self.assertTrue(all(c['chat_template_kwargs']==dict(enable_thinking=enabled) for c in calls))
+                    self.assertEqual(calls[-1]['max_tokens'],2048)
 
     def test_budget_checked_again_for_repair_history_and_rejects_oversize_input_before_generation(self):
         calls=[]

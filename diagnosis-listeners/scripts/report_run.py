@@ -1,4 +1,4 @@
-"""Build the established pilot Word/CSV report, including main-agent-only holdouts."""
+"""Build Word/CSV reports using the saved split sizes, including main-agent-only holdouts."""
 import argparse
 import csv
 import json
@@ -24,14 +24,16 @@ else:
 m=json.loads((run/'manifest.json').read_text());complete=json.loads((run/'complete.json').read_text())
 audit=json.loads((run/'audit.json').read_text());summary=json.loads((run/'fraction-summary.json').read_text())
 records=[json.loads((run/'cases'/item['case']/'record.json').read_text()) for item in m['plan']]
-assert audit['passed'] and len(records)==500
-assert Counter(r['partition'] for r in records)=={'train':100,'holdout':400}
+expected_partitions=Counter(item['partition'] for item in m['plan'])
+train_count=expected_partitions['train'];holdout_count=expected_partitions['holdout'];total_count=len(m['plan'])
+assert audit['passed'] and len(records)==total_count
+assert Counter(r['partition'] for r in records)==expected_partitions
 windows=[json.loads(p.read_text()) for p in sorted((run/'windows').glob('*/result.json'))]
 roles=[(p,json.loads(p.read_text())) for p in run.glob('cases/*/*/result.json')]
 corrections=Counter()
 for p,r in roles:
  corrections[p.parent.name]+=len(r.get('quote_corrections',[]))
-assert sum(r['status']!='not_run' for p,r in roles)==500+audit['scheduled_listeners']
+assert sum(r['status']!='not_run' for p,r in roles)==total_count+audit['scheduled_listeners']
 prefixes=m.get('fractions',[25,50,75])
 fixed_prefix=len(set(prefixes))==1
 listener_names=[f'Listener {i+1} ({f}% prefix)' for i,f in enumerate(prefixes)]
@@ -103,18 +105,20 @@ def table(headers,rows,widths=None,small=False):
 
 holdout=rows_for('holdout');training=rows_for('train')
 main_only=not eligible(holdout,1)
-p('Diagnostic listener experiment','Title');p('Final results and all 500 cases','Subtitle')
+p('Diagnostic listener experiment','Title');p(f'Final results and all {total_count:,} cases','Subtitle')
 p('Run: '+run.name,'Small')
+teacher_updates=m.get('protocol') in {'windowed-teacher-update-v2','windowed-teacher-rule-store-v3'}
 h('Completion and scope')
-p('The run completed exactly 100 training cases and 400 held-out cases from splits/pilot-seed42.json. The 1,900 archive admissions outside these lists were excluded. The artifact audit passed, and the runner exited with code 0.')
+p(f'The run completed exactly {train_count:,} training cases and {holdout_count:,} held-out cases from the saved split. The artifact audit passed, and the runner exited with code 0.')
+p('Split manifest: '+str(m.get('arguments',{}).get('split','Recorded in the run manifest.')),'Small')
 p('Started: '+stamp(m['started_unix'])+'\nCompleted: '+stamp(complete['completed_unix'])+'\nElapsed: '+str(datetime.fromtimestamp(complete['completed_unix'])-datetime.fromtimestamp(m['started_unix'])).split('.')[0],'Small')
-h('Primary results: 400-case frozen holdout')
+h(f'Primary results: {holdout_count:,}-case frozen holdout')
 table(['Output','Correct / cases','Accuracy'],[[name,f'{correct(holdout,i)}/{len(eligible(holdout,i))}' if eligible(holdout,i) else 'Not run',percent(correct(holdout,i),len(eligible(holdout,i)))] for i,name in enumerate(output_names)],[3900,2700,2760])
 if main_only:
- p('Only the main agent ran on the 400 holdout cases, using the final frozen skills. Listeners, consensus, teacher advice, and student reflection were not run during holdout evaluation. Their holdout results are N/A, not failures or abstentions.')
+ p(f'Only the main agent ran on the {holdout_count:,} holdout cases, using the final frozen skills. Listeners, consensus, and skill-learning agents were not run during holdout evaluation. Their holdout results are N/A, not failures or abstentions.')
 else:
  best=max(range(5),key=lambda i:correct(holdout,i))
- p(f'The highest measured holdout accuracy was {percent(correct(holdout,best),400)} for {outputs[best]}. These are descriptive comparisons from this single run, without significance testing.')
+ p(f'The highest measured holdout accuracy was {percent(correct(holdout,best),holdout_count)} for {outputs[best]}. These are descriptive comparisons from this single run, without significance testing.')
 p(f'Scheduled main-agent failures: {audit["source_failures"]}; scheduled listener failures: {audit["listener_failures"]}. A valid but incorrect diagnosis is not a validation failure. Consensus abstentions count as incorrect only where consensus was scheduled.')
 h('Model roles')
 role_specs=m.get('roles') or dict(speaker=dict(model='Qwen/Qwen3-4B',endpoint='http://127.0.0.1:20977/v1'),
@@ -123,22 +127,26 @@ role_specs=m.get('roles') or dict(speaker=dict(model='Qwen/Qwen3-4B',endpoint='h
     student_reflection=dict(model='Qwen/Qwen3-4B',endpoint='http://127.0.0.1:20977/v1'))
 table(['Role','Model','Endpoint'],[[label,role_specs[role]['model'],role_specs[role]['endpoint']] for role,label in [
     ('speaker','Speakers / main agents'),('listener','Training listeners' if main_only else 'All three listeners'),
-    ('teacher','Teacher: advice only'),('student_reflection','Student: writes skills')]],[3600,2400,3360])
-p('Teacher advice and student reflection received training gold labels only after all window diagnoses finished. The holdout received frozen skills and no skill updates.','Small')
+    ('teacher','Teacher: advice + writes skills' if teacher_updates else 'Teacher: advice only'),
+    *([] if teacher_updates else [('student_reflection','Student: writes skills')])]],[3600,2400,3360])
+p('Skill-learning agents received training gold labels only after all window diagnoses finished. The holdout received frozen skills and no skill updates.','Small')
 
 page();p('Protocol and learning results','Title')
 h('Accuracy by split')
-table(['Output','Training (100)','Holdout (400)','All cases (500)'],[[name,score(training,i),score(holdout,i),score(records,i)] for i,name in enumerate(output_names)],[2350,2180,2415,2415])
-p('Training accuracy describes an evolving skill library, while holdout accuracy describes the final frozen library. Primary evaluation is the 400-case holdout. Each output uses only its scheduled cases as its denominator; unscheduled outputs are N/A. The combined main-agent score mixes training and holdout conditions.')
+table(['Output',f'Training ({train_count:,})',f'Holdout ({holdout_count:,})',f'All cases ({total_count:,})'],[[name,score(training,i),score(holdout,i),score(records,i)] for i,name in enumerate(output_names)],[2350,2180,2415,2415])
+p(f'Training accuracy describes an evolving skill library, while holdout accuracy describes the final frozen library. Primary evaluation is the {holdout_count:,}-case holdout. Each output uses only its scheduled cases as its denominator; unscheduled outputs are N/A. The combined main-agent score mixes training and holdout conditions.')
 h('Window protocol')
-p('Training used 50 ordered windows of two cases. Cases within a window shared a frozen skill snapshot. Each main agent collected four clinical tool rounds. Three fresh listeners used the prefixes specified below, then continued independently. Two matching valid listener classes formed consensus; otherwise consensus abstained.')
-p(f"One {role_specs['teacher']['model']} teacher advice session reviewed every case in each training window, including gold labels. A separate {role_specs['student_reflection']['model']} student reflection assessed the advice and proposed evidence-linked rules. Only validated student submissions changed the library for the next window.")
+p(f'Training used {len(windows)} ordered windows of {m.get("window_size",2)} cases. Cases within a window shared a frozen skill snapshot. Each main agent collected four clinical tool rounds. Three fresh listeners used the prefixes specified below, then continued independently. Two matching valid listener classes formed consensus; otherwise consensus abstained.')
+if teacher_updates:
+ p(f"One {role_specs['teacher']['model']} teacher reviewed every case in each training window, including gold labels, gave advice, and then proposed evidence-linked rules in the same conversation. Only validated teacher submissions changed the library for the next window. No separate reflection agent ran.")
+else:
+ p(f"One {role_specs['teacher']['model']} teacher advice session reviewed every case in each training window, including gold labels. A separate {role_specs['student_reflection']['model']} student reflection assessed the advice and proposed evidence-linked rules. Only validated student submissions changed the library for the next window.")
 p('Listener prefixes: '+', '.join(listener_names)+'. Each listener used a fresh conversation and a distinct recorded seed.')
 h('Skill publication')
-repairs=sum(w.get('student_format_repairs',0) for w in windows)
-repair_windows=sum(w.get('student_format_repairs',0)>0 for w in windows)
+repairs=sum(w.get('teacher_format_repairs',w.get('student_format_repairs',0)) for w in windows)
+repair_windows=sum(w.get('teacher_format_repairs',w.get('student_format_repairs',0))>0 for w in windows)
 active_rules=len(json.loads((run/'final-skills.json').read_text()))
-table(['Measure','Result'],[['Training windows / teacher sessions',f'{len(windows)} / {audit["teacher_requests"]}'],['Published window updates',str(sum(w['status']=='published' for w in windows))],['Skipped window updates',str(sum(w['status']=='skipped' for w in windows))],['Individual rules published',str(sum(len(w['rules']) for w in windows))],['Final active library',f'{active_rules} rules'],['Student repair turns',f'{repairs} across {repair_windows} windows']],[6200,3160])
+table(['Measure','Result'],[['Training windows / teacher generation requests',f'{len(windows)} / {audit["teacher_requests"]}'],['Published window updates',str(sum(w['status']=='published' for w in windows))],['Skipped window updates',str(sum(w['status']=='skipped' for w in windows))],['Individual rules published',str(sum(len(w['rules']) for w in windows))],['Final active library',f'{active_rules} rules'],['Teacher repair turns' if teacher_updates else 'Student repair turns',f'{repairs} across {repair_windows} windows']],[6200,3160])
 p(f'The library capacity is {m["max_skills"]} rules; {sum(len(w["rules"]) for w in windows)} rules were published over training. Gold supervision avoids treating incorrect consensus as the target diagnosis. It does not establish that each generated rule is medically correct. This run has no matched no-learning control, so it does not isolate the benefit of skill updates.')
 p('The model weights were not fine-tuned. Listener variants share the same model weights, so their errors can be correlated.','Small')
 
@@ -166,8 +174,8 @@ h('Interpretation')
 p('This report describes a single completed run. It does not establish that performance will generalize to a new dataset, model, or inference seed, or isolate the benefit of learning from other protocol choices.')
 
 page();p('Failures, corrections, and audit','Title')
-table(['Check','Recorded result'],[['Covered cases / scheduled listeners',f'{len(records)} / {audit["scheduled_listeners"]}'],['Main-agent / listener validation failures',f'{audit["source_failures"]} / {audit["listener_failures"]}'],['Transport errors / interrupted requests',f'{audit["transport_errors"]} / {audit["interrupted_requests"]}'],['Speaker/listener/reflection generation requests',str(audit['requests'])],['Teacher generation requests',str(audit['teacher_requests'])],['Peak speaker/listener/reflection concurrency',str(max(audit['request_peak_by_segment'].values()))],['Peak case concurrency',f'{max(audit["training_case_peak_by_segment"].values())} training; {max(audit["frozen_case_peak_by_segment"].values())} frozen evaluation'],['Audit / runner exit','Passed / 0']],[6300,3060])
-p('Generation counts exclude the additional /tokenize calls used for teacher/student context checks. The audit checked split membership/order, output validation, skill lineage, window publication, frozen evaluation, token budgets, and request/case concurrency.')
+table(['Check','Recorded result'],[['Covered cases / scheduled listeners',f'{len(records)} / {audit["scheduled_listeners"]}'],['Main-agent / listener validation failures',f'{audit["source_failures"]} / {audit["listener_failures"]}'],['Transport errors / interrupted requests',f'{audit["transport_errors"]} / {audit["interrupted_requests"]}'],['Speaker/listener generation requests' if teacher_updates else 'Speaker/listener/reflection generation requests',str(audit['requests'])],['Teacher generation requests',str(audit['teacher_requests'])],['Peak speaker/listener concurrency' if teacher_updates else 'Peak speaker/listener/reflection concurrency',str(max(audit['request_peak_by_segment'].values()))],['Peak case concurrency',f'{max(audit["training_case_peak_by_segment"].values())} training; {max(audit["frozen_case_peak_by_segment"].values())} frozen evaluation'],['Audit / runner exit','Passed / 0']],[6300,3060])
+p('Generation counts exclude the additional /tokenize calls used for skill-learning context checks. The audit checked split membership/order, output validation, skill lineage, window publication, frozen evaluation, token budgets, and request/case concurrency.')
 h('Quotation handling')
 p(f'{sum(corrections.values()):,} main-agent/listener outputs received automatic quotation correction. A non-verbatim quote was replaced with its complete cited observation, preserving the disease class, diagnosis, interpretation, and evidence ID. The original and corrected answers are retained in the role result artifacts. This verifies quotation provenance, not clinical support.')
 table(['Role','Outputs with quote corrections'],[[name,str(corrections[key])] for key,name in [('main-agent','Main agent')]+list(zip(['listener-25','listener-50','listener-75'],listener_names))],[6300,3060])
@@ -213,13 +221,13 @@ with ZipFile(docx_path) as z:
  tree=ET.fromstring(z.read('word/document.xml'))
  tables=tree.findall('.//{'+ns+'}tbl')
  case_rows=sum(len(t.findall('{'+ns+'}tr'))-1 for t in tables if list(t.iter('{'+ns+'}t'))[0].text=='Case')
- assert case_rows==500
- text=' '.join(tree.itertext());assert percent(correct(holdout,0),400) in text
+ assert case_rows==total_count
+ text=' '.join(tree.itertext());assert percent(correct(holdout,0),holdout_count) in text
 with csv_path.open() as stream:
  rows=list(csv.DictReader(stream))
- assert len(rows)==500 and len({r['case'] for r in rows})==500
+ assert len(rows)==total_count and len({r['case'] for r in rows})==total_count
  assert sum(r['consensus_correct']=='True' for r in rows)==correct(records,4)
  assert sum(r['split']=='holdout' and r[outputs[3]+'_correct']=='True' for r in rows)==correct(holdout,3)
 print('Word report:',docx_path)
 print('Case CSV:',csv_path)
-print('Validated 500 case rows in both files; metrics match final run summaries.')
+print(f'Validated {total_count} case rows in both files; metrics match final run summaries.')

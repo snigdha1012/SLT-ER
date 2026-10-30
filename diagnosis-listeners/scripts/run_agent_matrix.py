@@ -56,9 +56,12 @@ def command_for(name, config, args, output, records, max_inflight, resume=False)
     return command
 
 
-def record_services(args, root, resume):
+def record_services(args, root, resume, required_sizes=None):
     result={}
+    required_sizes=set(MODELS) if required_sizes is None else set(required_sizes)
     for size,endpoint,gpu in [('4',args.endpoint_4b,args.gpu_4b),('8',args.endpoint_8b,args.gpu_8b)]:
+        if size not in required_sizes:
+            continue
         path=root/f'service-{size}b.json'
         command=[sys.executable,str(ROOT/'scripts/record_existing_service.py'),
                  '--endpoint',endpoint,'--model',MODELS[size],'--gpu',str(gpu),'--output']
@@ -174,7 +177,8 @@ def main():
             saved=json.loads(manifest_path.read_text())
             if saved['settings']!=settings or saved['configurations']!=names:
                 raise ValueError('Matrix settings changed; resume requires the original configuration list and arguments')
-        records=record_services(args,root,args.resume)
+        required_sizes={size for name in names for size in choices[name].values()}
+        records=record_services(args,root,args.resume,required_sizes)
         capacity=min([args.max_inflight]+[json.loads(path.read_text()).get('max_num_seqs') or args.max_inflight
                                          for path in records.values()])
         if not args.resume:write(manifest_path,dict(settings=settings,configurations=names,max_inflight=capacity,started_unix=time.time()))

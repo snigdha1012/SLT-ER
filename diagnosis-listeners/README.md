@@ -584,3 +584,51 @@ and `scripts/run_same_prefix_miata.py`. For the shell launcher, use
 The legacy single-case `python -m diagnosis_listeners` entry point keeps its
 existing snapshot behavior. Resume a windowed run with the original snapshot
 setting; switching modes mid-run is rejected to preserve checkpoint provenance.
+
+### GPU 7 all-8B experiments on the grouped 1000/1400 split
+
+`scripts/run_grouped_gpu7_8b.py` runs these two conditions sequentially:
+
+1. `s8-l8-t8` with mixed 25%/50%/75% training listeners.
+2. `s8-l8-t8` with all three training listeners receiving 25%.
+
+Both use the patient-disjoint
+`splits/train1000-holdout1400-grouped-seed42.json` split, exactly 1,000 training
+and 1,400 holdout admissions, seed 42, two-case training windows, and independent
+empty starting libraries. The 60-rule budget is class balanced (up to 15 rules
+per class), not FIFO. Thinking and per-case/window skill snapshot files are
+disabled. Hash-addressed skill versions, window transitions, final skills, and
+audits remain available for resume and provenance. Holdout runs the main agent
+only with frozen skills. All speaker, listener and teacher requests use the
+Qwen3-8B server on GPU 7 at `http://127.0.0.1:20977/v1`. GPU 6 is not used.
+The matrix launcher verifies only model sizes used by the selected configurations;
+these all-8B runs do not require an unused 4B service.
+
+From the diagnosis-listeners repository on Miata:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_grouped_gpu7_8b.py \
+  --output runs/gpu7-8b60-grouped
+```
+
+Add `--dry-run` to preview both commands without creating run directories or
+contacting servers. Use the same output path plus `--resume` to resume an
+interrupted batch. Group artifacts and progress are saved under `mixed/` and
+`prefix-25/`, with a top-level `progress.json` and `comparison.csv` updated at
+group boundaries. Per-group matrix files and per-experiment progress files
+provide live configuration/case counts. Each completed condition produces its
+own Word and CSV reports using the actual split sizes.
+
+To launch detached from the terminal with a fresh job folder:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_detached.py \
+  runs/job-gpu7-8b60-grouped \
+  /data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_grouped_gpu7_8b.py \
+  --output runs/gpu7-8b60-grouped
+```
+
+```bash
+watch -n 5 cat runs/gpu7-8b60-grouped/progress.json
+watch -n 5 cat runs/gpu7-8b60-grouped/mixed/s8-l8-t8/experiment/progress.json
+```

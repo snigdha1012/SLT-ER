@@ -17,6 +17,7 @@ from .client import Client
 from .core import FRACTIONS, LABELS, consensus, digest, make_prefix
 from .reporting import fraction_report
 from .runner import run_listener, update_skills, write
+from .skill_snapshots import load_snapshot, save_snapshot
 
 
 def build_plan(index, split, seed, case_scope='split'):
@@ -78,10 +79,13 @@ def compact_listener(result, folder):
 def one_case(item, client, observations, schemas, tools_class, skills, args):
     case = args.output / 'cases' / item['case']
     case.mkdir(parents=True, exist_ok=True)
+    snapshot_files = getattr(args, 'skill_snapshots', True)
+    if not snapshot_files and item['partition'] == 'train' and not getattr(args, 'window_size', 0):
+        raise ValueError('Disabling skill snapshots requires windowed training')
     before = case / 'skills-before.json'
     if before.exists() and json.loads(before.read_text()) != skills:
         raise ValueError('Partial case skills differ from checkpoint')
-    write(before, skills)
+    save_snapshot(case, 'before', skills, args.output, snapshot_files)
     factory = lambda: tools_class(observations)
     listener_client = getattr(client, 'listener', client)
     initial = dict(requested_fraction=0, source_rounds=0, prefix_rounds=0, actual_fraction=0,
@@ -145,7 +149,7 @@ def one_case(item, client, observations, schemas, tools_class, skills, args):
     else:
         updated, update = skills, dict(status='disabled', reason='Frozen evaluation')
         write(case / 'update.json', update)
-    write(case / 'skills-after.json', updated)
+    save_snapshot(case, 'after', updated, args.output, snapshot_files)
     record = {**item, 'source_status': leader['status'],
         'source_label': leader.get('answer', {}).get('disease_class'), 'consensus': aggregation,
         'listeners': [compact_listener(r, case / f'listener-{f}') for r, f in zip(listeners, (25, 50, 75))],
@@ -166,7 +170,8 @@ def resolve_case(item, client, repository, schemas, tools_class, skills, args):
         record = json.loads(path.read_text())
         if any(record[k] != item[k] for k in item) or record['skill_hash_before'] != digest(skills):
             raise ValueError('Completed checkpoint differs from case plan or skill lineage')
-        after = json.loads(path.with_name('skills-after.json').read_text())
+        after = load_snapshot(path.parent, 'after', args.output, record['skill_hash_after'],
+                              getattr(args, 'skill_snapshots', True))
         if digest(after) != record['skill_hash_after']:
             raise ValueError('Completed skill snapshot changed')
         return record, after, False
@@ -252,6 +257,8 @@ def main():
     p.add_argument('--max-tokens', type=int, default=2048)
     p.add_argument('--thinking', action=argparse.BooleanOptionalAction, default=True,
                    help='Enable thinking for speaker, listeners, and teacher (default); --no-thinking disables it for all')
+    p.add_argument('--skill-snapshots', action=argparse.BooleanOptionalAction, default=True,
+                   help='Write per-case/window skills-before/after files (default); off uses shared hash-addressed versions')
     p.add_argument('--max-skills', type=int, default=120)
     p.add_argument('--window-size', type=int, default=2,
                    help='Training cases sharing frozen skills before teacher advice and skill updates; must be positive')

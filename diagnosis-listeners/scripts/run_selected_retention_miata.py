@@ -24,13 +24,14 @@ GROUPS = (
 )
 
 
-def commands(root, cap, resume=False, thinking=True):
+def commands(root, cap, resume=False, thinking=True, skill_snapshots=True):
     result=[]
     for name,prefix,configs in GROUPS:
         folder=root/name
         cmd=[sys.executable,str(ROOT/'scripts/run_agent_matrix.py'),
              '--configs',*configs,'--max-skills',str(cap),'--output',str(folder),
              '--gpu-4b','7','--gpu-8b','6']
+        cmd += ['--skill-snapshots' if skill_snapshots else '--no-skill-snapshots']
         cmd += ['--thinking' if thinking else '--no-thinking']
         if prefix is not None:cmd+=['--listener-prefix',str(prefix)]
         if resume and folder.exists():cmd+=['--resume']
@@ -57,6 +58,7 @@ def collect(root, cap):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--skill-snapshots',action=argparse.BooleanOptionalAction,default=True)
     parser.add_argument('--max-skills',type=int,default=120)
     parser.add_argument('--thinking',action=argparse.BooleanOptionalAction,default=True,
                         help='Thinking on for all roles by default; --no-thinking turns it off for all')
@@ -69,7 +71,7 @@ def main():
     if args.resume and args.output is None:parser.error('--resume requires --output')
     tag=datetime.now(ZoneInfo('America/Chicago')).strftime('%Y%m%d-%H%M%S')
     root=(args.output or ROOT/'runs'/f'selected-rules{args.max_skills}-{tag}').resolve()
-    plan=commands(root,args.max_skills,args.resume,args.thinking)
+    plan=commands(root,args.max_skills,args.resume,args.thinking,args.skill_snapshots)
     if args.dry_run:
         expanded=[]
         for entry in plan:
@@ -81,7 +83,7 @@ def main():
     root.mkdir(parents=True,exist_ok=args.resume)
     with (root/'retention.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        settings=dict(protocol='windowed-teacher-rule-store-v3',thinking=args.thinking,max_skills=args.max_skills,groups=[dict(group=e['group'],prefix=e['prefix'],configurations=e['configurations']) for e in plan])
+        settings=dict(protocol='windowed-teacher-rule-store-v3',thinking=args.thinking,skill_snapshots=args.skill_snapshots,max_skills=args.max_skills,groups=[dict(group=e['group'],prefix=e['prefix'],configurations=e['configurations']) for e in plan])
         manifest=root/'retention-manifest.json'
         if args.resume:
             if json.loads(manifest.read_text())!=settings:raise ValueError('Resume settings differ')

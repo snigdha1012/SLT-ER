@@ -30,6 +30,7 @@ def write(path, value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--skill-snapshots',action=argparse.BooleanOptionalAction,default=True)
     parser.add_argument('--max-skills', type=int, default=120)
     parser.add_argument('--thinking', action=argparse.BooleanOptionalAction, default=True,
                         help='Shared thinking switch for all roles; on by default')
@@ -56,13 +57,14 @@ def main():
             '--gpu-4b', '7', '--gpu-8b', '6',
             '--endpoint-4b', 'http://127.0.0.1:20977/v1',
             '--endpoint-8b', 'http://127.0.0.1:8108/v1', '--output', str(folder)]
+        command += ['--skill-snapshots' if args.skill_snapshots else '--no-skill-snapshots']
         command += ['--thinking' if args.thinking else '--no-thinking']
         if prefix is not None:
             command += ['--listener-prefix', str(prefix)]
         jobs.append(dict(name=name, prefix=prefix, configurations=list(configs),
                          output=str(folder), command=command))
     split = json.loads(args.split.read_text())
-    manifest = dict(protocol='windowed-teacher-rule-store-v3', thinking=args.thinking, max_skills=args.max_skills, seed=42, training_cases=len(split['train']),
+    manifest = dict(protocol='windowed-teacher-rule-store-v3', skill_snapshots=args.skill_snapshots, thinking=args.thinking, max_skills=args.max_skills, seed=42, training_cases=len(split['train']),
         holdout_cases=len(split['holdout']), initial_skills='empty-per-condition', groups=jobs,
         total_conditions=sum(len(j['configurations']) for j in jobs))
     # Validate every matrix command without contacting servers or creating files.

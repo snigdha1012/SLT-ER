@@ -42,6 +42,7 @@ def command_for(name, config, args, output, records, max_inflight, resume=False)
         '--listener-workers','3','--max-inflight',str(max_inflight),'--seed',str(args.seed),
         '--max-tokens',str(getattr(args, 'max_tokens', 2048)),'--teacher-max-tokens','2048',
         '--max-skills',str(getattr(args, 'max_skills', 120)),'--output',str(output)]
+    command += ['--skill-snapshots' if getattr(args, 'skill_snapshots', True) else '--no-skill-snapshots']
     command += ['--thinking' if getattr(args, 'thinking', True) else '--no-thinking']
     for role in ROLE_NAMES:
         size=config[role]
@@ -134,6 +135,8 @@ def main():
     p.add_argument('--max-tokens',type=int,default=2048,help='Speaker/listener output token limit (includes thinking)')
     p.add_argument('--thinking',action=argparse.BooleanOptionalAction,default=True,
                    help='Thinking on for all roles by default; --no-thinking turns it off for all')
+    p.add_argument('--skill-snapshots',action=argparse.BooleanOptionalAction,default=True,
+                   help='Write per-case/window skill snapshots; disable to store each distinct version once')
     p.add_argument('--max-skills',type=int,default=120,
                    help='Balanced active rule cap (4..120, multiple of four); default 30 per class')
     p.add_argument('--limit',type=int,help='Optional preflight case limit; omit for 100 train + 400 holdout')

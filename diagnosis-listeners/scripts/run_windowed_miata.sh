@@ -51,6 +51,11 @@ else
 fi
 
 extra_args=()
+case "${SKILL_SNAPSHOTS:-on}" in
+  on) extra_args+=(--skill-snapshots) ;;
+  off) extra_args+=(--no-skill-snapshots) ;;
+  *) echo 'SKILL_SNAPSHOTS must be on or off' >&2; exit 1 ;;
+esac
 case "${THINKING:-on}" in
   on) extra_args+=(--thinking) ;;
   off) extra_args+=(--no-thinking) ;;

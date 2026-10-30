@@ -31,7 +31,7 @@ class Tools:
 
 
 class WindowTests(unittest.TestCase):
-    def test_routing_windows_gold_freezing_resume_and_audit(self, independent=False, fixed_prefix=None, thinking=True):
+    def test_routing_windows_gold_freezing_resume_and_audit(self, independent=False, fixed_prefix=None, thinking=True, skill_snapshots=True):
         calls=[]; lock=threading.Lock()
         class Opener:
             def open(self, request, timeout):
@@ -64,7 +64,7 @@ class WindowTests(unittest.TestCase):
             root=Path(d)
             args=SimpleNamespace(output=root,seed=42,max_steps=8,max_skills=120,window_size=2,
                 listener_workers=3,case_workers=2,max_inflight=8,window_context_chars=100000,teacher_max_tokens=2048,
-                listener_prefix=fixed_prefix,thinking=thinking)
+                listener_prefix=fixed_prefix,thinking=thinking,skill_snapshots=skill_snapshots)
             student=Client('http://127.0.0.1:8107/v1','Qwen/Qwen3-4B',root,max_inflight=8,enable_thinking=thinking)
             teacher=Client('http://127.0.0.1:8108/v1','Qwen/Qwen3-8B',root/'teacher',enable_thinking=thinking)
             role_manifest=None
@@ -107,6 +107,19 @@ class WindowTests(unittest.TestCase):
             self.assertEqual(holdout['consensus']['status'],'not_run')
             self.assertEqual(frozen,skills); self.assertEqual(holdout['skill_update']['status'],'disabled')
             records.append(holdout)
+            if not skill_snapshots:
+                self.assertEqual(list(root.rglob('skills-before.json')),[])
+                self.assertEqual(list(root.rglob('skills-after.json')),[])
+                self.assertEqual(len(list((root/'skill-versions').glob('*.json'))),3)
+                # A completed holdout checkpoint is reusable without inference or snapshot files.
+                count=len(calls)
+                restored=resolve_case(plan[3],student,repository,[dict(type='function')],Tools,skills,args)
+                self.assertEqual(restored[1],skills);self.assertFalse(restored[2]);self.assertEqual(len(calls),count)
+                original=args.skill_snapshots
+                args.skill_snapshots=True
+                with self.assertRaisesRegex(ValueError,'Snapshot setting changed'):
+                    list(training_windows(plan[:3],student,teacher,repository,[dict(type='function')],Tools,[],args))
+                args.skill_snapshots=original
             if fixed_prefix is not None:
                 for record in records:
                     self.assertEqual([r['requested_fraction'] for r in record['listeners']], [fixed_prefix/100]*3)
@@ -138,7 +151,7 @@ class WindowTests(unittest.TestCase):
             self.assertEqual([len(json.loads(p['messages'][1]['content'])['cases']) for p in teacher_calls],[2,1])
             split=dict(train=[dict(admission_id=str(i)) for i in range(3)],holdout=[dict(admission_id='3')])
             (root/'split.json').write_text(json.dumps(split))
-            manifest=dict(arguments=dict(clinical_repo=d,archive='fake',split=str(root/'split.json'),max_inflight=8,case_workers=2,thinking=thinking),
+            manifest=dict(arguments=dict(clinical_repo=d,archive='fake',split=str(root/'split.json'),max_inflight=8,case_workers=2,thinking=thinking,skill_snapshots=skill_snapshots),
                 archive_sha256='hash',scope='preflight',plan=plan,max_skills=120,feedback='gold-supervised',window_size=2,
                 protocol='windowed-teacher-rule-store-v3',model='Qwen/Qwen3-4B',evaluation_listeners='none',roles=dict(
                     speaker=dict(model='Qwen/Qwen3-4B'), listener=dict(model='Qwen/Qwen3-4B'),
@@ -168,6 +181,9 @@ class WindowTests(unittest.TestCase):
                     path.write_text(json.dumps(advice))
                     self.assertTrue(any('Teacher advice context mismatch' in e for e in audit(root)['errors']))
             finally: sys.path[:]=old_path
+
+    def test_snapshots_disabled_preserves_training_holdout_resume_and_audit(self):
+        self.test_routing_windows_gold_freezing_resume_and_audit(independent=True,thinking=False,skill_snapshots=False)
 
     def test_same_prefix_all_three_levels_preserve_isolation_freezing_resume_and_audit(self):
         for prefix in [25,50,75]:

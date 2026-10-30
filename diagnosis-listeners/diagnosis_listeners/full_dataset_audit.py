@@ -7,6 +7,7 @@ import sys
 from .core import FRACTIONS, consensus, digest, make_prefix, validate_answer
 from .reporting import condition_summary, in_group, main_agent_summary
 from .runner import write
+from .skill_snapshots import load_snapshot
 
 
 def peak_concurrency(intervals):
@@ -80,8 +81,9 @@ def audit(output):
                               'holdout' if item['admission_id'] in holdout_ids else 'remaining')
         if record['partition'] != expected_partition:
             errors.append(f'{item["case"]}: partition mismatch')
-        before = json.loads((case / 'skills-before.json').read_text())
-        after = json.loads((case / 'skills-after.json').read_text())
+        snapshot_files = args.get('skill_snapshots', True)
+        before = load_snapshot(case, 'before', root, record['skill_hash_before'], snapshot_files)
+        after = load_snapshot(case, 'after', root, record['skill_hash_after'], snapshot_files)
         if before != skills or record['skill_hash_before'] != digest(before):
             errors.append(f'{item["case"]}: skill lineage mismatch')
         leader = json.loads((case / 'main-agent/result.json').read_text())
@@ -176,7 +178,7 @@ def audit(output):
                             if saved.get('updater') != 'teacher' or 'student_proposal' in saved:
                                 raise ValueError('Only the teacher may update skills in this protocol')
                         audit_window(root / 'windows' / f'{number:05d}', items, root, before,
-                                     after, update, manifest['max_skills'])
+                                     after, update, manifest['max_skills'], snapshot_files=snapshot_files)
                     except (ValueError, KeyError, TypeError, OSError) as exc:
                         errors.append(f'{item["case"]}: invalid training window: {exc}')
                 elif update['status'] != 'deferred' or after != before:

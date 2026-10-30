@@ -8,6 +8,7 @@ import time
 from .core import LABELS, digest, parse_json
 from .runner import write
 from .rule_store import POLICY, proposal_context, select, update_store, validate_relations
+from .skill_snapshots import load_snapshot, save_snapshot
 
 TEACHER_SYSTEM = '''You are the diagnostic teacher for a retrospective TRAINING window.
 Read every supplied case, its gold diagnosis, speaker answer, listener answers,
@@ -251,6 +252,7 @@ def update_window(teacher, items, skills, folder, args):
     """Commit a validated update or a skipped-update checkpoint with unchanged skills."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
+    snapshot_files = getattr(args, 'skill_snapshots', True)
     store_before = previous_store(folder)
     payload = policy_payload(window_payload(items, args.output, skills), store_before)
     cap = policy_cap(args.max_skills)
@@ -260,6 +262,8 @@ def update_window(teacher, items, skills, folder, args):
     path = folder / 'result.json'
     if path.exists():
         saved = json.loads(path.read_text())
+        if saved.get('skill_snapshots', True) != snapshot_files:
+            raise ValueError('Snapshot setting changed; resume requires the original value')
         if saved['context_hash'] != context_hash or saved.get('rule_store_before') != store_before:
             raise ValueError('Window checkpoint differs from cases or frozen skills')
         validate_window_commit(saved, payload, skills, folder, args.max_skills)
@@ -267,7 +271,7 @@ def update_window(teacher, items, skills, folder, args):
     if len(json.dumps(payload, ensure_ascii=False)) > args.window_context_chars:
         raise ValueError('Window context exceeds --window-context-chars; use a smaller window in a fresh run')
     write(folder / 'rule-store-before.json', store_before)
-    write(folder / 'skills-before.json', skills)
+    save_snapshot(folder, 'before', skills, args.output, snapshot_files)
     write(folder / 'input.json', dict(context_hash=context_hash, **payload))
     started = time.time()
     advice_path = folder / 'teacher-advice.json'
@@ -298,7 +302,7 @@ def update_window(teacher, items, skills, folder, args):
         proposed_rules = rules
         after, store_after, selection = update_store(store_before, rules, payload, str(folder), cap)
         rules = [r for r, d in zip(rules, selection['decisions']) if d['action'] != 'review']
-    result = dict(status='skipped' if error else 'published', cases=[i['case'] for i in items], context_hash=context_hash,
+    result = dict(skill_snapshots=snapshot_files, status='skipped' if error else 'published', cases=[i['case'] for i in items], context_hash=context_hash,
         rules=rules, teacher_proposal=proposal, updater='teacher', skills_after=after, skill_hash_before=digest(skills),
         skill_hash_after=digest(after), started_unix=started, ended_unix=time.time(),
         teacher_advice=str(advice_path), rule_store_policy=POLICY,
@@ -308,7 +312,7 @@ def update_window(teacher, items, skills, folder, args):
     result['teacher_format_repairs'] = repairs
     if error:
         result.update(reason='Teacher validation failed after bounded repairs; skills unchanged', error=error)
-    write(folder / 'skills-after.json', after)
+    save_snapshot(folder, 'after', after, args.output, snapshot_files)
     write(path, result)  # Atomic commit before any case gets its boundary update.
     return result
 
@@ -322,7 +326,7 @@ def training_windows(training, client, teacher, repository, schemas, tools_class
         committed = None
         if (folder / 'result.json').exists():
             committed = update_window(teacher, items, snapshot, folder, args)
-            publish_window_boundary(items[-1], committed, folder, args.output)
+            publish_window_boundary(items[-1], committed, folder, args.output, getattr(args, 'skill_snapshots', True))
         def work(item):
             return resolve_case(item, client, repository, schemas, tools_class, snapshot, args)
         with ThreadPoolExecutor(max_workers=args.case_workers) as pool:
@@ -330,13 +334,13 @@ def training_windows(training, client, teacher, repository, schemas, tools_class
         committed_update = committed or update_window(teacher, items, snapshot, folder, args)
         skills = committed_update['skills_after']
         # The last case in plan order owns the window's one publication checkpoint.
-        record = publish_window_boundary(items[-1], committed_update, folder, args.output)
+        record = publish_window_boundary(items[-1], committed_update, folder, args.output, getattr(args, 'skill_snapshots', True))
         created = results[-1][2]
         results[-1] = record, skills, created
         yield results, skills
 
 
-def publish_window_boundary(item, committed_update, folder, root):
+def publish_window_boundary(item, committed_update, folder, root, snapshot_files=True):
     """Replayable projection of the atomic window commit into case checkpoints."""
     case = Path(root) / 'cases' / item['case']
     record = json.loads((case / 'record.json').read_text())
@@ -344,7 +348,7 @@ def publish_window_boundary(item, committed_update, folder, root):
     record.update(skill_update=update, skill_hash_after=digest(committed_update['skills_after']),
                   update_started_unix=committed_update['started_unix'], completed_unix=committed_update['ended_unix'])
     write(case / 'update.json', update)
-    write(case / 'skills-after.json', committed_update['skills_after'])
+    save_snapshot(case, 'after', committed_update['skills_after'], root, snapshot_files)
     write(case / 'record.json', record)
     return record
 
@@ -397,9 +401,11 @@ def validate_window_commit(result, payload, before, folder, max_skills):
     return rules
 
 
-def audit_window(folder, items, root, before, after, update, max_skills):
+def audit_window(folder, items, root, before, after, update, max_skills, snapshot_files=True):
     folder = Path(folder)
     result = json.loads((folder / 'result.json').read_text())
+    if result.get('skill_snapshots', True) != snapshot_files:
+        raise ValueError('Window snapshot setting differs from manifest')
     if 'student_proposal' in result:
         from .legacy_window_audit import audit_window as audit_legacy_window
         return audit_legacy_window(folder, items, root, before, after, update, max_skills)
@@ -423,8 +429,8 @@ def audit_window(folder, items, root, before, after, update, max_skills):
     if result['skills_after'] != after:
         raise ValueError('Only the validated teacher submission may change skills')
     if (result['skill_hash_before'] != digest(before) or result['skill_hash_after'] != digest(after) or
-            json.loads((folder / 'skills-before.json').read_text()) != before or
-            json.loads((folder / 'skills-after.json').read_text()) != after):
+            load_snapshot(folder, 'before', root, digest(before), snapshot_files) != before or
+            load_snapshot(folder, 'after', root, digest(after), snapshot_files) != after):
         raise ValueError('Window skill snapshot mismatch')
     if update != boundary_update(result, folder):
         raise ValueError('Window publication checkpoint mismatch')

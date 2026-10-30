@@ -551,3 +551,36 @@ watch -n 5 cat runs/selected-balanced120-pilot/mixed/matrix-progress.json
 
 Run in a persistent terminal session, or use the existing `scripts/run_detached.py`
 launcher with a fresh job directory when a detached process is desired.
+
+### Optional skill snapshot files
+
+The windowed dataset runner and model-matrix launchers support a shared switch:
+
+- `--skill-snapshots` (default): write `skills-before.json` and `skills-after.json`
+  for cases and training windows, as before.
+- `--no-skill-snapshots`: omit those named files. Save each distinct skill version
+  once in `experiment/skill-versions/<sha256>.json`; case records retain their
+  before/after hashes, and window commits retain the validated rule-store transition.
+
+This controls artifact storage, not learning. Both cases in a training window
+still use the same frozen library, teacher updates still happen at window
+boundaries, and holdout skills remain frozen. Resume and audit validate the saved
+versions against their hashes. Final outputs (`final-skills.json`,
+`frozen-skills.json`, `final-rule-store.json`) and rule-store/audit records are
+retained in either mode. Completed historical runs are not converted or deleted.
+
+Example for a new 40-rule 4B/4B/8B experiment with the repeated snapshots disabled:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_agent_matrix.py \
+  --configs s4-l4-t8 --max-skills 40 --no-thinking \
+  --no-skill-snapshots --output runs/balanced40-no-skill-snapshots
+```
+
+Use `--skill-snapshots` to enable them explicitly. Both switches also work with
+`scripts/run_selected_retention_miata.py`, `scripts/run_rule_capacity_ablation.py`,
+and `scripts/run_same_prefix_miata.py`. For the shell launcher, use
+`SKILL_SNAPSHOTS=off bash scripts/run_windowed_miata.sh` (default: `on`).
+The legacy single-case `python -m diagnosis_listeners` entry point keeps its
+existing snapshot behavior. Resume a windowed run with the original snapshot
+setting; switching modes mid-run is rejected to preserve checkpoint provenance.

@@ -253,6 +253,9 @@ def main():
         p.add_argument(f'--{role}-endpoint')
         p.add_argument(f'--{role}-serving-record', type=Path)
     p.add_argument('--seed', type=int, default=42)
+    phase = p.add_mutually_exclusive_group()
+    phase.add_argument('--training-only', action='store_true', help='Learn the training library without running holdout')
+    phase.add_argument('--frozen-from', type=Path, help='Evaluate only holdout using a completed audited run; --seed controls inference')
     p.add_argument('--max-steps', type=int, default=8)
     p.add_argument('--max-tokens', type=int, default=2048)
     p.add_argument('--thinking', action=argparse.BooleanOptionalAction, default=True,
@@ -284,6 +287,8 @@ def main():
     policy_cap(args.max_skills)
     if args.limit is not None and args.limit < 1:
         p.error('Preflight limit must be positive')
+    if args.frozen_from and args.limit is not None:
+        p.error('Frozen holdout repeats must evaluate the complete saved holdout; omit --limit')
     if args.window_size < 1 or args.teacher_max_tokens < 256 or args.window_context_chars < 1000:
         p.error('Invalid teacher/window budgets')
     if args.window_size and (args.teacher_serving_record is None or args.feedback_mode != 'gold-supervised'):
@@ -325,6 +330,10 @@ def main():
         raise ValueError('Plan does not cover the selected case scope exactly once')
     if args.limit is not None:
         plan = plan[:args.limit]
+    if args.training_only:
+        plan = [case for case in plan if case['partition'] == 'train']
+    elif args.frozen_from:
+        plan = [case for case in plan if case['partition'] == 'holdout']
     arguments = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()
                  if k not in {'resume', 'migrate_execution'}}
     code = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in Path(__file__).parent.glob('*.py')}
@@ -343,6 +352,14 @@ def main():
         frozen_evaluation=True, evaluation_listeners=args.evaluation_listeners,
         max_skills=args.max_skills, started_unix=time.time())
     manifest['admissions_sharing_training_patients'] = overlap
+    initial_skills = []
+    if args.frozen_from:
+        from .frozen_checkpoint import load_frozen_checkpoint
+        initial_skills, provenance = load_frozen_checkpoint(args.frozen_from,
+            manifest['split_sha256'], manifest['archive_sha256'], arguments)
+        manifest.update(frozen_source=provenance, scope='frozen-holdout')
+    elif args.training_only:
+        manifest['scope'] = 'training-only'
     if args.window_size:
         manifest.update(window_size=args.window_size, protocol='windowed-teacher-rule-store-v3',
             rule_store_policy='balanced-evidence-mmr-v1', rules_per_class=policy_cap(args.max_skills),
@@ -374,8 +391,8 @@ def main():
     if not (args.output / 'progress.json').exists():
         write(args.output / 'progress.json', dict(processed_cases=0, expected_cases=len(plan),
             updated_unix=time.time(), requests=client.sequence, teacher_requests=0,
-            skills_count=0, skipped_window_updates=0, execution_segment=args.execution_segment))
-    records, skills = [], []
+            skills_count=len(initial_skills), skipped_window_updates=0, execution_segment=args.execution_segment))
+    records, skills = [], initial_skills
     def checkpoint(result):
         record, after, created = result
         if created:
@@ -432,6 +449,7 @@ def main():
     if not result['passed']:
         raise RuntimeError(f'Artifact audit failed: {result["errors"][:10]}')
     print((args.output / 'fraction-results.md').read_text(), flush=True)
+    lock.close()
 
 
 if __name__ == '__main__':

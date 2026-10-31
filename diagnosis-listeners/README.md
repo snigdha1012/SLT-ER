@@ -632,3 +632,32 @@ To launch detached from the terminal with a fresh job folder:
 watch -n 5 cat runs/gpu7-8b60-grouped/progress.json
 watch -n 5 cat runs/gpu7-8b60-grouped/mixed/s8-l8-t8/experiment/progress.json
 ```
+
+
+### Independent training splits and repeated frozen holdout evaluation
+
+Use `python -m diagnosis_listeners.full_dataset --training-only` with the saved
+100/400 split, role settings, and training seed to learn exactly once on its
+100 training cases. This saves and audits the final library without evaluating
+holdout. Use `--frozen-from /absolute/path/to/training-run --seed 0` or `--seed 1`
+in separate output directories to evaluate the same final frozen library on all
+400 saved holdout cases. Keep the other dataset, model, prompt, token, thinking,
+and rule-cap settings identical. Test seeds are request-level inference seeds;
+model weights and serving-engine configuration stay fixed. The runner derives
+per-case request seeds from the chosen test seed and saved case position.
+
+For a two-by-two design, use two independently sampled patient-disjoint 100/400
+splits (e.g. split/training seeds 42 and 43). Learn one library per configuration
+and split, then evaluate that library under inference seeds 0 and 1. Four model
+configurations therefore require eight training runs and sixteen holdout runs.
+Within each split, both test seeds share the exact same ordered 400 cases and
+frozen skill hash; no listeners, teacher, feedback, or rule updates run during
+holdout. Different splits may overlap with each other; train and holdout patients
+are disjoint within each split. Keep the sampled membership rather than selecting
+splits by measured accuracy. Report each split/seed result and the mean of four
+accuracies per configuration; repeated evaluations are not new independent patients.
+
+Each holdout manifest links to its completed audited training source, including
+training seed, source manifest/completion hashes, and frozen skill hash. Changed
+libraries, datasets, model names, or generation budgets are rejected. These phase
+options work with `--no-thinking --no-skill-snapshots` and the balanced rule store.

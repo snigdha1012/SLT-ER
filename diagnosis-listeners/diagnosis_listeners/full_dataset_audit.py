@@ -50,7 +50,8 @@ def audit(output):
         errors.append('Duplicate admissions')
     split = json.loads(Path(args['split']).read_text())
     if args.get('case_scope') == 'split' or manifest['scope'] == 'saved-split':
-        expected_order = [str(c['admission_id']) for c in split['train'] + split['holdout']]
+        membership = split['train'] if args.get('training_only') else split['holdout'] if args.get('frozen_from') else split['train'] + split['holdout']
+        expected_order = [str(c['admission_id']) for c in membership]
         if args.get('limit') is not None:
             expected_order = expected_order[:args['limit']]
         if [c['admission_id'] for c in plan] != expected_order:
@@ -58,6 +59,12 @@ def audit(output):
     train_ids = {str(c['admission_id']) for c in split['train']}
     holdout_ids = {str(c['admission_id']) for c in split['holdout']}
     skills, records, prior_training_end = [], [], 0
+    if args.get('frozen_from'):
+        from .frozen_checkpoint import load_frozen_checkpoint
+        skills, provenance = load_frozen_checkpoint(args['frozen_from'],
+            manifest['split_sha256'], manifest['archive_sha256'], args)
+        if provenance != manifest.get('frozen_source'):
+            errors.append('Frozen training-source provenance changed')
     journal = root / 'execution-segments.json'
     segments = json.loads(journal.read_text()) if journal.exists() else [dict(
         id='sequential-original', arguments=manifest['arguments'])]

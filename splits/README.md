@@ -7,6 +7,7 @@ prediction. Use the appropriate saved manifest without shuffling its lists.
 | File | Training cases | Holdout cases | Use |
 | --- | ---: | ---: | --- |
 | [pilot-seed42.json](pilot-seed42.json) | 100 | 400 | Original pilot and model baselines |
+| [pilot-seed43.json](pilot-seed43.json) | 100 | 400 | Repeated-split pilot, seed 43 |
 | [train1000-holdout400-seed42.json](train1000-holdout400-seed42.json) | 1,000 | 400 | Training pool and historical original-holdout comparisons |
 | [confirmation400-matchedmix-seed20260924.json](confirmation400-matchedmix-seed20260924.json) | 1,000 (unchanged) | 400 new patients | Current paper main-table evaluation (32K context) |
 | [train1000-holdout1400-grouped-seed42.json](train1000-holdout1400-grouped-seed42.json) | 1,000 admissions / 992 patients | 1,400 admissions / 1,391 patients | New full-archive, patient-disjoint grouped split |
@@ -76,3 +77,31 @@ admission per patient and therefore cannot validate or generate this variant;
 the new generator provides explicit full-coverage, metadata, and grouping checks.
 The old baseline runner additionally hard-codes a 400-case holdout. Do not use
 this split with that runner without adapting its policy deliberately.
+
+## Pilot seed 43: 100 training / 400 holdout
+
+`pilot-seed43.json` preserves the exact saved membership and order from
+`diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/splits/`.
+The 100 training and 400 holdout admissions are patient- and admission-disjoint
+within this split. It may overlap the seed-42 split. It records deidentified
+patient/admission identifiers and disease labels, without clinical narratives.
+Gold labels must remain hidden from the diagnostic speaker and listeners.
+
+For an otherwise configured `diagnosis_listeners.full_dataset` command, select
+this split explicitly and use a fresh output directory with these arguments:
+
+```text
+--split splits/pilot-seed43.json --case-scope split --seed 43
+--output diagnosis-listeners/runs/pilot-seed43-new-run
+```
+
+These are additional arguments, not a complete launch command; retain the
+required archive, model endpoints, serving records, and learning-policy settings
+from the intended experiment. Do not pass a preflight `--limit` when evaluating
+the full 100/400 split. Learn only on training cases and freeze the final library
+for holdout; do not tune rules on holdout outcomes. Independent training-only and
+frozen-holdout repeats require the runner's phase options to be available.
+
+Verify this file using `sha256sum -c SHA256SUMS` from this directory.
+Aggregate repeated-split results are in
+[results/listener-consensus-seedgrid](../results/listener-consensus-seedgrid/).

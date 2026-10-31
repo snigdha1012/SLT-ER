@@ -1,0 +1,2513 @@
+{
+  "archive_sha256": "d9d3be9fde27187936a4c2233a302c599ea0db61340afc04cf35e08e8510db2c",
+  "excluded_repeat_admissions": 17,
+  "holdout": [
+    {
+      "admission_id": "24379402",
+      "pathology": "pancreatitis",
+      "patient_id": "11742206"
+    },
+    {
+      "admission_id": "22502935",
+      "pathology": "cholecystitis",
+      "patient_id": "10159832"
+    },
+    {
+      "admission_id": "27022201",
+      "pathology": "appendicitis",
+      "patient_id": "10154376"
+    },
+    {
+      "admission_id": "27361644",
+      "pathology": "appendicitis",
+      "patient_id": "10052530"
+    },
+    {
+      "admission_id": "28148829",
+      "pathology": "appendicitis",
+      "patient_id": "19808354"
+    },
+    {
+      "admission_id": "24140304",
+      "pathology": "appendicitis",
+      "patient_id": "11227282"
+    },
+    {
+      "admission_id": "24002464",
+      "pathology": "appendicitis",
+      "patient_id": "12489699"
+    },
+    {
+      "admission_id": "29031772",
+      "pathology": "pancreatitis",
+      "patient_id": "15590743"
+    },
+    {
+      "admission_id": "21343513",
+      "pathology": "appendicitis",
+      "patient_id": "17424528"
+    },
+    {
+      "admission_id": "22360162",
+      "pathology": "appendicitis",
+      "patient_id": "12035989"
+    },
+    {
+      "admission_id": "26445784",
+      "pathology": "appendicitis",
+      "patient_id": "18838071"
+    },
+    {
+      "admission_id": "28637892",
+      "pathology": "pancreatitis",
+      "patient_id": "16987914"
+    },
+    {
+      "admission_id": "28345144",
+      "pathology": "appendicitis",
+      "patient_id": "15282861"
+    },
+    {
+      "admission_id": "20960960",
+      "pathology": "appendicitis",
+      "patient_id": "11695033"
+    },
+    {
+      "admission_id": "20832150",
+      "pathology": "diverticulitis",
+      "patient_id": "10395875"
+    },
+    {
+      "admission_id": "27714689",
+      "pathology": "cholecystitis",
+      "patient_id": "19137331"
+    },
+    {
+      "admission_id": "28260336",
+      "pathology": "diverticulitis",
+      "patient_id": "16986513"
+    },
+    {
+      "admission_id": "28066809",
+      "pathology": "cholecystitis",
+      "patient_id": "11875279"
+    },
+    {
+      "admission_id": "29507201",
+      "pathology": "appendicitis",
+      "patient_id": "12340833"
+    },
+    {
+      "admission_id": "25504562",
+      "pathology": "appendicitis",
+      "patient_id": "11377991"
+    },
+    {
+      "admission_id": "23426219",
+      "pathology": "appendicitis",
+      "patient_id": "13973759"
+    },
+    {
+      "admission_id": "24636219",
+      "pathology": "cholecystitis",
+      "patient_id": "11365171"
+    },
+    {
+      "admission_id": "25503688",
+      "pathology": "cholecystitis",
+      "patient_id": "10287966"
+    },
+    {
+      "admission_id": "21742308",
+      "pathology": "diverticulitis",
+      "patient_id": "12653086"
+    },
+    {
+      "admission_id": "22054194",
+      "pathology": "cholecystitis",
+      "patient_id": "17255772"
+    },
+    {
+      "admission_id": "29067735",
+      "pathology": "pancreatitis",
+      "patient_id": "17554343"
+    },
+    {
+      "admission_id": "21803358",
+      "pathology": "pancreatitis",
+      "patient_id": "13364714"
+    },
+    {
+      "admission_id": "20852444",
+      "pathology": "appendicitis",
+      "patient_id": "10429123"
+    },
+    {
+      "admission_id": "23271331",
+      "pathology": "cholecystitis",
+      "patient_id": "15843667"
+    },
+    {
+      "admission_id": "28123181",
+      "pathology": "cholecystitis",
+      "patient_id": "14885928"
+    },
+    {
+      "admission_id": "23804111",
+      "pathology": "diverticulitis",
+      "patient_id": "13020575"
+    },
+    {
+      "admission_id": "24498295",
+      "pathology": "appendicitis",
+      "patient_id": "18601479"
+    },
+    {
+      "admission_id": "28890556",
+      "pathology": "pancreatitis",
+      "patient_id": "10076263"
+    },
+    {
+      "admission_id": "23853611",
+      "pathology": "appendicitis",
+      "patient_id": "10864816"
+    },
+    {
+      "admission_id": "26953508",
+      "pathology": "diverticulitis",
+      "patient_id": "18916224"
+    },
+    {
+      "admission_id": "25376927",
+      "pathology": "cholecystitis",
+      "patient_id": "18267466"
+    },
+    {
+      "admission_id": "26765568",
+      "pathology": "pancreatitis",
+      "patient_id": "10677644"
+    },
+    {
+      "admission_id": "22176833",
+      "pathology": "appendicitis",
+      "patient_id": "13485127"
+    },
+    {
+      "admission_id": "24789161",
+      "pathology": "cholecystitis",
+      "patient_id": "15423366"
+    },
+    {
+      "admission_id": "22498043",
+      "pathology": "cholecystitis",
+      "patient_id": "14712255"
+    },
+    {
+      "admission_id": "24637240",
+      "pathology": "appendicitis",
+      "patient_id": "16962520"
+    },
+    {
+      "admission_id": "21085648",
+      "pathology": "pancreatitis",
+      "patient_id": "11719981"
+    },
+    {
+      "admission_id": "29893156",
+      "pathology": "cholecystitis",
+      "patient_id": "15039495"
+    },
+    {
+      "admission_id": "27519893",
+      "pathology": "appendicitis",
+      "patient_id": "18344493"
+    },
+    {
+      "admission_id": "23705018",
+      "pathology": "pancreatitis",
+      "patient_id": "14827916"
+    },
+    {
+      "admission_id": "26549810",
+      "pathology": "cholecystitis",
+      "patient_id": "10411654"
+    },
+    {
+      "admission_id": "20275614",
+      "pathology": "appendicitis",
+      "patient_id": "15544487"
+    },
+    {
+      "admission_id": "28496070",
+      "pathology": "diverticulitis",
+      "patient_id": "15917686"
+    },
+    {
+      "admission_id": "22265062",
+      "pathology": "cholecystitis",
+      "patient_id": "18280738"
+    },
+    {
+      "admission_id": "27918309",
+      "pathology": "diverticulitis",
+      "patient_id": "15136747"
+    },
+    {
+      "admission_id": "23780894",
+      "pathology": "diverticulitis",
+      "patient_id": "11795159"
+    },
+    {
+      "admission_id": "25733420",
+      "pathology": "appendicitis",
+      "patient_id": "17880608"
+    },
+    {
+      "admission_id": "20379955",
+      "pathology": "appendicitis",
+      "patient_id": "13724814"
+    },
+    {
+      "admission_id": "23739219",
+      "pathology": "pancreatitis",
+      "patient_id": "12660864"
+    },
+    {
+      "admission_id": "20410298",
+      "pathology": "appendicitis",
+      "patient_id": "10416197"
+    },
+    {
+      "admission_id": "26486125",
+      "pathology": "pancreatitis",
+      "patient_id": "18921515"
+    },
+    {
+      "admission_id": "25396724",
+      "pathology": "diverticulitis",
+      "patient_id": "14963369"
+    },
+    {
+      "admission_id": "22900744",
+      "pathology": "pancreatitis",
+      "patient_id": "18823151"
+    },
+    {
+      "admission_id": "23603369",
+      "pathology": "appendicitis",
+      "patient_id": "11419902"
+    },
+    {
+      "admission_id": "29309294",
+      "pathology": "appendicitis",
+      "patient_id": "19933692"
+    },
+    {
+      "admission_id": "20140223",
+      "pathology": "diverticulitis",
+      "patient_id": "13573921"
+    },
+    {
+      "admission_id": "27654251",
+      "pathology": "pancreatitis",
+      "patient_id": "14061701"
+    },
+    {
+      "admission_id": "24719059",
+      "pathology": "cholecystitis",
+      "patient_id": "12296076"
+    },
+    {
+      "admission_id": "28363724",
+      "pathology": "appendicitis",
+      "patient_id": "11585572"
+    },
+    {
+      "admission_id": "24478777",
+      "pathology": "appendicitis",
+      "patient_id": "12831846"
+    },
+    {
+      "admission_id": "27349648",
+      "pathology": "cholecystitis",
+      "patient_id": "18876538"
+    },
+    {
+      "admission_id": "21752491",
+      "pathology": "pancreatitis",
+      "patient_id": "12251429"
+    },
+    {
+      "admission_id": "27431481",
+      "pathology": "cholecystitis",
+      "patient_id": "16686709"
+    },
+    {
+      "admission_id": "28313256",
+      "pathology": "appendicitis",
+      "patient_id": "14515322"
+    },
+    {
+      "admission_id": "20123918",
+      "pathology": "appendicitis",
+      "patient_id": "19704253"
+    },
+    {
+      "admission_id": "29307107",
+      "pathology": "pancreatitis",
+      "patient_id": "14809968"
+    },
+    {
+      "admission_id": "21709053",
+      "pathology": "appendicitis",
+      "patient_id": "16276547"
+    },
+    {
+      "admission_id": "24689109",
+      "pathology": "cholecystitis",
+      "patient_id": "13415536"
+    },
+    {
+      "admission_id": "27324068",
+      "pathology": "cholecystitis",
+      "patient_id": "16064393"
+    },
+    {
+      "admission_id": "24250568",
+      "pathology": "appendicitis",
+      "patient_id": "15033326"
+    },
+    {
+      "admission_id": "24091316",
+      "pathology": "pancreatitis",
+      "patient_id": "17404358"
+    },
+    {
+      "admission_id": "20326816",
+      "pathology": "diverticulitis",
+      "patient_id": "11737161"
+    },
+    {
+      "admission_id": "24908797",
+      "pathology": "cholecystitis",
+      "patient_id": "17203070"
+    },
+    {
+      "admission_id": "29545911",
+      "pathology": "appendicitis",
+      "patient_id": "13528212"
+    },
+    {
+      "admission_id": "22408405",
+      "pathology": "appendicitis",
+      "patient_id": "14531110"
+    },
+    {
+      "admission_id": "24270186",
+      "pathology": "cholecystitis",
+      "patient_id": "10395376"
+    },
+    {
+      "admission_id": "25696441",
+      "pathology": "appendicitis",
+      "patient_id": "19114337"
+    },
+    {
+      "admission_id": "27173471",
+      "pathology": "diverticulitis",
+      "patient_id": "17284918"
+    },
+    {
+      "admission_id": "21789419",
+      "pathology": "pancreatitis",
+      "patient_id": "13521317"
+    },
+    {
+      "admission_id": "21544012",
+      "pathology": "pancreatitis",
+      "patient_id": "19481798"
+    },
+    {
+      "admission_id": "27553284",
+      "pathology": "cholecystitis",
+      "patient_id": "10069551"
+    },
+    {
+      "admission_id": "26725645",
+      "pathology": "pancreatitis",
+      "patient_id": "19669999"
+    },
+    {
+      "admission_id": "24327607",
+      "pathology": "cholecystitis",
+      "patient_id": "17372979"
+    },
+    {
+      "admission_id": "23051304",
+      "pathology": "cholecystitis",
+      "patient_id": "14632319"
+    },
+    {
+      "admission_id": "22143910",
+      "pathology": "cholecystitis",
+      "patient_id": "12650193"
+    },
+    {
+      "admission_id": "22386848",
+      "pathology": "cholecystitis",
+      "patient_id": "14158875"
+    },
+    {
+      "admission_id": "29030289",
+      "pathology": "cholecystitis",
+      "patient_id": "17197270"
+    },
+    {
+      "admission_id": "25962908",
+      "pathology": "pancreatitis",
+      "patient_id": "17949899"
+    },
+    {
+      "admission_id": "22284133",
+      "pathology": "pancreatitis",
+      "patient_id": "19470012"
+    },
+    {
+      "admission_id": "23161381",
+      "pathology": "diverticulitis",
+      "patient_id": "15221091"
+    },
+    {
+      "admission_id": "20905237",
+      "pathology": "appendicitis",
+      "patient_id": "11470408"
+    },
+    {
+      "admission_id": "27737351",
+      "pathology": "diverticulitis",
+      "patient_id": "18051285"
+    },
+    {
+      "admission_id": "27825501",
+      "pathology": "cholecystitis",
+      "patient_id": "14823400"
+    },
+    {
+      "admission_id": "25633498",
+      "pathology": "cholecystitis",
+      "patient_id": "10965294"
+    },
+    {
+      "admission_id": "26266663",
+      "pathology": "pancreatitis",
+      "patient_id": "17121513"
+    },
+    {
+      "admission_id": "29448773",
+      "pathology": "diverticulitis",
+      "patient_id": "19163027"
+    },
+    {
+      "admission_id": "25784250",
+      "pathology": "appendicitis",
+      "patient_id": "18786356"
+    },
+    {
+      "admission_id": "29329582",
+      "pathology": "pancreatitis",
+      "patient_id": "18123738"
+    },
+    {
+      "admission_id": "20520856",
+      "pathology": "cholecystitis",
+      "patient_id": "12029076"
+    },
+    {
+      "admission_id": "28832425",
+      "pathology": "diverticulitis",
+      "patient_id": "13310417"
+    },
+    {
+      "admission_id": "23625534",
+      "pathology": "cholecystitis",
+      "patient_id": "13712698"
+    },
+    {
+      "admission_id": "27065737",
+      "pathology": "diverticulitis",
+      "patient_id": "19457057"
+    },
+    {
+      "admission_id": "22472702",
+      "pathology": "cholecystitis",
+      "patient_id": "13445785"
+    },
+    {
+      "admission_id": "28306189",
+      "pathology": "cholecystitis",
+      "patient_id": "12199830"
+    },
+    {
+      "admission_id": "28589225",
+      "pathology": "cholecystitis",
+      "patient_id": "15661016"
+    },
+    {
+      "admission_id": "24185543",
+      "pathology": "pancreatitis",
+      "patient_id": "13102977"
+    },
+    {
+      "admission_id": "29508793",
+      "pathology": "appendicitis",
+      "patient_id": "17143986"
+    },
+    {
+      "admission_id": "22509417",
+      "pathology": "appendicitis",
+      "patient_id": "12383369"
+    },
+    {
+      "admission_id": "22773895",
+      "pathology": "appendicitis",
+      "patient_id": "14795732"
+    },
+    {
+      "admission_id": "29876087",
+      "pathology": "appendicitis",
+      "patient_id": "10875474"
+    },
+    {
+      "admission_id": "21820987",
+      "pathology": "diverticulitis",
+      "patient_id": "19107129"
+    },
+    {
+      "admission_id": "28952417",
+      "pathology": "appendicitis",
+      "patient_id": "16732566"
+    },
+    {
+      "admission_id": "26193253",
+      "pathology": "pancreatitis",
+      "patient_id": "11197798"
+    },
+    {
+      "admission_id": "23338546",
+      "pathology": "pancreatitis",
+      "patient_id": "12069169"
+    },
+    {
+      "admission_id": "29310170",
+      "pathology": "appendicitis",
+      "patient_id": "14911780"
+    },
+    {
+      "admission_id": "26284060",
+      "pathology": "pancreatitis",
+      "patient_id": "18161746"
+    },
+    {
+      "admission_id": "25731420",
+      "pathology": "appendicitis",
+      "patient_id": "16464257"
+    },
+    {
+      "admission_id": "22392074",
+      "pathology": "pancreatitis",
+      "patient_id": "15090597"
+    },
+    {
+      "admission_id": "28320726",
+      "pathology": "cholecystitis",
+      "patient_id": "11874388"
+    },
+    {
+      "admission_id": "24510562",
+      "pathology": "diverticulitis",
+      "patient_id": "10354450"
+    },
+    {
+      "admission_id": "28669430",
+      "pathology": "cholecystitis",
+      "patient_id": "12513749"
+    },
+    {
+      "admission_id": "28712418",
+      "pathology": "appendicitis",
+      "patient_id": "10511804"
+    },
+    {
+      "admission_id": "24475111",
+      "pathology": "appendicitis",
+      "patient_id": "19457288"
+    },
+    {
+      "admission_id": "21328864",
+      "pathology": "appendicitis",
+      "patient_id": "10968286"
+    },
+    {
+      "admission_id": "22631275",
+      "pathology": "appendicitis",
+      "patient_id": "12257285"
+    },
+    {
+      "admission_id": "24536868",
+      "pathology": "appendicitis",
+      "patient_id": "10584867"
+    },
+    {
+      "admission_id": "26258346",
+      "pathology": "appendicitis",
+      "patient_id": "17340014"
+    },
+    {
+      "admission_id": "23104022",
+      "pathology": "pancreatitis",
+      "patient_id": "17404290"
+    },
+    {
+      "admission_id": "20687490",
+      "pathology": "appendicitis",
+      "patient_id": "17229174"
+    },
+    {
+      "admission_id": "28904280",
+      "pathology": "cholecystitis",
+      "patient_id": "16386312"
+    },
+    {
+      "admission_id": "27062248",
+      "pathology": "pancreatitis",
+      "patient_id": "12746489"
+    },
+    {
+      "admission_id": "25353598",
+      "pathology": "appendicitis",
+      "patient_id": "10885949"
+    },
+    {
+      "admission_id": "21075696",
+      "pathology": "cholecystitis",
+      "patient_id": "18419402"
+    },
+    {
+      "admission_id": "22883605",
+      "pathology": "appendicitis",
+      "patient_id": "14152852"
+    },
+    {
+      "admission_id": "22062558",
+      "pathology": "pancreatitis",
+      "patient_id": "17350590"
+    },
+    {
+      "admission_id": "20117610",
+      "pathology": "appendicitis",
+      "patient_id": "16649269"
+    },
+    {
+      "admission_id": "22329213",
+      "pathology": "pancreatitis",
+      "patient_id": "19594776"
+    },
+    {
+      "admission_id": "25959641",
+      "pathology": "appendicitis",
+      "patient_id": "13667181"
+    },
+    {
+      "admission_id": "26362185",
+      "pathology": "appendicitis",
+      "patient_id": "17724721"
+    },
+    {
+      "admission_id": "25676572",
+      "pathology": "pancreatitis",
+      "patient_id": "17842926"
+    },
+    {
+      "admission_id": "24382765",
+      "pathology": "cholecystitis",
+      "patient_id": "18076600"
+    },
+    {
+      "admission_id": "29917241",
+      "pathology": "pancreatitis",
+      "patient_id": "18961402"
+    },
+    {
+      "admission_id": "26231010",
+      "pathology": "pancreatitis",
+      "patient_id": "17732361"
+    },
+    {
+      "admission_id": "24438918",
+      "pathology": "appendicitis",
+      "patient_id": "11956695"
+    },
+    {
+      "admission_id": "25520643",
+      "pathology": "appendicitis",
+      "patient_id": "11489960"
+    },
+    {
+      "admission_id": "21172709",
+      "pathology": "diverticulitis",
+      "patient_id": "10430976"
+    },
+    {
+      "admission_id": "24564491",
+      "pathology": "pancreatitis",
+      "patient_id": "18973293"
+    },
+    {
+      "admission_id": "22224790",
+      "pathology": "pancreatitis",
+      "patient_id": "19256818"
+    },
+    {
+      "admission_id": "20185611",
+      "pathology": "cholecystitis",
+      "patient_id": "16495183"
+    },
+    {
+      "admission_id": "23667399",
+      "pathology": "appendicitis",
+      "patient_id": "19360345"
+    },
+    {
+      "admission_id": "27041747",
+      "pathology": "appendicitis",
+      "patient_id": "12521612"
+    },
+    {
+      "admission_id": "24649986",
+      "pathology": "diverticulitis",
+      "patient_id": "11215260"
+    },
+    {
+      "admission_id": "29495801",
+      "pathology": "diverticulitis",
+      "patient_id": "14289587"
+    },
+    {
+      "admission_id": "23821937",
+      "pathology": "pancreatitis",
+      "patient_id": "13952803"
+    },
+    {
+      "admission_id": "20616992",
+      "pathology": "cholecystitis",
+      "patient_id": "16105001"
+    },
+    {
+      "admission_id": "24133787",
+      "pathology": "pancreatitis",
+      "patient_id": "16825665"
+    },
+    {
+      "admission_id": "29221033",
+      "pathology": "pancreatitis",
+      "patient_id": "16094141"
+    },
+    {
+      "admission_id": "25822005",
+      "pathology": "cholecystitis",
+      "patient_id": "18040220"
+    },
+    {
+      "admission_id": "24102999",
+      "pathology": "pancreatitis",
+      "patient_id": "16220736"
+    },
+    {
+      "admission_id": "29581468",
+      "pathology": "pancreatitis",
+      "patient_id": "13863679"
+    },
+    {
+      "admission_id": "23528222",
+      "pathology": "cholecystitis",
+      "patient_id": "15408126"
+    },
+    {
+      "admission_id": "28772575",
+      "pathology": "cholecystitis",
+      "patient_id": "13288188"
+    },
+    {
+      "admission_id": "21676706",
+      "pathology": "appendicitis",
+      "patient_id": "18300871"
+    },
+    {
+      "admission_id": "20554050",
+      "pathology": "appendicitis",
+      "patient_id": "16259953"
+    },
+    {
+      "admission_id": "22891222",
+      "pathology": "appendicitis",
+      "patient_id": "12121983"
+    },
+    {
+      "admission_id": "26717413",
+      "pathology": "cholecystitis",
+      "patient_id": "18934111"
+    },
+    {
+      "admission_id": "25843876",
+      "pathology": "appendicitis",
+      "patient_id": "16456121"
+    },
+    {
+      "admission_id": "24664715",
+      "pathology": "cholecystitis",
+      "patient_id": "12711905"
+    },
+    {
+      "admission_id": "24737400",
+      "pathology": "appendicitis",
+      "patient_id": "19134532"
+    },
+    {
+      "admission_id": "28292400",
+      "pathology": "cholecystitis",
+      "patient_id": "13903141"
+    },
+    {
+      "admission_id": "23008098",
+      "pathology": "appendicitis",
+      "patient_id": "18717491"
+    },
+    {
+      "admission_id": "28545023",
+      "pathology": "appendicitis",
+      "patient_id": "12457615"
+    },
+    {
+      "admission_id": "21031107",
+      "pathology": "appendicitis",
+      "patient_id": "12514823"
+    },
+    {
+      "admission_id": "20412708",
+      "pathology": "appendicitis",
+      "patient_id": "10984267"
+    },
+    {
+      "admission_id": "29861952",
+      "pathology": "appendicitis",
+      "patient_id": "11251623"
+    },
+    {
+      "admission_id": "26779585",
+      "pathology": "cholecystitis",
+      "patient_id": "14804047"
+    },
+    {
+      "admission_id": "23300830",
+      "pathology": "cholecystitis",
+      "patient_id": "19646753"
+    },
+    {
+      "admission_id": "20300939",
+      "pathology": "appendicitis",
+      "patient_id": "10994390"
+    },
+    {
+      "admission_id": "23780527",
+      "pathology": "pancreatitis",
+      "patient_id": "11726724"
+    },
+    {
+      "admission_id": "21033373",
+      "pathology": "appendicitis",
+      "patient_id": "13177514"
+    },
+    {
+      "admission_id": "24747767",
+      "pathology": "appendicitis",
+      "patient_id": "14901845"
+    },
+    {
+      "admission_id": "26292478",
+      "pathology": "appendicitis",
+      "patient_id": "14926422"
+    },
+    {
+      "admission_id": "28398071",
+      "pathology": "appendicitis",
+      "patient_id": "12477313"
+    },
+    {
+      "admission_id": "25234678",
+      "pathology": "appendicitis",
+      "patient_id": "12069125"
+    },
+    {
+      "admission_id": "23970386",
+      "pathology": "pancreatitis",
+      "patient_id": "14444186"
+    },
+    {
+      "admission_id": "27907542",
+      "pathology": "appendicitis",
+      "patient_id": "13663678"
+    },
+    {
+      "admission_id": "29616816",
+      "pathology": "pancreatitis",
+      "patient_id": "16996283"
+    },
+    {
+      "admission_id": "28998212",
+      "pathology": "cholecystitis",
+      "patient_id": "17086932"
+    },
+    {
+      "admission_id": "24324099",
+      "pathology": "cholecystitis",
+      "patient_id": "11990136"
+    },
+    {
+      "admission_id": "23278729",
+      "pathology": "appendicitis",
+      "patient_id": "19257016"
+    },
+    {
+      "admission_id": "25366564",
+      "pathology": "pancreatitis",
+      "patient_id": "18684585"
+    },
+    {
+      "admission_id": "20772979",
+      "pathology": "cholecystitis",
+      "patient_id": "15990028"
+    },
+    {
+      "admission_id": "29407344",
+      "pathology": "pancreatitis",
+      "patient_id": "16359561"
+    },
+    {
+      "admission_id": "25472455",
+      "pathology": "appendicitis",
+      "patient_id": "10653951"
+    },
+    {
+      "admission_id": "22310695",
+      "pathology": "cholecystitis",
+      "patient_id": "17161596"
+    },
+    {
+      "admission_id": "21415312",
+      "pathology": "appendicitis",
+      "patient_id": "11463611"
+    },
+    {
+      "admission_id": "21898131",
+      "pathology": "appendicitis",
+      "patient_id": "16717341"
+    },
+    {
+      "admission_id": "20665658",
+      "pathology": "diverticulitis",
+      "patient_id": "12722856"
+    },
+    {
+      "admission_id": "21166109",
+      "pathology": "cholecystitis",
+      "patient_id": "10034272"
+    },
+    {
+      "admission_id": "25970749",
+      "pathology": "cholecystitis",
+      "patient_id": "11171757"
+    },
+    {
+      "admission_id": "22054590",
+      "pathology": "cholecystitis",
+      "patient_id": "16546330"
+    },
+    {
+      "admission_id": "20689999",
+      "pathology": "appendicitis",
+      "patient_id": "13709266"
+    },
+    {
+      "admission_id": "21749434",
+      "pathology": "appendicitis",
+      "patient_id": "15757180"
+    },
+    {
+      "admission_id": "21324999",
+      "pathology": "appendicitis",
+      "patient_id": "13793411"
+    },
+    {
+      "admission_id": "27644374",
+      "pathology": "diverticulitis",
+      "patient_id": "14993450"
+    },
+    {
+      "admission_id": "26788681",
+      "pathology": "cholecystitis",
+      "patient_id": "17068120"
+    },
+    {
+      "admission_id": "25939923",
+      "pathology": "pancreatitis",
+      "patient_id": "10186201"
+    },
+    {
+      "admission_id": "28920003",
+      "pathology": "pancreatitis",
+      "patient_id": "13667513"
+    },
+    {
+      "admission_id": "26810924",
+      "pathology": "cholecystitis",
+      "patient_id": "13277344"
+    },
+    {
+      "admission_id": "28759887",
+      "pathology": "appendicitis",
+      "patient_id": "17166497"
+    },
+    {
+      "admission_id": "26013833",
+      "pathology": "cholecystitis",
+      "patient_id": "10189947"
+    },
+    {
+      "admission_id": "28540066",
+      "pathology": "pancreatitis",
+      "patient_id": "10306702"
+    },
+    {
+      "admission_id": "21914889",
+      "pathology": "pancreatitis",
+      "patient_id": "17041060"
+    },
+    {
+      "admission_id": "22418979",
+      "pathology": "appendicitis",
+      "patient_id": "15622525"
+    },
+    {
+      "admission_id": "22470282",
+      "pathology": "appendicitis",
+      "patient_id": "16194227"
+    },
+    {
+      "admission_id": "26518208",
+      "pathology": "pancreatitis",
+      "patient_id": "14252529"
+    },
+    {
+      "admission_id": "20009581",
+      "pathology": "diverticulitis",
+      "patient_id": "10681550"
+    },
+    {
+      "admission_id": "23944501",
+      "pathology": "appendicitis",
+      "patient_id": "14072708"
+    },
+    {
+      "admission_id": "21312759",
+      "pathology": "cholecystitis",
+      "patient_id": "19463877"
+    },
+    {
+      "admission_id": "26893875",
+      "pathology": "appendicitis",
+      "patient_id": "12354747"
+    },
+    {
+      "admission_id": "27251933",
+      "pathology": "appendicitis",
+      "patient_id": "13417766"
+    },
+    {
+      "admission_id": "21310093",
+      "pathology": "pancreatitis",
+      "patient_id": "11190737"
+    },
+    {
+      "admission_id": "25283018",
+      "pathology": "cholecystitis",
+      "patient_id": "19836972"
+    },
+    {
+      "admission_id": "20941440",
+      "pathology": "appendicitis",
+      "patient_id": "18546411"
+    },
+    {
+      "admission_id": "25438691",
+      "pathology": "appendicitis",
+      "patient_id": "16233676"
+    },
+    {
+      "admission_id": "23780279",
+      "pathology": "pancreatitis",
+      "patient_id": "13573314"
+    },
+    {
+      "admission_id": "29537273",
+      "pathology": "appendicitis",
+      "patient_id": "12814720"
+    },
+    {
+      "admission_id": "24836838",
+      "pathology": "cholecystitis",
+      "patient_id": "11258087"
+    },
+    {
+      "admission_id": "24114283",
+      "pathology": "pancreatitis",
+      "patient_id": "16371164"
+    },
+    {
+      "admission_id": "24456557",
+      "pathology": "appendicitis",
+      "patient_id": "11242610"
+    },
+    {
+      "admission_id": "29803347",
+      "pathology": "cholecystitis",
+      "patient_id": "11897016"
+    },
+    {
+      "admission_id": "20862023",
+      "pathology": "appendicitis",
+      "patient_id": "13618879"
+    },
+    {
+      "admission_id": "24050288",
+      "pathology": "pancreatitis",
+      "patient_id": "14783071"
+    },
+    {
+      "admission_id": "24983293",
+      "pathology": "appendicitis",
+      "patient_id": "13541818"
+    },
+    {
+      "admission_id": "20633100",
+      "pathology": "cholecystitis",
+      "patient_id": "14995538"
+    },
+    {
+      "admission_id": "21979360",
+      "pathology": "appendicitis",
+      "patient_id": "16139387"
+    },
+    {
+      "admission_id": "28664957",
+      "pathology": "pancreatitis",
+      "patient_id": "17496382"
+    },
+    {
+      "admission_id": "29469248",
+      "pathology": "appendicitis",
+      "patient_id": "17820390"
+    },
+    {
+      "admission_id": "29363382",
+      "pathology": "appendicitis",
+      "patient_id": "15009342"
+    },
+    {
+      "admission_id": "20621538",
+      "pathology": "cholecystitis",
+      "patient_id": "10592815"
+    },
+    {
+      "admission_id": "21296262",
+      "pathology": "appendicitis",
+      "patient_id": "19512408"
+    },
+    {
+      "admission_id": "22513109",
+      "pathology": "pancreatitis",
+      "patient_id": "17333919"
+    },
+    {
+      "admission_id": "28238173",
+      "pathology": "cholecystitis",
+      "patient_id": "18580706"
+    },
+    {
+      "admission_id": "21448478",
+      "pathology": "diverticulitis",
+      "patient_id": "15653234"
+    },
+    {
+      "admission_id": "29422891",
+      "pathology": "cholecystitis",
+      "patient_id": "16423485"
+    },
+    {
+      "admission_id": "24607932",
+      "pathology": "pancreatitis",
+      "patient_id": "17631283"
+    },
+    {
+      "admission_id": "29768034",
+      "pathology": "pancreatitis",
+      "patient_id": "14908079"
+    },
+    {
+      "admission_id": "25058457",
+      "pathology": "appendicitis",
+      "patient_id": "15067539"
+    },
+    {
+      "admission_id": "22419426",
+      "pathology": "appendicitis",
+      "patient_id": "17172350"
+    },
+    {
+      "admission_id": "23347623",
+      "pathology": "diverticulitis",
+      "patient_id": "18304993"
+    },
+    {
+      "admission_id": "28410026",
+      "pathology": "appendicitis",
+      "patient_id": "19598913"
+    },
+    {
+      "admission_id": "24676600",
+      "pathology": "cholecystitis",
+      "patient_id": "15669676"
+    },
+    {
+      "admission_id": "27625395",
+      "pathology": "pancreatitis",
+      "patient_id": "19615377"
+    },
+    {
+      "admission_id": "23136235",
+      "pathology": "pancreatitis",
+      "patient_id": "11905418"
+    },
+    {
+      "admission_id": "22487020",
+      "pathology": "pancreatitis",
+      "patient_id": "15852496"
+    },
+    {
+      "admission_id": "27371462",
+      "pathology": "diverticulitis",
+      "patient_id": "11182240"
+    },
+    {
+      "admission_id": "28905262",
+      "pathology": "appendicitis",
+      "patient_id": "19901421"
+    },
+    {
+      "admission_id": "28120436",
+      "pathology": "pancreatitis",
+      "patient_id": "16882192"
+    },
+    {
+      "admission_id": "21816951",
+      "pathology": "appendicitis",
+      "patient_id": "15731059"
+    },
+    {
+      "admission_id": "28592941",
+      "pathology": "cholecystitis",
+      "patient_id": "14447847"
+    },
+    {
+      "admission_id": "29349685",
+      "pathology": "appendicitis",
+      "patient_id": "11936168"
+    },
+    {
+      "admission_id": "25377205",
+      "pathology": "diverticulitis",
+      "patient_id": "12001650"
+    },
+    {
+      "admission_id": "25874857",
+      "pathology": "pancreatitis",
+      "patient_id": "19332334"
+    },
+    {
+      "admission_id": "27906793",
+      "pathology": "cholecystitis",
+      "patient_id": "17572294"
+    },
+    {
+      "admission_id": "25654517",
+      "pathology": "cholecystitis",
+      "patient_id": "19011257"
+    },
+    {
+      "admission_id": "24150662",
+      "pathology": "pancreatitis",
+      "patient_id": "10699377"
+    },
+    {
+      "admission_id": "20103518",
+      "pathology": "diverticulitis",
+      "patient_id": "14200390"
+    },
+    {
+      "admission_id": "29341268",
+      "pathology": "cholecystitis",
+      "patient_id": "17698218"
+    },
+    {
+      "admission_id": "27509988",
+      "pathology": "pancreatitis",
+      "patient_id": "18809552"
+    },
+    {
+      "admission_id": "20644451",
+      "pathology": "pancreatitis",
+      "patient_id": "19848066"
+    },
+    {
+      "admission_id": "22393969",
+      "pathology": "cholecystitis",
+      "patient_id": "19295869"
+    },
+    {
+      "admission_id": "21539481",
+      "pathology": "pancreatitis",
+      "patient_id": "10769030"
+    },
+    {
+      "admission_id": "21689216",
+      "pathology": "cholecystitis",
+      "patient_id": "10833304"
+    },
+    {
+      "admission_id": "22109170",
+      "pathology": "appendicitis",
+      "patient_id": "14269491"
+    },
+    {
+      "admission_id": "22721617",
+      "pathology": "diverticulitis",
+      "patient_id": "10099750"
+    },
+    {
+      "admission_id": "25196604",
+      "pathology": "diverticulitis",
+      "patient_id": "17901363"
+    },
+    {
+      "admission_id": "22631597",
+      "pathology": "diverticulitis",
+      "patient_id": "19805351"
+    },
+    {
+      "admission_id": "25645259",
+      "pathology": "appendicitis",
+      "patient_id": "14818994"
+    },
+    {
+      "admission_id": "28345643",
+      "pathology": "appendicitis",
+      "patient_id": "19733931"
+    },
+    {
+      "admission_id": "25210798",
+      "pathology": "pancreatitis",
+      "patient_id": "18423499"
+    },
+    {
+      "admission_id": "23794171",
+      "pathology": "diverticulitis",
+      "patient_id": "19481153"
+    },
+    {
+      "admission_id": "28259228",
+      "pathology": "diverticulitis",
+      "patient_id": "16802595"
+    },
+    {
+      "admission_id": "24910158",
+      "pathology": "diverticulitis",
+      "patient_id": "14458979"
+    },
+    {
+      "admission_id": "20689100",
+      "pathology": "pancreatitis",
+      "patient_id": "16672854"
+    },
+    {
+      "admission_id": "23753516",
+      "pathology": "pancreatitis",
+      "patient_id": "16497072"
+    },
+    {
+      "admission_id": "21445200",
+      "pathology": "appendicitis",
+      "patient_id": "11381948"
+    },
+    {
+      "admission_id": "27642642",
+      "pathology": "cholecystitis",
+      "patient_id": "19238097"
+    },
+    {
+      "admission_id": "22417269",
+      "pathology": "appendicitis",
+      "patient_id": "18215139"
+    },
+    {
+      "admission_id": "29723478",
+      "pathology": "cholecystitis",
+      "patient_id": "11231379"
+    },
+    {
+      "admission_id": "24647608",
+      "pathology": "cholecystitis",
+      "patient_id": "13931893"
+    },
+    {
+      "admission_id": "22939437",
+      "pathology": "diverticulitis",
+      "patient_id": "15945590"
+    },
+    {
+      "admission_id": "29900505",
+      "pathology": "appendicitis",
+      "patient_id": "13920145"
+    },
+    {
+      "admission_id": "25484651",
+      "pathology": "pancreatitis",
+      "patient_id": "17338932"
+    },
+    {
+      "admission_id": "21557830",
+      "pathology": "cholecystitis",
+      "patient_id": "10548551"
+    },
+    {
+      "admission_id": "20001800",
+      "pathology": "pancreatitis",
+      "patient_id": "11828074"
+    },
+    {
+      "admission_id": "25643992",
+      "pathology": "cholecystitis",
+      "patient_id": "18775358"
+    },
+    {
+      "admission_id": "23370707",
+      "pathology": "appendicitis",
+      "patient_id": "18393883"
+    },
+    {
+      "admission_id": "28174322",
+      "pathology": "cholecystitis",
+      "patient_id": "14289171"
+    },
+    {
+      "admission_id": "27369388",
+      "pathology": "cholecystitis",
+      "patient_id": "11593760"
+    },
+    {
+      "admission_id": "20749545",
+      "pathology": "pancreatitis",
+      "patient_id": "18086311"
+    },
+    {
+      "admission_id": "26860125",
+      "pathology": "pancreatitis",
+      "patient_id": "15297415"
+    },
+    {
+      "admission_id": "21159619",
+      "pathology": "appendicitis",
+      "patient_id": "10298888"
+    },
+    {
+      "admission_id": "28794864",
+      "pathology": "appendicitis",
+      "patient_id": "15455517"
+    },
+    {
+      "admission_id": "21210624",
+      "pathology": "cholecystitis",
+      "patient_id": "13493812"
+    },
+    {
+      "admission_id": "27929956",
+      "pathology": "pancreatitis",
+      "patient_id": "11589051"
+    },
+    {
+      "admission_id": "29581868",
+      "pathology": "diverticulitis",
+      "patient_id": "19866028"
+    },
+    {
+      "admission_id": "25799938",
+      "pathology": "pancreatitis",
+      "patient_id": "19565202"
+    },
+    {
+      "admission_id": "27606145",
+      "pathology": "appendicitis",
+      "patient_id": "13690824"
+    },
+    {
+      "admission_id": "28135362",
+      "pathology": "appendicitis",
+      "patient_id": "18427588"
+    },
+    {
+      "admission_id": "29789725",
+      "pathology": "cholecystitis",
+      "patient_id": "15287775"
+    },
+    {
+      "admission_id": "28031214",
+      "pathology": "pancreatitis",
+      "patient_id": "10544163"
+    },
+    {
+      "admission_id": "29204410",
+      "pathology": "appendicitis",
+      "patient_id": "18556743"
+    },
+    {
+      "admission_id": "25514003",
+      "pathology": "cholecystitis",
+      "patient_id": "10071659"
+    },
+    {
+      "admission_id": "20578869",
+      "pathology": "cholecystitis",
+      "patient_id": "10253027"
+    },
+    {
+      "admission_id": "26903994",
+      "pathology": "cholecystitis",
+      "patient_id": "11289333"
+    },
+    {
+      "admission_id": "28396688",
+      "pathology": "diverticulitis",
+      "patient_id": "14705306"
+    },
+    {
+      "admission_id": "21283176",
+      "pathology": "cholecystitis",
+      "patient_id": "15787328"
+    },
+    {
+      "admission_id": "26848391",
+      "pathology": "cholecystitis",
+      "patient_id": "17455965"
+    },
+    {
+      "admission_id": "27981361",
+      "pathology": "appendicitis",
+      "patient_id": "14116602"
+    },
+    {
+      "admission_id": "27946568",
+      "pathology": "appendicitis",
+      "patient_id": "18720900"
+    },
+    {
+      "admission_id": "22739939",
+      "pathology": "appendicitis",
+      "patient_id": "16993214"
+    },
+    {
+      "admission_id": "24676899",
+      "pathology": "pancreatitis",
+      "patient_id": "16790266"
+    },
+    {
+      "admission_id": "29827149",
+      "pathology": "pancreatitis",
+      "patient_id": "13521581"
+    },
+    {
+      "admission_id": "26931381",
+      "pathology": "cholecystitis",
+      "patient_id": "17672597"
+    },
+    {
+      "admission_id": "20639685",
+      "pathology": "cholecystitis",
+      "patient_id": "11833713"
+    },
+    {
+      "admission_id": "28697802",
+      "pathology": "cholecystitis",
+      "patient_id": "10317029"
+    },
+    {
+      "admission_id": "24845644",
+      "pathology": "appendicitis",
+      "patient_id": "13788457"
+    },
+    {
+      "admission_id": "21339156",
+      "pathology": "diverticulitis",
+      "patient_id": "14277184"
+    },
+    {
+      "admission_id": "29652207",
+      "pathology": "appendicitis",
+      "patient_id": "14388510"
+    },
+    {
+      "admission_id": "24423127",
+      "pathology": "appendicitis",
+      "patient_id": "11853064"
+    },
+    {
+      "admission_id": "21860863",
+      "pathology": "cholecystitis",
+      "patient_id": "10880579"
+    },
+    {
+      "admission_id": "20890095",
+      "pathology": "diverticulitis",
+      "patient_id": "15896234"
+    },
+    {
+      "admission_id": "25410972",
+      "pathology": "appendicitis",
+      "patient_id": "13677860"
+    },
+    {
+      "admission_id": "28466255",
+      "pathology": "appendicitis",
+      "patient_id": "17283584"
+    },
+    {
+      "admission_id": "24619708",
+      "pathology": "diverticulitis",
+      "patient_id": "11337676"
+    },
+    {
+      "admission_id": "23162159",
+      "pathology": "diverticulitis",
+      "patient_id": "10456934"
+    },
+    {
+      "admission_id": "20743201",
+      "pathology": "appendicitis",
+      "patient_id": "11065944"
+    },
+    {
+      "admission_id": "29545112",
+      "pathology": "cholecystitis",
+      "patient_id": "18236282"
+    },
+    {
+      "admission_id": "21405676",
+      "pathology": "diverticulitis",
+      "patient_id": "14899107"
+    },
+    {
+      "admission_id": "29175678",
+      "pathology": "appendicitis",
+      "patient_id": "10965345"
+    },
+    {
+      "admission_id": "27411117",
+      "pathology": "cholecystitis",
+      "patient_id": "19978239"
+    },
+    {
+      "admission_id": "28684789",
+      "pathology": "cholecystitis",
+      "patient_id": "16783045"
+    },
+    {
+      "admission_id": "20966738",
+      "pathology": "appendicitis",
+      "patient_id": "15292184"
+    },
+    {
+      "admission_id": "27575022",
+      "pathology": "appendicitis",
+      "patient_id": "17523468"
+    },
+    {
+      "admission_id": "24771883",
+      "pathology": "cholecystitis",
+      "patient_id": "18198991"
+    },
+    {
+      "admission_id": "22581653",
+      "pathology": "appendicitis",
+      "patient_id": "19432886"
+    },
+    {
+      "admission_id": "23393778",
+      "pathology": "pancreatitis",
+      "patient_id": "14459612"
+    },
+    {
+      "admission_id": "24528124",
+      "pathology": "diverticulitis",
+      "patient_id": "15850021"
+    },
+    {
+      "admission_id": "28966915",
+      "pathology": "diverticulitis",
+      "patient_id": "18946823"
+    },
+    {
+      "admission_id": "21038187",
+      "pathology": "appendicitis",
+      "patient_id": "14155128"
+    },
+    {
+      "admission_id": "28339862",
+      "pathology": "cholecystitis",
+      "patient_id": "17249609"
+    },
+    {
+      "admission_id": "29806870",
+      "pathology": "appendicitis",
+      "patient_id": "19976024"
+    },
+    {
+      "admission_id": "25878838",
+      "pathology": "pancreatitis",
+      "patient_id": "14288736"
+    },
+    {
+      "admission_id": "22122020",
+      "pathology": "cholecystitis",
+      "patient_id": "16413762"
+    },
+    {
+      "admission_id": "22048977",
+      "pathology": "appendicitis",
+      "patient_id": "13917514"
+    },
+    {
+      "admission_id": "24214791",
+      "pathology": "cholecystitis",
+      "patient_id": "16345916"
+    },
+    {
+      "admission_id": "21816430",
+      "pathology": "appendicitis",
+      "patient_id": "12419480"
+    },
+    {
+      "admission_id": "22049139",
+      "pathology": "cholecystitis",
+      "patient_id": "16635471"
+    },
+    {
+      "admission_id": "24438766",
+      "pathology": "appendicitis",
+      "patient_id": "17887687"
+    },
+    {
+      "admission_id": "21489708",
+      "pathology": "appendicitis",
+      "patient_id": "16792781"
+    },
+    {
+      "admission_id": "26354137",
+      "pathology": "cholecystitis",
+      "patient_id": "19991743"
+    },
+    {
+      "admission_id": "24743494",
+      "pathology": "cholecystitis",
+      "patient_id": "16134783"
+    },
+    {
+      "admission_id": "26050704",
+      "pathology": "pancreatitis",
+      "patient_id": "16729729"
+    },
+    {
+      "admission_id": "29116104",
+      "pathology": "cholecystitis",
+      "patient_id": "13269236"
+    },
+    {
+      "admission_id": "23649020",
+      "pathology": "cholecystitis",
+      "patient_id": "16606573"
+    },
+    {
+      "admission_id": "23468949",
+      "pathology": "appendicitis",
+      "patient_id": "14329601"
+    },
+    {
+      "admission_id": "27237152",
+      "pathology": "appendicitis",
+      "patient_id": "16973078"
+    },
+    {
+      "admission_id": "29468299",
+      "pathology": "appendicitis",
+      "patient_id": "14934610"
+    },
+    {
+      "admission_id": "21987392",
+      "pathology": "appendicitis",
+      "patient_id": "13378720"
+    },
+    {
+      "admission_id": "25628541",
+      "pathology": "pancreatitis",
+      "patient_id": "10825180"
+    },
+    {
+      "admission_id": "28812564",
+      "pathology": "cholecystitis",
+      "patient_id": "16141475"
+    },
+    {
+      "admission_id": "23914378",
+      "pathology": "cholecystitis",
+      "patient_id": "18524983"
+    },
+    {
+      "admission_id": "27588689",
+      "pathology": "appendicitis",
+      "patient_id": "17558696"
+    },
+    {
+      "admission_id": "21338803",
+      "pathology": "pancreatitis",
+      "patient_id": "15718429"
+    },
+    {
+      "admission_id": "23898846",
+      "pathology": "cholecystitis",
+      "patient_id": "19240268"
+    },
+    {
+      "admission_id": "28368065",
+      "pathology": "pancreatitis",
+      "patient_id": "17417875"
+    },
+    {
+      "admission_id": "21712427",
+      "pathology": "cholecystitis",
+      "patient_id": "19245851"
+    },
+    {
+      "admission_id": "21417992",
+      "pathology": "cholecystitis",
+      "patient_id": "15103211"
+    },
+    {
+      "admission_id": "23552810",
+      "pathology": "pancreatitis",
+      "patient_id": "13140786"
+    },
+    {
+      "admission_id": "25172248",
+      "pathology": "appendicitis",
+      "patient_id": "11174843"
+    },
+    {
+      "admission_id": "23277838",
+      "pathology": "appendicitis",
+      "patient_id": "19697682"
+    },
+    {
+      "admission_id": "22521761",
+      "pathology": "cholecystitis",
+      "patient_id": "13718772"
+    },
+    {
+      "admission_id": "20991044",
+      "pathology": "cholecystitis",
+      "patient_id": "16845368"
+    },
+    {
+      "admission_id": "24760914",
+      "pathology": "appendicitis",
+      "patient_id": "18746564"
+    },
+    {
+      "admission_id": "28456075",
+      "pathology": "cholecystitis",
+      "patient_id": "19810060"
+    },
+    {
+      "admission_id": "27609215",
+      "pathology": "pancreatitis",
+      "patient_id": "12845274"
+    },
+    {
+      "admission_id": "27194914",
+      "pathology": "cholecystitis",
+      "patient_id": "19963242"
+    },
+    {
+      "admission_id": "26885085",
+      "pathology": "appendicitis",
+      "patient_id": "14617263"
+    },
+    {
+      "admission_id": "22649638",
+      "pathology": "appendicitis",
+      "patient_id": "11963670"
+    },
+    {
+      "admission_id": "29250795",
+      "pathology": "cholecystitis",
+      "patient_id": "14473604"
+    },
+    {
+      "admission_id": "20864233",
+      "pathology": "appendicitis",
+      "patient_id": "11469232"
+    },
+    {
+      "admission_id": "26626481",
+      "pathology": "pancreatitis",
+      "patient_id": "10559181"
+    },
+    {
+      "admission_id": "25049191",
+      "pathology": "pancreatitis",
+      "patient_id": "13625532"
+    },
+    {
+      "admission_id": "23008526",
+      "pathology": "cholecystitis",
+      "patient_id": "12138637"
+    },
+    {
+      "admission_id": "24360242",
+      "pathology": "cholecystitis",
+      "patient_id": "14888021"
+    }
+  ],
+  "schema_version": 1,
+  "seed": 43,
+  "strategy": "uniform-patients-one-random-admission-per-patient",
+  "train": [
+    {
+      "admission_id": "23183864",
+      "pathology": "pancreatitis",
+      "patient_id": "16156723"
+    },
+    {
+      "admission_id": "29509113",
+      "pathology": "pancreatitis",
+      "patient_id": "18176124"
+    },
+    {
+      "admission_id": "20721087",
+      "pathology": "pancreatitis",
+      "patient_id": "15626994"
+    },
+    {
+      "admission_id": "23686022",
+      "pathology": "appendicitis",
+      "patient_id": "10888963"
+    },
+    {
+      "admission_id": "25428023",
+      "pathology": "appendicitis",
+      "patient_id": "14849833"
+    },
+    {
+      "admission_id": "22255808",
+      "pathology": "diverticulitis",
+      "patient_id": "19496137"
+    },
+    {
+      "admission_id": "25122024",
+      "pathology": "cholecystitis",
+      "patient_id": "19799815"
+    },
+    {
+      "admission_id": "24533889",
+      "pathology": "appendicitis",
+      "patient_id": "14005852"
+    },
+    {
+      "admission_id": "23271541",
+      "pathology": "cholecystitis",
+      "patient_id": "10569306"
+    },
+    {
+      "admission_id": "29615316",
+      "pathology": "appendicitis",
+      "patient_id": "12058276"
+    },
+    {
+      "admission_id": "22270781",
+      "pathology": "cholecystitis",
+      "patient_id": "11666439"
+    },
+    {
+      "admission_id": "29617550",
+      "pathology": "pancreatitis",
+      "patient_id": "15245907"
+    },
+    {
+      "admission_id": "21556264",
+      "pathology": "appendicitis",
+      "patient_id": "15315549"
+    },
+    {
+      "admission_id": "28243297",
+      "pathology": "cholecystitis",
+      "patient_id": "12944476"
+    },
+    {
+      "admission_id": "22220498",
+      "pathology": "appendicitis",
+      "patient_id": "13086457"
+    },
+    {
+      "admission_id": "26742704",
+      "pathology": "pancreatitis",
+      "patient_id": "15791631"
+    },
+    {
+      "admission_id": "20876774",
+      "pathology": "pancreatitis",
+      "patient_id": "15226541"
+    },
+    {
+      "admission_id": "26033010",
+      "pathology": "appendicitis",
+      "patient_id": "16943510"
+    },
+    {
+      "admission_id": "28903179",
+      "pathology": "diverticulitis",
+      "patient_id": "14071842"
+    },
+    {
+      "admission_id": "23685838",
+      "pathology": "pancreatitis",
+      "patient_id": "19977727"
+    },
+    {
+      "admission_id": "21273009",
+      "pathology": "cholecystitis",
+      "patient_id": "14622135"
+    },
+    {
+      "admission_id": "23472780",
+      "pathology": "appendicitis",
+      "patient_id": "15177732"
+    },
+    {
+      "admission_id": "28951548",
+      "pathology": "cholecystitis",
+      "patient_id": "12120702"
+    },
+    {
+      "admission_id": "26606266",
+      "pathology": "pancreatitis",
+      "patient_id": "12905433"
+    },
+    {
+      "admission_id": "29990056",
+      "pathology": "cholecystitis",
+      "patient_id": "14946862"
+    },
+    {
+      "admission_id": "22825632",
+      "pathology": "cholecystitis",
+      "patient_id": "19211948"
+    },
+    {
+      "admission_id": "28764590",
+      "pathology": "appendicitis",
+      "patient_id": "17989018"
+    },
+    {
+      "admission_id": "23211602",
+      "pathology": "diverticulitis",
+      "patient_id": "12707177"
+    },
+    {
+      "admission_id": "26586156",
+      "pathology": "cholecystitis",
+      "patient_id": "17066802"
+    },
+    {
+      "admission_id": "22372127",
+      "pathology": "cholecystitis",
+      "patient_id": "17289025"
+    },
+    {
+      "admission_id": "27128485",
+      "pathology": "appendicitis",
+      "patient_id": "13817838"
+    },
+    {
+      "admission_id": "29157418",
+      "pathology": "pancreatitis",
+      "patient_id": "11744921"
+    },
+    {
+      "admission_id": "24236230",
+      "pathology": "pancreatitis",
+      "patient_id": "14079979"
+    },
+    {
+      "admission_id": "21009167",
+      "pathology": "diverticulitis",
+      "patient_id": "16164036"
+    },
+    {
+      "admission_id": "22480690",
+      "pathology": "appendicitis",
+      "patient_id": "15482091"
+    },
+    {
+      "admission_id": "23850551",
+      "pathology": "appendicitis",
+      "patient_id": "14231089"
+    },
+    {
+      "admission_id": "21552933",
+      "pathology": "diverticulitis",
+      "patient_id": "16276490"
+    },
+    {
+      "admission_id": "27323662",
+      "pathology": "pancreatitis",
+      "patient_id": "19271130"
+    },
+    {
+      "admission_id": "26413006",
+      "pathology": "appendicitis",
+      "patient_id": "19834853"
+    },
+    {
+      "admission_id": "23560774",
+      "pathology": "appendicitis",
+      "patient_id": "16931624"
+    },
+    {
+      "admission_id": "22470405",
+      "pathology": "pancreatitis",
+      "patient_id": "10448910"
+    },
+    {
+      "admission_id": "21232669",
+      "pathology": "cholecystitis",
+      "patient_id": "18750620"
+    },
+    {
+      "admission_id": "25868499",
+      "pathology": "appendicitis",
+      "patient_id": "18917268"
+    },
+    {
+      "admission_id": "29335735",
+      "pathology": "appendicitis",
+      "patient_id": "17835615"
+    },
+    {
+      "admission_id": "24120675",
+      "pathology": "diverticulitis",
+      "patient_id": "14398235"
+    },
+    {
+      "admission_id": "22080966",
+      "pathology": "cholecystitis",
+      "patient_id": "12967468"
+    },
+    {
+      "admission_id": "20646985",
+      "pathology": "appendicitis",
+      "patient_id": "17507973"
+    },
+    {
+      "admission_id": "22333055",
+      "pathology": "appendicitis",
+      "patient_id": "11151591"
+    },
+    {
+      "admission_id": "27163978",
+      "pathology": "cholecystitis",
+      "patient_id": "10902160"
+    },
+    {
+      "admission_id": "25275016",
+      "pathology": "pancreatitis",
+      "patient_id": "19411454"
+    },
+    {
+      "admission_id": "23237733",
+      "pathology": "appendicitis",
+      "patient_id": "15501688"
+    },
+    {
+      "admission_id": "22734181",
+      "pathology": "pancreatitis",
+      "patient_id": "18902344"
+    },
+    {
+      "admission_id": "27487160",
+      "pathology": "appendicitis",
+      "patient_id": "13096179"
+    },
+    {
+      "admission_id": "20535755",
+      "pathology": "cholecystitis",
+      "patient_id": "10056223"
+    },
+    {
+      "admission_id": "24528278",
+      "pathology": "cholecystitis",
+      "patient_id": "16498330"
+    },
+    {
+      "admission_id": "25275098",
+      "pathology": "cholecystitis",
+      "patient_id": "10176741"
+    },
+    {
+      "admission_id": "24366659",
+      "pathology": "diverticulitis",
+      "patient_id": "16968172"
+    },
+    {
+      "admission_id": "29137700",
+      "pathology": "diverticulitis",
+      "patient_id": "19791752"
+    },
+    {
+      "admission_id": "26130336",
+      "pathology": "appendicitis",
+      "patient_id": "19603847"
+    },
+    {
+      "admission_id": "24921121",
+      "pathology": "diverticulitis",
+      "patient_id": "19612002"
+    },
+    {
+      "admission_id": "25903924",
+      "pathology": "pancreatitis",
+      "patient_id": "14836874"
+    },
+    {
+      "admission_id": "24009162",
+      "pathology": "appendicitis",
+      "patient_id": "17128910"
+    },
+    {
+      "admission_id": "24911607",
+      "pathology": "appendicitis",
+      "patient_id": "12017101"
+    },
+    {
+      "admission_id": "24922174",
+      "pathology": "cholecystitis",
+      "patient_id": "18311014"
+    },
+    {
+      "admission_id": "25711536",
+      "pathology": "pancreatitis",
+      "patient_id": "17005338"
+    },
+    {
+      "admission_id": "25975422",
+      "pathology": "cholecystitis",
+      "patient_id": "11705734"
+    },
+    {
+      "admission_id": "22217393",
+      "pathology": "pancreatitis",
+      "patient_id": "13436189"
+    },
+    {
+      "admission_id": "28269249",
+      "pathology": "appendicitis",
+      "patient_id": "15601252"
+    },
+    {
+      "admission_id": "20720063",
+      "pathology": "pancreatitis",
+      "patient_id": "19397038"
+    },
+    {
+      "admission_id": "21439187",
+      "pathology": "diverticulitis",
+      "patient_id": "15992203"
+    },
+    {
+      "admission_id": "29913717",
+      "pathology": "cholecystitis",
+      "patient_id": "17537039"
+    },
+    {
+      "admission_id": "26708515",
+      "pathology": "cholecystitis",
+      "patient_id": "19766089"
+    },
+    {
+      "admission_id": "25665153",
+      "pathology": "appendicitis",
+      "patient_id": "16849836"
+    },
+    {
+      "admission_id": "22052809",
+      "pathology": "appendicitis",
+      "patient_id": "14862626"
+    },
+    {
+      "admission_id": "25233319",
+      "pathology": "pancreatitis",
+      "patient_id": "12004475"
+    },
+    {
+      "admission_id": "24934535",
+      "pathology": "diverticulitis",
+      "patient_id": "11816365"
+    },
+    {
+      "admission_id": "25604665",
+      "pathology": "appendicitis",
+      "patient_id": "17749894"
+    },
+    {
+      "admission_id": "24971365",
+      "pathology": "appendicitis",
+      "patient_id": "18444809"
+    },
+    {
+      "admission_id": "26746725",
+      "pathology": "cholecystitis",
+      "patient_id": "15575815"
+    },
+    {
+      "admission_id": "23202269",
+      "pathology": "pancreatitis",
+      "patient_id": "18479141"
+    },
+    {
+      "admission_id": "20186327",
+      "pathology": "pancreatitis",
+      "patient_id": "19643951"
+    },
+    {
+      "admission_id": "22094446",
+      "pathology": "pancreatitis",
+      "patient_id": "14562183"
+    },
+    {
+      "admission_id": "22771821",
+      "pathology": "appendicitis",
+      "patient_id": "13391144"
+    },
+    {
+      "admission_id": "24903224",
+      "pathology": "diverticulitis",
+      "patient_id": "12841931"
+    },
+    {
+      "admission_id": "29570874",
+      "pathology": "appendicitis",
+      "patient_id": "12203288"
+    },
+    {
+      "admission_id": "29211512",
+      "pathology": "appendicitis",
+      "patient_id": "18613047"
+    },
+    {
+      "admission_id": "27850323",
+      "pathology": "pancreatitis",
+      "patient_id": "10040056"
+    },
+    {
+      "admission_id": "21997166",
+      "pathology": "cholecystitis",
+      "patient_id": "14702908"
+    },
+    {
+      "admission_id": "24308410",
+      "pathology": "cholecystitis",
+      "patient_id": "15433043"
+    },
+    {
+      "admission_id": "28839605",
+      "pathology": "pancreatitis",
+      "patient_id": "19415552"
+    },
+    {
+      "admission_id": "29815440",
+      "pathology": "cholecystitis",
+      "patient_id": "13050364"
+    },
+    {
+      "admission_id": "27460376",
+      "pathology": "pancreatitis",
+      "patient_id": "17194627"
+    },
+    {
+      "admission_id": "22531080",
+      "pathology": "appendicitis",
+      "patient_id": "19832014"
+    },
+    {
+      "admission_id": "29167179",
+      "pathology": "appendicitis",
+      "patient_id": "19641005"
+    },
+    {
+      "admission_id": "24694980",
+      "pathology": "appendicitis",
+      "patient_id": "17021860"
+    },
+    {
+      "admission_id": "21969172",
+      "pathology": "cholecystitis",
+      "patient_id": "12712366"
+    },
+    {
+      "admission_id": "21599380",
+      "pathology": "pancreatitis",
+      "patient_id": "18168947"
+    },
+    {
+      "admission_id": "23844706",
+      "pathology": "appendicitis",
+      "patient_id": "12152690"
+    },
+    {
+      "admission_id": "23824159",
+      "pathology": "cholecystitis",
+      "patient_id": "13800455"
+    },
+    {
+      "admission_id": "22755545",
+      "pathology": "cholecystitis",
+      "patient_id": "14977713"
+    }
+  ],
+  "unused_patient_count": 1883,
+  "verified_member_checksums": 12
+}

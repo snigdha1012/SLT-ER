@@ -8,6 +8,9 @@ prediction. Use the appropriate saved manifest without shuffling its lists.
 | --- | ---: | ---: | --- |
 | [pilot-seed42.json](pilot-seed42.json) | 100 | 400 | Original pilot and model baselines |
 | [pilot-seed43.json](pilot-seed43.json) | 100 | 400 | Repeated-split pilot, seed 43 |
+| [train50-holdout400-seed42.json](train50-holdout400-seed42.json) | 50 | 400 | Nested seed-42 training-size comparison |
+| [train150-holdout400-seed42.json](train150-holdout400-seed42.json) | 150 | 400 | Nested seed-42 training-size comparison |
+| [train250-holdout400-seed42.json](train250-holdout400-seed42.json) | 250 | 400 | Nested seed-42 training-size comparison |
 | [train1000-holdout400-seed42.json](train1000-holdout400-seed42.json) | 1,000 | 400 | Training pool and historical original-holdout comparisons |
 | [confirmation400-matchedmix-seed20260924.json](confirmation400-matchedmix-seed20260924.json) | 1,000 (unchanged) | 400 new patients | Current paper main-table evaluation (32K context) |
 | [train1000-holdout1400-grouped-seed42.json](train1000-holdout1400-grouped-seed42.json) | 1,000 admissions / 992 patients | 1,400 admissions / 1,391 patients | New full-archive, patient-disjoint grouped split |
@@ -105,3 +108,19 @@ frozen-holdout repeats require the runner's phase options to be available.
 Verify this file using `sha256sum -c SHA256SUMS` from this directory.
 Aggregate repeated-split results are in
 [results/listener-consensus-seedgrid](../results/listener-consensus-seedgrid/).
+
+## Seed-42 training-size splits: 50, 150, and 250
+
+`train50-holdout400-seed42.json`, `train150-holdout400-seed42.json`, and
+`train250-holdout400-seed42.json` take the first 50, 150, and 250 training cases
+from the saved `train1000-holdout400-seed42.json` order. These training sets are
+nested; the first 100 cases of the larger two preserve the original pilot
+training set. All three preserve the exact original 400 pilot holdout cases
+and their order. No cases are resampled or shuffled. Each file records the
+source split SHA-256, and contains no patient or admission overlap between
+training and holdout. The source archive metadata is preserved.
+
+Select the desired file explicitly with `--split` and use a fresh output
+directory. These files only define cases; they do not change generation seeds,
+model settings, or learning policy. Verify all split hashes with
+`(cd splits && sha256sum -c SHA256SUMS)`.

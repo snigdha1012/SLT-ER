@@ -661,3 +661,50 @@ Each holdout manifest links to its completed audited training source, including
 training seed, source manifest/completion hashes, and frozen skill hash. Changed
 libraries, datasets, model names, or generation budgets are rejected. These phase
 options work with `--no-thinking --no-skill-snapshots` and the balanced rule store.
+
+## Mixed-listener training-size comparison (seed 42)
+
+`scripts/run_training_sizes_miata.py` runs 12 independent conditions in order:
+50, then 150, then 250 training cases; within each size, `s4-l4-t8`,
+`s4-l8-t8`, `s8-l4-t8`, then `s8-l8-t8`. Every condition starts with empty
+skills, uses one listener each at 25%, 50%, and 75% of clinical tool rounds,
+and evaluates the frozen final library with only the speaker on the same
+400 original holdout cases. Training sets are nested saved prefixes.
+
+Defaults: request seed 42, teacher-owned class-balanced retention with up to
+40 rules (10 per class), two-case windows, 2,048 output tokens, thinking off,
+skill snapshots off, two case workers, and up to four concurrent requests per
+endpoint. Existing services must provide Qwen3-4B on GPU 6 at port 8104 and
+Qwen3-8B on GPU 7 at port 20977. Endpoint/GPU flags can override these addresses.
+The launcher validates split membership and patient separation before inference.
+
+From `diagnosis-listeners` on Miata, preview without inference or output files:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python \
+  scripts/run_training_sizes_miata.py --dry-run
+```
+
+Launch detached into a fresh directory:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_detached.py \
+  runs/job-training-sizes-seed42 \
+  /data/lp29938/skillLearningLoop/.venv-harness/bin/python \
+  scripts/run_training_sizes_miata.py --output runs/training-sizes-seed42
+```
+
+Outputs are under `runs/training-sizes-seed42/train-{50,150,250}/CONFIG/experiment`.
+Each size has `matrix-progress.json` and `comparison.csv`; each configuration
+also gets a report. The root `progress.json` points to the current size's live
+matrix progress and updates between sizes. Root `comparison.csv` aggregates
+results after each size. These are single seed-42 training/holdout runs, with
+one 400-case evaluation per learned library, not repeated inference seeds.
+
+```bash
+watch -n 5 cat runs/training-sizes-seed42/progress.json
+```
+
+After the old job has exited, resume with the same options plus `--resume`
+and the original `--output` directory. Completed audited conditions are skipped;
+split hash or setting changes require a fresh output directory.

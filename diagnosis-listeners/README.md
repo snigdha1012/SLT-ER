@@ -708,3 +708,70 @@ watch -n 5 cat runs/training-sizes-seed42/progress.json
 After the old job has exited, resume with the same options plus `--resume`
 and the original `--output` directory. Completed audited conditions are skipped;
 split hash or setting changes require a fresh output directory.
+
+## Matched FIFO versus FIFO-Balanced selection ablation
+
+`scripts/run_fifo_ablation_miata.py` schedules **FIFO and FIFO-Balanced only**;
+it does not rerun EBRS. Both policies share the same teacher-owned rule store,
+equivalence consolidation, supporting evidence, contradiction review, eligibility,
+teacher prompts, and generation settings. EBRS (Evidence-Based Rule Selection)
+remains the default for other launchers. The low-level runner exposes
+`--rule-selection {ebrs,fifo,fifo-balanced}`.
+
+FIFO retains the newest 40 eligible rules overall. FIFO-Balanced retains the
+newest 10 per disease class, without filling unused quotas from another class.
+Introduction age is the immutable position in the append-only candidate archive;
+merging evidence never moves a candidate or refreshes its age. Neither FIFO arm
+uses evidence scores or MMR for ranking, although both use the shared eligibility
+check (supported, applicable, nonquarantined). Inactive candidates remain archived.
+
+The launcher uses `s4-l4-t8`, `s4-l8-t8`, `s8-l4-t8`, and `s8-l8-t8`, the saved
+`pilot-seed42.json` and `pilot-seed43.json` splits (100 training / 400 holdout),
+and one independent library per policy/configuration/split. Each final library
+is frozen and evaluated twice at request seeds 0 and 1. Training uses the split
+seed, mixed 25/50/75% listeners, a 40-rule cap, two-case windows, thinking off,
+skill snapshots off, 2,048 output tokens, two case workers, and four in-flight
+requests per endpoint. This is **16 training phases + 32 holdout phases**.
+There are no listeners, teacher calls, or updates during holdout.
+
+Execution is sequential: FIFO, then FIFO-Balanced; within each policy split 42,
+then split 43; within each split configurations follow the order above. Each
+configuration trains once and evaluates seed 0, then seed 1, before proceeding.
+Existing servers must provide 4B on GPU 6 at `http://127.0.0.1:8104/v1` and 8B
+on GPU 7 at `http://127.0.0.1:20977/v1`. Endpoint/GPU flags can override these.
+The launcher verifies services; it does not start or replace model servers.
+
+Preview all 48 phases without inference or output files:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python \
+  scripts/run_fifo_ablation_miata.py --dry-run
+```
+
+Launch from `diagnosis-listeners` on Miata into fresh output/job directories:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_detached.py \
+  runs/job-fifo-ablation \
+  /data/lp29938/skillLearningLoop/.venv-harness/bin/python \
+  scripts/run_fifo_ablation_miata.py --output runs/fifo-ablation
+```
+
+```bash
+watch -n 5 cat runs/fifo-ablation/progress.json
+```
+
+`progress.json` links to the current phase's live case progress. Outputs are
+`runs/fifo-ablation/POLICY/split-SEED/CONFIG/{training,holdout-seed0,holdout-seed1}`.
+`per-phase.csv` records counts, failures, frozen-library hashes, and active rules.
+`comparison.csv` reports mean accuracy and sample SD across the four holdout
+evaluations per policy/configuration, plus final rule counts by split. These
+repeated evaluations reuse patients and are not independent samples.
+
+After confirming the previous launcher has exited, use the same command with
+`--resume --output runs/fifo-ablation` (and a fresh detached job directory).
+Code, split hash, and setting changes are rejected on resume. Completed audited
+phases are skipped. Historical FIFO experiments are not resumed by this launcher.
+Window result files retain the changing rule stores and displaced rule IDs for
+inspection; this launcher evaluates final libraries only, so its final accuracy
+does not by itself demonstrate forgetting over training.

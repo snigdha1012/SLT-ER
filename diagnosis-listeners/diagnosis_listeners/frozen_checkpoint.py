@@ -22,6 +22,8 @@ def load_frozen_checkpoint(folder, split_sha256, archive_sha256, settings):
     for name in ('model', 'max_tokens', 'max_steps', 'thinking', 'max_skills'):
         if settings[name] != manifest['arguments'][name]:
             raise ValueError(f'Frozen evaluation would change {name}')
+    if settings.get('rule_selection', 'ebrs') != manifest['arguments'].get('rule_selection', 'ebrs'):
+        raise ValueError('Frozen evaluation would change rule_selection')
     provenance = dict(directory=str(folder), manifest_hash=digest(manifest),
                       complete_hash=digest(complete), skill_hash=digest(skills),
                       training_seed=manifest['arguments']['seed'])

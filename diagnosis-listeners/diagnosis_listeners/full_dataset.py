@@ -263,6 +263,8 @@ def main():
     p.add_argument('--skill-snapshots', action=argparse.BooleanOptionalAction, default=True,
                    help='Write per-case/window skills-before/after files (default); off uses shared hash-addressed versions')
     p.add_argument('--max-skills', type=int, default=120)
+    p.add_argument('--rule-selection', choices=['ebrs', 'fifo', 'fifo-balanced'], default='ebrs',
+                   help='Active-rule selection only; merging, evidence tracking and teacher prompts are shared')
     p.add_argument('--window-size', type=int, default=2,
                    help='Training cases sharing frozen skills before teacher advice and skill updates; must be positive')
     p.add_argument('--teacher-endpoint', default='http://127.0.0.1:8108/v1')
@@ -361,8 +363,10 @@ def main():
     elif args.training_only:
         manifest['scope'] = 'training-only'
     if args.window_size:
+        from .rule_store import SELECTION_POLICIES
         manifest.update(window_size=args.window_size, protocol='windowed-teacher-rule-store-v3',
-            rule_store_policy='balanced-evidence-mmr-v1', rules_per_class=policy_cap(args.max_skills),
+            rule_store_policy=SELECTION_POLICIES[args.rule_selection],
+            rules_per_class=None if args.rule_selection == 'fifo' else policy_cap(args.max_skills),
             roles=dict(speaker=dict(model=args.model, endpoint=args.endpoint),
                        listener=dict(model=args.model, endpoint=args.endpoint),
                        teacher=dict(model=args.teacher_model, endpoint=args.teacher_endpoint)),
@@ -425,7 +429,7 @@ def main():
     if training:
         from .windows import previous_store
         next_window = args.output / 'windows' / f'{(len(training) + args.window_size - 1) // args.window_size:05d}'
-        write(args.output / 'final-rule-store.json', previous_store(next_window))
+        write(args.output / 'final-rule-store.json', previous_store(next_window, SELECTION_POLICIES[args.rule_selection]))
     write(args.output / 'frozen-skills.json', skills)
     frozen = skills
     def evaluation_work(item):

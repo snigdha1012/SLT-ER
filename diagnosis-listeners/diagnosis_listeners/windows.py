@@ -7,7 +7,7 @@ import time
 
 from .core import LABELS, digest, parse_json
 from .runner import write
-from .rule_store import POLICY, proposal_context, select, update_store, validate_relations
+from .rule_store import POLICY, SELECTION_POLICIES, proposal_context, select, update_store, validate_relations
 from .skill_snapshots import load_snapshot, save_snapshot
 
 TEACHER_SYSTEM = '''You are the diagnostic teacher for a retrospective TRAINING window.
@@ -226,14 +226,17 @@ def teacher_skill_update(teacher, payload, advice, folder, seed, max_tokens):
         return proposal, rules, attempt
 
 
-def previous_store(folder):
+def previous_store(folder, selection_policy=POLICY):
     if folder.name.isdigit() and int(folder.name) > 0:
         previous = folder.parent / f'{int(folder.name) - 1:05d}' / 'result.json'
         result = json.loads(previous.read_text())
         if 'rule_store_after' not in result:
             raise ValueError('Rule-store policy requires a fresh run; historical FIFO runs cannot be resumed')
-        return result['rule_store_after']
-    return dict(policy=POLICY, candidates=[], review=[], active_rule_ids=[])
+        store = result['rule_store_after']
+        if store['policy'] != selection_policy:
+            raise ValueError('Rule-selection policy changed across training windows')
+        return store
+    return dict(policy=selection_policy, candidates=[], review=[], active_rule_ids=[])
 
 
 def policy_payload(payload, store):
@@ -253,10 +256,11 @@ def update_window(teacher, items, skills, folder, args):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     snapshot_files = getattr(args, 'skill_snapshots', True)
-    store_before = previous_store(folder)
+    selection_policy = SELECTION_POLICIES[getattr(args, 'rule_selection', 'ebrs')]
+    store_before = previous_store(folder, selection_policy)
     payload = policy_payload(window_payload(items, args.output, skills), store_before)
     cap = policy_cap(args.max_skills)
-    if select(store_before['candidates'], cap)[0] != skills:
+    if select(store_before['candidates'], cap, selection_policy=selection_policy)[0] != skills:
         raise ValueError('Active skills differ from the previous rule-store checkpoint')
     context_hash = digest(dict(payload=payload, skills=skills, rule_store=store_before))
     path = folder / 'result.json'
@@ -300,12 +304,12 @@ def update_window(teacher, items, skills, folder, args):
         proposed_rules = []
     else:
         proposed_rules = rules
-        after, store_after, selection = update_store(store_before, rules, payload, str(folder), cap)
+        after, store_after, selection = update_store(store_before, rules, payload, str(folder), cap, selection_policy=selection_policy)
         rules = [r for r, d in zip(rules, selection['decisions']) if d['action'] != 'review']
     result = dict(skill_snapshots=snapshot_files, status='skipped' if error else 'published', cases=[i['case'] for i in items], context_hash=context_hash,
         rules=rules, teacher_proposal=proposal, updater='teacher', skills_after=after, skill_hash_before=digest(skills),
         skill_hash_after=digest(after), started_unix=started, ended_unix=time.time(),
-        teacher_advice=str(advice_path), rule_store_policy=POLICY,
+        teacher_advice=str(advice_path), rule_store_policy=selection_policy,
         rule_store_before=store_before, rule_store_after=store_after, selection=selection,
         proposed_rules=proposed_rules,
         deactivated_rule_ids=sorted({r['rule_id'] for r in skills} - {r['rule_id'] for r in after}))
@@ -365,8 +369,9 @@ def validate_window_commit(result, payload, before, folder, max_skills):
         raise ValueError('Window updater must be the teacher')
     if result['status'] == 'published':
         rules = published_rules(result['teacher_proposal'], payload, folder)
-        if result.get('rule_store_policy') == POLICY:
-            expected, store, selection = update_store(result['rule_store_before'], rules, payload, str(folder), policy_cap(max_skills))
+        if result.get('rule_store_policy') in SELECTION_POLICIES.values():
+            expected, store, selection = update_store(result['rule_store_before'], rules, payload, str(folder), policy_cap(max_skills),
+                                                       selection_policy=result['rule_store_policy'])
             if (store != result['rule_store_after'] or selection != result['selection'] or
                     rules != result['proposed_rules']):
                 raise ValueError('Rule-store transition or selection changed')
@@ -375,7 +380,7 @@ def validate_window_commit(result, payload, before, folder, max_skills):
             expected = (before + rules)[-max_skills:]
     elif result['status'] == 'skipped':
         rules, expected = [], before
-        if result.get('rule_store_policy') == POLICY and result['rule_store_after'] != result['rule_store_before']:
+        if result.get('rule_store_policy') in SELECTION_POLICIES.values() and result['rule_store_after'] != result['rule_store_before']:
             raise ValueError('Skipped update changed rule store')
         if not result.get('error') or not result.get('reason') or result.get('teacher_format_repairs') != 2:
             raise ValueError('Skipped window is missing its validation failure record')
@@ -394,7 +399,7 @@ def validate_window_commit(result, payload, before, folder, max_skills):
         raise ValueError('Unknown window commit status')
     if result['rules'] != rules or result['skills_after'] != expected:
         raise ValueError('Only validated teacher rules may change skills')
-    if result.get('rule_store_policy') == POLICY:
+    if result.get('rule_store_policy') in SELECTION_POLICIES.values():
         deactivated = sorted({r['rule_id'] for r in before} - {r['rule_id'] for r in expected})
         if result['deactivated_rule_ids'] != deactivated:
             raise ValueError('Rule deactivation record changed')
@@ -410,9 +415,10 @@ def audit_window(folder, items, root, before, after, update, max_skills, snapsho
         from .legacy_window_audit import audit_window as audit_legacy_window
         return audit_legacy_window(folder, items, root, before, after, update, max_skills)
     payload = window_payload(items, root, before)
-    if result.get('rule_store_policy') == POLICY:
-        store_before = previous_store(folder)
-        if result['rule_store_before'] != store_before or select(store_before['candidates'], policy_cap(max_skills))[0] != before:
+    if result.get('rule_store_policy') in SELECTION_POLICIES.values():
+        selection_policy = result['rule_store_policy']
+        store_before = previous_store(folder, selection_policy)
+        if result['rule_store_before'] != store_before or select(store_before['candidates'], policy_cap(max_skills), selection_policy=selection_policy)[0] != before:
             raise ValueError('Rule-store lineage mismatch')
         if json.loads((folder / 'rule-store-before.json').read_text()) != store_before:
             raise ValueError('Rule-store input snapshot mismatch')

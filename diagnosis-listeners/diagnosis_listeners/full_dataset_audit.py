@@ -180,8 +180,8 @@ def audit(output):
                     try:
                         if teacher_updates:
                             saved = json.loads((root / 'windows' / f'{number:05d}' / 'result.json').read_text())
-                            if manifest.get('protocol') == 'windowed-teacher-rule-store-v3' and saved.get('rule_store_policy') != 'balanced-evidence-mmr-v1':
-                                raise ValueError('Balanced rule-store policy missing')
+                            if manifest.get('protocol') == 'windowed-teacher-rule-store-v3' and saved.get('rule_store_policy') != manifest.get('rule_store_policy', 'balanced-evidence-mmr-v1'):
+                                raise ValueError('Rule-store selection policy differs from manifest')
                             if saved.get('updater') != 'teacher' or 'student_proposal' in saved:
                                 raise ValueError('Only the teacher may update skills in this protocol')
                         audit_window(root / 'windows' / f'{number:05d}', items, root, before,

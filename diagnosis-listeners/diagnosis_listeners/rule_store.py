@@ -1,7 +1,8 @@
 """Evidence-linked rule consolidation and deterministic class-balanced MMR selection.
 
 Semantic relations are teacher judgments, not inferred from a similarity threshold.
-Similarity is used only for diversity ranking. No rule is evicted because of age.
+Similarity is used only for diversity ranking in EBRS. Optional FIFO policies
+change selection only; candidate append order is immutable introduction age.
 """
 import copy
 import re
@@ -9,6 +10,8 @@ import re
 from .core import LABELS, digest
 
 POLICY = 'balanced-evidence-mmr-v1'
+SELECTION_POLICIES = {'ebrs': POLICY, 'fifo': 'eligible-fifo-v1',
+                      'fifo-balanced': 'eligible-fifo-balanced-v1'}
 STRENGTH = {'direct': 1.0, 'indirect': 0.5, 'uncertainty': 0.25}
 STOP = set('a an the and or of to in on for with when if is are be by as this that check consider use finding findings evidence'.split())
 
@@ -48,9 +51,24 @@ def quality(rule):
     return 0.55 * n / (n + 2) + 0.30 * sum(by_case.values()) / n + 0.15 * applicability
 
 
-def select(candidates, per_class=30, relevance_weight=0.7):
+def select(candidates, per_class=30, relevance_weight=0.7, selection_policy=POLICY):
     if not 1 <= per_class <= 30:
         raise ValueError('Rule cap must be between 1 and 30 per class')
+    if selection_policy not in SELECTION_POLICIES.values():
+        raise ValueError('Unknown rule-selection policy')
+    if selection_policy != POLICY:
+        # Candidates are append-only. Merges never move them or refresh their
+        # age, including when the rule is inactive. All policies share eligibility.
+        eligible = [(age, r) for age, r in enumerate(candidates)
+                    if r['disease_class'] in LABELS and not r.get('quarantined', False) and quality(r) > 0]
+        if selection_policy == SELECTION_POLICIES['fifo']:
+            retained = eligible[-4 * per_class:]
+        else:
+            retained = [item for label in LABELS
+                        for item in [x for x in eligible if x[1]['disease_class'] == label][-per_class:]]
+        return copy.deepcopy([r for _, r in retained]), [
+            dict(rule_id=r['rule_id'], disease_class=r['disease_class'], introduction_order=age)
+            for age, r in retained]
     chosen, ranking = [], []
     for label in LABELS:
         remaining = [r for r in candidates if r['disease_class'] == label and
@@ -124,7 +142,7 @@ def merge_support(existing, incoming):
     existing['sources'] = [sources[k] for k in sorted(sources)]
 
 
-def update_store(before, rules, payload, window, per_class=30):
+def update_store(before, rules, payload, window, per_class=30, selection_policy=POLICY):
     """Pure replayable policy transition; store includes inactive candidates and review flags."""
     store = copy.deepcopy(before)
     store.setdefault('candidates', [])
@@ -155,9 +173,14 @@ def update_store(before, rules, payload, window, per_class=30):
         else:
             store['candidates'].append(incoming)
             decisions.append(dict(action='candidate', rule_id=incoming['rule_id']))
-    store['policy'] = POLICY
-    active, ranking = select(store['candidates'], per_class)
+    store['policy'] = selection_policy
+    active, ranking = select(store['candidates'], per_class, selection_policy=selection_policy)
     store['active_rule_ids'] = [r['rule_id'] for r in active]
+    if selection_policy != POLICY:
+        return active, store, dict(policy=selection_policy, overall_cap=4 * per_class,
+            per_class_cap=per_class if selection_policy == SELECTION_POLICIES['fifo-balanced'] else None,
+            introduction_age='immutable-candidate-append-order', decisions=decisions, ranking=ranking,
+            active_by_class={label: sum(r['disease_class'] == label for r in active) for label in LABELS})
     return active, store, dict(policy=POLICY, per_class_cap=per_class, relevance_weight=0.7,
                                decisions=decisions, ranking=ranking,
                                active_by_class={label: sum(r['disease_class'] == label for r in active) for label in LABELS})

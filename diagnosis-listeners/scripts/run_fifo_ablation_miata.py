@@ -130,6 +130,8 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--no-skill-snapshots', dest='skill_snapshots', action='store_false', default=False,
+                        help='Disable per-case/window skill snapshots (already disabled for this ablation)')
     parser.add_argument('--clinical-repo', type=Path, default=ROOT.parent)
     parser.add_argument('--archive', type=Path, default=ROOT.parent / 'data/mimic-cdm.zip')
     parser.add_argument('--split-dir', type=Path, default=ROOT.parent / 'splits')

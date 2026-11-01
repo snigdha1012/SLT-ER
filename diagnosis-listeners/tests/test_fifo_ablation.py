@@ -75,7 +75,7 @@ class FIFOLauncherTests(unittest.TestCase):
         script = Path(__file__).resolve().parents[1] / 'scripts/run_fifo_ablation_miata.py'
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'batch'
-            result = subprocess.run([sys.executable, str(script), '--dry-run', '--output', str(output)],
+            result = subprocess.run([sys.executable, str(script), '--dry-run', '--no-skill-snapshots', '--output', str(output)],
                                     check=True, capture_output=True, text=True)
             plan = json.loads(result.stdout)
             self.assertFalse(output.exists())

@@ -15,6 +15,7 @@ from pathlib import Path
 import statistics
 import subprocess
 import sys
+import time
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,6 +23,54 @@ from run_agent_matrix import ROOT, MODELS, record_services, write
 
 CONFIGS = ('s4-l4-t8', 's4-l8-t8', 's8-l4-t8', 's8-l8-t8')
 POLICIES = ('fifo', 'fifo-balanced')
+
+
+def verify_service_bindings(args, root):
+    """Journal placement/transport changes; preserve original scientific manifests.
+
+    Commands retain their original logical endpoints. A separately managed local
+    forwarder can route an old port to the relocated service. Original serving
+    records remain historical; the binding journal records the verified current
+    servers. Weights, generation-relevant flags, and service capacities must match.
+    """
+    from urllib.request import ProxyHandler, build_opener
+    bindings = json.loads(args.service_bindings.read_text())
+    capture = root / 'service-migrations' / str(time.time_ns())
+    capture.mkdir(parents=True)
+    records = {}
+    for size in ('4', '8'):
+        old_path = root / f'service-{size}b.json'
+        old = json.loads(old_path.read_text())
+        binding = bindings[size]
+        new_path = capture / f'service-{size}b.json'
+        subprocess.run([sys.executable, str(ROOT / 'scripts/record_existing_service.py'),
+            '--endpoint', binding['endpoint'], '--model', MODELS[size], '--gpu', str(binding['gpu']),
+            '--output', str(new_path)], cwd=ROOT, check=True)
+        new = json.loads(new_path.read_text())
+        for flag in ('--model', '--served-model-name', '--dtype', '--seed', '--tensor-parallel-size',
+                     '--max-model-len', '--tool-call-parser', '--reasoning-parser',
+                     '--default-chat-template-kwargs', '--max-num-seqs', '--max-num-batched-tokens',
+                     '--compilation-config'):
+            def value(record):
+                argv = record['argv']
+                result = argv[argv.index(flag) + 1] if flag in argv else None
+                return json.loads(result) if result and flag in {'--default-chat-template-kwargs', '--compilation-config'} else result
+            if value(old) != value(new):
+                raise ValueError(f'{size}B service migration would change {flag}')
+        # Logical endpoints used by all saved commands must resolve to the same model.
+        endpoint = args.endpoint_4b if size == '4' else args.endpoint_8b
+        opener = build_opener(ProxyHandler({}))
+        with opener.open(endpoint + '/models', timeout=10) as response:
+            models = json.load(response)
+        if MODELS[size] not in {m['id'] for m in models['data']}:
+            raise ValueError(f'Logical {size}B endpoint serves the wrong model')
+        records[size] = old_path
+        write(capture / f'binding-{size}b.json', dict(logical_endpoint=endpoint,
+            actual_endpoint=binding['endpoint'], original_record=str(old_path),
+            current_record=str(new_path), gpu=binding['gpu'],
+            reason='User authorized resuming the interrupted experiment using the GPU 4 services'))
+    write(capture / 'verified.json', dict(bindings=bindings, observed_unix=time.time()))
+    return records
 
 
 def split_hashes(directory):
@@ -129,6 +178,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--service-bindings', type=Path,
+                        help='Explicit verified relocation map for resume; original logical endpoints stay fixed')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--no-skill-snapshots', dest='skill_snapshots', action='store_false', default=False,
                         help='Disable per-case/window skill snapshots (already disabled for this ablation)')
@@ -142,6 +193,8 @@ def main():
     args = parser.parse_args()
     if args.resume and args.output is None:
         parser.error('--resume requires --output')
+    if args.service_bindings and not args.resume:
+        parser.error('--service-bindings requires --resume')
     for key in ('clinical_repo', 'archive', 'split_dir'):
         setattr(args, key, getattr(args, key).resolve())
     for key in ('endpoint_4b', 'endpoint_8b'):
@@ -166,7 +219,8 @@ def main():
                 raise ValueError('Resume requires original code, splits, and settings')
         else:
             write(path, settings)
-        records = record_services(args, root, args.resume)
+        records = (verify_service_bindings(args, root) if args.service_bindings
+                   else record_services(args, root, args.resume))
         if any((json.loads(p.read_text()).get('max_num_seqs') or 4) < 4 for p in records.values()):
             raise ValueError('Matched protocol requires serving capacity of at least four sequences')
         rows = []; current = None

@@ -775,3 +775,27 @@ phases are skipped. Historical FIFO experiments are not resumed by this launcher
 Window result files retain the changing rule stores and displaced rule IDs for
 inspection; this launcher evaluates final libraries only, so its final accuracy
 does not by itself demonstrate forgetting over training.
+
+### Resuming after relocating model services
+
+The interrupted FIFO batch can retain its original logical endpoints while a
+loopback forwarder routes the old 8B port to a relocated server. For the verified
+GPU 4 services, port 8104 serves 4B and port 8108 serves 8B; the forwarder maps
+20977 to 8108. `scripts/forward_local_service.py --port 20977 --target-port 8108`
+must stay running alongside the experiment. It does not start a model server.
+
+The explicit binding file `runs/fifo-ablation/gpu4-service-bindings.json` records
+both current endpoints with GPU 4. Resume with the original options plus:
+
+```text
+--resume --service-bindings runs/fifo-ablation/gpu4-service-bindings.json
+```
+
+The launcher verifies GPU ancestry and checks weights, model names, precision,
+engine seed, context, parsers, generation defaults, sequence/token capacities,
+and compilation settings against the original records. Current serving records
+and logical-to-actual endpoint mappings are saved under `service-migrations/`.
+Original serving records and completed phase manifests remain historical and
+unchanged. GPU placement and memory reservation may differ and are recorded in
+the migration journal. Completed audited phases and completed cases are reused;
+unfinished requests are marked interrupted by the existing resume mechanism.

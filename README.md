@@ -1,18 +1,23 @@
-# Clinical Agent Improvement Loop
+# Self-Improving Clinical Diagnosis Agents
 
-We study how a clinical agent can improve through a repeated **agent loop**:
-diagnose a patient, learn from feedback, and apply what it learned to the next
-patient. DeepSeek Harness runs the agent; **skills** carry its learning forward
-while its model weights stay fixed.
+SLT-ER studies how sequential diagnostic evidence can support reusable rule
+learning while model weights remain fixed. A speaker follows a case and
+establishes evidence checkpoints. Listeners receive 25%, 50%, or 75% prefixes
+of that evidence, then continue independently. During training, a teacher
+compares each listener's diagnosis and supporting evidence with hidden gold.
+Rule management validates and selects updates for the active library.
 
-![Clinical Agent Learning Loop: one patient case per cycle, feedback-driven skill revision, and a separate case-retrieval baseline.](figures/clinical-agent-learning-loop-feedback-updated.png)
+![Sequential diagnosis and rule management: a speaker path, partial-evidence listeners, teacher review, validated rule updates, and frozen holdout evaluation.](figures/sequential-diagnosis-rule-management.png)
 
-*The diagram shows training: each cycle handles one patient case, carrying skills into a fresh conversation while keeping model weights fixed. Holdout evaluation freezes the skills or retrieval collection, provides no feedback and performs no updates. The separate retrieval baseline accumulates case summaries instead of revising skills. Feedback marked “To explore” is planned, not yet tested.*
+*During training, teacher feedback guides rule review and updates; the active
+library carries forward to later training windows. During holdout evaluation,
+the library is frozen and gold is used only for scoring. Holdout cases produce
+no listener, teacher, or rule updates.*
 
-> **The agent loop**
+> **Training loop**
 >
-> Diagnose → receive feedback → reflect → update skills when needed →
-> apply those skills to the next patient → repeat.
+> Speaker evidence path → partial-prefix listeners → teacher review →
+> validate and select rules → next training window.
 
 **A skill is a reusable package that gives an agent specialized knowledge and
 procedures for carrying out a task.** It contains instructions and can include
@@ -20,8 +25,8 @@ scripts, reference materials, templates, and other resources the agent accesses
 as needed. See the [Agent Skills overview](https://agentskills.io/home) and
 [DeepSeek Harness skill support](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill).
 
-In this project, the agent starts with an empty skill library and revises it
-from completed cases and feedback.
+The active rule library can change during training while model weights stay
+fixed. It is frozen for holdout evaluation.
 
 We compare **different feedback** and **different skill-update models**, alongside
 two baselines: diagnosis without learned skills, and retrieval from a knowledge
@@ -34,6 +39,8 @@ base of accumulated training cases.
 [Fixed wording: trajectory-only](results/trajectory-appraisal.md) ·
 [Fixed wording: GT self-update](results/library-appraisal.md) ·
 [Case-retrieval baseline](#case-knowledge-base-retrieval-baseline) ·
+[Sequential-listener workflow](diagnosis-listeners/README.md) ·
+[Full-dataset listener results](diagnosis-listeners/FULL_DATASET_RESULTS.md) ·
 [Run experiments](#getting-started)
 
 **Current paper main table:** evaluate frozen libraries learned from 250 training

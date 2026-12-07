@@ -1,0 +1,17 @@
+configuration,training_seed,test_seed,correct,cases,accuracy,skill_hash,run
+s4-l4-t8,42,0,296,400,0.74,71d1d6bdb00234da0fb5b81c9c1861e5467459a73bf718edbb38ff8afcf49a7a,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-42/s4-l4-t8/holdout-seed0
+s4-l4-t8,42,1,299,400,0.7475,71d1d6bdb00234da0fb5b81c9c1861e5467459a73bf718edbb38ff8afcf49a7a,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-42/s4-l4-t8/holdout-seed1
+s4-l8-t8,42,0,325,400,0.8125,3b4faeddaab04fd0c9a787906d1944abc16a58c420d1b901766677f33b76b499,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-42/s4-l8-t8/holdout-seed0
+s4-l8-t8,42,1,327,400,0.8175,3b4faeddaab04fd0c9a787906d1944abc16a58c420d1b901766677f33b76b499,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-42/s4-l8-t8/holdout-seed1
+s8-l4-t8,42,0,344,400,0.86,be2b75ec4622b2c0446414b16899afe341472b0263e641e5cb9d09ef81e4860e,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-42/s8-l4-t8/holdout-seed0
+s8-l4-t8,42,1,350,400,0.875,be2b75ec4622b2c0446414b16899afe341472b0263e641e5cb9d09ef81e4860e,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-42/s8-l4-t8/holdout-seed1
+s8-l8-t8,42,0,347,400,0.8675,39e3f30e4336f6f6af0904bacd2d14b583be598194d4d43a301aecee47ceb2c4,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-42/s8-l8-t8/holdout-seed0
+s8-l8-t8,42,1,347,400,0.8675,39e3f30e4336f6f6af0904bacd2d14b583be598194d4d43a301aecee47ceb2c4,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-42/s8-l8-t8/holdout-seed1
+s4-l4-t8,43,0,343,400,0.8575,c691f8767963a96f181f84be326c0d15aa2a74b85aee76f6f6e443bd2d83267a,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-43/s4-l4-t8/holdout-seed0
+s4-l4-t8,43,1,348,400,0.87,c691f8767963a96f181f84be326c0d15aa2a74b85aee76f6f6e443bd2d83267a,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-43/s4-l4-t8/holdout-seed1
+s4-l8-t8,43,0,317,400,0.7925,d949ffaa00b66ae79c012351d615cc521e463418ff6e33aba3b74aa67e8adaa1,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-43/s4-l8-t8/holdout-seed0
+s4-l8-t8,43,1,310,400,0.775,d949ffaa00b66ae79c012351d615cc521e463418ff6e33aba3b74aa67e8adaa1,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-43/s4-l8-t8/holdout-seed1
+s8-l4-t8,43,0,362,400,0.905,8ce89b586aaa5eb3ec6bc5fdc56df8328007efb9ecb14651aa27be6bf8c25ec6,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-43/s8-l4-t8/holdout-seed0
+s8-l4-t8,43,1,364,400,0.91,8ce89b586aaa5eb3ec6bc5fdc56df8328007efb9ecb14651aa27be6bf8c25ec6,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-43/s8-l4-t8/holdout-seed1
+s8-l8-t8,43,0,366,400,0.915,152a3aef80aa3afcbe83f0d19b53b18646112ca12beeca22089fa289288989b5,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-43/s8-l8-t8/holdout-seed0
+s8-l8-t8,43,1,365,400,0.9125,152a3aef80aa3afcbe83f0d19b53b18646112ca12beeca22089fa289288989b5,diagnosis-listeners/runs/pilot100-400-seedgrid-20261030-210437/split-43/s8-l8-t8/holdout-seed1

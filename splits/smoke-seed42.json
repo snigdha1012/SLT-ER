@@ -1,0 +1,62 @@
+{
+  "archive_sha256": "b00bc9d3e30145e83f05954ed88ca283ad61f868fc6dbb66096f89c3cfc22fbd",
+  "excluded_repeat_admissions": 17,
+  "holdout": [
+    {
+      "admission_id": "27477892",
+      "pathology": "appendicitis",
+      "patient_id": "14564913"
+    },
+    {
+      "admission_id": "20173811",
+      "pathology": "appendicitis",
+      "patient_id": "18065665"
+    },
+    {
+      "admission_id": "24680290",
+      "pathology": "cholecystitis",
+      "patient_id": "12720644"
+    },
+    {
+      "admission_id": "29414623",
+      "pathology": "pancreatitis",
+      "patient_id": "16167217"
+    },
+    {
+      "admission_id": "27617328",
+      "pathology": "cholecystitis",
+      "patient_id": "10629801"
+    }
+  ],
+  "schema_version": 1,
+  "seed": 42,
+  "strategy": "uniform-patients-one-random-admission-per-patient",
+  "train": [
+    {
+      "admission_id": "23447345",
+      "pathology": "appendicitis",
+      "patient_id": "11871323"
+    },
+    {
+      "admission_id": "23734093",
+      "pathology": "cholecystitis",
+      "patient_id": "12833242"
+    },
+    {
+      "admission_id": "20473201",
+      "pathology": "appendicitis",
+      "patient_id": "13062741"
+    },
+    {
+      "admission_id": "26928638",
+      "pathology": "appendicitis",
+      "patient_id": "18646189"
+    },
+    {
+      "admission_id": "26615866",
+      "pathology": "appendicitis",
+      "patient_id": "14572895"
+    }
+  ],
+  "unused_patient_count": 2373
+}

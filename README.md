@@ -859,3 +859,31 @@ Clinical source data, weights, case-level traces and local planning notes are
 For new unlimited-reflection experiments, use the `*-unlimited.toml` feedback
 configs described in [configs/UNLIMITED_REFLECTION.md](configs/UNLIMITED_REFLECTION.md).
 Historical configs retain their 20-step limit; diagnosis and evaluation are unchanged.
+
+## Outcome-guided skill learning (no fine-tuning, Qwen3-4B)
+
+An expert agent reads the student's chain of thought and turns the outcome into a reusable instruction.
+Model weights are never updated; only a skill document changes.
+
+1. Select one case from the split. The reference diagnosis stays with the evaluator and expert; the student receives
+   only the history and the three observation tools.
+2. The student attempts the case. `cases/NNNN/attempt.json` records the information received, per-step reasoning,
+   every tool call and result, and the final diagnosis.
+3. The expert (the same frozen model) receives the attempt plus the hidden reference diagnosis and lists errors,
+   omissions and a suggested improvement (`feedback.json`).
+4. Its `reusable_instruction` is deduplicated into the `outcome-guided-diagnosis` skill (at most 12 rules,
+   `library/after-NNNN/skills/.../SKILL.md`) that is placed in the next student's prompt.
+
+```bash
+CUDA_VISIBLE_DEVICES=5 VLLM_USE_FLASHINFER_SAMPLER=0 .venv-vllm/bin/vllm serve /data/lp29938/models/Qwen3-4B \
+  --served-model-name Qwen/Qwen3-4B --port 8005 --max-model-len 32768 \
+  --enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser qwen3
+PYTHONPATH=src .venv-vllm/bin/python -m clinical_skill_loop.outcome_guided.run data/mimic-cdm.zip \
+  --cases 10 --output runs/outcome-guided-qwen3-4b           # learn
+PYTHONPATH=src .venv-vllm/bin/python -m clinical_skill_loop.outcome_guided.run data/mimic-cdm.zip \
+  --partition holdout --cases 50 --no-learning --skills runs/outcome-guided-qwen3-4b/library/final \
+  --output runs/outcome-guided-qwen3-4b-eval                  # frozen evaluation
+```
+
+Pass `--allow-archive-rehash` for a re-zipped archive whose outer SHA-256 differs from the split; inner member
+checksums and every split admission are still verified.

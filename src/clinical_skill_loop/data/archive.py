@@ -73,7 +73,9 @@ class CDMArchive:
         index = self.index()
         tables = {}
         with ZipFile(self.path) as archive:
-            names = sorted(Path(n).name for n in archive.namelist() if n.endswith(".csv"))
+            # macOS zips add __MACOSX/._*.csv AppleDouble stubs; they are not tables.
+            names = sorted(Path(n).name for n in archive.namelist()
+                           if n.endswith(".csv") and not n.startswith("__MACOSX/"))
             checksums = archive.read(self._member(archive, "SHA256SUMS.txt")).decode()
             verified = 0
             for line in checksums.splitlines():

@@ -1,0 +1,11 @@
+# Qwen3-8B smoke condition: diagnosis config, non-thinking.
+model_revision = "b968826d9c46dd6066d109eabc6255188de91218"
+prompt = "../src/clinical_skill_loop/agent/prompts/system.md"
+
+[agent]
+model = "Qwen/Qwen3-8B"
+reasoning_effort = "none"
+max_tokens = 4096
+context_window = 16384
+max_steps = 20
+timeout_seconds = 900

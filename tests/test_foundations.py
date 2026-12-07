@@ -46,6 +46,13 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(report["verified_member_checksums"], 3)
         self.assertNotIn("Synthetic history", json.dumps(report))
 
+    def test_macos_resource_forks_are_not_tables(self):
+        archive = self.archive()
+        with ZipFile(archive.path, "a") as zipped:
+            zipped.writestr("__MACOSX/fixture/._history_of_present_illness.csv", b"\xa0\x00")
+        self.assertEqual(set(archive.audit()["tables"]),
+                         {"history_of_present_illness.csv", "radiology_reports.csv"})
+
     def test_corrupted_archive_fails(self):
         with self.assertRaisesRegex(ValueError, "Checksum mismatch"):
             self.archive(corrupt=True).audit()

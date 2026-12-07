@@ -799,3 +799,42 @@ Original serving records and completed phase manifests remain historical and
 unchanged. GPU placement and memory reservation may differ and are recorded in
 the migration journal. Completed audited phases and completed cases are reused;
 unfinished requests are marked interrupted by the existing resume mechanism.
+
+## Repeat the no-listener capacity experiment
+
+`scripts/run_no_listener_capacity_miata.py` repeats the completed no-listener
+S4–T8 and S8–T8 protocol with a configurable EBRS rule cap (20 by default,
+up to five rules per disease class). Each split uses 100 training cases and
+400 holdouts. Split seeds 42/43 and inference seeds 0/1 produce four learned
+libraries and eight frozen-library evaluations. Thinking and skill snapshots
+remain off, and each configuration starts from an empty rule library.
+
+This Miata launcher reuses the saved reference batch under
+`/data/ks59833/skillLearningLoop/diagnosis-listeners/runs/no-listener40-pilot100-400-gpu6-20261101-163001`.
+It checks the reference source hashes, snapshots that implementation and the
+original splits, and changes only the rule cap and runtime paths. This preserves
+the original no-listener implementation independently of later code changes.
+Use `--reference` to specify another compatible reference batch. Both model
+services must already be running at the reference endpoints (8104 and 8108).
+
+From the `diagnosis-listeners` directory, replace the serving-record paths with
+the process records for the current services and choose fresh output folders:
+
+```bash
+/data/lp29938/skillLearningLoop/.venv-harness/bin/python scripts/run_detached.py \
+  runs/job-no-listener20-new \
+  /data/lp29938/skillLearningLoop/.venv-harness/bin/python \
+  scripts/run_no_listener_capacity_miata.py \
+  --output runs/no-listener20-new \
+  --max-skills 20 \
+  --serving-record-4b runs/server-gpu6-qwen3-4b-20261106-184400/process.json \
+  --serving-record-8b runs/server-gpu6-qwen3-8b-20261106-184501/process.json
+
+watch -n 5 cat runs/no-listener20-new/batch-progress.json
+```
+
+The batch runs its twelve phases sequentially and checks each completed phase's
+artifact audit. `comparison.csv` records individual holdout results;
+`results.json` reports mean accuracy and sample standard deviation by
+configuration. To resume, retain the same output and parameters, add `--resume`,
+and use a fresh detached job folder. Completed audited phases are retained.
